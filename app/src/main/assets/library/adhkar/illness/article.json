@@ -1,0 +1,105 @@
+{
+  "id": "illness",
+  "title": "Lutjet gjatë Sëmundjes",
+  "category": "adhkar",
+  "description": "Kërkimi i shërimit te Allahu për vete dhe për të sëmurit sipas Sunnetit.",
+  "readingTime": 6,
+  "arabic": "أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، وَاشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ",
+  "transliteration": "Adhibil-ba'sa Rabban-nas, washfi antash-Shafi, la shifa'a illa shifa'uk",
+  "translation": "Largoje dhimbjen o Zoti i njerëzve, dhe shëro sepse Ti je Shëruesi, nuk ka shërim përveç shërimit Tënd.",
+  "meaning": "Lutje profetike për shërim nga çdo sëmundje apo dhimbje.",
+  "benefits": [
+    "Shërim shpirtëror dhe trupor me lejen e Allahut",
+    "Përballim i sprovës me durim dhe shpresë",
+    "Shpërblim i madh gjatë vizitës së të sëmurit"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih al-Bukhari",
+      "authenticity": "Sahih",
+      "reference": "5675"
+    }
+  ],
+  "quran": [
+    {
+      "surah": "Al-Isra",
+      "verse": "82"
+    }
+  ],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "sëmundje",
+    "shërim",
+    "rrukje",
+    "duas"
+  ],
+  "difficulty": "E mesme",
+  "audio": "",
+  "notes": "Vendosni dorën në vendin e dhimbjes gjatë leximit.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "ill_1",
+      "title": "Lutja te vendi i dhimbjes",
+      "arabic": "بِسْمِ اللَّهِ (٣) أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (٧)",
+      "transliteration": "Bismillah (3x). A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir (7x).",
+      "translation": "Me emrin e Allahut (3x). Kërkoj mbrojtje te Allahu dhe te fuqia e Tij nga e keqja e asaj që ndjej dhe që i ruhem (7x).",
+      "meaning": "Lutje kur ndjeni dhimbje fizike në trup.",
+      "benefits": [
+        "Largim i dhimbjes me lejen e Allahut"
+      ],
+      "repetitions": 7,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "2202"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "dhimbje",
+        "shërim"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Vendosni dorën e djathtë te vendi me dhimbje."
+    },
+    {
+      "id": "ill_2",
+      "title": "Lutja kur vizitohet i sëmuri",
+      "arabic": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "transliteration": "La ba'sa tahurun in sha Allah.",
+      "translation": "Mos u shqetëso, kjo është pastrim (nga mëkatet) in sha Allah.",
+      "meaning": "Ngushëllim dhe urim për të sëmurin.",
+      "benefits": [
+        "Ngritje e moralit dhe shpërblim vizite"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "3616"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "vizitë",
+        "sëmundje"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

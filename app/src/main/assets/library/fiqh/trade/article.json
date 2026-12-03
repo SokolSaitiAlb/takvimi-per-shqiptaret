@@ -1,0 +1,60 @@
+{
+  "id": "trade",
+  "title": "Tregtia dhe Biznesi Islam",
+  "category": "fiqh",
+  "description": "Hallalli dhe Harami në tregti, ndalimi i Kamatës (Riba), mashtrimi (Gharar), kontratat e lejuara dhe etika e tregtarit mysliman.",
+  "readingTime": 11,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Parimi Bazë i Tregtisë Islame",
+      "content": "Në Islam tregtia është hallall e e pëlqyer kur bëhet me sinqeritet, mirëbesim dhe përmbushje të kontratave. Parimi i përgjithshëm është se çdo marrëveshje tregtare është e lejuar, përveç atyre që përmbajnë tekst ndalues."
+    },
+    {
+      "title": "Ndalimi i Kamatës (Riba)",
+      "content": "Kamata është një prej mëkateve më të mëdha shkatërruese. Ajo përfshin çdo interes monetar të garantuar super pasurisë bazë pa përballuar rrezik apo punë reale."
+    },
+    {
+      "title": "Mashtrimi (Gharar & Ghash)",
+      "content": "Nuk lejohet shitja e gjërave me të meta të fshehura, shitja e produktit të panjohur me paqartësi ekstreme (Gharar), apo manipuluari me matjen e peshën."
+    },
+    {
+      "title": "Biznesi Modern Islam & Kontratat",
+      "content": "Kontratat e lejuara si Murabahah (blerje-shitje me fitim të njohur), Mudarabah (partneritet punë-kapital) dhe Musharakah (partneritet i përbashkët) përbëjnë bazën e ekonomisë etike islame."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا",
+      "translation": "Allahu e ka lejuar tregtinë dhe e ka ndaluar Kamatën!",
+      "surah": "Al-Baqarah",
+      "ayah": 275,
+      "explanation": "Dallimi kuranor mes tregtisë së ligjshme dhe kamatës shkatërruese."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunan at-Tirmidhi",
+      "book": "Kitab al-Buyu'",
+      "number": "1209",
+      "text": "Profeti ﷺ ka thënë: 'Tregtari i sinqertë dhe besnik do të jetë në Ditën e Gjykimit bashkë me Profetët, të Sinqertët dhe Dëshmorët!'",
+      "explanation": "Shpërblimi titanik i tregtarit me etikë islame."
+    }
+  ],
+  "examples": [
+    "Tregimi me saktësi i të gjitha të metave të një makine apo produkti para shitjes.",
+    "Zbatimi i marrëveshjes me shkrim e dëshmitarë gjatë marrjes së borxhit."
+  ],
+  "mistakes": [
+    "Shitja e mallit që nuk e posedon ende fizikisht.",
+    "Përdorimi i jurimeve të rreme me emrin e Allahut për të rritur çmimin e shitjes."
+  ],
+  "faq": [
+    {
+      "question": "Çfarë bën tregtari nëse blerësi dëshiron ta kthejë mallin sepse u pendua?",
+      "answer": "Pëlqehet shumë në Islam (Iqalah) që tregtari ta pranojë kthimin e mallit e t'i kthejë paratë. Profeti ﷺ tha se Allahu i fal mëkatet atij që pranon kthimin."
+    }
+  ],
+  "summary": "Tregtia islame bazohet te hallalli, sinqeriteti dhe ndalimi i kamatës e mashtrimit për bereqet në këtë jetë e botën tjetër.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

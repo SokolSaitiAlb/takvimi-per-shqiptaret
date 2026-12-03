@@ -1,0 +1,44 @@
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+build/
+*.tmp
+*.log
+
+# Signing credentials
+debug.keystore
+*.jks
+*.keystore
+*.p12
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Firebase Functions
+functions/node_modules/
+functions/lib/
+
+# Python
+__pycache__/
+*.pyc
+
+# Native build
+.externalNativeBuild/
+.cxx/

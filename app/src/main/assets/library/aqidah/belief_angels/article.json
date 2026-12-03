@@ -1,0 +1,76 @@
+{
+  "id": "belief_angels",
+  "title": "Besimi në Engjëjt (Melekët)",
+  "category": "aqidah",
+  "description": "Kush janë engjëjt, natyra e tyre nga drita, detyrat e tyre hyjnore dhe melekët kryesorë si Xhibrili, Mikaili, Israfili e Melekul Meut.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kush janë Engjëjt?",
+      "content": "Engjëjt (Melekët) janë krijesa fisnike të krijuara nga drita para njerëzve. Ata nuk hanë, nuk pinë, nuk martohen, nuk kenë gjini dhe nuk i bëjnë kurrë mëkat Allahut, por zbatojnë me përpikëri çdo urdhër hyjnor."
+    },
+    {
+      "title": "Detyrat e Engjëjve kryesorë",
+      "content": "Allahu u ka ngarkuar engjëjve detyra të veçanta kozmike e fetare: Xhibrili (A.S.) ishte i ngarkuar me sjelljen e Shpalljes hyjnore te Profetët; Mikaili me shiun dhe bimësinë; Israfili me fryrjen e Surit në Ditën e Kiametit; Melekul Meut me marrjen e shpirtrave."
+    },
+    {
+      "title": "Kiramen Katibin & Mbrojtësit",
+      "content": "Çdo njeriu i janë caktuar engjëjt e quajtur Kiramen Katibin (Shkruesit e Nderuar) në krahun e djathtë dhe të majtë, të cilët regjistrojnë çdo vepër të mirë e të keqe me precizion absolut, si dhe melekë mbrojtës nga urdhri i Allahut."
+    },
+    {
+      "title": "Ndikimi i Besimit te Engjëjt në Jetën tonë",
+      "content": "Besimi se engjëjt na rrethojnë dhe regjistrojnë çdo fjalë mbjell turp prej Allahut, na forcon në vepra të mira dhe na sjell ndjenjën se nuk jemi kurrë vetëm."
+    }
+  ],
+  "faq": [
+    {
+      "question": "A e shohin njerëzit engjëjt në formën e tyre reale?",
+      "answer": "Në formën e tyre melekore nga drita nuk mund t'i shohim me sytë tanë tokësorë, përveç Profetëve. Megjithatë engjëjt me lejen e Allahut mund të marrin trajtë njerëzore (siç vinte Xhibrili)."
+    }
+  ],
+  "examples": [
+    "Ruajtja e gjuhës nga thashethanat sepse e dimë se engjëlli i majtë po e shkruan atë.",
+    "Bërja e duasë për vëllain mysliman sepse engjëlli pranë nesh thotë 'Amiin, edhe ty të dhëntë Allahu të njëjtën!'."
+  ],
+  "quran": [
+    {
+      "arabic": "لا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+      "translation": "Ata nuk i kundërshtojnë kurrë Allahut në atë që i urdhëron dhe kryejnë menjëherë atë që u kërkohet!",
+      "surah": "At-Tahrim",
+      "ayah": 6,
+      "explanation": "Përshkrimi i bindjes absolute të engjëjve ndaj Zotit."
+    },
+    {
+      "arabic": "مَا يَلْفِظُ مِنْ قَوْلٍ إِلا لَدَيْهِ رَقِيبٌ عَتِيدٌ",
+      "translation": "Nuk ka asnjë fjalë që njeriu e nxjerr nga goja e tij, e të mos jetë pranë tij melekja vëzhguese e gatshme për ta shkruar!",
+      "surah": "Qaf",
+      "ayah": 18,
+      "explanation": "Regjistrimi preciz i veprave dhe fjalëve nga Kiramen Katibin."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Al-Zuhd wal-Raqaiq",
+      "number": "2996",
+      "text": "Nëna e Besimtarëve Aishja (R.A.) transmeton se Profeti ﷺ ka thënë: 'Engjëjt u krijuan nga drita, xhinët u krijuan nga flaka e zjarrit, kurse Ademi u krijua nga ajo që u është përshkruar juve (balta)!'",
+      "explanation": "Trilogjia e krijimit sipas Sunetit profetik."
+    }
+  ],
+  "warnings": [
+    "Mos i imagjinoni engjëjt si fëmijë me krahë sipas mitologjive perëndimore; ata janë krijesa kolosale me madhështi të jashtëzakonshme."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Emri i engjëllit të vdekjes është 'Azrail'.",
+      "clarification": "Në Kuran dhe Sunet të saktë emri i tij përmendet si 'Melekul Meut' (Engjëlli i Vdekjes). Emri Azrail rrjedh nga transmetimet izraelite."
+    }
+  ],
+  "lessons": [
+    "Allahu nuk ka nevojë për engjëjt, por i ka krijuar ata si shfaqje të Madhështisë dhe Sundimit të Tij.",
+    "Prania e engjëjve që sjellin mëshirë në tubimet e dhikrit dhe leximit të Kuranit."
+  ],
+  "summary": "Besimi te Engjëjt është besim te krijesat e dritës që i shërbejnë Allahut pa mëkatuar kurrë dhe mbikëqyrin detyrat kozmike e veprat njerëzore.",
+  "references": ["Tafsir Ibn Kathir", "Sahih Muslim"]
+}

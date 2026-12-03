@@ -1,0 +1,79 @@
+{
+  "id": "umar",
+  "title": "Omer ibn el-Hattab (R.A.)",
+  "arabicName": "عمر بن الخطاب",
+  "category": "companions",
+  "subtitle": "El-Faruk - Halifi i Dytë i Drejtë, Simbol i Drejtësisë dhe Udhëheqjes Vizionare",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Mekë (584 e.s.)", "description": "Lindi në Mekë, nga fisnikët e fisit Banu Adi."},
+    {"event": "Pranimi i Islamit (616 e.s.)", "description": "Pranimi i tij i Islamit i dha myslimanëve fuqi për të falur namazin hapur te Qabeja."},
+    {"event": "Hixhreti Hapur (622 e.s.)", "description": "Bëri Hixhretin në Medine në mënyrë të hapur pa u fshehur nga paganët."},
+    {"event": "Halifati (634 e.s.)", "description": "U emërua Halif pas Ebu Bekrit, duke e çuar shtetin islam në epokën e tij të artë."},
+    {"event": "Çlirimi i Jeruzalemit (637 e.s.)", "description": "Mori personalisht çelësat e Jeruzalemit dhe garantoi sigurinë e të gjithë banorëve."},
+    {"event": "Krijimi i Kalendarit Hixhri (638 e.s.)", "description": "Vendosi kalendarin zyrtar islam duke u bazuar në vitin e Hixhretit."},
+    {"event": "Rënia Dëshmor (644 e.s.)", "description": "U godit gjatë udhëheqjes së Namazit të Agimit nga Ebu Lu'lu'ah."}
+  ],
+  "biography": {
+    "birth": "Lindi në Mekë rreth vitit 584 e.s.",
+    "tribe": "Banu Adi nga fisi Kurejsh, diplomatë dhe gjykatës tradicionalë të Mekës.",
+    "family": "Ati i tij ishte El-Hattab ibn Nufayl dhe e ëma Hantamah bint Hisham. E bija Hafsa (R.A.) u bë grua e Profetit ﷺ.",
+    "islamAcceptance": "Pranoi Islamin pasi dëgjoi leximin e Surës Taha në shtëpinë e motrës së tij Fatimes.",
+    "migration": "Bëri Hixhretin hapur duke sfiduar kurejshitët te Qabeja.",
+    "majorEvents": "Vendosja e gjyqësorit, Bayt al-Mal (arka e shtetit), poçës ushtarake dhe kalendarit Hixhri.",
+    "death": "U bë dëshmor më 26 Dhul-Hijjyah 23 H (644 e.s.) në Medine."
+  },
+  "family": {
+    "father": "El-Hattab ibn Nufayl",
+    "mother": "Hantamah bint Hisham",
+    "spouses": ["Zaynab bint Madh'un", "Umm Kulthum bint Ali", "Atikah bint Zayd"],
+    "children": ["Abdullah ibn Omer (R.A.)", "Hafsa (R.A.)", "Asim", "Ubaydullah", "Zayd"]
+  },
+  "characteristics": [
+    "Drejtësi absolute pa dallim titulli apo pasurie",
+    "Guxim legjendar që frikësonte armiqtë e së vërtetës",
+    "Frikë e thellë nga Allahu dhe vigjilencë gjatë natës",
+    "Urtësi politike dhe vizion administrativ modern"
+  ],
+  "contributions": [
+    {"title": "Kalendari Hixhri", "description": "Formuloi sistemin datues islamik bazuar në Hixhretin e Profetit ﷺ."},
+    {"title": "Pushteti Administrativ (Diwan)", "description": "Krijoi ministritë e para, arkën e shtetit (Bayt al-Mal) dhe pensione sociale për jetimët dhe të moshuarit."},
+    {"title": "Patrollimet e Natës (Assas)", "description": "Ishte i pari udhëheqës që patrollonte rrugët e Medines natën për t'u kujdesur për të varfërit."}
+  ],
+  "majorEvents": [
+    {"title": "Çlirimi i Kudsit (Jeruzalemit)", "description": "Mori çelësat nga Patriarku Sofronius duke nënshkruar Besëlidhjen e Omeri-t për lirinë fetare."},
+    {"title": "Muwafaqat Umar", "description": "Ajetet Kuranore që u shpallën në përputhje me mendimet e Omeri-t (p.sh. Mekami i Ibrahimit, Hixhabi)."}
+  ],
+  "battles": [
+    {"name": "Beteja e Badrve", "role": "Luftëtar ballor", "description": "Tregoi përkushtim të palëkundur ndaj së vërtetës."},
+    {"name": "Beteja e Uhudit", "role": "Mbrojtës i patundshëm", "description": "Luftoi me heroism për të mbrojtur rrethimin e Profetit ﷺ."}
+  ],
+  "quran": [
+    {
+      "arabic": "وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى",
+      "translation": "Dhe merreni Mekamin e Ibrahimit si vendfalje!",
+      "surah": "Al-Baqarah",
+      "ayah": 125,
+      "explanation": "Ky ajet u shpall pasi Omeri (R.A.) i sugjeroi Profetit ﷺ të faleshin te Mekami i Ibrahimit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Fada'il al-Sahabah",
+      "number": "2398",
+      "text": "Profeti ﷺ ka thënë: 'Te Ai në dorën e të Cilit është shpirti im! Sa herë që Shejtani të sheh duke ecur në një rrugë, ai merr një rrugë tjetër larg teje, o Omer!'",
+      "explanation": "Dëshmi për forcën e besimit dhe karakterit të Omeri-t."
+    }
+  ],
+  "lessons": [
+    "Drejtësia është shtylla e udhëheqjes së suksesshme.",
+    "Udhëheqësi duhet të jetë shërbëtori më i përulur i popullit të tij.",
+    "Guximi për të thënë të vërtetën kudo dhe kurdo."
+  ],
+  "relatedCompanions": ["abu_bakr", "uthman", "ali", "hafsa", "abdullah_ibn_masud"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Omer ibn el-Hattab (R.A.) përcaktoi standardin e artë të drejtësisë, barazisë dhe qeverisjes në historinë njerëzore.",
+  "references": ["Al-Farooq - Shibli Nomani", "Tarikh al-Tabari", "Sahih Muslim"]
+}

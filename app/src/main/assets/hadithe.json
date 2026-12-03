@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hadith_faith_1",
+    "category": "faith",
+    "text": "الإِيمَانُ أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ",
+    "translation": "Besimi (Imani) është të besosh në Allahun, Engjëjt e Tij, Librat e Tij, Të dërguarit e Tij, Ditën e Fundit dhe të besosh në Kadirin (Caktimin e Tij) për mirë e për keq.",
+    "narrator": "Omer ibn el-Hattab",
+    "source": "Muslimi",
+    "reference": "Hadithi i xhibrilit"
+  },
+  {
+    "id": "hadith_prayer_1",
+    "category": "prayer",
+    "text": "عَهْدُ الَّذِي بَيْنَنَا وَبَيْنَهُمُ الصَّلَاةُ فَمَنْ تَرَكَهَا فَقَدْ كَفَرَ",
+    "translation": "Marrëveshja dhe lidhja që dallon mes nesh dhe tyre është namazi, prandaj kushdo që e lë atë, me të vërtetë ka kryer mosbesim.",
+    "narrator": "Burejde",
+    "source": "Tirmidhiu & Nesaiu",
+    "reference": "Hadith Sahih"
+  },
+  {
+    "id": "hadith_character_1",
+    "category": "character",
+    "text": "إِنَّمَا بُعِثْتُ لأُتَمِّمَ مَكَارِمَ الأَخْلاقِ",
+    "translation": "Unë jam dërguar vetëm për të përsosur dhe plotësuar moralet më të larta dhe fisnike.",
+    "narrator": "Ebu Hurejra",
+    "source": "El-Muvedda (Malik)",
+    "reference": "Hadith Sahih"
+  },
+  {
+    "id": "hadith_knowledge_1",
+    "category": "knowledge",
+    "text": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+    "translation": "Kërkimi i diturisë (dijes rregullative) është obligim (farz) për çdo musliman.",
+    "narrator": "Enes ibn Malik",
+    "source": "Ibn Maxheh",
+    "reference": "Hadith Hasan"
+  },
+  {
+    "id": "hadith_family_1",
+    "category": "family",
+    "text": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
+    "translation": "Më i miri prej jush është ai që sillet më mirë me familjen (bashkëshorten) e tij, dhe unë jam më i miri prej jush për familjen time.",
+    "narrator": "Ajshe",
+    "source": "Tirmidhiu",
+    "reference": "Hadith Sahih"
+  },
+  {
+    "id": "hadith_charity_1",
+    "category": "charity",
+    "text": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",
+    "translation": "Sadakaja (lëmosha / bamirësia) nuk e pakëson dhe nuk e zvogëlon asnjëherë pasurinë.",
+    "narrator": "Ebu Hurejra",
+    "source": "Muslimi",
+    "reference": "Hadithi 2588"
+  },
+  {
+    "id": "hadith_patience_1",
+    "category": "patience",
+    "text": "إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى",
+    "translation": "Durimi (i vërtetë) shfaqet dhe vlerësohet kryesisht në goditjen (përballjen) e parë të sprovës.",
+    "narrator": "Enes ibn Malik",
+    "source": "Buhariu",
+    "reference": "Hadithi 1283"
+  },
+  {
+    "id": "hadith_ramadan_1",
+    "category": "ramadan",
+    "text": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+    "translation": "Kushdo që e agjëron Ramazanin me besim të plotë e të palëkundur dhe duke shpresuar vetëm në shpërblimin e Allahut, do t'i falen të gjitha mëkatet e tij të kaluara.",
+    "narrator": "Ebu Hurejra",
+    "source": "Buhariu & Muslimi",
+    "reference": "Muttefekun Alejh"
+  },
+  {
+    "id": "hadith_brotherhood_1",
+    "category": "brotherhood",
+    "text": "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "translation": "Asnjëri prej jush nuk ka besuar (në plotësi) derisa të dëshirojë për vëllanë e tij atë që dëshiron dhe pëlqen për vete.",
+    "narrator": "Enes ibn Malik",
+    "source": "Buhariu & Muslimi",
+    "reference": "Hadithi 13"
+  },
+  {
+    "id": "hadith_manners_1",
+    "category": "manners",
+    "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    "translation": "Kushdo që beson në Allahun dhe në Ditën e Fundit, le të flasë fjalë të mira dhe të dobishme, ose përndryshe le të heshtë.",
+    "narrator": "Ebu Hurejra",
+    "source": "Buhariu & Muslimi",
+    "reference": "Hadithi 6018"
+  }
+]

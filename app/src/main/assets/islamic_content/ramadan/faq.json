@@ -1,0 +1,22 @@
+[
+  {
+    "id": "brushing_teeth",
+    "question": "A e prish agjërimin pastrimi i dhëmbëve?",
+    "answer": "Përdorimi i miswakut nuk e prish agjërimin. Përdorimi i pastës së dhëmbëve lejohet nëse kemi kujdes të mos e gëlltisim, por preferohet të shmanget."
+  },
+  {
+    "id": "swimming",
+    "question": "A lejohet noti gjatë agjërimit?",
+    "answer": "Noti lejohet për sa kohë që personi nuk gëlltit ujë."
+  },
+  {
+    "id": "blood_test",
+    "question": "A e prish agjërimin analiza e gjakut?",
+    "answer": "Analiza e gjakut ose nxjerrja e një sasie të vogël gjaku nuk e prish agjërimin."
+  },
+  {
+    "id": "injection",
+    "question": "A lejohet marrja e injeksioneve?",
+    "answer": "Injeksionet jo-ushqyese nuk e prishin agjërimin."
+  }
+]

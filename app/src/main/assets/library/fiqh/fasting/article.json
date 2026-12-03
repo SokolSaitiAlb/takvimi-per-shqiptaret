@@ -1,0 +1,60 @@
+{
+  "id": "fasting",
+  "title": "Agjërimi (Shtylla e Tretë e Islamit)",
+  "category": "fiqh",
+  "description": "Farzi i Ramazanit, sunetet, kushtet, çfarë e prish e çfarë nuk e prish, kefareti, fidja dhe agjërimet vullnetare.",
+  "readingTime": 11,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Farzi i Agjërimit të Ramazanit",
+      "content": "Agjërimi është abstenimi nga ushqimi, pije dhe marrëdhëniet bashkëshortore që nga agimi (Syfyri) deri në perëndim të diellit (Iftari) me nijet për adhurim ndaj Allahut."
+    },
+    {
+      "title": "Çfarë e Prish Agjërimin?",
+      "content": "E prishin: 1) Ngrënia apo pirja me vetëdije; 2) Marrëdhëniet seksuale gjatë ditës; 3) Të vjella me dashje; 4) Dalja e gjakut të hajd-it apo nifas-it te femrat; 5) Marrja e infuzioneve ushqyese parenteral."
+    },
+    {
+      "title": "Çfarë nuk e Prish Agjërimin?",
+      "content": "NUK e prishin: Ngrënia apo pirja nga harresa, përdorimi i misvakut/furçës pa gëlltitur pastë, përdorimi i pikave të syrit/veshit, gjakderdhja e pakët jo me dashje, larja apo dushi për freshening."
+    },
+    {
+      "title": "Kefareti, Fidja & Agjërimet Vullnetare",
+      "content": "Kefareti vjen pas prishjes intentional me marrëdhënie seksuale (agjërimi i 60 ditëve rresht). Fidja vjen nga të moshuarit apo të sëmurët kronikë (ushqyerja e një të varfri për çdo ditë). Agjërimet vullnetare: 6 ditët e Shevalit, dita e Arafatit, Ashura, e hëna dhe e enjtja."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يَا أَيُّهَا الَّذِينَ آَمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+      "translation": "O ju që besuat! U është obliguar agjërimi ashtu siç u ishte obliguar atyre para juve, në mënyrë që të bëheni të devotshëm!",
+      "surah": "Al-Baqarah",
+      "ayah": 183,
+      "explanation": "Përcaktimi kuranor i agjërimit dhe qëllimi i tij (Teqva)."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Sawm",
+      "number": "1901",
+      "text": "Profeti ﷺ ka thënë: 'Kush agjëron Ramazanin me besim të plotë dhe duke llogaritur shpërblimin te Allahu, do t'i falen të gjitha mëkatet e kaluara!'",
+      "explanation": "Falja e mëkateve përmes agjërimit të sinqertë."
+    }
+  ],
+  "examples": [
+    "Prishja e iftarit menjëhirë sapo të perëndojë dielli me datula ose ujë sipas sunetit.",
+    "Ngrënia e syfyrit sepse në të ka bereqet profetik."
+  ],
+  "mistakes": [
+    "Mosagjërimi i syfyrit ose vonesa e tepruar e iftarit.",
+    "Bërja e thashethemeve e gënjeshtrave gjatë ditës së agjërimit."
+  ],
+  "faq": [
+    {
+      "question": "Çfarë bën ai që ha ose pi nga harresa gjatë agjërimit?",
+      "answer": "Agjërimi i tij është i plotë dhe i saktë. Profeti ﷺ tha: 'Ai u ushqye dhe u ujit nga Allahu'."
+    }
+  ],
+  "summary": "Agjërimi është pastrimi i shpirtit dhe frenimi i epsheve nga agimi deri në perëndim me shpërblim të jashtëzakonshëm.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

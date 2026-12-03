@@ -1,0 +1,114 @@
+{
+  "id": "nuh",
+  "name": "Nuhu (A.S.)",
+  "arabicName": "نوح عليه السلام",
+  "transliteration": "Nuh (A.S.)",
+  "category": "prophets",
+  "description": "Profeti i Anijes, durimit 950-vjeçar dhe Përmbytjes së Madhe.",
+  "readingTime": 10,
+  "recommendationTags": [
+    "general"
+  ],
+  "timeline": [
+    {
+      "event": "Misioni 950 Vjeçar",
+      "description": "Thirrja e palodhshme e popullit të tij natën e ditën."
+    },
+    {
+      "event": "Ndërtimi i Anijes",
+      "description": "Urdhri nga Allahu për të ndërtuar anijen në tokë të thatë."
+    },
+    {
+      "event": "Tufani i Madh",
+      "description": "Përmbytja globale që fshiu idhujtarët nga faqja e dheut."
+    },
+    {
+      "event": "Zbarkimi në Xhudi",
+      "description": "Anija u ndal në Malin Xhudi dhe lindi një agim i ri për besimtarët."
+    }
+  ],
+  "biography": [
+    {
+      "title": "Dërgesa e të Parit nga Profetët e Vendoshur (Ulul-Azm)",
+      "content": "Nuhu (A.S.) ishte profeti i parë i dërguar tek një popull që adhuronte idhujt (Vedd, Suva', Jeguth, Je'uk, Nasr). Ai predikoi për 950 vjet me durim monumental."
+    }
+  ],
+  "historicalContext": [
+    {
+      "title": "Devijimi i Parë në Idhullatari",
+      "content": "Njerëzit kishin skalitur figura për njerëzit e tyre të mirë pas vdekjes. Me kalimin e kohës, Shejtani i nxiti t'i adhuronin ato si zota."
+    }
+  ],
+  "miracles": [
+    {
+      "title": "Anija e Shpëtimit dhe Tufani",
+      "description": "Konstruksioni i një anijeje gjigante në mes të shkretëtirës dhe mbrojtja e besimtarëve nga ujërat që shpërthyen nga qielli e toka."
+    }
+  ],
+  "characterTraits": [
+    "Durimi ekstrem",
+    "Mirënjohja e vazhdueshme (Abd Shakur)",
+    "Devotshmëria"
+  ],
+  "familyTree": [
+    {
+      "name": "Nuhu (A.S.)",
+      "relation": "Babai i dytë i njerëzimit"
+    },
+    {
+      "name": "Sam, Ham, Jafet",
+      "relation": "Bijtë besimtarë"
+    },
+    {
+      "name": "Kan'ani",
+      "relation": "I biri që refuzoi besimin dhe u mbyt"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Mesopotamia",
+      "description": "Vendi ku predikoi Nuhu a.s."
+    },
+    {
+      "name": "Mali Xhudi",
+      "description": "Mali ku anija e Nuhut zbarkoi pas përmbytjes."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّا أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِ أَنْ أَنذِرْ قَوْمَكَ مِن قَبْلِ أَن يَأْتِيَهُمْ عَذَابٌ أَلِيمٌ",
+      "translation": "Ne e dërguam Nuhun te populli i tij: 'Paralajmëro popullin tënd para se t'i vijë një dënim i dhembshëm!'",
+      "surah": "Nuh",
+      "ayah": 1
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Tefsir",
+      "number": "4712",
+      "text": "Në Ditën e Gjykimit, njerëzit do të shkojnë te Nuhu e do t'i thonë: 'Ti je i pari i profetëve mbi tokë...'",
+      "explanation": "Tregon pozitën e lartë të Nuhut si i pari i profetëve të madhështorë."
+    }
+  ],
+  "lessons": [
+    "Lidhja e gjakut nuk shpëton pa besim tek Allahu (siç ndodhi me djalin e Nuhut).",
+    "Sado e gjatë të jetë rruga, durimi në thirrjen e të vërtetës sjell fitoren."
+  ],
+  "faq": [
+    {
+      "question": "Sa vite predikoi profeti Nuh?",
+      "answer": "Nuhu (A.S.) predikoi mes popullit të tij për 950 vjet."
+    }
+  ],
+  "relatedProphets": [
+    "adem",
+    "hud",
+    "ibrahim"
+  ],
+  "summary": "Profeti Nuh (A.S.) është simboli i durimit hyjnor. Anija e tij shpëtoi besimtarët dhe u bë ekuatori i rinisjes së njerëzimit.",
+  "references": [
+    "Kuran i Madhërueshëm",
+    "Kisas el-Enbija"
+  ]
+}

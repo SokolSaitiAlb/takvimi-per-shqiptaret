@@ -1,0 +1,60 @@
+{
+  "id": "prayer",
+  "title": "Namazi (Shtylla e Dytë e Islamit)",
+  "category": "fiqh",
+  "description": "Pesë kohët, kushtet, farzet, vaxhibet, sunetet, mekruhet, gjërat që e prishin, namazi me xhemat, udhëtarit, sëmurit, xhumasë, bajramit, natës, vitrit, teravive, sexhde sehvit dhe gabimet e zakonshme.",
+  "readingTime": 15,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Kushtet dhe Farzet e Namazit",
+      "content": "Kushtet para namazit: 1) Hyrja e kohës; 2) Tahareti nga papastërtitë; 3) Mbulimi i awretit; 4) Orientimi drejt Kibles (Qabes); 5) Nijeti. Farzet brenda namazit: Takbiri i Fillimit, Qëndrimi në Këmbë (Kijam), Leximi i Fatihasë, Rukuja, Ngritja nga Rukuja, Sexhdeja, Qëndrimi i Fundit (Tashahhud) dhe Selami."
+    },
+    {
+      "title": "Namazi me Xhemat, Udhëtarit & Sëmurit",
+      "content": "Namazi me xhemat ka 27 herë më shumë shpërblim. Udhëtari i shkurton namazet katër-rekatësh në dy rekatë (Kasr) dhe mund t'i bashkojë (Xham'). I sëmuri falet në këmbë, nëse s'mundet ualur, e nëse s'mundet shtrirë sipas mundësisë."
+    },
+    {
+      "title": "Namazi i Xhumasë, Bajramit, Natës & Vitrit",
+      "content": "Namazi i Xhumasë është farz ajn për burrat me ligjëratë (Hutbe). Namazet e Festave (Fitr & Kurban Bajram) janë sunet i fortë/vaxhib. Namazi i Natës (Tahajjud & Teravitë në Ramadan) dhe Namazi i Vitrit si përmbyllje janë namaze shumë me vlerë."
+    },
+    {
+      "title": "Sexhde Sehvi (Sexhdeja e Harresës)",
+      "content": "Bëhet në fund të namazit (dy sexhde) kur harrohet ndonjë vaxhib ose kur ka pasur pasiguri në numrin e rekatëve për të plotësuar gabimin."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّ الصَّلاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا",
+      "translation": "Vërtet, Namazi është obligim i caktuar me kohë për besimtarët!",
+      "surah": "An-Nisa",
+      "ayah": 103,
+      "explanation": "Afirmimi kuranor i pesë kohëve të caktuara të namazit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Salat",
+      "number": "631",
+      "text": "Profeti ﷺ ka thënë: 'Faluni ashtu siç më keni parë mua të falem!'",
+      "explanation": "Rregulli bazë profetik për faljen e namazit."
+    }
+  ],
+  "examples": [
+    "Falja e pesë kohëve të namazit në kohën e tyre pa i vonesuar pa arsye shëndetësore apo udhëtimi.",
+    "Bërja e Sexhde Sehviti kur besimtari harron të ulet në tashahhude-n e parë."
+  ],
+  "mistakes": [
+    "Shpejtimi i tepërt në ruku e sexhde pa realizuar qetësinë (Tuma'ninah).",
+    "Shikimi lart drejt tavanit apo lëvizjet e tepërta të panevojshme gjatë faljes."
+  ],
+  "faq": [
+    {
+      "question": "Çfarë bën njeriu nëse ka pasiguri se a ka falur 3 apo 4 rekatë?",
+      "answer": "Ndërton mbi atë që është i sigurt (numri më i vogël, d.m.th 3) dhe bën Sexhde Sehvi në fund."
+    }
+  ],
+  "summary": "Namazi është shtylla kryesore praktike e Islamit, lidhja direkte ditore e besimtarit me Krijuesin.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

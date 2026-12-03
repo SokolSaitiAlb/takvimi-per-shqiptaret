@@ -1,0 +1,47 @@
+{
+  "id": "agjerimi",
+  "title": "Agjërimi",
+  "category": "Adhurimet",
+  "description": "Rregullat, kushtet dhe llojet e agjërimit.",
+  "readingTime": 12,
+  "difficulty": "Mesatare",
+  "heroImage": "ic_fasting",
+  "introduction": "Agjërimi është përmbajtja nga ushqimi, pija dhe marrëdhëniet intime që nga koha e sabahut deri në perëndim të diellit.",
+  "sections": [
+    {
+      "title": "Çfarë e prish agjërimin",
+      "content": "Ushqimi, pija me qëllim, dhe marrëdhëniet intime gjatë ditës."
+    },
+    {
+      "title": "Agjërimet Vullnetare",
+      "content": "Agjërimi i ditës së hënë dhe të enjte, gjashtë ditët e Shevalit, dita e Arafatit dhe Ashuras."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ",
+      "translation": "O ju që besuat, agjërimi u është bërë obligim...",
+      "surah": "Al Baqarah",
+      "ayah": 183
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Agjërimi",
+      "number": "1151",
+      "text": "Kush mban gjashtë ditë të Shevalit pas Ramazanit, është njëlloj si të ketë agjëruar gjithë vitin.",
+      "explanation": "Mirësia e agjërimeve vullnetare."
+    }
+  ],
+  "sunnah": [
+    "Dhënia e iftarit për agjëruesit e tjerë"
+  ],
+  "mistakes": [
+    "Prishja e agjërimit pa arsye fetare"
+  ],
+  "summary": "Agjërimi është mburojë për besimtarin dhe e afron atë me Krijuesin.",
+  "references": [
+    "Fikhu i Agjërimit"
+  ]
+}

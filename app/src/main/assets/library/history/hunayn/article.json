@@ -1,0 +1,62 @@
+{
+  "id": "hunayn",
+  "title": "Beteja e Hunejnit (Ghazwat Hunayn)",
+  "category": "history",
+  "description": "Beteja dramatike në luginën e Hunejnit pas Çlirimit të Mekës (Viti 8 Hixhri), mësimi i madh kundër vetëkënaqësisë dhe qetësia e Profetit ﷺ.",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Mobilizimi i Fiseve Havazin & Thakif", "description": "Fiset rebele mbledhin 20,000 luftëtarë me të gjitha familjet e pasuritë e tyre."},
+    {"event": "Ushtria e Madhe Islame (12,000 veta)", "description": "Myslimanët marshojnë me ushtrinë më të madhe të parë ndonjëherë në Arabi."},
+    {"event": "Prita në Luginën e Hunejnit", "description": "Prita e befasishme e shigjetarëve armiq shkakton panic dhe tërheqje të përkohshme."},
+    {"event": "Thirrja e Profetit ﷺ & Kthimi i Sahabëve", "description": "Profeti ﷺ qëndron i patundur mbi mushkën e tij duke thirrur: 'Unë jam Profeti, pa asnjë gënjeshtër!'."},
+    {"event": "Fitorja & Shkatërrimi i Rrethimit të Taifit", "description": "Ndikimi i thirrjes rikthen rreshtat e myslimanëve, duke korrur fitore përfundimtare."}
+  ],
+  "sections": [
+    {
+      "title": "Rrethanat & Kurthi i Vetëkënaqësisë",
+      "content": "Pasi u çlirua Meka, fiset luftarake Havazin dhe Thakif u bashkuan nën udhëheqjen e Malik ibn 'Awf. Myslimanët dolën me një ushtri prej 12,000 luftëtarësh (10,000 nga Medina dhe 2,000 mekkas të posapraniur). Disa ushtarë thanë më mburrje: 'Sot nuk do të mundemi nga askush për shkak të numrit!'. Kjo vetëkënaqësi u bë shkak për një sprovë të thellë."
+    },
+    {
+      "title": "Prita e Befasishme & Qëndrueshmëria e Profetit",
+      "content": "Teksa myslimanët po hynin në luginën e ngushtë të Hunejnit në agim, harkëtarët e Havazinit që rrinin fshehur lëshuan një shi shigjetash. Radhët e para u trazuan dhe u tërhoqën. Në atë moment kaosi, Profeti ﷺ nuk u zmbraps asnjë hap. Ai hipi mbi mushkën e tij të bardhë dhe bërtiti me zë të lartë: 'Unë jam i Dërguari i Allahut, nuk ka gënjeshtër! Unë jam djali i 'Abd al-Muttalibit!'."
+    },
+    {
+      "title": "Thirrja e Abbasit & Fitorja e Mëpasshme",
+      "content": "Profeti i urdhëroi xhaxhait të tij El-Abbas (i cili kishte zë shumë të fuqishëm) të thërriste: 'O Ehl es-Samurah (Pjesëmarrësit e Besëlidhjes)!'. Me të dëgjuar thirrjen, sahabët u kthyen me shpejtësi duke thënë: 'Labbayk! (U përgjigjëm!)'. Ushtria u rikthye në sulm dhe e shpartalloi tërësisht ushtrinë e Havazinit."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Malik ibn 'Awf", "role": "Udhëheqësi i Havazinit", "description": "Udhëhoqi fiset rebele, por më vonë pranoi Islamit."},
+    {"name": "El-Abbas ibn 'Abd al-Muttalib (R.A.)", "role": "Zëri i Ushtrisë", "description": "Thirri sahabët e shpërndarë duke i kthyer në fushëbetejë."},
+    {"name": "Ebu Sufjan ibn al-Harith (R.A.)", "role": "Mbrojtësi i Mushkës", "description": "Mbahej pas frerit të mushkës së Profetit ﷺ gjatë pritës."}
+  ],
+  "quran": [
+    {
+      "arabic": "لَقَدْ نَصَرَكُمُ اللَّهُ فِي مَوَاطِنَ كَثِيرَةٍ ۙ وَيَوْمَ حُنَيْنٍ ۙ إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ فَلَمْ تُغْنِ عَنكُمْ شَيْئًا",
+      "translation": "Allahu u ndihmoi juve në shumë fushëbeteja, si edhe ditën e Hunejnit, kur juve u magjepsi numri juaj i madh, por ai nuk u hyri në punë aspak!",
+      "surah": "At-Tawbah",
+      "ayah": 25,
+      "explanation": "Mësimi hyjnor për dëmet e vetëkënaqësisë në numër."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Al-Jihad wa as-Siyar",
+      "number": "1776",
+      "text": "Al-Bara' ibn 'Azib u pyet: 'A keni ikur ditën e Hunejnit?' Ai tha: 'Por i Dërguari i Allahut ﷺ nuk ka ikur! Unë e pashë atë mbi mushkën e tij të bardhë duke thënë: Unë jam Profeti, pa gënjeshtër!'",
+      "explanation": "Dëshmi për guximin e jashtëzakonshëm të Profetit ﷺ."
+    }
+  ],
+  "lessons": [
+    "Numri i madh dhe fuqia materiale s'kanë vlerë pa përulësi dhe mbështetje te Allahu.",
+    "Roli i udhëheqësit të vërtetë që qëndron i qetë e i patundur në çaste paniku.",
+    "Bujaria pas fitores në rikthimin e robërve e pasurive te fiset e penuara."
+  ],
+  "relatedArticles": ["conquest_of_makkah", "tabuk"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["abbas_ibn_abd_al_muttalib", "abu_bakr"],
+  "summary": "Beteja e Hunejnit i dha myslimanëve mësimin e pavdekshëm se fitorja nuk vjen nga madhësia e ushtrisë, por nga qetësia dhe përulësia para Allahut.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Muslim"]
+}

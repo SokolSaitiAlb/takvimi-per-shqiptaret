@@ -1,0 +1,64 @@
+{
+  "id": "abu_hurairah",
+  "title": "Ebu Hurejra (R.A.)",
+  "arabicName": "أبو هريرة",
+  "category": "companions",
+  "subtitle": "Kujtesa e Bekuar e Ummetit - Transmetuesi i më shumë se 5374 Haditheve të Sakta",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Jemen (603 e.s.)", "description": "Lindi në fisin Daws në Jemen me emrin Abd al-Rahman ibn Sakhr."},
+    {"event": "Pranimi i Islamit dhe Hixhreti (628 e.s.)", "description": "U bë mysliman me thirrjen e Tufayl ibn Amr dhe mbërriti në Medine gjatë Luftës së Hajbarit."},
+    {"event": "Jeta në Ahl al-Suffah", "description": "Iu përkushtua tërësisht shoqërimit të Profetit ﷺ në Xhaminë e Pejgamberit pa u marrë me tregti."},
+    {"event": "Duaja e Profetit ﷺ për Kujtesën", "description": "Profeti ﷺ bëri dua që ai të mos harronte asnjë fjalë të dëgjuar pasi shtroi rrobën e tij."},
+    {"event": "Governatori i Medines", "description": "U emërua disa herë udhëheqës i Medines duke ruajtur përulësinë dhe dashurinë për të varfërit."},
+    {"event": "Ndërrimi i Jetës (679 e.s.)", "description": "Ndërroi jetë në Medine në moshen 78 vjeçare."}
+  ],
+  "biography": {
+    "birth": "Lindi në Jemen rreth vitit 603 e.s.",
+    "tribe": "Daws nga Jemeni.",
+    "family": "Ati ishte Sakhr al-Dawsi dhe e ëma Maymunah bint Sabiq.",
+    "islamAcceptance": "Pranoi Islamin në Jemen dhe emigroi në Medine në vitin 7 H.",
+    "migration": "Arriti në Medine në vitin 628 e.s.",
+    "majorEvents": "Transmetimi i 5,374 haditheve që mbrojnë fikhun dhe etikën islame.",
+    "death": "U nda nga kjo jetë në vitin 59 H (679 e.s.) në Al-Baqi."
+  },
+  "family": {
+    "father": "Sakhr al-Dawsi",
+    "mother": "Maymunah bint Sabiq",
+    "spouses": ["Busrah bint Ghazwan"],
+    "children": ["Muharrir", "Bilal"]
+  },
+  "characteristics": [
+    "Kujtesë fotografike e jashtëzakonshme e bekuar nga duaja e Profetit ﷺ",
+    "Dashuri e pakufishme për macet (prej nga mori pseudonimin Abu Hurairah - Babai i Koteleve)",
+    "Përkushtim i thellë ndaj nënës së tij"
+  ],
+  "contributions": [
+    {"title": "Koleksioni më i Madh i Hadithit", "description": "Ruajti traditën gojore islame duke transmetuar 5,374 hadithe të verifikuara."},
+    {"title": "Mbrojtja e Sunnetit", "description": "U bë mësuesi i qindra nxënësve dhe Tabi'inëve që mësuan me precizitet fjalët profetike."}
+  ],
+  "majorEvents": [],
+  "battles": [
+    {"name": "Beteja e Hajbarit", "role": "Pjesëmarrës", "description": "Arritja në Medine gjatë çlirimit të Hajbarit."}
+  ],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Ilm",
+      "number": "119",
+      "text": "Ebu Hurejra thotë: 'Njerëzit thonë se Ebu Hurejra transmeton shumë hadithe. Ndërsa vëllezërit e mi Muhaxhirë merreshin me tregti e Ansarët me bujqësi, unë qëndroja me Profetin ﷺ me barkun bosh për të mësuar atë që ata nuk e dëgjonin!'",
+      "explanation": "Përshkruan sekretin e përkushtimit të tij ndaj shkencës së Hadithit."
+    }
+  ],
+  "lessons": [
+    "Kërkimi i dijës kërkon durim ndaj vështirësive materiale.",
+    "Respekti dhe mirësjellja e pakufishme ndaj prindërve.",
+    "Mëshira ndaj kafshëve dhe krijesave të Allahut."
+  ],
+  "relatedCompanions": ["aisha", "abdullah_ibn_masud", "abu_bakr"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Ebu Hurejra (R.A.) ishte ura më e madhe e transmetimit të Sunnetit profetik, duke ruajtur fjalët e të Dërguarit të Allahut për gjithë njerëzimin.",
+  "references": ["Siyar A'lam al-Nubala - Al-Dhahabi", "Sahih Bukhari"]
+}

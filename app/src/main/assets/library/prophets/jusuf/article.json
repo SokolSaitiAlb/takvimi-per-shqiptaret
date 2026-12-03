@@ -1,0 +1,109 @@
+{
+  "id": "jusuf",
+  "name": "Jusufi (A.S.)",
+  "arabicName": "يوسف عليه السلام",
+  "transliteration": "Jusuf (A.S.)",
+  "category": "prophets",
+  "description": "Profeti i bukurisë, ëndrrave dhe sunduesi i udhëhequr i Egjiptit.",
+  "readingTime": 9,
+  "recommendationTags": [
+    "general"
+  ],
+  "timeline": [
+    {
+      "event": "Zgjedhja Hyjnore",
+      "description": "Allahu e zgjodhi Jusufi (A.S.) për t'i udhëzuar njerëzit në të vërtetën."
+    },
+    {
+      "event": "Shpallja & Thirrja",
+      "description": "Misioni i Jusufi (A.S.) për përhapjen e besimit monoteist (Tevhid)."
+    },
+    {
+      "event": "Sprovat & Mrekullitë",
+      "description": "Përballja me sprovat e popullit dhe shfaqja e mrekullive hyjnore."
+    },
+    {
+      "event": "Triumfi i të Vërtetës",
+      "description": "Fitorja e besimit dhe lënia e trashëgimisë shpirtërore."
+    }
+  ],
+  "biography": [
+    {
+      "title": "Jeta dhe Misioni i Jusufi (A.S.)",
+      "content": "Jusufi (A.S.) ishte profet i nderuar i dërguar me mesazhin e besimit tek një Zot i vetëm. Ai shfaqi devotshmëri të lartë, moral të pastër dhe udhëhoqi besimtarët drejt dritës."
+    }
+  ],
+  "historicalContext": [
+    {
+      "title": "Koha dhe Shoqëria",
+      "content": "Mjedisi historik ku jetoi Jusufi (A.S.) ishte i mbushur me me sprova shoqërore e shpirtërore, ku mesazhi i tij erdhi si shpëtim."
+    }
+  ],
+  "miracles": [
+    {
+      "title": "Shenjat Hyjnore",
+      "description": "Mrekullitë e dhëna Jusufi (A.S.) nga Allahu i Lartësuar për të vërtetuar profetësinë e tij."
+    }
+  ],
+  "characterTraits": [
+    "Besnikëria",
+    "Durimi i palëkundur",
+    "Urtësia",
+    "Mëshira"
+  ],
+  "familyTree": [
+    {
+      "name": "Jusufi (A.S.)",
+      "relation": "Profet i Allahut"
+    },
+    {
+      "name": "Paraardhësit e Nderuar",
+      "relation": "Nga linja profetike"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Toka e Shenjtë",
+      "description": "Vendi i predikimit dhe udhëzimit hyjnor."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّا أَوْحَيْنَا إِلَيْكَ كَمَا أَوْحَيْنَا إِلَىٰ نُوحٍ وَالنَّبِيِّينَ مِن بَعْدِهِ",
+      "translation": "Ne të kemi dërguar ty shpallje ashtu siç i dërguam shpallje Nuhut dhe profetëve pas tij...",
+      "surah": "En-Nisa",
+      "ayah": 163
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Kisas el-Enbija",
+      "number": "3431",
+      "text": "Profetët janë vëllezër nga nëna të ndryshme, por feja e tyre është një (Tevhidi).",
+      "explanation": "Unifikimi i misionit të të gjithë profetëve."
+    }
+  ],
+  "lessons": [
+    "Besimi te një Zot i vetëm është thelbi i të gjitha shpalljeve.",
+    "Devotshmëria dhe sinqeriteti lartësojnë njeriun te Krijuesi."
+  ],
+  "faq": [
+    {
+      "question": "Kujt i u dërgua Jusufi (A.S.)?",
+      "answer": "Jusufi (A.S.) u dërgua te populli i tij me mesazhin e qartë të monoteizmit."
+    }
+  ],
+  "relatedProphets": [
+    "ibrahim",
+    "musa",
+    "isa",
+    "muhammed"
+  ],
+  "summary": "Jusufi (A.S.) mbetet shembull i ndritur i besimit, udhëheqjes shpirtërore dhe përkushtimit ndaj Krijuesit.",
+  "references": [
+    "Kuran i Madhërueshëm",
+    "Tefsiri i Ibën Kethirit",
+    "Kisas el-Enbija"
+  ]
+}

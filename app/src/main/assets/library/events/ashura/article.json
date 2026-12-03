@@ -1,0 +1,59 @@
+{
+  "id": "ashura",
+  "title": "Ashura",
+  "category": "events",
+  "description": "Dita e dhjetë e Muharremit, dita e shpëtimit të Musait a.s.",
+  "readingTime": 10,
+  "eventMonth": "Muharrem",
+  "heroImage": "ic_ashura",
+  "introduction": "Ashura është dita e 10-të e muajit Muharrem. Kjo është një ditë me rëndësi të madhe historike dhe shpirtërore, e njohur kryesisht si dita kur Allahu shpëtoi Profetin Musa a.s. dhe popullin e tij nga Faraoni.",
+  "timeline": [
+    {
+      "event": "Shpëtimi i Musait",
+      "description": "Ndarja e detit dhe shpëtimi i Musait a.s. me Beni Israilët."
+    },
+    {
+      "event": "Agjërimi i Profetit ﷺ",
+      "description": "Kur Profeti ﷺ erdhi në Medinë dhe pa hebrenjtë duke agjëruar, ai tha: 'Ne kemi më shumë të drejtë te Musai se ju,' dhe urdhëroi agjërimin e kësaj dite."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Ngjarja e Qerbelasë",
+      "content": "Në të njëjtën ditë, shumë vite më vonë, u vra tragjikisht nipi i Profetit ﷺ, Husejni r.a. Megjithatë, agjërimi dhe vlerat e kësaj dite lidhen me ngjarjen e Musait a.s., jo me zinë për këtë tragjedi të rëndë."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "فَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنِ اضْرِب بِّعَصَاكَ الْبَحْرَ ۖ فَانفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ",
+      "translation": "Atëherë Ne i shpallëm Musait: 'Bjeri detit me shkopin tënd!' Ai u nda dhe secila pjesë u bë si një mal i madh.",
+      "surah": "Esh-Shuara",
+      "ayah": 63
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Libri i Agjërimit",
+      "number": "1162",
+      "text": "Agjërimi i ditës së Ashurasë shpresoj tek Allahu që të fshijë mëkatet e vitit të kaluar.",
+      "explanation": "Ky hadith tregon se agjërimi i kësaj dite fal mëkatet e vogla të një viti të plotë."
+    }
+  ],
+  "sunnah": [
+    "Agjërimi i ditës së 10-të të Muharremit.",
+    "Agjërimi i një dite para saj (dita e 9-të) ose pas saj (dita e 11-të) për t'u dalluar nga praktikat e popujve të tjerë."
+  ],
+  "recommendedActs": [
+    "Falënderimi i Allahut për fitoren e së vërtetës ndaj së kotës.",
+    "Bujaria ndaj familjes (bazuar në disa transmetime, ndonëse të dobëta, praktikohet nga disa dijetarë)."
+  ],
+  "mistakes": [
+    "Kthimi i kësaj dite në ditë zie, rrahja e gjoksit apo vajtimi (tradita që kundërshtojnë Sunetin e Profetit ﷺ).",
+    "Kthimi i kësaj dite në një festë të tepruar eklipsuar nga shpëtimi shpirtëror."
+  ],
+  "summary": "Ashura na kujton se ndihma e Allahut është e afërt për besimtarët e sinqertë, pavarësisht se sa e madhe mund të duket vështirësia, ashtu siç ishte Faraoni përballë Musait.",
+  "references": [
+    "Zad el-Mead - Ibën Kajjim"
+  ]
+}

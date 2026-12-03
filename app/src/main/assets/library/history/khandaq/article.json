@@ -1,0 +1,62 @@
+{
+  "id": "khandaq",
+  "title": "Beteja e Hendekut (Ghazwat al-Khandaq / Ahzab)",
+  "category": "history",
+  "description": "Rrethimi i Medines nga koalicioni i 10,000 luftëtarëve, ideja gjeniale e Salman al-Farsi, tradhtia e Beni Kurejdhas dhe ndihmës hyjnore me erë e tmerr.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Formimi i Koalicionit (Ahzab)", "description": "10,000 luftëtarë nga Kurejshët, Gatafanët dhe fiset tjera bashkohen për të shkatërruar Medinën."},
+    {"event": "Këshilla e Salman al-Farsi", "description": "Salman al-Farsi propozon gërmimin e një hendeku mbrojtës në veri të Medines."},
+    {"event": "Puna Kolektive e Hendekut", "description": "Profeti ﷺ punon me duart e veta krah për krah me sahabët në mes të të ftohtit e urisë."},
+    {"event": "Tradhtia e Fisit Beni Kurejdha", "description": "Kujdestarët çifutë në jug prishin marrëveshjen e mbrojtjes duke rrezikuar medinasit nga mbrapa."},
+    {"event": "Erë e Ftohtë & Trazirë në Kampin Armik", "description": "Allahu dërgon një stuhi të fuqishme e tmerr që shpartallon koalicionin pa luftë të drejtpërdrejtë."}
+  ],
+  "sections": [
+    {
+      "title": "Strategjia Inovative e Hendekut",
+      "content": "Kur u mor lajmi për ushtrinë aleate prej 10,000 vetash, Profeti ﷺ thirri këshillin ushtarak. Sahabi persian Salman al-Farsi propozoi një taktikë të panjohur në Arabi: gërmimin e një hendeku të gjerë në pjesën e vetme të pambrojtur nga malet. Myslimanët gërmuan për 6 ditë rresht nën kushte ekstreme."
+    },
+    {
+      "title": "Rrethimi e Sprovat e Mëdha",
+      "content": "Aleatët u befasuan nga hendeku dhe u detyruan të bënin rrethim mbi njëmujor. Gjendja u rëndua psikologjikisht kur fisi Beni Kurejdha në jug të Medines prishi traktatin e paqes. Kurani e përshkruan këtë gjendje si kohën kur 'sytë u verbuan dhe zemrat arritën te fytit'."
+    },
+    {
+      "title": "Diplomacia e Nu'aym ibn Mas'ud & Fitorja Hyjnore",
+      "content": "Nu'aym ibn Mas'ud, i cili sapo kishte pranuar Islamit fshehurazi, arriti të mbjellë dyshim e përçarje midis Beni Kurejdhës dhe Kurejshëve. Më pas, Allahu dërgoi një stuhi të akullt që rrëzoi çadrat e armiqve, fiku zjarret e tyre dhe i detyroi të iknin të turpëruar."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Salman al-Farsi (R.A.)", "role": "Arkitekti i Hendekut", "description": "Soll taktikën ushtarake persiane që shpëtoi Medinën."},
+    {"name": "Nu'aym ibn Mas'ud (R.A.)", "role": "Strategu i Inteligjencës", "description": "Shpartalloi besimin mes koalicionit Ahzab e Beni Kurejdhës."},
+    {"name": "Hudhajfe ibn al-Jaman (R.A.)", "role": "Zbuluesi i Profetit", "description": "U fut në kampin e armikut gjatë stuhisë për të sjellë lajmet e ikjes së tyre."}
+  ],
+  "quran": [
+    {
+      "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ إِذْ جَاءَتْكُمْ جُنُودٌ فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا",
+      "translation": "O ju që besuat, kujtoni mirësinë e Allahut ndaj jush kur ju erdhën ushtritë, e Ne dërguam kundër tyre një erë të fuqishme dhe ushtri (engjëjsh) që nuk i shihnit!",
+      "surah": "Al-Ahzab",
+      "ayah": 9,
+      "explanation": "Intervenimi hyjnor që shpartalloi aleancën e Ahzabit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4101",
+      "text": "Bara' ibn 'Azib ka thënë: 'E pashë Profetin ﷺ ditën e Hendekut duke bartur dhe derisa barku i tij u mbulua me pluhur, duke thënë me poezi: O Allah, po të mos ishe Ti nuk do të udhëzoheshim...!'",
+      "explanation": "Pjesëmarrja e drejtpërdrejtë e Profetit ﷺ në punët më të rënda."
+    }
+  ],
+  "lessons": [
+    "Pranimi i përvojave dhe ideve inovative nga kulturat e tjera (Inovimi ushtarak).",
+    "Udhëheqësi i vërtetë ndan vuajtjet dhe punën e rëndë me popullin e tij.",
+    "Lidhja e shpresës te Allahu kur të gjitha rrugët tokësore duken të bllokuara."
+  ],
+  "relatedArticles": ["uhud", "khaybar"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["salman_al_farsi", "hudhayfah_ibn_al_yaman"],
+  "summary": "Beteja e Hendekut vërtetoi se besimi, dituria taktike dhe uniteti përballojnë edhe koalicionet më të fuqishme ushtarake.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

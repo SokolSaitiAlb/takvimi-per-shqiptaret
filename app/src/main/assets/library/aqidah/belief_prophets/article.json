@@ -1,0 +1,76 @@
+{
+  "id": "belief_prophets",
+  "title": "Besimi në Profetët (Pejgamberët)",
+  "category": "aqidah",
+  "description": "Roli i Profetëve, numri i tyre, profetët e vendosmërisë së lartë (Ulul Azm) dhe Muhamedi ﷺ si Vula e të gjithë Profetëve.",
+  "readingTime": 10,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Roli i Profetëve në Histori",
+      "content": "Profetët (Pejgamberët) janë burrat më të zgjedhur nga Allahu midis njerëzve, të mbrojtur nga mëkatet e mëdha (Ma'sum), për t'i nxjerrë njerëzit nga errësira e shirkut në dritën e Teuhidit dhe për t'u treguar rrugën e drejtë."
+    },
+    {
+      "title": "Karakteristikat e Profetëve",
+      "content": "Të gjithë profetët ishin njerëz (nuk kishin cilësi hyjnore), por u dalluan me sinqeritet absolut, besnikëri (Amanet), përcjellje të plotë të mesazhit (Tabligh) dhe mënçuri supreme."
+    },
+    {
+      "title": "Profetët Ulul 'Azm (Të Vendosmërisë së Lartë)",
+      "content": "Pesë profetët që përballuan sprovat më të mëdha me durim titanik janë: Nuhi (A.S.), Ibrahimi (A.S.), Musai (A.S.), Isai (A.S.) dhe Muhamedi ﷺ."
+    },
+    {
+      "title": "Muhamedi ﷺ — Vula e Profetësisë (Khatam an-Nabiyyin)",
+      "content": "Profeti Muhamed ﷺ është i dërguari i fundit për të gjithë njerëzimin. Pas tij nuk ka më asnjë profet e as shpallje të re. Mesazhi i tij vlen deri në Ditën e Gjykimit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Cili është dallimi mes Nebiut dhe Resulit?",
+      "answer": "Resuli është ai profet që u dërgua me një Shpallje apo sheriat të ri, ndërsa Nebiu është ai që u dërgua për të vazhduar e zbatuar shpalljen e profetit para tij."
+    }
+  ],
+  "examples": [
+    "Dërgimi i salavateve mbi Profetin Muhamed ﷺ sa herë që përmendet emri i tij i bekuar.",
+    "Pasimi i shembullit profetik (Sunetit) në jetën e përditshme, në familje e tregti."
+  ],
+  "quran": [
+    {
+      "arabic": "مَا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِنْ رِجَالِكُمْ وَلَكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ",
+      "translation": "Muhamedi nuk është babai i asnjërit prej burrave tuaj, por është i Dërguari i Allahut dhe Vula (i fundit) i të gjithë Profetëve!",
+      "surah": "Al-Ahzab",
+      "ayah": 40,
+      "explanation": "Afirmimi Kurano-Tekstual se Muhamedi ﷺ është profeti i fundit."
+    },
+    {
+      "arabic": "وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَسُولاً أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ",
+      "translation": "Ne dërguam në çdo popull një të Dërguar që t'u thoshte: 'Adhuroni vetëm Allahun dhe largohuni nga idhujt!'",
+      "surah": "An-Nahl",
+      "ayah": 36,
+      "explanation": "Qëllimi i përbashkët monoteist i të gjithë profetëve."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Manaqib",
+      "number": "3535",
+      "text": "Profeti ﷺ ka thënë: 'Shembulli im dhe i profetëve para meje është si shembulli i një shtëpie të ndërtuar bukur ku mungonte vetëm një tullë në kënd. Njerëzit e shikonin dhe admironin, por thoshnin: Ah sikur të vihej kjo tullë! Unë jam ajo tullë dhe unë jam Vula e Profetëve!'",
+      "explanation": "Shembulli profetik i përfundimit të ndërtesës së shpalljeve."
+    }
+  ],
+  "warnings": [
+    "Mos e ngritni asnjë profet në shkallën e Hyjnisë (siç bënë të tjerët me Isain A.S.); ata ishin robër dhe të dërguar të Allahut."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Pranohet pretentimi i dikujt që thotë se është profet sot.",
+      "clarification": "Pretendimi për profetësi pas Muhamedit ﷺ konsiderohet gënjeshtër e madhe dhe kufër sipas tekstit të prerë kuranor."
+    }
+  ],
+  "lessons": [
+    "Dashuria për Profetin ﷺ shfaqet përmes ndjekjes së Sunetit të tij.",
+    "Profetët janë modelët më të lartë moralë për njerëzimin."
+  ],
+  "summary": "Besimi te Profetët kërkon pohimin e të gjithë të dërguarve të Zotit dhe pasimin e Muhamedit ﷺ si vulë e profetësisë.",
+  "references": ["Qasas al-Anbiya - Ibn Kathir", "Sahih al-Bukhari"]
+}

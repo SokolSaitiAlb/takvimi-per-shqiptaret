@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "prishtina",
+  "country": "Kosovo",
+  "countryCode": "XK",
+  "latitude": 42.6631,
+  "longitude": 21.1656,
+  "name": "Prishtina",
+  "nativeName": "Prishtinë (Prishtina)",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Belgrade"
+}

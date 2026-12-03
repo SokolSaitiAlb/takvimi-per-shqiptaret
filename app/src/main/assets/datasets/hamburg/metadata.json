@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "hamburg",
+  "country": "Germany",
+  "countryCode": "DE",
+  "latitude": 53.551,
+  "longitude": 9.9941,
+  "name": "Hamburg",
+  "nativeName": "Hamburg",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Berlin"
+}

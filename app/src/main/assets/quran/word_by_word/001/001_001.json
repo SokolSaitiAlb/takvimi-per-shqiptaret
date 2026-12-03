@@ -1,0 +1,82 @@
+{
+  "surah": 1,
+  "ayah": 1,
+  "words": [
+    {
+      "position": 1,
+      "arabic": "بِسْمِ",
+      "transliteration": "Bismi",
+      "meaningSq": "Me emrin e",
+      "meaningEn": "In the name of",
+      "root": "سمو",
+      "rootArabic": "سمو",
+      "rootMeaningSq": "Emërim, lartësim",
+      "grammar": "Parafjalë + Emër",
+      "grammarCode": "P+N",
+      "grammarExplanation": "Parafjala 'Bi' e lidhur me emrin 'Ism' në rastin gjjinor (Majrur).",
+      "occurrences": 22,
+      "examples": [
+        { "surah": 1, "ayah": 1, "arabicSnippet": "بِسْمِ اللَّهِ", "translationSq": "Me emrin e Allahut" }
+      ],
+      "relatedWords": ["اسم", "أسماء"],
+      "simpleExplanation": "Shprehje e përkushtimit ndaj Allahut para çdo vepre të mirë."
+    },
+    {
+      "position": 2,
+      "arabic": "اللَّهِ",
+      "transliteration": "Allahi",
+      "meaningSq": "Allahut",
+      "meaningEn": "Allah",
+      "root": "إله",
+      "rootArabic": "إله",
+      "rootMeaningSq": "Zot, I Adhuruari me të drejtë",
+      "grammar": "Emër i Përveçëm",
+      "grammarCode": "N",
+      "grammarExplanation": "Emri i Përveçëm i Zotit (Lafdh al-Jalalah).",
+      "occurrences": 2699,
+      "examples": [
+        { "surah": 112, "ayah": 1, "arabicSnippet": "قُلْ هُوَ اللَّهُ أَحَدٌ", "translationSq": "Thuaj: Ai, Allahu është Një!" }
+      ],
+      "relatedWords": ["إله", "اللهم"],
+      "simpleExplanation": "Emri Më i Madh i Krijuesit të Gjithësisë."
+    },
+    {
+      "position": 3,
+      "arabic": "الرَّحْمَٰنِ",
+      "transliteration": "Ar-Rahmani",
+      "meaningSq": "Mëshiruesit",
+      "meaningEn": "The Most Gracious",
+      "root": "رحم",
+      "rootArabic": "رحم",
+      "rootMeaningSq": "Mëshirë e gjerë dhe e përgjithshme",
+      "grammar": "Mbiemër",
+      "grammarCode": "ADJ",
+      "grammarExplanation": "Mbiemër me prapashtesën Fa'lan që tregon mëshirë të pafundme për të gjitha krijesat.",
+      "occurrences": 57,
+      "examples": [
+        { "surah": 55, "ayah": 1, "arabicSnippet": "الرَّحْمَٰنُ عَلَّمَ الْقُرْآنَ", "translationSq": "Mëshiruesi ua mësoi Kur'anin" }
+      ],
+      "relatedWords": ["رحمة", "رحيم", "ارحم"],
+      "simpleExplanation": "Karakterizohet nga mëshira e gjithanshme në këtë botë."
+    },
+    {
+      "position": 4,
+      "arabic": "الرَّحِيمِ",
+      "transliteration": "Ar-Rahimi",
+      "meaningSq": "Mëshirëbërësit",
+      "meaningEn": "The Most Merciful",
+      "root": "رحم",
+      "rootArabic": "رحم",
+      "rootMeaningSq": "Mëshirë e veçantë dhe e vazhdueshme",
+      "grammar": "Mbiemër",
+      "grammarCode": "ADJ",
+      "grammarExplanation": "Formë intensive (Fa'eel) që tregon mëshirë specifike për besimtarët.",
+      "occurrences": 114,
+      "examples": [
+        { "surah": 2, "ayah": 143, "arabicSnippet": "إِنَّ اللَّهَ بِالنَّاسِ لَرَءُوفٌ رَحِيمٌ", "translationSq": "Vërtet Allahu është i Butë dhe Mëshirëbërës ndaj njerëzve" }
+      ],
+      "relatedWords": ["رحمة", "رحمان"],
+      "simpleExplanation": "Mëshiruesi i vazhdueshëm që u fal mëshirë të veçantë besimtarëve veçanërisht në Ahiret."
+    }
+  ]
+}

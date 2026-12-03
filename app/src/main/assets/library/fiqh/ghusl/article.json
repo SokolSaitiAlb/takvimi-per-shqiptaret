@@ -1,0 +1,60 @@
+{
+  "id": "ghusl",
+  "title": "Gusli (Larja e Plotë)",
+  "category": "fiqh",
+  "description": "Kur obligohet gusli, farzet, sunetet, mënyra e marrjes se guslit dhe rastet e veçanta.",
+  "readingTime": 9,
+  "difficulty": "Fillestar",
+  "sections": [
+    {
+      "title": "Kur Obligohet Gusli?",
+      "content": "Gusli (larja e të gjithë trupit) obligohet në këto raste: 1) Pas marrëdhënieve bashkëshortore ose daljes së spërmës (Xhanabet); 2) Pas përfundimit të ciklit menstrual (Hajd) te femrat; 3) Pas përfundimit të lehonisë (Nifas); 4) Për larjen e të vdekurit."
+    },
+    {
+      "title": "Farzet e Guslit",
+      "content": "Farzet bazë të guslit janë: 1) Nijeti në zemër; 2) Shpëlarja e gojës dhe e hundës; 3) Larja e të gjithë trupit me ujë në mënyrë që të mos mbetet asnjë qime apo milimetër lëkurë e paprekur."
+    },
+    {
+      "title": "Si merret Gusli sipas Sunetit?",
+      "content": "Mënyra profetike e guslit: 1) Bën nijet e thotë Bismillah; 2) Lën duart dhe privatet; 3) Merr abdes të plotë (mund t'i lërë këmbët në fund); 4) Hedh ujë mbi kokë 3 herë duke frokuar rrënjët e flokëve; 5) Lën anën e djathtë të trupit e më pas të majtën."
+    },
+    {
+      "title": "Guslet e Pëlqyeshme (Sunet/Mustehab)",
+      "content": "Është sunet marrja e guslit për: Namazin e Xhumasë, dy Festat e Bajramit, veshjen e Ihramit për Haxh e Umre, dhe pas larjes së të vdekurit."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا",
+      "translation": "E nëse jeni në gjendje xhanabeti, atëherë pastrohuni (bëni gusl)!",
+      "surah": "Al-Ma'idah",
+      "ayah": 6,
+      "explanation": "Urdhri kuranor për guslin e obligueshëm."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Ghusl",
+      "number": "248",
+      "text": "Nëna e Besimtarëve Aishja (R.A.) përshkroi guslin e Profetit ﷺ: 'Ai fillonte duke larë duart, pastaj merrte abdes si për namaz, pastaj futet gishtat në ujë e frokonte rrënjët e flokëve, e më pas derdhte ujë mbi të gjithë trupin'.",
+      "explanation": "Forma praktike e guslit sipas Sunetit."
+    }
+  ],
+  "examples": [
+    "Kryerja e guslit në mëngjes para faljes së namazit të Sabahut pas xhanabetit.",
+    "Marrja e guslit të premten para nisjes për në xhami për namazin e Xhumasë."
+  ],
+  "mistakes": [
+    "Mosarritja e ujit te rrënjët e flokëve ose te kërthiza.",
+    "Harresa e shpëlarjes së gojës dhe hundës gjatë guslit."
+  ],
+  "faq": [
+    {
+      "question": "A mjafton gusli i obligueshëm për të falur namazin pa marrë abdes veçmas?",
+      "answer": "Po, nëse gjatë guslit është përfshirë shpëlarja e gojës, hundës dhe nijeti për pastrim të plotë, ai zëvendëson abdesin."
+    }
+  ],
+  "summary": "Gusli është larja e plotë e trupit që largon xhanabetin dhe rikthen pastërtinë e plotë rituale për adhurime.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

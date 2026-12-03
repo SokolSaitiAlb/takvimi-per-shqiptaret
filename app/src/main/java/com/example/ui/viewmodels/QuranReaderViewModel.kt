@@ -1,0 +1,265 @@
+package com.example.ui.viewmodels
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.data.database.AppDatabase
+import com.example.data.models.AyahItem
+import com.example.data.models.QuranNote
+import com.example.data.models.SurahMeta
+import com.example.data.repository.AssetRepository
+import com.example.data.repository.LocationRepository
+import com.example.data.repository.QuranReaderRepositoryImpl
+import com.example.data.repository.QuranRepositoryImpl
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+data class QuranReaderUiState(
+    val isLoading: Boolean = true,
+    val surahNumber: Int = 1,
+    val surahMeta: SurahMeta? = null,
+    val ayahs: List<AyahItem> = emptyList(),
+    val currentVerseNumber: Int = 1,
+    val isFavoriteSurah: Boolean = false,
+    val bookmarkedVerseNumbers: Set<Int> = emptySet(),
+    val favoriteVerseNumbers: Set<Int> = emptySet(),
+    val ayahNotes: Map<Int, String> = emptyMap(),
+    val arabicFontSize: Float = 26f,
+    val albanianFontSize: Float = 16f,
+    val isAmoledMode: Boolean = false,
+    val readingMode: String = "default",
+    val isTranslationEnabled: Boolean = true,
+    val noteEditorAyah: AyahItem? = null,
+    val noteInputText: String = "",
+    val activeFootnoteText: Pair<Int, String>? = null,
+    val totalSurahsCount: Int = 114
+)
+
+class QuranReaderViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val db = AppDatabase.getDatabase(application)
+    private val appDao = db.appDao()
+    private val locationRepo = com.example.di.AppDependencies.locationRepository(application)
+    private val assetRepo = AssetRepository(application, locationRepo)
+
+    val quranRepository = QuranRepositoryImpl(appDao, assetRepo, application)
+    val readerRepository = QuranReaderRepositoryImpl(application, appDao)
+
+    private val _uiState = MutableStateFlow(QuranReaderUiState())
+    val uiState: StateFlow<QuranReaderUiState> = _uiState.asStateFlow()
+
+    private var sessionStartTime: Long = System.currentTimeMillis()
+
+    fun loadSurah(surahNumber: Int, startVerse: Int = 1) {
+        sessionStartTime = System.currentTimeMillis()
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.value = _uiState.value.copy(isLoading = true, surahNumber = surahNumber, currentVerseNumber = startVerse)
+
+            val meta = quranRepository.getSurahMeta(surahNumber)
+            val ayahs = quranRepository.getAyahItems(surahNumber)
+            val isFavSurah = readerRepository.isFavoriteSurah(surahNumber)
+
+            _uiState.value = _uiState.value.copy(
+                isLoading = false,
+                surahMeta = meta,
+                ayahs = ayahs,
+                isFavoriteSurah = isFavSurah
+            )
+
+            loadAyahUserStates(surahNumber, ayahs)
+            readerRepository.saveReadingProgress(surahNumber, startVerse)
+        }
+    }
+
+    private suspend fun loadAyahUserStates(surahNumber: Int, ayahs: List<AyahItem>) {
+        val bookmarks = mutableSetOf<Int>()
+        val favorites = mutableSetOf<Int>()
+        val notes = mutableMapOf<Int, String>()
+
+        for (a in ayahs) {
+            if (readerRepository.isBookmarked(surahNumber, a.verseNumber)) {
+                bookmarks.add(a.verseNumber)
+            }
+            if (readerRepository.isFavoriteAyah(surahNumber, a.verseNumber)) {
+                favorites.add(a.verseNumber)
+            }
+            val note = readerRepository.getNoteForAyah(surahNumber, a.verseNumber)
+            if (note != null && note.noteText.isNotBlank()) {
+                notes[a.verseNumber] = note.noteText
+            }
+        }
+
+        _uiState.value = _uiState.value.copy(
+            bookmarkedVerseNumbers = bookmarks,
+            favoriteVerseNumbers = favorites,
+            ayahNotes = notes
+        )
+    }
+
+    fun onVerseScrolled(verseNumber: Int, scrollPos: Int = 0) {
+        if (_uiState.value.currentVerseNumber != verseNumber) {
+            _uiState.value = _uiState.value.copy(currentVerseNumber = verseNumber)
+            viewModelScope.launch(Dispatchers.IO) {
+                readerRepository.saveReadingProgress(_uiState.value.surahNumber, verseNumber, scrollPos)
+            }
+        }
+    }
+
+    fun toggleFavoriteSurah() {
+        val meta = _uiState.value.surahMeta ?: return
+        viewModelScope.launch {
+            val isNowFav = readerRepository.toggleFavoriteSurah(
+                surahNumber = meta.number,
+                title = meta.albanianName,
+                subtitle = "${meta.meaning} • ${meta.verses} Ajete"
+            )
+            _uiState.value = _uiState.value.copy(isFavoriteSurah = isNowFav)
+        }
+    }
+
+    fun toggleBookmarkAyah(ayah: AyahItem) {
+        viewModelScope.launch {
+            val surahNum = _uiState.value.surahNumber
+            val isBookmarked = _uiState.value.bookmarkedVerseNumbers.contains(ayah.verseNumber)
+            if (isBookmarked) {
+                readerRepository.removeBookmark(surahNum, ayah.verseNumber)
+                val updated = _uiState.value.bookmarkedVerseNumbers - ayah.verseNumber
+                _uiState.value = _uiState.value.copy(bookmarkedVerseNumbers = updated)
+            } else {
+                val surahName = _uiState.value.surahMeta?.albanianName ?: "Sure $surahNum"
+                readerRepository.addBookmark(
+                    surahNumber = surahNum,
+                    verseNumber = ayah.verseNumber,
+                    title = "$surahName, Ajeti ${ayah.verseNumber}",
+                    subtitle = ayah.translationSq
+                )
+                val updated = _uiState.value.bookmarkedVerseNumbers + ayah.verseNumber
+                _uiState.value = _uiState.value.copy(bookmarkedVerseNumbers = updated)
+            }
+        }
+    }
+
+    fun toggleFavoriteAyah(ayah: AyahItem) {
+        viewModelScope.launch {
+            val surahNum = _uiState.value.surahNumber
+            val surahName = _uiState.value.surahMeta?.albanianName ?: "Sure $surahNum"
+            val isFav = readerRepository.toggleFavoriteAyah(
+                surahNumber = surahNum,
+                verseNumber = ayah.verseNumber,
+                title = "$surahName, Ajeti ${ayah.verseNumber}",
+                subtitle = ayah.translationSq
+            )
+            val updated = if (isFav) {
+                _uiState.value.favoriteVerseNumbers + ayah.verseNumber
+            } else {
+                _uiState.value.favoriteVerseNumbers - ayah.verseNumber
+            }
+            _uiState.value = _uiState.value.copy(favoriteVerseNumbers = updated)
+        }
+    }
+
+    fun openNoteEditor(ayah: AyahItem) {
+        val currentNote = _uiState.value.ayahNotes[ayah.verseNumber] ?: ""
+        _uiState.value = _uiState.value.copy(
+            noteEditorAyah = ayah,
+            noteInputText = currentNote
+        )
+    }
+
+    fun updateNoteInputText(text: String) {
+        _uiState.value = _uiState.value.copy(noteInputText = text)
+    }
+
+    fun saveNote() {
+        val ayah = _uiState.value.noteEditorAyah ?: return
+        val text = _uiState.value.noteInputText.trim()
+        val surahNum = _uiState.value.surahNumber
+
+        viewModelScope.launch {
+            readerRepository.saveNoteForAyah(surahNum, ayah.verseNumber, text)
+            val updatedNotes = _uiState.value.ayahNotes.toMutableMap()
+            if (text.isBlank()) {
+                updatedNotes.remove(ayah.verseNumber)
+            } else {
+                updatedNotes[ayah.verseNumber] = text
+            }
+            _uiState.value = _uiState.value.copy(
+                ayahNotes = updatedNotes,
+                noteEditorAyah = null,
+                noteInputText = ""
+            )
+        }
+    }
+
+    fun cancelNoteEditor() {
+        _uiState.value = _uiState.value.copy(
+            noteEditorAyah = null,
+            noteInputText = ""
+        )
+    }
+
+    fun showFootnote(verseNumber: Int, text: String) {
+        _uiState.value = _uiState.value.copy(activeFootnoteText = Pair(verseNumber, text))
+    }
+
+    fun dismissFootnote() {
+        _uiState.value = _uiState.value.copy(activeFootnoteText = null)
+    }
+
+    fun setArabicFontSize(size: Float) {
+        _uiState.value = _uiState.value.copy(arabicFontSize = size.coerceIn(18f, 38f))
+    }
+
+    fun setAlbanianFontSize(size: Float) {
+        _uiState.value = _uiState.value.copy(albanianFontSize = size.coerceIn(12f, 26f))
+    }
+
+    fun toggleAmoledMode() {
+        _uiState.value = _uiState.value.copy(isAmoledMode = !_uiState.value.isAmoledMode)
+    }
+
+    fun setReadingMode(mode: String) {
+        _uiState.value = _uiState.value.copy(readingMode = mode)
+    }
+
+    fun toggleTranslation() {
+        _uiState.value = _uiState.value.copy(isTranslationEnabled = !_uiState.value.isTranslationEnabled)
+    }
+
+    fun navigateNextSurah() {
+        val current = _uiState.value.surahNumber
+        if (current < 114) {
+            recordReadingSession()
+            loadSurah(current + 1, 1)
+        }
+    }
+
+    fun navigatePreviousSurah() {
+        val current = _uiState.value.surahNumber
+        if (current > 1) {
+            recordReadingSession()
+            loadSurah(current - 1, 1)
+        }
+    }
+
+    fun recordReadingSession() {
+        val durationMs = System.currentTimeMillis() - sessionStartTime
+        if (durationMs > 2000L) {
+            viewModelScope.launch {
+                quranRepository.recordReadingSession(
+                    surahNumber = _uiState.value.surahNumber,
+                    ayahsRead = _uiState.value.currentVerseNumber,
+                    durationMs = durationMs
+                )
+            }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        recordReadingSession()
+    }
+}

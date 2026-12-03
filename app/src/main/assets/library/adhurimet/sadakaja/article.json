@@ -1,0 +1,47 @@
+{
+  "id": "sadakaja",
+  "title": "Sadakaja",
+  "category": "Adhurimet",
+  "description": "Lëmosha vullnetare dhe ndihma për të tjerët.",
+  "readingTime": 8,
+  "difficulty": "E Lehtë",
+  "heroImage": "ic_charity",
+  "introduction": "Sadakaja është lëmosha vullnetare në Islam. Ndryshe nga Zekati, ajo nuk ka sasi të caktuar as kohë të kufizuar.",
+  "sections": [
+    {
+      "title": "Sadakaja e Fshehtë",
+      "content": "Sadakaja më e mirë është ajo që jepet në fshehtësi, aq sa dora e majtë nuk e di çfarë ka dhënë dora e djathtë."
+    },
+    {
+      "title": "Sadakaja Xharije",
+      "content": "Lëmosha rrjedhëse (si ndërtimi i një xhamie, pusi, mbjellja e një peme) që i sjell shpërblim njeriut edhe pas vdekjes."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يَمْحَقُ اللَّهُ الرِّبَا وَيُرْبِي الصَّدَقَاتِ",
+      "translation": "Allahu zhduk kamatën dhe shton (bekimet në) sadakatë.",
+      "surah": "Al Baqarah",
+      "ayah": 276
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Zekati",
+      "number": "1004",
+      "text": "Asnjë pasuri nuk pakësohet nga sadakaja.",
+      "explanation": "Ky premtim nga Profeti tregon barakatin që sjell sadakaja."
+    }
+  ],
+  "sunnah": [
+    "Buzëqeshja në fytyrën e vëllait tënd është sadaka"
+  ],
+  "mistakes": [
+    "Dëmtimi i marrësit të sadakasë me fjalë pas dhënies"
+  ],
+  "summary": "Sadakaja është dëshmi e besimit të sinqertë dhe bamirësisë.",
+  "references": [
+    "Vlera e Sadakasë"
+  ]
+}

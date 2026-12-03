@@ -1,0 +1,66 @@
+{
+  "id": "khalid_ibn_walid",
+  "title": "Halid ibn Velid (R.A.)",
+  "arabicName": "خالد بن الوليد",
+  "category": "companions",
+  "subtitle": "Sajfullah al-Maslul (Shpata e Zhveshur e Allahut) - Komandanti Ushtarak me mbi 100 Fitore Të Përsosura",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Meke (592 e.s.)", "description": "Lindi në fisin luftarak Banu Makhzum në Meke."},
+    {"event": "Pranimi i Islamit (629 e.s.)", "description": "Pranoi Islamin bashkë me Amr ibn el-As pak para Çlirimit të Mekës."},
+    {"event": "Beteja e Mu'tah (629 e.s.)", "description": "Shpëtoi ushtrinë islame prej 3,000 luftëtarëve nga rrethimi i 200,000 bizantinëve përmes një manovre gjeniale. Profeti ﷺ e quajti 'Sajfullah'."},
+    {"event": "Luftërat e Riddehs (632-633 e.s.)", "description": "Udhëhoqi fushatën e Ebu Bekrit duke shpartalluar Musajlimah al-Kadhdhab në Yamamah."},
+    {"event": "Çlirimi i Irakut dhe Persisë (633 e.s.)", "description": "Mposhti Perandorinë Sasanide në dekada betejash rrufe."},
+    {"event": "Beteja e Yarmouk-ut (636 e.s.)", "description": "Fitore historike ndaj Perandorisë Bizantine që çliroi përgjithmonë Sham-in."},
+    {"event": "Ndërrimi i Jetës (642 e.s.)", "description": "Ndërroi jetë në shtrat në Homs (Siri) duke thënë: 'Kam marrë pjesë në qindra beteja... e sot po vdes në shtrat si një deve'."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 592 e.s.",
+    "tribe": "Banu Makhzum nga Kurejshët.",
+    "family": "Ati ishte al-Walid ibn al-Mughirah dhe e ëma Asma bint al-Harith.",
+    "islamAcceptance": "U bë mysliman në vitin 7 H.",
+    "migration": "Shkoi në Medine.",
+    "majorEvents": "Planifikimi ushtarak i Yarmouk-ut, bindja e plotë kur Halifi Omer e zëvendësoi me Abu Ubaydah sepse ushtari lufton vetëm për Allahun.",
+    "death": "U nda nga kjo jetë në Homs në vitin 21 H (642 e.s.)."
+  },
+  "family": {
+    "father": "Al-Walid ibn al-Mughirah",
+    "mother": "Asma bint al-Harith",
+    "spouses": ["Umm Tamim bint al-Asi"],
+    "children": ["Sulayman", "Abdul-Rahman", "Mughirah"]
+  },
+  "characteristics": [
+    "Gjeni taktik ushtarak që nuk u mposht kurrë në mbi 100 beteja",
+    "Guxim i shfrenuar në ballë të përplasjes",
+    "Bindje e sinqertë ndaj udhëheqjes islame pa egoizëm personal"
+  ],
+  "contributions": [
+    {"title": "Mbrojtja e Ummetit në Mu'tah", "description": "Romakët mbetën të habitur kur Halidi theu 9 shpata në dorën e tij dhe organizoi tërheqjen strategjike."},
+    {"title": "Çlirimi i Shamit dhe Irakut", "description": "Përmbysja e dy perandorive më të mëdha të kohës."}
+  ],
+  "majorEvents": [],
+  "battles": [
+    {"name": "Beteja e Mu'tah", "role": "Komandant i tërheqjes strategjike", "description": "Marrja e titullit Sajfullah."},
+    {"name": "Beteja e Yarmouk-ut", "role": "Komandant i Përgjithshëm", "description": "Shkatërrimi i ushtrisë bizantine prej 150,000 trupash."}
+  ],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4261",
+      "text": "Profeti ﷺ ka thënë: 'Tashmë flamurin e mori një Shpët nga Shpatat e Allahut (Halidi), derisa Allahu u dha fitoren!'",
+      "explanation": "Shpallja profetike e titullit Sajfullah."
+    }
+  ],
+  "lessons": [
+    "Besimtari lufton e punon vetëm për kënaqësinë e Allahut, jo për tituj apo grada.",
+    "Taktika dhe përgatitja e mençur janë pjesë e mbështetjes te Allahu (Tawakkul).",
+    "Përulësia në kulmin e famës ushtarake."
+  ],
+  "relatedCompanions": ["abu_bakr", "umar", "abu_ubaydah"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Halid ibn Velid (R.A.) ishte shpata e pamballosur e besimit që çliroi popujt nga tirania e perandorive të vjetra.",
+  "references": ["Sword of Allah - A.I. Akram", "Al-Bidayah wan-Nihayah"]
+}

@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "katun",
+  "country": "Montenegro",
+  "countryCode": "ME",
+  "latitude": 42.2146,
+  "longitude": 18.9217,
+  "name": "Katun",
+  "nativeName": "Katun (Budva)",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Podgorica"
+}

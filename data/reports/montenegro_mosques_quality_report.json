@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "country": "Montenegro",
+    "pipeline_timestamp": "2026-08-17 21:32:06Z",
+    "license": "ODbL 1.0 / © OpenStreetMap contributors",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "metrics": {
+    "total_raw_source_records": 249,
+    "total_normalized_candidates": 225,
+    "duplicates_removed": 14,
+    "invalid_coordinates": 0,
+    "records_outside_montenegro": 24,
+    "records_requiring_manual_review": 0,
+    "final_canonical_mosque_count": 211
+  },
+  "coverage_by_municipality": {
+    "Bar": 34,
+    "Berane": 3,
+    "Bijelo Polje": 25,
+    "Budva": 1,
+    "Gusinje": 7,
+    "Herceg Novi": 2,
+    "Nikšić": 2,
+    "Petnjica": 29,
+    "Plav": 10,
+    "Pljevlja": 9,
+    "Podgorica": 4,
+    "Rožaje": 25,
+    "Tivat": 1,
+    "Tuzi": 19,
+    "Ulcinj": 39,
+    "Zeta": 1
+  },
+  "extremes": {
+    "largest_municipality": [
+      "Ulcinj",
+      39
+    ],
+    "smallest_municipality": [
+      "Budva",
+      1
+    ]
+  },
+  "metadata_completeness": {
+    "generic_localized_names": 115,
+    "exact_specific_names": 96,
+    "with_phone_contact": 0,
+    "with_website": 0,
+    "with_detailed_street_address": 4
+  }
+}

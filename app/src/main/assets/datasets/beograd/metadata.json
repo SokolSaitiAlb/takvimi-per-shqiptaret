@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "beograd",
+  "country": "Serbia",
+  "countryCode": "RS",
+  "latitude": 44.7854,
+  "longitude": 20.4488,
+  "name": "Beograd",
+  "nativeName": "Beograd (Belgrade)",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Belgrade"
+}

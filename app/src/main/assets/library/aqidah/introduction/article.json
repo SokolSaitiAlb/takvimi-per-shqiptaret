@@ -1,0 +1,75 @@
+{
+  "id": "introduction",
+  "title": "Hyrje në Akide (Besimin Islam)",
+  "category": "aqidah",
+  "description": "Kuptimi i Akides, rëndësia e saj jetike, burimet autentike dhe qëllimi i ndërtimit të besimit të saktë.",
+  "readingTime": 8,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Çfarë është Akideja?",
+      "content": "Fjala 'Akide' rrjedh nga rrënja arabe 'Al-Aqd', që do të thotë lidhje e fortë, nyje e pazgjidhshme ose bindje e patundur në zemër. Në terminologjinë islame, Akideja paraqet të gjitha besimet e prera teologjike mbi të cilat një mysliman lidh zemrën e tij pa asnjë dyshim."
+    },
+    {
+      "title": "Rëndësia e Akides në Islam",
+      "content": "Akideja është tulla e parë dhe bërthama e të gjithë Islamit. Çdo adhurim – qoftë namazi, agjërimi apo sadaka – nuk pranohet te Allahu nëse nuk bazohet në një Akide të saktë e të pastër nga shirku dhe shpikjet."
+    },
+    {
+      "title": "Burimet e Sakta të Akides",
+      "content": "Akideja islame është Shpallje hyjnore (Tevkifijjeh). Ajo merret vetëm nga dy burime të pagabueshme: Kurani i Nderuar dhe Suneti i Saktë Profetik sipas të kuptuarit të Sahabëve (Selefëve të Mirë). Përvojat personale ose filozofitë njerëzore nuk mund të krijojnë besim hyjnor."
+    },
+    {
+      "title": "Qëllimi i Mësimit të Akides",
+      "content": "Qëllimi kryesor është njohja e Krijuesit, arritja e kënaqësisë së Tij, çlirimi i mendjes nga besëtytnitë e rreme, garantimi i sigurisë shpirtërore në këtë jetë dhe arritja e shpëtimit në Botën Tjetër."
+    }
+  ],
+  "faq": [
+    {
+      "question": "A mund të ndryshojë Akideja me kalimin e kohës ose me vendet?",
+      "answer": "Jo, Akideja është e palëkundur dhe universale. Ajo është e njëjtë për të gjithë besimtarët nga koha e Profetit ﷺ e deri në Ditën e Gjykimit."
+    },
+    {
+      "question": "Cili është dallimi mes Akides dhe Fikhut?",
+      "answer": "Akideja merret me besimin e zemrës (çfarë duhet të besojmë), ndërsa Fikhu merret me rregullat praktike të gjymtyrëve (si duhet të falemi, agjërojmë etj.)."
+    }
+  ],
+  "examples": [
+    "Qëndrueshmëria e sahabëve gjatë sprovave më të rënda sepse kishin akide të forta në zemër.",
+    "Refuzimi i çdo forme talismanësh apo idhujsh sepse akideja sqaron se dobia e dëmi janë vetëm në dorë të Allahut."
+  ],
+  "quran": [
+    {
+      "arabic": "آَمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آَمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ",
+      "translation": "I Dërguari besoi në atë që i u shpall nga Zoti i tij, e ashtu edhe besimtarët. Secili besoi në Allahun, Engjëjt e Tij, Librat e Tij dhe të Dërguarit e Tij!",
+      "surah": "Al-Baqarah",
+      "ayah": 285,
+      "explanation": "Afirmimi kuranor i bazave kryesore të akides islame."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Kitab al-Iman",
+      "number": "8",
+      "text": "Në hadithin e njohur të Xhibrilit (A.S.), kur ai e pyeti Profetin ﷺ: 'Më trego çfarë është Imani (Besimi)?', Profeti ﷺ u përgjigj: 'Të besosh në Allahun, Engjëjt e Tij, Librat e Tij, Profetët e Tij, Ditën e Fundit dhe të besosh në Kaderin – si të mirën ashtu edhe të keqen e tij!'",
+      "explanation": "Hadithi bazë që përmbledh të gjithë shtyllat e Akides Islame."
+    }
+  ],
+  "warnings": [
+    "Ruajuni nga marrja e ideve teologjike nga filozofitë speculative pa u mbështetur në textet e sakta kuranore.",
+    "Nuk lejohet krijimi i dyshimeve në besim përmes pyetjeve filozofike pa dobi."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Mjafton të jesh njeri i mirë moralisht pa pasur nevojë për Akide të saktë.",
+      "clarification": "Morali i mirë është jashtëzakonisht i rëndësishëm, por pa bazën e besimit në Allahun dhe teuhidin, veprat e mira nuk kanë bërthamën shpirtërore të pranimit te Zoti."
+    }
+  ],
+  "lessons": [
+    "Mësimi i Akides është detyrë individuale (Fard 'Ayn) për çdo mysliman e myslimane.",
+    "Akideja e fortë krijon qetësi të brendshme dhe frikë zero ndaj krijesave.",
+    "Rinovoni besimin tuaj duke reflektuar rregullisht mbi ajetet kuranore."
+  ],
+  "summary": "Akideja është bërthama e besimit islam, e ndërtuar mbi Shpalljen hyjnore nga Kurani dhe Suneti i saktë për të siguruar shpëtimin në të dyja botët.",
+  "references": ["Sharh al-Aqeedah al-Wasitiyyah - Ibn Taymiyyah", "Aqeedah at-Tahawiyyah"]
+}

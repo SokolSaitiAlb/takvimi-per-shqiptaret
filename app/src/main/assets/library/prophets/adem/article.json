@@ -1,0 +1,130 @@
+{
+  "id": "adem",
+  "name": "Ademi (A.S.)",
+  "arabicName": "آدم عليه السلام",
+  "transliteration": "Adam (A.S.)",
+  "category": "prophets",
+  "description": "I pari i njerëzimit dhe profeti i parë i Allahut i krijuar nga balta.",
+  "readingTime": 8,
+  "recommendationTags": [
+    "general"
+  ],
+  "timeline": [
+    {
+      "event": "Krijimi",
+      "description": "Allahu e krijoi Ademin a.s. nga balta dhe i fryu nga shpirti i Tij."
+    },
+    {
+      "event": "Përkulja e Engjëjve",
+      "description": "Engjëjt u përkulën me respekt sipas urdhrit të Allahut, me përjashtim të Iblisit."
+    },
+    {
+      "event": "Jeta në Xhenet",
+      "description": "Ademi dhe Hava jetuan në Xhenet por u sprovuan me pemën e ndaluar."
+    },
+    {
+      "event": "Zbritja në Tokë",
+      "description": "Zbritja në Tokë për të filluar jetën njerëzore pas pendimit të pranuar."
+    },
+    {
+      "event": "Edukimi i Fëmijëve",
+      "description": "Udhëheqja e familjes së parë në tokë me besimin në një Zot të vetëm."
+    }
+  ],
+  "biography": [
+    {
+      "title": "Krijimi i Babait të Njerëzimit",
+      "content": "Ademi (A.S.) është njeriu i parë që Allahu i Lartësuar krijoi. Ai u formua nga balta e mbledhur nga të gjitha pjesët e tokës. Allahu e zbukuroi atë me dituri dhe i mësoi të gjithë emrat e gjërave."
+    },
+    {
+      "title": "Testi me Pemën e Ndaluar",
+      "content": "Allahu e vendosi Ademin dhe bashkëshorten e tij Havanë në Xhenet, duke i lejuar të shijonin çdo gjë përveç një peme. Shejtani i mashtroi, por pas gabimit, Ademi dhe Hava menjëherë kërkuan falje me sinqeritet."
+    }
+  ],
+  "historicalContext": [
+    {
+      "title": "Fillimi i Historiografisë Njerëzore",
+      "content": "Ademi (A.S.) përfaqëson agimin e jetës njerëzore në tokë. Nuk kishte shoqëri ose qytetërime paraprake, kështu që ai hodhi themelet e bujqësisë, ndërtimit të shtëpisë dhe adhurimit."
+    }
+  ],
+  "miracles": [
+    {
+      "title": "Dituria e Emrave",
+      "description": "Mësimi i të gjithë emrave të sendeve drejtpërdrejt nga Allahu, gjë që vërtetoi lartësimin e tij mbi engjëjt në dituri."
+    }
+  ],
+  "characterTraits": [
+    "Pendimi i menjëhershëm",
+    "Përulësia para Allahut",
+    "Udhëheqja e familjes"
+  ],
+  "familyTree": [
+    {
+      "name": "Ademi (A.S.)",
+      "relation": "Babai i Njerëzimit"
+    },
+    {
+      "name": "Hava",
+      "relation": "Bashkëshortja"
+    },
+    {
+      "name": "Shiti, Habili, Kabili",
+      "relation": "Fëmijët"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Xheneti",
+      "description": "Vendi i parë i banimit para zbritjes në tokë."
+    },
+    {
+      "name": "Arafati / Meka",
+      "description": "Vendtakimi i Ademit dhe Havasë pas zbritjes në tokë."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى الْمَلَائِكَةِ",
+      "translation": "Dhe Ai i mësoi Ademit të gjithë emrat, pastaj ua paraqiti ato engjëjve...",
+      "surah": "El-Bekare",
+      "ayah": 31
+    },
+    {
+      "arabic": "قَالَا رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+      "translation": "Ata të dy tha: 'O Zoti ynë! Ne i bëmë nepërtrejtësi vetvetes sonë, e nëse Ti nuk na fal e nuk na mëshiron, ne do të jemi nga të humburit!'",
+      "surah": "El-A'raf",
+      "ayah": 23
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Krijimi",
+      "number": "3326",
+      "text": "Allahu e krijoi Ademin sipas formës së tij, me gjatësi gjashtëdhjetë arshin...",
+      "explanation": "Tregon dinjitetin dhe krijimin e lartë të njeriut të parë."
+    }
+  ],
+  "lessons": [
+    "Gabimi pasohet menjëherë nga pendimi (Teube) dhe kërkimi i faljes.",
+    "Dituria është dhunti hyjnore që e ngre njeriun në shkallë të larta.",
+    "Zilia e Shejtanit është armiku i parë i njeriut."
+  ],
+  "faq": [
+    {
+      "question": "A ishte Ademi profeti i parë?",
+      "answer": "Po, Ademi (A.S.) ishte njeriu i parë dhe profeti i parë i Allahut në tokë."
+    }
+  ],
+  "relatedProphets": [
+    "idris",
+    "nuh",
+    "muhammed"
+  ],
+  "summary": "Profeti Adem (A.S.) është babai i njerëzimit. Historia e tij u mëson njerëzve rëndësinë e diturisë, sinqeritetit dhe kërkimit të faljes kur bëjnë gabim.",
+  "references": [
+    "Kuran i Madhërueshëm",
+    "Tefsiri i Ibën Kethirit",
+    "Kisas el-Enbija"
+  ]
+}

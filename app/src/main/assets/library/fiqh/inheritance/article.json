@@ -1,0 +1,60 @@
+{
+  "id": "inheritance",
+  "title": "Trashëgimia (Ilm al-Fara'id)",
+  "category": "fiqh",
+  "description": "Parimet e ndarjes së pasurisë, trashëgimtarët legalë, kuotat e caktuara kuranore dhe shembuj praktikë.",
+  "readingTime": 11,
+  "difficulty": "Avancuar",
+  "sections": [
+    {
+      "title": "Kuptimi i shkencës së Faraid-it",
+      "content": "Shkenca e Trashëgimisë (Ilm al-Fara'id) është dega e fikhut që merret me rregullat fikse hyjnore për ndarjen e pasurisë së të ndjerit te trashëgimtarët pas kryerjes së shpenzimeve të varrimit, larjes së borxheve dhe zbatimit të testamentit (Wasijjah max 1/3)."
+    },
+    {
+      "title": "Parimet Bazë dhe Drejtësia Hyjnore",
+      "content": "Allahu nuk ua la ndarjen e pasurisë dëshirave njerëzore, por e përcaktoi Vetë në Kuran me përpikëri absolute për të parandaluar pasigurinë dhe sherrin familjar."
+    },
+    {
+      "title": "Trashëgimtarët Kryesorë dhe Kuotat (1/2, 1/4, 1/8, 2/3, 1/3, 1/6)",
+      "content": "Kurani cakton kuota matematike për: Prindërit (Nëna, Babai), Bashkëshortët (Burri, Gruaja), Fëmijët (Djemtë, Vajzat) dhe Motrat/Vëllezërit në kushte specifike."
+    },
+    {
+      "title": "Pse Mashkulli merr dyfishin e Femrës në disa raste?",
+      "content": "Arsyeja është se mashkulli në Islam ka OBLIGIM KONTINUAL financiar me ligj (Nafaqah) për ushqimin, strehimin dhe mirëmbajtjen e shtëpisë, nuses, fëmijëve dhe motrave të pamartuara, ndërsa femra ruan të gjithë pasurinë e saj për vete pa asnjë obligim shpenzimi për familjen."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يُوصِيكُمُ اللَّهُ فِي أَوْلادِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ الأُنْثَيَيْنِ...",
+      "translation": "Allahu ju urdhëron për fëmijët tuaj: Mashkullit i takon sa pjesa e dy femrave...",
+      "surah": "An-Nisa",
+      "ayah": 11,
+      "explanation": "Detajimi kuranor i pjesëve të trashëgimisë."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Fara'id",
+      "number": "6732",
+      "text": "Profeti ﷺ ka thënë: 'Jepuni pjesët e caktuara atyre që u takojnë me Kuran, e çka të mbetet i takon burrit më të afërt nga farefisi!'",
+      "explanation": "Rregulli i shpërndarjes së Faraid-it dhe Asabah-ut."
+    }
+  ],
+  "examples": [
+    "Ndarja e pasurisë pasi fillimisht të jeni larë të gjitha borxhet e të ndjerit dhe faturat e papaguara.",
+    "Zbatimi i testamentit të lejuar prej maksimumi 1/3 e pasurisë për bamirësi te personat që NUK janë trashëgimtarë."
+  ],
+  "mistakes": [
+    "Lënia e të gjithë pasurisë vetëm djalit të madh apo privimi i vajzave nga trashëgimia (zakon i gabuar i vjetër).",
+    "Bërja e testamentit për t'i dhënë pasuri një trashëgimtari që tashmë ka pjesë me Kuran."
+  ],
+  "faq": [
+    {
+      "question": "A lejohet t'i mohohet vajzës trashëgimia e shtëpisë apo tokës?",
+      "answer": "Kjo është haram absolut dhe mëkat i rëndë! Vajza ka pjesën e saj të garantuar hyjnisht nga çdo lloj pasurie e të ndjerit."
+    }
+  ],
+  "summary": "Trashëgimia islame është sistem i përsosur hyjnor që shpërndan pasurinë me drejtësi matematike sipas përgjegjësive financiare.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

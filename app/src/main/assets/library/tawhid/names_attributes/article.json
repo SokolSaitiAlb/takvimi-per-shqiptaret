@@ -1,0 +1,73 @@
+{
+  "id": "names_attributes",
+  "title": "Teuhidi i Emrave dhe Cilësive (Asma wa Sifat)",
+  "category": "tawhid",
+  "description": "Besimi në Emrat dhe Cilësitë e Allahut sipas Kuranit dhe Sunetit me metodologjinë e Selefëve, pa krahasim, pa mohim e pa shëmbëllim.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Teuhidit të Emrave e Cilësive",
+      "content": "Teuhid al-Asma' wa al-Sifat domethënë pohimi i të gjithë Emrave të Bukur dhe Cilësive të Përsosura që Allahu i ka pohuar për Vetveten në Kuran apo përmes gjuhës së Profetit ﷺ, si dhe mohimi i çdo të mete apo mangësie."
+    },
+    {
+      "title": "Metodologjia e Selefëve (Të Parëve të Mirë)",
+      "content": "Metoda e sahabëve dhe brezave të parë bazohet në katër parime mbrojtëse: Pohimi pa ngjasim (Tashbih), Pa mohim (Ta'til), Pa pyetur 'Si?' (Takyeef), dhe Pa interpretim të rremë alegorik (Tahrif)."
+    },
+    {
+      "title": "Parimi i Mosngjasimit me Krijesat",
+      "content": "Çdo cilësi e Allahut është e përsosur në mënyrë absolute dhe i përshtatet Madhështisë së Tij. Njerëzit nuk mund ta krahasojnë dëgjimin, shikimin apo dëshirën e Zotit me cilësitë e kufizuara të njerëzve."
+    },
+    {
+      "title": "Ndikimi i Emrave të Allahut në Besim",
+      "content": "Të mësosh Emrat si Ar-Rahman (Mëshiruesi), Al-Alim (I Gjithëdijshmi), Al-Basir (I Gjithëshikuesi) mbjell në zemër vetëdije të lartë se Allahu të sheh e të dëgjon në çdo moment."
+    }
+  ],
+  "examples": [
+    "Besimi se Allahu dëgjon çdo whisper (pëshpëritje) pa u ngjasuar dëgjimi i Tij me veshët e njerëzve.",
+    "Lutja ndaj Allahut duke përdorur Emrat e Tij të Përsosur (p.sh. 'O Ar-Razzaq me furnizo').",
+    "Ruajtja e gjuhës sepse beson se Allahu është Al-Sami' (I Gjithëdëgjuesi)."
+  ],
+  "quran": [
+    {
+      "arabic": "لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ",
+      "translation": "Asgjë nuk i ngjan Atij! Dhe Ai është i Gjithëdëgjuesi, i Gjithëshikuesi!",
+      "surah": "Ash-Shura",
+      "ayah": 11,
+      "explanation": "Ajeti kyç që kombinon mohimin e ngjasimit (Laysa kamithlihi shay') me pohimin e cilësive (Al-Sami' Al-Basir)."
+    },
+    {
+      "arabic": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا",
+      "translation": "Allahu ka Emrat më të Bukur, prandaj luteni Atë me ta!",
+      "surah": "Al-A'raf",
+      "ayah": 180,
+      "explanation": "Urdhri kuranor për përdorimin e Emrave të Allahut në dua."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Da'awat",
+      "number": "6410",
+      "text": "Profeti ﷺ ka thënë: 'Allahu ka 99 emra, njëqind pa një, kush i mëson dhe vepron me ta do të hyjë në Xhenet!'",
+      "explanation": "Vlera e lartë e njohjes dhe reflektimit mbi Emrat e Bukur të Allahut."
+    }
+  ],
+  "warnings": [
+    "Kujdes nga përshkrimi i Allahut me cilësi të mangëta njerëzore apo formë fizike të krijuar.",
+    "Kujdes nga mohimi i cilësive hyjnore që përmenden qartë në Kuran e Sunet."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Pohimi i Cilësive të Allahut do të thotë t'i japësh Atij trup apo ngjasim me njerëzit.",
+      "clarification": "Jo, ne pohojmë cilësitë ashtu siç i ka përshkruar Vetë Allahu, por me parimin se Madhështia e Tij nuk i ngjan asgjëje në krijim."
+    }
+  ],
+  "lessons": [
+    "Njohja e Emrave të Allahut rrit dashurinë dhe respektin ndaj Zotit.",
+    "Sa më shumë t'i njohësh cilësitë hyjnore, aq më e sinqertë bëhet adhurimi yt.",
+    "Leximi i Kuranit me mendim zbulon urtësinë e secilit Emër në fund të ajeteve."
+  ],
+  "summary": "Teuhidi i Emrave dhe Cilësive kërkon pohimin e plotë të atyre që janë shpallur në tekstet hyjnore pa ngjasim, pa mohim dhe pa pyetur për mënyrën.",
+  "references": ["Al-Qawa'id al-Muthla - Sheikh Ibn Uthaymeen", "Sahih al-Bukhari"]
+}

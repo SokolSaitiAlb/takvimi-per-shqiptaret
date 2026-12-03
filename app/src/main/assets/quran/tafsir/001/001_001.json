@@ -1,0 +1,80 @@
+{
+  "surah": 1,
+  "ayah": 1,
+  "summary": "Meqë Bismilahi është çelësi i çdo vepre të mirë, sureja Fatiha fillon me këtë deklaratë themelore të besimit.",
+  "tafsirShort": "Me emrin e Allahut, të Gjithëmëshirshmit, Mëshirëplotit. Çdo vepër e besimtarit fillon me përmendjen e emrit të Allahut për të kërkuar bekim dhe ndihmë.",
+  "tafsirDetailed": "Sipas Ibn Kethirit dhe dijetarëve klasikë, Bismilahi është ajet hyrës i Kur'anit. Fjala 'Allah' është emri i përvetshëm i Krijuesit, i cili nuk i jepet asnjë krijese tjetër. 'Er-Rahman' tregon mëshirën e Përgjithshme për të gjitha krijesat në këtë botë, ndërsa 'Er-Rahim' tregon mëshirën e Posaçme për besimtarët në Ditën e Gjykimit.",
+  "transliteration": "Bismillāhir-Rahmānir-Rahīm",
+  "linguisticNotes": [
+    {
+      "word": "بِسْمِ",
+      "meaning": "Me emrin e...",
+      "grammar": "Parafjalë (Bi) + Emër (Ism)"
+    },
+    {
+      "word": "اللَّهِ",
+      "meaning": "Allahut",
+      "grammar": "Emër i përvetshëm i Zotit Një"
+    },
+    {
+      "word": "الرَّحْمَٰنِ",
+      "meaning": "I Gjithëmëshirshmi",
+      "grammar": "Emër cilësor (Sifah) në trajtën Fa'lan"
+    },
+    {
+      "word": "الرَّحِيمِ",
+      "meaning": "Mëshirëploti",
+      "grammar": "Emër cilësor në trajtën Fa'il"
+    }
+  ],
+  "historicalContext": "Sureja El-Fatiha është shpallur në Mekë në periudhën e hershme të Pejgamberllëkut. Ajo quhet edhe 'Ummu'l-Kitab' (Nëna e Librit) sepse përmbledh të gjitha temat kryesore të Kur'anit.",
+  "asbabAlNuzul": {
+    "exists": true,
+    "narration": "Transmetohet nga Ebu Mejsare se kur Pejgamberi (a.s.) dëgjonte zërin e engjëllit Xhibril, ai i lexonte suren El-Fatiha prej fillimit deri në fund.",
+    "source": "Tafsir At-Tabari / El-Bejhaki",
+    "authenticity": "Sahih",
+    "companions": "Ebu Mejsare, Ali ibn Ebi Talib",
+    "place": "Mekë",
+    "time": "Fillimi i Shpalljes"
+  },
+  "relatedHadith": [
+    {
+      "arabic": "كُلُّ أَمْرٍ ذِي بَالٍ لاَ يُبْدَأُ فِيهِ بِـ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ فَهُوَ أَبْتَرُ",
+      "translation": "Çdo çështje me rëndësi që nuk fillon me 'Bismillahir-Rahmanir-Rahim' është e mangët nga bekimi.",
+      "collection": "Sunan Ibn Maxheh",
+      "book": "Kaptina e Edukatës",
+      "reference": "Ibn Maxheh #1894",
+      "explanation": "Tregon rëndësinë e fillimit të çdo vepre me Bismillah.",
+      "authenticity": "Hasan"
+    }
+  ],
+  "relatedVerses": [
+    {
+      "surah": 27,
+      "ayah": 30,
+      "theme": "Bismilahi në letrën e Sulejmanit a.s.",
+      "arabic": "إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      "translation": "Ajo është nga Sulejmani dhe ajo është: Me emrin e Allahut, të Gjithëmëshirshmit, Mëshirëplotit!"
+    }
+  ],
+  "lessons": [
+    "Fillo çdo punë të mirë me përmendjen e emrit të Allahut.",
+    "Të kuptuarit se mëshira e Allahut përfshin çdo gjë në univers.",
+    "Kërkimi i bekimit dhe mbrojtjes nga Allahu në çdo hap."
+  ],
+  "reflection": [
+    "Si mund ta zbatoj Bismilahin me më shumë vëmendje në jetën time të përditshme?",
+    "Çfarë ndryshon në synimin tim kur thërras emrin e Allahut para një vepre?"
+  ],
+  "references": [
+    "Tafsir Ibn Kathir (Vëll. 1)",
+    "Tafsir As-Sa'di (Fatiha)",
+    "Sahih El-Buhari (#1)",
+    "Tafsir At-Tabari"
+  ],
+  "mainTheme": "Nismë me Emrin e Krijuesit dhe Deklarim i Mëshirës Divine",
+  "keywords": ["Bismillah", "Er-Rahman", "Er-Rahim", "Mëshira", "Bekimi"],
+  "topics": ["Tevhid", "Mëshira e Allahut", "Etika e Punës"],
+  "moralLessons": ["Përulësia ndaj Krijuesit", "Dëshira për bekim në vepra"],
+  "practicalImplementation": ["Thuaj Bismillah para se të hash, të shkruash, apo të hysh në shtëpi."]
+}

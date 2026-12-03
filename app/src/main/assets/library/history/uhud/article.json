@@ -1,0 +1,62 @@
+{
+  "id": "uhud",
+  "title": "Beteja e Uhudit (Ghazwat Uhud)",
+  "category": "history",
+  "description": "Ndeshja e dytë e madhe ushtarake në vitin 3 Hixhri, mësimet e bindjes ndaj urdhrit profetik dhe rënia e Hamza ibn 'Abd al-Muttalib (R.A.).",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Përgatitja e Kurejshëve", "description": "Kurejshët mbledhin 3000 luftëtarë për t'u hakmarrë për humbjen e Bedrit."},
+    {"event": "Vendosja e Harkëtarëve në Kodër", "description": "Profeti ﷺ vendos 50 harkëtarë në kodrën 'Ajnajn' me urdhër rreptë: 'Mos e lëshoni kodrën as në fitore as në humbje!'."},
+    {"event": "Fitorja e Parakohshme & Gabimi i Harkëtarëve", "description": "Myslimanët marrin sipërfaqen e betejës, por shumica e harkëtarëve lënë kodrën për mbledhjen e plaçkës."},
+    {"event": "Sulmi Anësor i Khalid ibn al-Walid", "description": "Shfrytëzimi i zbrazëtisë nga kavaleria e Kurejshëve dhe rrethimi i papritur i myslimanëve."},
+    {"event": "Rënia e Shehidëve & Mbrojtja e Profetit", "description": "Shehidllëku i Hamzait dhe mbrojtja heroike e trupit të Profetit ﷺ nga Nusejbe bint Ka'b, Ebu Dujana dhe Sa'd ibn Ebi Vakkas."}
+  ],
+  "sections": [
+    {
+      "title": "Shkaku & Strategjia Ushtarake",
+      "content": "Pas turpërimit në Bedër, Kurejshët përgatitën një ushtri masive prej 3000 vetash. Profeti ﷺ me 1000 myslimanë (nga të cilët 300 hipokritë u tërhoqën me Abdullah ibn Ubejj) u vendos rrëzë malit Uhud, duke mbrojtur shpinën me 50 harkëtarë të udhëhequr nga Abdullah ibn Xhubajr."
+    },
+    {
+      "title": "Kthesa e Betejës",
+      "content": "Kur myslimanët po korrnin fitoren e parë, 40 harkëtarë harruan urdhrin e qartë të Profetit dhe zbritën nga kodra. Khalid ibn al-Walid (i cili ende s'kishte pranuar Islamit) pashpejt rrethoi ushtrinë islame nga mbrapa. Në këtë rrëmujë, ra shehid Hamzai (R.A.) dhe vetë Profeti ﷺ u plagos."
+    },
+    {
+      "title": "Mbrojtja Heroike e Profetit ﷺ",
+      "content": "Kur u përhap lajmi i rremë se Profeti ishte vrarë, një grup i vogël sahabësh rrethuan Profetin dhe mbrojtën trupin e tij me trupat e tyre. Nusejbe bint Ka'b (Ummu 'Umarah) luftoi me shpatë për të mbrojtur Profetin, ndërsa Sa'd ibn Ebi Vakkas gjuante me shigjeta."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Hamza ibn 'Abd al-Muttalib (R.A.)", "role": "Syri i Shehidëve (Sayyid ash-Shuhada')", "description": "U vra me pabesi nga Vahshi me urdhër të Hind bint 'Utbah."},
+    {"name": "Nusejbe bint Ka'b (Ummu 'Umarah)", "role": "Mbrojtësja Heroinë", "description": "Gruaja që mori plagë të shumta duke mbrojtur trupin e Profetit ﷺ."},
+    {"name": "Abdullah ibn Xhubajr (R.A.)", "role": "Komandanti i Harkëtarëve", "description": "Qëndroi në kodër me 10 besnikët e mbetur derisa ra shehid."}
+  ],
+  "quran": [
+    {
+      "arabic": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Mos u dobësoni e mos u pikëlloni, se ju jeni më të lartët nëse jeni besimtarë të vërtetë!",
+      "surah": "Ali 'Imran",
+      "ayah": 139,
+      "explanation": "Ngushëllimi hyjnor për besimtarët pas sprovës së Uhudit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4067",
+      "text": "Profeti ﷺ tha për malin Uhud: 'Ky është një mal që na do ne dhe ne e dojmë atë!'",
+      "explanation": "Dashuria e Profetit ﷺ për gjeografinë dhe kujtimin e shehidëve të Uhudit."
+    }
+  ],
+  "lessons": [
+    "Dëgjimi dhe bindja ndaj urdhrave të udhëheqësit është kusht për fitoren.",
+    "Lakmia për pasuri materiale shkakton përçarje dhe humbje.",
+    "Sprovat dhe spastrimi i radhëve nga hipokritët janë ligje hyjnore të zhvillimit."
+  ],
+  "relatedArticles": ["badr", "khandaq"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["hamza_ibn_abd_al_muttalib", "ali_ibn_abi_talib", "sad_ibn_abi_waqqas"],
+  "summary": "Beteja e Uhudit mbetet shkolla e madhe e bindjes ushtarake, sprovës shpirtërore dhe sakrificës sublimale për mbrojtjen e Profetit ﷺ.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

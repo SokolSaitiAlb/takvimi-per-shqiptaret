@@ -1,0 +1,307 @@
+{
+  "report_metadata": {
+    "generated_at": "2026-08-17 20:08:30Z",
+    "country": "North Macedonia",
+    "source": "OpenStreetMap Overpass API",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "summary": {
+    "total_raw_records": 359,
+    "total_normalized_candidates": 359,
+    "duplicates_removed": 9,
+    "invalid_coordinates": 0,
+    "outside_boundary_records": 0,
+    "records_requiring_review": 0,
+    "final_canonical_records": 350
+  },
+  "coverage_statistics": {
+    "total_municipalities_covered": 52,
+    "highest_density_municipality": {
+      "municipality": "Kërçovë",
+      "count": 39
+    },
+    "lowest_density_municipality": {
+      "municipality": "Dellçevë",
+      "count": 1
+    },
+    "records_without_specific_name": 0,
+    "records_without_municipality": 0,
+    "suspicious_coordinates_count": 0
+  },
+  "municipality_coverage": [
+    {
+      "municipality": "Bogovinë",
+      "count": 10
+    },
+    {
+      "municipality": "Brvenicë",
+      "count": 4
+    },
+    {
+      "municipality": "Butel",
+      "count": 5
+    },
+    {
+      "municipality": "Debarcë",
+      "count": 2
+    },
+    {
+      "municipality": "Dellçevë",
+      "count": 1
+    },
+    {
+      "municipality": "Demir Hisar",
+      "count": 4
+    },
+    {
+      "municipality": "Dibër",
+      "count": 3
+    },
+    {
+      "municipality": "Dollnen",
+      "count": 7
+    },
+    {
+      "municipality": "Gazi Babë",
+      "count": 3
+    },
+    {
+      "municipality": "Gjorçe Petrov",
+      "count": 1
+    },
+    {
+      "municipality": "Gostivar",
+      "count": 27
+    },
+    {
+      "municipality": "Haraçinë",
+      "count": 3
+    },
+    {
+      "municipality": "Jegunoc",
+      "count": 7
+    },
+    {
+      "municipality": "Karposh",
+      "count": 2
+    },
+    {
+      "municipality": "Koçan",
+      "count": 1
+    },
+    {
+      "municipality": "Krushevë",
+      "count": 8
+    },
+    {
+      "municipality": "Kumanovë",
+      "count": 8
+    },
+    {
+      "municipality": "Kërçovë",
+      "count": 39
+    },
+    {
+      "municipality": "Likoc",
+      "count": 18
+    },
+    {
+      "municipality": "Makedonski Brod",
+      "count": 6
+    },
+    {
+      "municipality": "Manastir",
+      "count": 8
+    },
+    {
+      "municipality": "Mavrovë dhe Radostushë",
+      "count": 11
+    },
+    {
+      "municipality": "Mogillë",
+      "count": 2
+    },
+    {
+      "municipality": "Novaç",
+      "count": 2
+    },
+    {
+      "municipality": "Ohër",
+      "count": 6
+    },
+    {
+      "municipality": "Pehçevë",
+      "count": 1
+    },
+    {
+      "municipality": "Petrovec",
+      "count": 2
+    },
+    {
+      "municipality": "Plasnicë",
+      "count": 4
+    },
+    {
+      "municipality": "Prilep",
+      "count": 6
+    },
+    {
+      "municipality": "Qendër Zhupë",
+      "count": 16
+    },
+    {
+      "municipality": "Radovisht",
+      "count": 3
+    },
+    {
+      "municipality": "Resnjë",
+      "count": 5
+    },
+    {
+      "municipality": "Saraj",
+      "count": 12
+    },
+    {
+      "municipality": "Shkup (Qendër)",
+      "count": 11
+    },
+    {
+      "municipality": "Shtip",
+      "count": 2
+    },
+    {
+      "municipality": "Shuto Orizari",
+      "count": 8
+    },
+    {
+      "municipality": "Sopishtë",
+      "count": 3
+    },
+    {
+      "municipality": "Staro Nagoriçan",
+      "count": 1
+    },
+    {
+      "municipality": "Strugë",
+      "count": 5
+    },
+    {
+      "municipality": "Strumicë",
+      "count": 2
+    },
+    {
+      "municipality": "Studeniçan",
+      "count": 11
+    },
+    {
+      "municipality": "Tearcë",
+      "count": 1
+    },
+    {
+      "municipality": "Tetovë",
+      "count": 14
+    },
+    {
+      "municipality": "Veles",
+      "count": 2
+    },
+    {
+      "municipality": "Vevçan",
+      "count": 12
+    },
+    {
+      "municipality": "Vinicë",
+      "count": 1
+    },
+    {
+      "municipality": "Vrapçisht",
+      "count": 10
+    },
+    {
+      "municipality": "Zelenikovë",
+      "count": 5
+    },
+    {
+      "municipality": "Zhelinë",
+      "count": 6
+    },
+    {
+      "municipality": "Çair",
+      "count": 14
+    },
+    {
+      "municipality": "Çashkë",
+      "count": 1
+    },
+    {
+      "municipality": "Çuçer-Sandevë",
+      "count": 4
+    }
+  ],
+  "deduplication_log": [
+    {
+      "id": "mk_way_305388566",
+      "name": "Xhamia e Ali Pashës",
+      "merged_with": "mk_node_10994717547",
+      "distance_m": 1.7,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1085965429",
+      "name": "Xhamia në Bogovinë",
+      "merged_with": "mk_way_1085965428",
+      "distance_m": 5.2,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1110342646",
+      "name": "Xhamia në Vinicë",
+      "merged_with": "mk_node_10172834294",
+      "distance_m": 9.6,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1254656003",
+      "name": "Xhamia në Kërçovë",
+      "merged_with": "mk_node_11158647785",
+      "distance_m": 3.0,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1312049854",
+      "name": "Централна џамија - Студеничани",
+      "merged_with": "mk_way_1312049853",
+      "distance_m": 0.7,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1312049860",
+      "name": "Xhamia në Studeniçan",
+      "merged_with": "mk_way_1312049859",
+      "distance_m": 11.5,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1342556319",
+      "name": "4 Halifet",
+      "merged_with": "mk_node_12421668921",
+      "distance_m": 4.2,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1342715062",
+      "name": "Xhamia e Madhe Turke",
+      "merged_with": "mk_node_13980202956",
+      "distance_m": 7.2,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    },
+    {
+      "id": "mk_way_1343572602",
+      "name": "Xhamia në Kërçovë",
+      "merged_with": "mk_way_227215120",
+      "distance_m": 13.1,
+      "reason": "Geographical proximity (< 22m) duplicate node/way"
+    }
+  ]
+}

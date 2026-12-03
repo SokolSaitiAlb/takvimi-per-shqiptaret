@@ -1,0 +1,73 @@
+{
+  "id": "rububiyyah",
+  "title": "Teuhidi i Rububijetit (Zotërimit & Krijimit)",
+  "category": "tawhid",
+  "description": "Besimi absolut se Allahu është i Vetmi Krijues, Furnizues, Sundues dhe Menaxhues i të gjithë Gjithësisë.",
+  "readingTime": 8,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Rububijetit",
+      "content": "Teuhidi ar-Rububiyyah domethënë njësimi i Allahut të Lartësuar në veprat e Tij të veçanta: Krijimi, Furnizimi, Sundimi, Dhënia e Jetës, Vdekja dhe Rregullimi i të gjitha çështjeve të kozmosit. Asnjë krijesë nuk merr pjesë me Allahun në këto cilësi."
+    },
+    {
+      "title": "Allahu si Krijues & Furnizues",
+      "content": "Çdo gjë që ekziston nga galaktikat më të mëdha e deri te mikroorganizmat më të vegjël është krijuar nga Allahu pa ndonjë shembull të mëparshëm. Ai është 'Ar-Razzaq' (Furnizuesi) i cili u jep ushqim e jetë të gjitha krijesave."
+    },
+    {
+      "title": "Sundimi & Planifikimi Hyjnor",
+      "content": "Allahu është Mbreti i Vërtetë (Al-Malik). Asnjë atom nuk lëviz në gjithësi pa lejen dhe dëshirën e Tij. Planifikimi i Tij është i përsosur dhe i ditur me hollësi para se të krijoheshin qiejt e toka."
+    },
+    {
+      "title": "Argumentet nga Kurani & Natyra",
+      "content": "Kurani u drejtohet mendjes dhe natyrës njerëzore (Fitras) me argumente logjike: A mund të krijohet diçka nga asgjëja? A mund të ketë dy zota në një gjithësi aq me rregull?"
+    }
+  ],
+  "examples": [
+    "Dobia e të kuptuarit se furnizimi yt është i shkruar nga Allahu dhe asnjë njeri nuk ta ndal dot.",
+    "Besimi se lindja, shëndeti dhe sprovat janë nën kontrollin absolut hyjnor.",
+    "Të mos i frikësohesh askujt kur je në të drejtën tënde sepse dobia e dëmi janë vetëm në dorë të Allahut."
+  ],
+  "quran": [
+    {
+      "arabic": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "translation": "Falënderimi i takon Allahut, Zotit (Krijuesit e Rregulluesit) të botëve!",
+      "surah": "Al-Fatiha",
+      "ayah": 2,
+      "explanation": "Afirmimi i Rububijetit në çdo rekat të namazit."
+    },
+    {
+      "arabic": "أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ ۗ تَبَارَكَ اللَّهُ رَبُّ الْعَالَمِينَ",
+      "translation": "Vërtet, Vetëm Atij i takon Krijimi dhe Komanda! I lartësuar është Allahu, Zoti i botëve!",
+      "surah": "Al-A'raf",
+      "ayah": 54,
+      "explanation": "Lidhja e pandashme mes krijimit dhe të drejtës absolute për të urdhëruar."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Jami` at-Tirmidhi",
+      "book": "Abwab al-Qiyamah",
+      "number": "2516",
+      "text": "Profeti ﷺ i tha Ibn Abbasit: 'Dije se sikur e gjithë njerëzimi të mblidhej për të të bërë një dobi, nuk mund të të bëjnë asnjë dobi përveç asaj që Allahu ka shkruar për ty... Pennat janë ngritur dhe letrat janë tharë!'",
+      "explanation": "Kuptimi i thellë i Rububijetit dhe Kaderit të Allahut."
+    }
+  ],
+  "warnings": [
+    "Kujdes: Prania vetëm e besimit te Rububijeti nuk të bën automatikisht mysliman të plotë pa zbatuar Uluhijetin.",
+    "Asnjë astolog, astrologji apo yll nuk ka ndikim në fatin ose furnizimin e njeriut."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Idhujtarët e Mekës nuk besonin se Allahu ishte Krijuesi.",
+      "clarification": "Gabim! Kurani thotë se po t'i pyesje idhujtarët se kush i krijoi qiejt e tokën, ata thoshnin: 'Allahu!'. Gabimi i tyre ishte te Uluhijeti (adhurimi i ndërmjetësuesve)."
+    }
+  ],
+  "lessons": [
+    "Besimi te Rububijeti mbush zemrën me siguri, duke larguar ankthin për të ardhmen.",
+    "Kjo dituri na nxit të jemi mirënjohës për çdo begati të vogël e të madhe.",
+    "Na nxit të meditojmë mbi krijimin e mrekullueshëm të natyrës."
+  ],
+  "summary": "Teuhidi i Rububijetit është besimi se vetëm Allahu krijon, furnizon, sundon dhe menaxhon çdo gjë në ekzistencë.",
+  "references": ["Tafsir al-Tabari", "Sharh al-Aqeedah al-Tahawiyyah"]
+}

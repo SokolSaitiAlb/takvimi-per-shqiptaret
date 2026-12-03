@@ -1,0 +1,42 @@
+{
+  "1": [
+    { "verse": 1, "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "albanian": "Me emrin e Allahut, të Gjithëmëshirshmit, Mëshirëplotit!" },
+    { "verse": 2, "arabic": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "albanian": "Çdo lavdërim i përket Allahut, Zotit të botëve," },
+    { "verse": 3, "arabic": "الرَّحْمَٰنِ الرَّحِيمِ", "albanian": "të Gjithëmëshirshmit, Mëshirëplotit," },
+    { "verse": 4, "arabic": "مَالِكِ يَوْمِ الدِّينِ", "albanian": "Sunduesit të Ditës së Gjykimit." },
+    { "verse": 5, "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "albanian": "Vetëm Ty të adhurojmë dhe vetëm prej Teje ndihmë kërkojmë!" },
+    { "verse": 6, "arabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "albanian": "Udhëzona në rrugën e drejtë!" },
+    { "verse": 7, "arabic": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "albanian": "Në rrugën e atyre që u ke dhuruar mirësi, e jo në rrugën e atyre që kanë tërhequr zemërimin mbi vete e as të atyre që kanë humbur." }
+  ],
+  "103": [
+    { "verse": 1, "arabic": "وَالْعَصْرِ", "albanian": "Pasha kohën!" },
+    { "verse": 2, "arabic": "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ", "albanian": "Vërtet, njeriu është në humbje të madhe," },
+    { "verse": 3, "arabic": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "albanian": "përveç atyre që besojnë, bëjnë vepra të mira, këshillojnë njëri-tjetrin për të vërtetën dhe këshillojnë njëri-tjetrin për durim." }
+  ],
+  "108": [
+    { "verse": 1, "arabic": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "albanian": "Ne, vërtet, të kemi dhënë ty miqësi të pafundshme (Keutharin)." },
+    { "verse": 2, "arabic": "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "albanian": "Prandaj, falu dhe therr kurban për Zotin tënd!" },
+    { "verse": 3, "arabic": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "albanian": "Vërtet, urrejtësi yt do të mbetet i pashpresë e pa pasardhës." }
+  ],
+  "112": [
+    { "verse": 1, "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ", "albanian": "Thuaj: 'Ai, Allahu është Një!" },
+    { "verse": 2, "arabic": "اللَّهُ الصَّمَدُ", "albanian": "Allahu është Ai të Cilit i drejtohet çdo krijesë për nevojat e veta." },
+    { "verse": 3, "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "albanian": "Ai as nuk lind, as nuk është i lindur," },
+    { "verse": 4, "arabic": "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", "albanian": "dhe askush nuk është i barabartë apo i krahasueshëm me Të.'" }
+  ],
+  "113": [
+    { "verse": 1, "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "albanian": "Thuaj: 'Kërkoj mbrojtje te Zoti i agimit të hershëm," },
+    { "verse": 2, "arabic": "مِنْ شَرِّ مَا خَلَقَ", "albanian": "prej ligësisë së gjithçkaje që Ai ka krijuar," },
+    { "verse": 3, "arabic": "مِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ", "albanian": "prej ligësisë së natës kur pllakos errësira," },
+    { "verse": 4, "arabic": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "albanian": "prej ligësisë së atyre që fryjnë në nyja (magjistarëve)," },
+    { "verse": 5, "arabic": "مِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ", "albanian": "dhe prej ligësisë së ziliqarit kur ka zili.'" }
+  ],
+  "114": [
+    { "verse": 1, "arabic": "قُل * أَعُوذُ بِرَبِّ النَّاسِ", "albanian": "Thuaj: 'Kërkoj mbrojtje te Zoti i njerëzve," },
+    { "verse": 2, "arabic": "مَلِكِ النَّاسِ", "albanian": "Sunduesi i njerëzve," },
+    { "verse": 3, "arabic": "إِلَٰهِ النَّاسِ", "albanian": "Zoti i njerëzve," },
+    { "verse": 4, "arabic": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "albanian": "prej ligësisë së cytësit (shejtanit) që fshihet pas cytjes," },
+    { "verse": 5, "arabic": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "albanian": "i cili cyt në gjokset e njerëzve," },
+    { "verse": 6, "arabic": "مِنَ الْجِنَّةِ وَالنَّاسِ", "albanian": "qoftë ai cytës prej xhindëve apo prej njerëzve.'" }
+  ]
+}

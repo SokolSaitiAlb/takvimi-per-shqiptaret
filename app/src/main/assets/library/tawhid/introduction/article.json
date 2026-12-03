@@ -1,0 +1,73 @@
+{
+  "id": "introduction",
+  "title": "Hyrje në Teuhid (Monoteizmi Islam)",
+  "category": "tawhid",
+  "description": "Kuptimi, rëndësia themelore, qëllimi i krijimit të njeriut dhe thirrja e përbashkët e të gjithë Pejgamberëve.",
+  "readingTime": 8,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Teuhidit",
+      "content": "Fjala 'Teuhid' rrjedh nga gjuha arabe (njesim) dhe domethënë të veçosh Allahun e Lartësuar në Krijim, Sundim, Adhurim si dhe në Emrat e Cilësitë e Tij të Përsosura. Teuhidi është meulla dhe zëmra e besimit islam."
+    },
+    {
+      "title": "Qëllimi i Krijimit të Njeriut & Xhinëve",
+      "content": "Allahu i Lartësuar nuk na krijoi pa qëllim, por për një mision sublim: njohjen e Krijuesit dhe adhurimin e Tij të vetëm pa i shoqëruar asgjë. Çdo gjë në gjithësi u nënshtrohet ligjeve të Allahut, dhe njeriu ka nderin ta zgjedhë adhurimin me vullnet të lirë."
+    },
+    {
+      "title": "Thirrja e të Gjithë Profetëve (A.S.)",
+      "content": "Nga Ademi (A.S.), Nuhi, Ibrahimi, Musai, Isai e deri te Profeti Muhammad ﷺ, të gjithë Pejgamberët patën të njëjtin mesazh bazë: 'O populli im, adhuroni vetëm Allahun, ju nuk keni zot tjetër përveç Tij!'."
+    },
+    {
+      "title": "Dobitë e Teuhidit në Jetën e Besimtarit",
+      "content": "Teuhidi sjell qetësi shpirtërore, çliron shpirtin nga skllavëria e krijesave, garanton siguri në Kiamet dhe hyrje në Xhenet. Ai i jep besimtarit dinjitet, qartësi mendore dhe mbështetje absolute te Allahu."
+    }
+  ],
+  "examples": [
+    "Drejtimi i lutjeve (duasë) drejtpërdrejt te Allahu pa ndërmjetësues.",
+    "Mbështetja te Allahu (Tevekkuli) për furnizim dhe shërim pas kryerjes së shkaqeve.",
+    "Dashuria dhe frika supreme ndaj Allahut mbi çdo krijesë."
+  ],
+  "quran": [
+    {
+      "arabic": "وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ",
+      "translation": "Dhe Unë nuk i krijova xhinët dhe njerëzit për tjetër gjë, përveçse të Më adhurojnë Mua!",
+      "surah": "Az-Zariyat",
+      "ayah": 56,
+      "explanation": "Ajeti bazë që përcakton qëllimin e vetëm të ekzistencës njerëzore."
+    },
+    {
+      "arabic": "وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَّسُولًا أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ",
+      "translation": "Ne dërguam në çdo popull një të dërguar që t'u thoshte: 'Adhuroni vetëm Allahun dhe largohuni nga Taguti (zotat e rremë)!'",
+      "surah": "An-Nahl",
+      "ayah": 36,
+      "explanation": "Mesazhi unifikues i të gjithë profetëve përgjatë historisë njerëzore."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Tawhid",
+      "number": "7372",
+      "text": "Muadh ibn Xhebel (R.A.) tregon se Profeti ﷺ i tha: 'O Muadh! A e di cili është e drejta e Allahut mbi robërit e Tij?' Ai tha: 'Allahu dhe i Dërguari i Tij e dinë më mirë.' Profeti ﷺ tha: 'E drejta e Allahut mbi robërit është që ta adhurojnë Atë dhe të mos i shoqërojnë asgjë!'",
+      "explanation": "Detyra kryesore dhe më e madhe e çdo njeriu në tokë."
+    }
+  ],
+  "warnings": [
+    "Mos e ngatërroni njohjen mendore të ekzistencës së Zotit me Teuhidin e plotë, sepse edhe idhujtarët e Mekës e pranonin se Allahu është Krijuesi.",
+    "Kujdes nga përdorimi i amuleteve apo syrit të kaltër duke menduar se mbrojnë vetvetiu."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Mjafton të besosh se Zoti ekziston për të qenë monoteist i plotë.",
+      "clarification": "Jo, Teuhidi kërkon edhe përkushtimin e të gjitha adhurimeve vetëm ndaj Allahut dhe largimin nga çdo formë e shirkut."
+    }
+  ],
+  "lessons": [
+    "Teuhidi është kushti i parë për pranimin e të gjitha veprave të mira.",
+    "Liria e vërtetë njerëzore arrihet duke iu nënshtruar vetëm Krijuesit e jo krijesave.",
+    "Çdo ditë duhet ta rinovojmë besimin tonë me fjalën La ilahe illAllah."
+  ],
+  "summary": "Teuhidi është shtylla kryesore e Islamit dhe misioni i të gjithë profetëve. Ai kërkon njësimin e Allahut në krijim, adhurim dhe emra e cilësi.",
+  "references": ["Kitab at-Tawhid - Sheikh Muhammad ibn Abd al-Wahhab", "Tafsir Ibn Kathir"]
+}

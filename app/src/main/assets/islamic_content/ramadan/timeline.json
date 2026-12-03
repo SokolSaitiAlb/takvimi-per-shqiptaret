@@ -1,0 +1,20 @@
+[
+  {
+    "id": "t1",
+    "period": "10 Ditët e para",
+    "title": "Ditët e Mëshirës",
+    "description": "Dhjetë ditët e para të Ramazanit janë të mbushura me mëshirën e Allahut. Kjo është koha kur ne duhet të kërkojmë thellësisht mëshirën e Tij."
+  },
+  {
+    "id": "t2",
+    "period": "10 Ditët e dyta",
+    "title": "Ditët e Faljes",
+    "description": "Një theks i veçantë në faljen e mëkateve."
+  },
+  {
+    "id": "t3",
+    "period": "10 Ditët e fundit",
+    "title": "Shpëtimi nga Zjarri",
+    "description": "Ditët ku gjendet Nata e Kadrit dhe ku duhet të shtohen adhurimet dhe Itikafi."
+  }
+]

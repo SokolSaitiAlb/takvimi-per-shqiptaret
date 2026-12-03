@@ -1,0 +1,62 @@
+{
+  "id": "hijrah",
+  "title": "Hixhreti — Udhëtimi që Ndryshoi Historinë",
+  "category": "history",
+  "description": "Planifikimi strategjik, dalja nga Meka, strehimi në Shpellën Theur, ardhja në Medinë dhe ndërtimi i shtetit të parë islam.",
+  "readingTime": 10,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Besëlidhjet e Akabes", "description": "Delegacionet nga Medina pranojnë Islamit dhe garantojnë mbrojtjen e Profetit ﷺ."},
+    {"event": "Vendimi i Kurejshëve në Dar en-Nedve", "description": "Plani dështuar i parisë mekkase për vrasjen e Profetit nga djemtë e të gjitha fiseve."},
+    {"event": "Nata e Hixhretit", "description": "Aliu (R.A.) flen në shtratin e Profetit ﷺ, ndërsa Profeti dhe Ebu Bekri largohen fshehurazi."},
+    {"event": "Tri Ditë në Shpellën Theur", "description": "Mbrojtja hyjnore në shpellë përballë gjurmuesve të Mekës."},
+    {"event": "Mbërritja në Kuba & Medinë", "description": "Ndërtimi i Xhamisë së Kubasë dhe pritja e ngrohtë nga Ensarët me këngën 'Tala'al Badru 'Alayna'."}
+  ],
+  "sections": [
+    {
+      "title": "Përgatitja dhe Planifikimi Strategjik",
+      "content": "Hixhreti nuk ishte thjesht një ikje nga rreziku, por një operacion i planifikuar me precizion të lartë ushtarak e logjistik. Profeti ﷺ shfrytëzoi ndihmën e Ebu Bekrit (R.A.), udhërrëfyesit pagan Abdullah ibn Urajkit dhe furnizuesve të besuar të ushqimit."
+    },
+    {
+      "title": "Mrekullia në Shpellën Theur",
+      "content": "Kur ndjekësit mekkas iu afruan hyrjes së shpellës Theur sa mund të shihnin këmbët e tyre, Ebu Bekri u shqetësua për Profetin. Profeti ﷺ e qetësoi me fjalët historike: 'O Ebu Bekër, çfarë mendon për dy vetë kur i treti i tyre është Allahu?'."
+    },
+    {
+      "title": "Vëllazërimi & Kushtetuta e Medines",
+      "content": "Pasi mbërriti në Medinë, Profeti ﷺ ndërmori tri hapa që hodhën themelet e shoqërisë islame: ndërtimi i Xhamisë së Profetit (En-Nebevi), vëllazërimi i Muhaxhirëve nga Meka me Ensarët e Medines (El-Mva'akhat), dhe hartimi i Kushtetutës së Medines (Wathiqat al-Madinah) që garantonte të drejtat e të gjitha komuniteteve, përfshirë çifutët."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ebu Bekr es-Siddik (R.A.)", "role": "Shoqëruesi i Hixhretit", "description": "Përgatiti devetë dhe shoqëroi Profetin ﷺ gjatë gjithë udhëtimit."},
+    {"name": "Ali ibn Ebi Talib (R.A.)", "role": "Mbrojtësi në Shtrat", "description": "Rrezikoi jetën duke u shtrirë në shtratin e Profetit ﷺ për të mashtruar atentatorët."},
+    {"name": "Asma bint Ebi Bekr (R.A.)", "role": "FURNIZUESJA", "description": "Sillte ushqim fshehurazi te shpella Theur (Zat an-Nitaqayn)."}
+  ],
+  "quran": [
+    {
+      "arabic": "إِلَّا تَنصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ إِذْ أَخْرَجَهُ الَّذِينَ كَفَرُوا ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",
+      "translation": "Nëse ju nuk e ndihmoni atë, Allahu tashmë e ka ndihmuar kur ata që nuk besuan e nxorën si të dytin nga të dy kur ishin në shpellë, e ai i thoshte shokut të vet: 'Mos u pikëllo, se Allahu është me ne!'",
+      "surah": "At-Tawbah",
+      "ayah": 40,
+      "explanation": "Përshkruan mbrojtjen hyjnore në shpellën Theur gjatë Hixhretit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Manaqib al-Ansar",
+      "number": "3922",
+      "text": "Ebu Bekri tha: 'I thashë Profetit ﷺ kur ishim në shpellë: Sikur ndonjëri prej tyre të shikonte nën këmbët e veta, do të na shihte! Ai tha: O Ebu Bekër, çfarë mendon për dy vetë kur i treti i tyre është Allahu?'",
+      "explanation": "Tregon besimin e plotë e të patundur në mbrojtjen hyjnore."
+    }
+  ],
+  "lessons": [
+    "Planifikimi i imtësishëm njerëzor duhet të shoqërojë gjithmonë tevekulin (besimin te Allahu).",
+    "Nderi i solidaritetit dhe bujarisë së Ensarëve ndaj vëllezërve të tyre nga Meka.",
+    "Rëndësia e shtetit të së drejtës dhe bashkëjetesës paqësore me Kushtetutën e Medines."
+  ],
+  "relatedArticles": ["makkah", "madinah"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["abu_bakr", "ali_ibn_abi_talib", "asma_bint_abi_bakr"],
+  "summary": "Hixhreti nga Meka në Medinë shënoi fillimin e kalendarit islam dhe lindjen e shtetit të parë islam bazuar në vëllazëri, drejtësi dhe paqe.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

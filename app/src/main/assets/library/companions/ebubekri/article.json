@@ -1,0 +1,73 @@
+{
+  "id": "ebubekri",
+  "title": "Ebu Bekr es-Siddik (R.A.)",
+  "arabicName": "أبو بكر الصديق",
+  "category": "companions",
+  "subtitle": "Halifi i Parë i Drejtë, 'Es-Siddik' - Besniku i Madh dhe shoku më i afërt i Profetit ﷺ",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Mekë (573 e.s.)", "description": "Lindi dy vjet e disa muaj pas Profetit ﷺ në fisin kurejshit Banu Taym."},
+    {"event": "Pranimi i Islamit (610 e.s.)", "description": "Burri i parë që pranoi Islamin pa asnjë hezitim të vetëm."},
+    {"event": "Shpërblimi i Es-Siddik (621 e.s.)", "description": "U titullua Es-Siddik pas ngjarjes së Israut dhe Mirajti kur besoi menjëherë Profetin ﷺ."},
+    {"event": "Hixhreti në Medine (622 e.s.)", "description": "Bëri Hixhretin si shoku i vetëm i Profetit ﷺ në shpellën Thavr."},
+    {"event": "Halifati (632 e.s.)", "description": "U zgjodh Halifi i Parë i Myslimanëve pas kalimit në amshim të Profetit ﷺ."},
+    {"event": "Grumbullimi i Kuranit (633 e.s.)", "description": "Udhëhoqi mbledhjen e parë zyrtare të Kuranit në një Mus'haf të vetëm."}
+  ],
+  "biography": {
+    "birth": "Lindi në Mekë rreth vitit 573 e.s., dy vjet e tre muaj pas Vitit të Elefantit.",
+    "tribe": "Përkiste fisit Banu Taym nga Kurejshët.",
+    "family": "Ati i tij ishte Uthman (Ebu Kuhafa) dhe e ëma Salma (Umm el-Khajr).",
+    "islamAcceptance": "I pari nga burrat e rritur që pranoi ftesën islame pa asnjë dyshim të vetëm.",
+    "migration": "Shok i vetëm i udhëtimit të Hixhretit me Profetin ﷺ nga Meka në Medine.",
+    "majorEvents": "Lirimi i myslimanëve të shtypur si Bilal ibn Rebah, udhëheqja e Halifatit dhe mbledhja e Kuranit.",
+    "death": "U nda nga kjo jetë më 23 Xhumada al-Thani 13 H (634 e.s.) në Medine."
+  },
+  "family": {
+    "father": "Uthman ibn Amir (Ebu Kuhafa)",
+    "mother": "Salma bint Sakhar (Umm el-Khajr)",
+    "spouses": ["Qutaylah bint Abd-al-Uzza", "Umm Ruman", "Asma bint Umays"],
+    "children": ["Aishe (R.A.)", "Asma (R.A.)", "Abdullah", "Abdur-Rahman"]
+  },
+  "characteristics": [
+    "Besnikëri absolute (Es-Siddik)",
+    "Guxim dhe palëkundshmëri në sprova",
+    "Bujari e pakufishme për hir të Allahut"
+  ],
+  "contributions": [
+    {"title": "Mbledhja e Kuranit", "description": "Pas Betejës së Jemames, urdhëroi Zejd ibn Thabit për grumbullimin e të gjitha ajeteve Kuranore në një Mus'haf zyrtar."},
+    {"title": "Konsolidimi i Shtetit Islam", "description": "Mbrojti shtetin islam nga përçarja gjatë luftërave të Riddehs."}
+  ],
+  "majorEvents": [
+    {"title": "Shpella Thavr", "description": "Qëndrimi në shpellë gjatë Hixhretit."}
+  ],
+  "battles": [
+    {"name": "Beteja e Badrve (624 e.s.)", "role": "Mbrojtës i çadrës së Profetit ﷺ", "description": "Tregoi qëndrueshmëri absolute."}
+  ],
+  "quran": [
+    {
+      "arabic": "إِلَّا تَنصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ إِذْ أَخْرَجَهُ الَّذِينَ كَفَرُوا ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",
+      "translation": "Nëse nuk e ndihmoni atë, Allahu tashmë e ka ndihmuar... Pa frikë! Allahu është me ne!",
+      "surah": "At-Tawbah",
+      "ayah": 40,
+      "explanation": "Ajet kuranor që dokumenton pozitën e Ebu Bekrit si shoku i shpellës."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih el-Buhari",
+      "book": "Khabar el-Ahad",
+      "number": "3654",
+      "text": "Profeti ﷺ ka thënë: 'Nëse do të merrja një Khalil nga ummeti im, do të merrja Ebu Bekrin...'",
+      "explanation": "Tregon shkallën më të lartë të dashurisë së Profetit ﷺ."
+    }
+  ],
+  "lessons": [
+    "Besimi absolut në fjalët e Allahut dhe të Dërguarit të Tij.",
+    "Përdorimi i pasurisë në shërbim të Islamit."
+  ],
+  "relatedCompanions": ["umar", "uthman", "ali"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Ebu Bekr es-Siddik (R.A.) mbetet figura më e madhe në historinë islame pas Profetëve.",
+  "references": ["Sahih al-Bukhari & Sahih Muslim"]
+}

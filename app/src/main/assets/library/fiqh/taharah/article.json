@@ -1,0 +1,60 @@
+{
+  "id": "taharah",
+  "title": "Tahareti (Pastërtia në Islam)",
+  "category": "fiqh",
+  "description": "Kuptimi i pastërtisë fizike e shpirtërore, llojet e ujit, llojet e papastërtive (Naxhaset) dhe mënyra e pastrimit të tyre.",
+  "readingTime": 8,
+  "difficulty": "Fillestar",
+  "sections": [
+    {
+      "title": "Kuptimi dhe Rëndësia e Taharetit",
+      "content": "Tahareti në fikh do të thotë largimi i papastërtive nga trupi, rrobat dhe vendi i faljes, si dhe ngritja e gjendjes së padëshiruar shpirtërore (Hadath). Pastërtia është kushti kryesor për pranimin e namazit."
+    },
+    {
+      "title": "Pastërtia Fizike vs. Pastërtia Shpirtërore",
+      "content": "Islam vë theksin si te pastërtia e jashtme e trupit (nga urina, feçet, gjaku) ashtu edhe te pastërtia e brendshme e zemrës nga shirku, zilia, urrejtja dhe mëkatet."
+    },
+    {
+      "title": "Llojet e Ujit në Fikh",
+      "content": "Uji ndahet në dy kategori kryesore: 1) Ujë i Pastër dhe Pastrues (Al-Ma' ut-Tahur) – uji i shiut, detit, lumit apo pusit që ruan ngjyrën, erën dhe shijen natyrale; 2) Ujë i Papastër (Al-Ma' un-Naxis) – ujë që ka ndryshuar prej ndonjë papastërtie."
+    },
+    {
+      "title": "Llojet e Papastërtive (Naxhaset) dhe Pastrimi",
+      "content": "Naxhaseti ndahet në papastërti të rëndë dhe të lehtë. Pastrimi bëhet duke larë vendin me ujë derisa të largohet vetë papastërtia, era dhe ngjyra e saj."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+      "translation": "Vërtet, Allahu i do ata që pendohen shumë dhe i do ata që ruajnë pastërtinë!",
+      "surah": "Al-Baqarah",
+      "ayah": 222,
+      "explanation": "Dashuria hyjnore ndaj të pastërve fizikë e shpirtërorë."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Kitab al-Taharah",
+      "number": "223",
+      "text": "Profeti ﷺ ka thënë: 'Pastërtia është gjysma e Imanit (Besimit)!'",
+      "explanation": "Afirmimi profetik mbi peshën themelore të pastërtisë."
+    }
+  ],
+  "examples": [
+    "Pastrimi i menjëhershëm i rrobave kur spërkaten me ndonjë papastërti para se të falet namazi.",
+    "Përdorimi i misvakut ose furçës për pastrimin e gojës."
+  ],
+  "mistakes": [
+    "Falja e namazit me rroba që kanë spërkatje urine pa u larë.",
+    "Mendimi se uji i detit nuk është i përshtatshëm për abdes apo gusl."
+  ],
+  "faq": [
+    {
+      "question": "A është i përshtatshëm uji i detit për abdes dhe gusl?",
+      "answer": "Po, Profeti ﷺ ka thënë për detin: 'Uji i tij është i pastër (pastrues) dhe e ngordhura e tij është e hallalltë'."
+    }
+  ],
+  "summary": "Tahareti është shtylla e parë e praktikumit islam që garanton pastërtinë fizike e shpirtërore si kusht për adhurim.",
+  "references": ["Fiqh us-Sunnah", "Bidayat al-Mujtahid"]
+}

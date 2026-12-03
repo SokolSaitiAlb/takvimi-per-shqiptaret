@@ -1,0 +1,69 @@
+{
+  "id": "six_pillars",
+  "title": "Gjashtë Shtyllat e Imanit",
+  "category": "aqidah",
+  "description": "Përmbledhje e thelluar e gjashtë bazave kryesore mbi të cilat ngrihet besimi i çdo besimtari islam.",
+  "readingTime": 10,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Struktura e Imanit në Islam",
+      "content": "Imani nuk është thjesht një ndjenjë abstrakte, por një ndërtesë me 6 shtylla të palëkundura. Nëse hiqet vetëm njëra nga këto shtylla, e gjithë struktura e besimit rrëzohet."
+    },
+    {
+      "title": "Shtylla 1: Besimi në Allahun",
+      "content": "Besimi se Allahu është i Vetmi Krijues, Zot i gjithësisë, i Vetmi që meriton adhurimin dhe se Ai posedon Emrat më të Bukur dhe Cilësitë më të Përsosura."
+    },
+    {
+      "title": "Shtylla 2 & 3: Engjëjt dhe Librat Hyjnorë",
+      "content": "Besimi se Allahu ka krijuar engjëjt nga drita për t'i zbatuar urdhrat e Tij pa mëkatuar kurrë, si dhe besimi në të gjithë Librat e shpallur nga Qelli (Teurati, Zeburi, Inxhili dhe Kurani)."
+    },
+    {
+      "title": "Shtylla 4, 5 & 6: Profetët, Dita e Fundit dhe Kaderi",
+      "content": "Besimi te të gjithë Profetët e dërguar te njerëzimi me Profetin Muhamed ﷺ si vulë të tyre, besimi në Ringjalljen dhe Llogarinë e Ditës së Gjykimit, si dhe besimi te Përcaktimi (Kaderi) hyjnor."
+    }
+  ],
+  "faq": [
+    {
+      "question": "A pranohet besimi i atij që beson në Allahun por mohon engjëjt?",
+      "answer": "Nuk pranohet. Kurani thotë qartë se ai që mohon qoftë edhe një prej gjashtë shtyllave ka devijuar nga rruga e drejtë."
+    }
+  ],
+  "examples": [
+    "Prania e qetësisë shpirtërore te besimtari pasi e di se çdo gjë që i ndodh është përcaktuar me Kader nga Allahu.",
+    "Respekti dhe dashuria për të gjithë profetët nga Ademi deri te Muhamedi ﷺ."
+  ],
+  "quran": [
+    {
+      "arabic": "وَمَنْ يَكْفُرْ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآَخِرِ فَقَدْ ضَلَّ ضَلَالًا بَعِيدًا",
+      "translation": "Kushdo që mohon Allahun, Engjëjt e Tij, Librat e Tij, të Dërguarit e Tij dhe Ditën e Fundit, ai me të vërtetë ka humbur në një devijim të largët!",
+      "surah": "An-Nisa",
+      "ayah": 136,
+      "explanation": "Detajimi kuranor i gjashtë shtyllave të imanit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Iman",
+      "number": "50",
+      "text": "Profeti ﷺ i tha engjëllit Xhibril: 'Imani është të besosh në Allahun, engjëjt e Tij, takimin me Të, të dërguarit e Tij dhe të besosh në Ringjallje!'",
+      "explanation": "Transmetim i fuqishëm profetik mbi shtyllat e besimit."
+    }
+  ],
+  "warnings": [
+    "Mos e ndani besimin te Profetët duke pranuar disat e duke mohuar të tjerët; të gjithë profetët duhen besuar."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Imani është vetëm pohim me gjuhë pa nevojë për besim të thelluar në zemër.",
+      "clarification": "Imani i saktë përbëhet nga besimi me zemër, pohimi me gjuhë dhe veprimi me gjymtyrë."
+    }
+  ],
+  "lessons": [
+    "Plotësimi i gjashtë shtyllave i jep jetës njerëzore sens dhe harmoni të plotë.",
+    "Reflektimi i përditshëm mbi këto shtylla forcon rezistencën ndaj sprovave të jetës."
+  ],
+  "summary": "Gjashtë shtyllat e Imanit përbëjnë shtyllën kurrizore të Akides Islame dhe kushtin e domosdoshëm për të qenë besimtar.",
+  "references": ["Al-Aqeedah al-Wasitiyyah", "Tafsir Ibn Kathir"]
+}

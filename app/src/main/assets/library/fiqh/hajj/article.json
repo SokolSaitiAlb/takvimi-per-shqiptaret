@@ -1,0 +1,60 @@
+{
+  "id": "hajj",
+  "title": "Haxhi dhe Umreja (Shtylla e Pestë e Islamit)",
+  "category": "fiqh",
+  "description": "Kushtet, farzet, ihrami, tavafi, sa'ji, Arafati, Mina, Muzdelife, gjuajtja e gurëve, kurbani dhe gabimet e zakonshme.",
+  "readingTime": 14,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Kuptimi dhe Kushtet e Haxhit",
+      "content": "Haxhi është vizita rituale në Vendet e Shenjta në Mekë gjatë muajit Dhul-Hixhxhah. Kushtet e obligimit janë: Besimi, Pjekuria, Mendja e shëndoshë, Liria dhe Mundësia financiare e fizike (Istita'ah)."
+    },
+    {
+      "title": "Farzet Kryesore të Haxhit (Ruknet)",
+      "content": "Katër farzet pa të cilat haxhi nuk është i saktë: 1) Ihrami (nijeti për hyrje në ritualet e shenjta nga Mikati); 2) Qëndrimi në Arafat ditën e 9-të të Dhul-Hixhxhah; 3) Tavaf al-Ifadah (rrethimi i Qabes); 4) Sa'ji mes Safasë dhe Mervasë."
+    },
+    {
+      "title": "Vende dhe Rituale Kryesore",
+      "content": "Qëndrimi në Mina, Kalimi i natës në Muzdelife, Gjuajtja e Gurëve te Xhemeratet (për të simbolizuar refuzimin e shejtanit), Qethja apo Rruajtja e kokës, dhe Prerja e Kurbanit."
+    },
+    {
+      "title": "Umreja — Vizita e Behuar",
+      "content": "Umreja përbëhet nga Ihrami, Tavafi rreth Qabes, Sa'ji mes Safasë e Mervasë dhe Qethja e kokës. Ajo mund të kryhet në çdo kohë të vitit."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلاً",
+      "translation": "Dhe për hatër të Allahut, vizita e Shtëpisë (Haxhi) është obligim për njerëzit që kanë mundësi udhëtimi te ajo!",
+      "surah": "Aal-E-Imran",
+      "ayah": 97,
+      "explanation": "Obligimi kuranor i Haxhit për atë që ka mundësi."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Hajj",
+      "number": "1521",
+      "text": "Profeti ﷺ ka thënë: 'Kush bën haxhin e nuk flet fjalë të pista e as nuk bën mëkate, kthehet i pastër nga mëkatet sikur ditën kur e ka lindur nëna e tij!'",
+      "explanation": "Purifikimi absolut përmes Haxhit të pranuar (Mabroor)."
+    }
+  ],
+  "examples": [
+    "Përgatitja shpirtërore e financiare me para hallall para nisjes për në haxh.",
+    "Bërja e lutjeve me përkushtim intensiv gjatë qëndrimit në Arafat."
+  ],
+  "mistakes": [
+    "Shtyrja e Haxhit kur i ke mundësitë financiare e shëndetësore.",
+    "Shtyrja apo grindjet gjatë kryerjes së ritualeve në masën e haxhilerëve."
+  ],
+  "faq": [
+    {
+      "question": "Çfarë është Mikati në haxh?",
+      "answer": "Mikati është kufiri gjeografik i caktuar nga Profeti ﷺ ku haxhilerët duhet të vishen me ihram dhe të bëjnë nijet para se të hyjnë në Mekë."
+    }
+  ],
+  "summary": "Haxhi është kurora e adhurimeve që bashkon trupin, pasurinë dhe shpirtin në Shtëpinë e Shenjtë të Allahut.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

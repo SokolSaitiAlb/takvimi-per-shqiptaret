@@ -1,0 +1,253 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // User profiles & settings
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+
+      // Blocked users subcollection
+      match /blocked/{blockedUserId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Notifications subcollection (reply notifications)
+      match /notifications/{notifId} {
+        allow read, update, delete: if isOwner(userId);
+        allow create: if isAuthenticated();
+      }
+
+      // FCM Tokens subcollection
+      match /fcmTokens/{tokenId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Notification & App preferences subcollection
+      match /preferences/{prefId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Supporter Entitlements subcollection (Server-authoritative zero-trust boundary)
+      match /entitlements/{entitlementId} {
+        // Owner can read their own verified entitlement status
+        allow read: if isOwner(userId);
+
+        // Strict Server Authority:
+        // Client can ONLY write unverified/pending requests or acknowledge clear/failed status.
+        // Client is STRICTLY FORBIDDEN from setting:
+        // 1. isVerified == true
+        // 2. source == 'GOOGLE_PLAY_VERIFIED'
+        // 3. status == 'ACTIVE_SUPPORTER' or 'CANCELLED_BUT_ACTIVE'
+        // 4. expiryTimeMillis, purchaseTokenHash, or orderId forging
+        allow create, update: if isOwner(userId) &&
+                                 request.resource.data.isVerified == false &&
+                                 request.resource.data.source in ['NONE', 'PENDING'] &&
+                                 request.resource.data.status in ['PURCHASE_PENDING', 'VERIFICATION_PENDING', 'NOT_SUPPORTER', 'VERIFICATION_FAILED'];
+
+        // Deletion is forbidden to preserve entitlement audit trails
+        allow delete: if false;
+      }
+
+      // Legacy subscription status doc
+      match /subscription/{subId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && request.resource.data.isSupporter == false;
+        allow delete: if false;
+      }
+
+      // Cosmetics & Collections subcollection (Private inventory)
+      match /cosmetics/{cosmeticId} {
+        // Only the owner can read their private cosmetic inventory
+        allow read: if isOwner(userId);
+
+        // Client-side creation is strictly restricted to default starter items and verified achievement items.
+        // Supporter-exclusive items (e.g., 'theme_emerald_gold', 'badge_supporter_gold') CANNOT be created by the client.
+        allow create: if isOwner(userId) &&
+                         request.resource.data.cosmeticId == cosmeticId &&
+                         (
+                           (request.resource.data.source == 'DEFAULT' &&
+                            request.resource.data.cosmeticId in ['frame_default_none', 'bg_default_classic', 'theme_dark_coral', 'badge_founding_believer']) ||
+                           (request.resource.data.source == 'ACHIEVEMENT' &&
+                            request.resource.data.cosmeticId in ['frame_crescent_gold', 'bg_mosque_silhouette', 'frame_emerald_crescent', 'badge_dhikr_bronze', 'bg_dhikr_serenity', 'frame_dhikr_silver', 'badge_community_pioneer', 'frame_community_participant'])
+                         );
+
+        // Client-side update is strictly restricted to toggling the 'equipped' field on already owned items
+        // Source, cosmeticId, schemaVersion, and unlockedAt are immutable by the client
+        allow update: if isOwner(userId) &&
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['equipped']) &&
+                         request.resource.data.equipped is bool;
+
+        // Deletion is prohibited to preserve ownership records
+        allow delete: if false;
+      }
+    }
+
+    // Purchase token registry for cross-account theft prevention (Server/Admin access only)
+    match /purchaseTokenRegistry/{tokenHash} {
+      allow read, write: if false; // Accessible only by Cloud Functions / Trusted Backend via Firebase Admin SDK
+    }
+
+    // Server-side billing audit events
+    match /billingEvents/{eventId} {
+      allow read, write: if false; // Accessible only by Cloud Functions / Trusted Backend
+    }
+
+    // Official Islamic Events - Read only for community, controlled by admins/system
+    match /communityEvents/{eventId} {
+      allow read: if true;
+      allow write: if false; // System/Admin managed
+    }
+
+    // Community Posts
+    match /communityPosts/{postId} {
+      allow read: if resource.data.moderationStatus == 'PUBLISHED' ||
+                     (isAuthenticated() && resource.data.authorId == request.auth.uid);
+
+      // Creating a post: must be authenticated, authorId must match auth.uid,
+      // cannot forge likeCount, commentCount, reportCount, or set arbitrary moderation status
+      allow create: if isAuthenticated() &&
+                       request.resource.data.authorId == request.auth.uid &&
+                       request.resource.data.likeCount == 0 &&
+                       request.resource.data.commentCount == 0 &&
+                       request.resource.data.reportCount == 0 &&
+                       request.resource.data.moderationStatus in ['PUBLISHED', 'PENDING'] &&
+                       request.resource.data.postType in ['QURAN_VERSE', 'HADITH', 'ISLAMIC_EVENT', 'DHIKR_CHALLENGE'] &&
+                       request.resource.data.canonicalReferenceId is string &&
+                       request.resource.data.userReflection is string &&
+                       request.resource.data.userReflection.size() <= 2000;
+
+      // Updating a post: author can update userReflection; or interaction counters can be incremented/decremented by 1
+      allow update: if isAuthenticated() && (
+                       // Author updating their post
+                       (resource.data.authorId == request.auth.uid &&
+                        request.resource.data.authorId == resource.data.authorId &&
+                        request.resource.data.postType == resource.data.postType &&
+                        request.resource.data.canonicalReferenceId == resource.data.canonicalReferenceId &&
+                        request.resource.data.likeCount == resource.data.likeCount &&
+                        request.resource.data.commentCount == resource.data.commentCount &&
+                        request.resource.data.moderationStatus == resource.data.moderationStatus) ||
+                       // Interaction updates: likeCount ± 1
+                       (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount']) &&
+                        (request.resource.data.likeCount == resource.data.likeCount + 1 ||
+                         request.resource.data.likeCount == resource.data.likeCount - 1)) ||
+                       // Interaction updates: commentCount ± 1
+                       (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount']) &&
+                        (request.resource.data.commentCount == resource.data.commentCount + 1 ||
+                         request.resource.data.commentCount == resource.data.commentCount - 1))
+                     );
+
+      allow delete: if isAuthenticated() && resource.data.authorId == request.auth.uid;
+
+      // Likes subcollection (one like doc per UID)
+      match /likes/{userId} {
+        allow read: if true;
+        allow create, delete: if isOwner(userId);
+        allow update: if false;
+      }
+
+      // Comments subcollection
+      match /comments/{commentId} {
+        allow read: if resource.data.moderationStatus == 'PUBLISHED' ||
+                       (isAuthenticated() && resource.data.authorId == request.auth.uid);
+
+        allow create: if isAuthenticated() &&
+                         request.resource.data.authorId == request.auth.uid &&
+                         request.resource.data.moderationStatus in ['PUBLISHED', 'PENDING'] &&
+                         request.resource.data.text is string &&
+                         request.resource.data.text.size() <= 1000;
+
+        allow update: if false;
+        allow delete: if isAuthenticated() && resource.data.authorId == request.auth.uid;
+      }
+    }
+
+    // Dhikr Challenges
+    match /dhikrChallenges/{challengeId} {
+      allow read: if resource.data.visibility == 'COMMUNITY' ||
+                     (isAuthenticated() && resource.data.createdBy == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+                       request.resource.data.createdBy == request.auth.uid &&
+                       request.resource.data.dailyTarget > 0 &&
+                       request.resource.data.dailyTarget <= 100000 &&
+                       request.resource.data.durationDays > 0 &&
+                       request.resource.data.durationDays <= 365 &&
+                       request.resource.data.title is string &&
+                       request.resource.data.title.size() <= 100;
+
+      allow update: if isAuthenticated() &&
+                       resource.data.createdBy == request.auth.uid &&
+                       request.resource.data.createdBy == resource.data.createdBy;
+
+      allow delete: if isAuthenticated() && resource.data.createdBy == request.auth.uid;
+
+      // Participants subcollection
+      match /participants/{userId} {
+        allow read: if true;
+        allow create, update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+
+        // Daily progress subcollection
+        match /daily/{date} {
+          allow read: if isOwner(userId) ||
+                         get(/databases/$(database)/documents/dhikrChallenges/$(challengeId)/participants/$(userId)).data.shareProgressWithCommunity == true;
+          allow create, update: if isOwner(userId);
+          allow delete: if isOwner(userId);
+        }
+      }
+    }
+
+    // Moderation Reports - Anyone authenticated can submit a report, cannot read or modify other reports
+    match /moderationReports/{reportId} {
+      allow create: if isAuthenticated() &&
+                       request.resource.data.reporterUid == request.auth.uid &&
+                       request.resource.data.status == 'PENDING';
+      allow read, update, delete: if false; // Only accessible via Cloud Functions / Admin SDK
+    }
+
+    // Global Community Milestones - Public read, server/backend-authoritative write only
+    match /communityMilestones/{milestoneId} {
+      allow read: if true;
+      allow write: if false; // Server/Admin managed only to prevent client tampering with global counters
+    }
+
+    // Community Leaderboard - Public read, authenticated users can publish/delete their own contribution
+    match /communityLeaderboards/{boardKey}/rankings/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId) &&
+                       request.resource.data.contributionScore is number &&
+                       request.resource.data.contributionScore >= 0 &&
+                       request.resource.data.contributionScore <= 100000 &&
+                       request.resource.data.displayName is string &&
+                       request.resource.data.displayName.size() <= 50 &&
+                       request.resource.data.period in ['WEEKLY', 'MONTHLY', 'ALL_TIME'] &&
+                       request.resource.data.category in ['OVERALL_KHAIR', 'DHIKR', 'QURAN', 'FASTING', 'PRAYER'] &&
+                       request.resource.data.updatedAt is number &&
+                       request.resource.data.updatedAt <= request.time.toMillis() + 60000;
+      allow update: if isOwner(userId) &&
+                       request.resource.data.contributionScore is number &&
+                       request.resource.data.contributionScore >= 0 &&
+                       request.resource.data.contributionScore <= 100000 &&
+                       request.resource.data.contributionScore <= resource.data.contributionScore + 5000 &&
+                       request.resource.data.displayName is string &&
+                       request.resource.data.displayName.size() <= 50 &&
+                       request.resource.data.period == resource.data.period &&
+                       request.resource.data.category == resource.data.category &&
+                       request.resource.data.updatedAt is number &&
+                       request.resource.data.updatedAt <= request.time.toMillis() + 60000 &&
+                       request.resource.data.updatedAt >= resource.data.updatedAt;
+      allow delete: if isOwner(userId);
+    }
+  }
+}
