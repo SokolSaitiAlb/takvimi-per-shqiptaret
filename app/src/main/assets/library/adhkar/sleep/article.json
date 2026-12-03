@@ -1,0 +1,133 @@
+{
+  "id": "sleep",
+  "title": "Lutjet para Gjumit",
+  "category": "adhkar",
+  "description": "Bini në gjumë nën mbrojtjen e Allahut duke zbatuar Sunnetet e gjumit.",
+  "readingTime": 6,
+  "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+  "transliteration": "Bismika Allahumma amutu wa ahya",
+  "translation": "Me Emrin Tënd, o Allah, vdes (fle) dhe jetoj (zgohem).",
+  "meaning": "Pranimi se gjumi është vdekje e vogël dhe dorëzim te Allahu.",
+  "benefits": [
+    "Gjumi bëhet adhurim me nijet të mirë",
+    "Mbrojtje nga ëndrrat e këqija dhe makthet",
+    "Zgjim me energji dhe përkujtim të Allahut"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih al-Bukhari",
+      "authenticity": "Sahih",
+      "reference": "6312"
+    }
+  ],
+  "quran": [],
+  "references": [
+    "Bukhari"
+  ],
+  "tags": [
+    "gjumë",
+    "sunnet",
+    "mbrojtje"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Përshëndetni natën me abdes dhe në krahun e djathtë.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "s_1",
+      "title": "Lutja kryesore e gjumit",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "transliteration": "Bismika Allahumma amutu wa ahya.",
+      "translation": "Me Emrin Tënd o Allah vdes dhe jetoj.",
+      "meaning": "Dedikimi i jetës dhe gjumit Allahut.",
+      "benefits": [
+        "Kujtim i Allahut në momentet e fundit para gjumit"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "6312"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "gjumë"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "s_2",
+      "title": "Fryrja në duar me tri suret (Ixhlas, Felek, Nas)",
+      "arabic": "Bashkimi i duarve, leximi i tri sureve, fryrja lehtë dhe fshirja e trupit 3 herë.",
+      "transliteration": "Bismillahi-r-Rahmani-r-Rahim (Al-Ikhlas, Al-Falaq, An-Nas).",
+      "translation": "Formimi i kupës me duar, leximi i 3 sureve mbrojtëse, fryrja dhe fshirja e trupit nga koka te këmbët 3 herë.",
+      "meaning": "Sunnet praktik i Profetit ﷺ para gjumit.",
+      "benefits": [
+        "Mbrojtje nga çdo e keqe apo dëmtim i natës"
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "5017"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "112, 113, 114",
+          "verse": "Të gjitha"
+        }
+      ],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "sunnet",
+        "mbrojtje"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": "Ndiqet 3 herë me radhë."
+    },
+    {
+      "id": "s_3",
+      "title": "Tesbihu i Fatimes (R.A.)",
+      "arabic": "سُبْحَانَ اللَّهِ (٣٣) الْحَمْدُ لِلَّهِ (٣٣) اللَّهُ أَكْبَرُ (٣٤)",
+      "transliteration": "SubhanAllah (33x), Alhamdulillah (33x), Allahu Akbar (34x).",
+      "translation": "SubhanAllah (33 herë), Alhamdulillah (33 herë), Allahu Akbar (34 herë).",
+      "meaning": "Dhikri që i dha Profeti ﷺ Fatimes në vend të një shërbëtori.",
+      "benefits": [
+        "Jep fuqi fizike dhe shpirtërore më shumë se shërbëtori"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "3113"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari, Muslim"
+      ],
+      "tags": [
+        "tasbih",
+        "fatima"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

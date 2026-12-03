@@ -1,0 +1,52 @@
+{
+  "id": "topics",
+  "title": "Hadithe sipas Temës",
+  "description": "Koleksion i kategorizuar sipas temave kryesore praktike dhe shpirtërore.",
+  "topics": [
+    {
+      "id": "faith",
+      "title": "Besimi (Imani)",
+      "count": 5
+    },
+    {
+      "id": "prayer",
+      "title": "Namazi",
+      "count": 6
+    },
+    {
+      "id": "fasting",
+      "title": "Agjërimi",
+      "count": 4
+    },
+    {
+      "id": "zakat",
+      "title": "Zekati & Sadakaja",
+      "count": 4
+    },
+    {
+      "id": "parents",
+      "title": "Prindërit & Familja",
+      "count": 4
+    },
+    {
+      "id": "knowledge",
+      "title": "Dija & Nxënia",
+      "count": 5
+    },
+    {
+      "id": "character",
+      "title": "Morali i Lartë",
+      "count": 5
+    },
+    {
+      "id": "patience",
+      "title": "Durimi & Qetësia",
+      "count": 4
+    },
+    {
+      "id": "supplication",
+      "title": "Duaja & Dhikri",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ramazani",
+  "title": "Ramazani",
+  "category": "Adhurimet",
+  "description": "Muaji i Kuranit, mëshirës dhe faljes.",
+  "readingTime": 20,
+  "difficulty": "E Lehtë",
+  "heroImage": "ic_ramadan",
+  "introduction": "Ramazani është muaji i nëntë i kalendarit hixhri dhe muaji më i bekuar i vitit. Në të është shpallur Kurani dhe është obligim agjërimi.",
+  "sections": [
+    {
+      "title": "Historia e Ramazanit",
+      "content": "Agjërimi në Ramazan u bë obligim në vitin e dytë të Hixhretit."
+    },
+    {
+      "title": "Nata e Kadrit",
+      "content": "Gjendet në dhjetë netët e fundit të Ramazanit. Adhurimi në këtë natë është më i vlefshëm se 1000 muaj."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ",
+      "translation": "Muaji i Ramazanit është ai në të cilin ka zbritur Kurani...",
+      "surah": "Al Baqarah",
+      "ayah": 185
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Libri i Agjërimit",
+      "number": "1899",
+      "text": "Kur vjen Ramazani, hapen dyert e Xhenetit, mbyllen dyert e Xhehenemit dhe shejtanët prangosen.",
+      "explanation": "Tregon mëshirën e gjerë të Allahut në këtë muaj."
+    }
+  ],
+  "sunnah": [
+    "Ngrënia e Syfyrit",
+    "Shpejtimi i Iftarit",
+    "Falja e Teravive"
+  ],
+  "mistakes": [
+    "Humbja e kohës me seri televizive",
+    "Zemërimi i shpejtë gjatë agjërimit"
+  ],
+  "summary": "Ramazani është muaji i transformimit shpirtëror dhe afërsisë me Zotin.",
+  "references": [
+    "Mjeshtëria e Ramazanit"
+  ]
+}

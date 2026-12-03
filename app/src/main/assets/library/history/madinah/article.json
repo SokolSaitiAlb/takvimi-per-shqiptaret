@@ -1,0 +1,61 @@
+{
+  "id": "madinah",
+  "title": "Medineja — Shoqëria & Qytetërimi i Parë Islam",
+  "category": "history",
+  "description": "Ndërtimi i Xhamisë së Profetit, institucionet arsimore, zhvillimi ekonomik, tregu islam dhe marrëdhëniet shoqërore.",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Ndërtimi i Al-Masjid an-Nabawi", "description": "Xhamia si qendër shpirtërore, politike, ushtarake dhe arsimore e Medines."},
+    {"event": "As-Suffah (Shkolla e Parë Islame)", "description": "Formimi i qendrës së parë të studimit të Kuranit dhe Hadithit nën kujdesin e Profetit ﷺ."},
+    {"event": "Tregu Islam i Medines", "description": "Krijimi i tregut të lirë islam pa kamatë e pa mashtrime për përballimin e monopolit kurejsh e çifut."},
+    {"event": "Ndryshimi i Kiblës (Viti 2 Hixhri)", "description": "Urdhri hyjnor për kthimin e Kiblës nga Jeruzalemi (Al-Quds) drejt Qabesë në Mekë."}
+  ],
+  "sections": [
+    {
+      "title": "Al-Masjid an-Nabawi: Qendra e Jetës Shoqërore",
+      "content": "Xhamia e Profetit në Medinë nuk ishte vetëm vend faljeje. Ajo shërbente si parlament ku merreshin vendimet më të rëndësishme, gjykatë e drejtësisë, spital fushor gjatë betejave dhe bujtinë për të huajt e të varfrit."
+    },
+    {
+      "title": "Arsimi & As-Suffah",
+      "content": "Në njërën anë të xhamisë u ngrit 'As-Suffah' (Rai i Xhamisë), ku jetonin mbi 70 nxënës të përkushtuar (si Ebu Hurejre). Ata mësonin Kuranin e Hadithin drejtpërdrejt nga Profeti ﷺ dhe u bënë transmetuesit më të mëdhenj të dijes islame."
+    },
+    {
+      "title": "Ekonomia dhe Mirëqenia Shoqërore",
+      "content": "Profeti ﷺ ngriti një treg të ri në Medinë me rregulla të rrepta të etikës tregtare: ndalimi i kamatës, fshehjes së të metave të mallit, monopoleve artificiale dhe matjeve të pabarabarta. Kjo solli lulëzim të shpejtë ekonomik për të gjithë banorët."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ebu Hurejre (R.A.)", "role": "Nga Ehl es-Suffah", "description": "Transmetuesi më i madh i Haditheve, që jetoi në Suffah te Xhamia e Profetit."},
+    {"name": "Sa'd ibn Mu'adh (R.A.)", "role": "Udhëheqësi i Ensarëve", "description": "Lideri i fisit Evs që vuri të gjithë pushtetin e tij në shërbim të Islamit."},
+    {"name": "Mus'ab ibn 'Umajr (R.A.)", "role": "Mësuesi i Parë i Medines", "description": "Përgatiti Medinën për Hixhretin duke u mësuar Kuranin banorëve të saj."}
+  ],
+  "quran": [
+    {
+      "arabic": "قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِي السَّمَاءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ",
+      "translation": "Ne po shohim kthimin e fytyrës sate drejt qiellit, prandaj do të të kthejmë drejt një Kible që të kënaq: Ktheje fytyrën tënde drejt Xhamisë së Shenjtë (Qabesë)!",
+      "surah": "Al-Baqarah",
+      "ayah": 144,
+      "explanation": "Ajeti i ndryshimit të Kiblës gjatë periudhës medinase."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Al-Fada'il",
+      "number": "1394",
+      "text": "Profeti ﷺ ka thënë: 'Të besuarit në Medinë është mbrojtje; kush shkakton risi apo strehon një kriminel aty, mbi të është mallkimi i Allahut, i engjëjve dhe i të gjithë njerëzve.'",
+      "explanation": "Shpallja e Medines si qytet i shenjtë (Haram) e i mbrojtur."
+    }
+  ],
+  "lessons": [
+    "Xhamia është zemra e komunitetit që integron adhurimin me jetën shoqërore.",
+    "Rëndësia e arsimit dhe përkujdesjes sociale për shtresat në nevojë.",
+    "Tregtia e ndershme dhe etika financiare janë shtylla të qytetërimit islam."
+  ],
+  "relatedArticles": ["hijrah", "badr"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["abu_hurairah", "musab_ibn_umayr", "sad_ibn_muadh"],
+  "summary": "Medineja shërbeu si modeli i parë i qytetërimit islam ku feja, dituria, drejtësia tregtare dhe vëllazëria njerëzore u bashkuan në harmoni të plotë.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Tarikh at-Tabari"]
+}

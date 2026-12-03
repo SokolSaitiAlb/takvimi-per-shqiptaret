@@ -1,0 +1,175 @@
+{
+  "id": "quran_duas",
+  "title": "Lutje nga Kurani",
+  "category": "adhkar",
+  "description": "Lutjet me të cilat janë lutur profetët dhe besimtarët e mirë në Librin e Allahut.",
+  "readingTime": 7,
+  "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",
+  "translation": "O Zoti ynë! Na jep të mira në këtë botë dhe të mira në botën tjetër, dhe na mbro nga dënimi i zjarrit!",
+  "meaning": "Lutja më gjithëpërfshirëse e Kuranit për të mirat e dy botëve.",
+  "benefits": [
+    "Përfshin çdo të mirë të kësaj bote dhe ahiretit",
+    "Lutje me të cilën Profeti ﷺ lutej më së shumti",
+    "Fjalët e drejtpërdrejtë të Kuranit të Shenjtë"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih al-Bukhari",
+      "authenticity": "Sahih",
+      "reference": "6389"
+    }
+  ],
+  "quran": [
+    {
+      "surah": "El-Baqarah",
+      "verse": "201"
+    }
+  ],
+  "references": [
+    "Kuran al-Karim"
+  ],
+  "tags": [
+    "kuran",
+    "duas",
+    "rabbana",
+    "mirësi"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "E rekomanduar gjatë tavafit, suxhudit dhe pas namazit.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "q_1",
+      "title": "Lutja për të mirat e dy botëve (Rabbana Atina)",
+      "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+      "translation": "O Zoti ynë! Na jep të mira në këtë botë dhe të mira në botën tjetër, dhe na mbro nga dënimi i zjarrit!",
+      "meaning": "Kërkimi i çdo suksesi, shëndeti e furnizimi këtu dhe xhenetit në ahiret.",
+      "benefits": [
+        "Lutje gjithëpërfshirëse e pejgamberit ﷺ"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Bukhari & Muslim",
+          "authenticity": "Sahih",
+          "reference": "6389"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "El-Baqarah",
+          "verse": "201"
+        }
+      ],
+      "references": [
+        "Kuran"
+      ],
+      "tags": [
+        "rabbana",
+        "kuran"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "q_2",
+      "title": "Lutja e Musait (A.S.) për lehtësim e gjoks (Rabbi-shrah li sadri)",
+      "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
+      "transliteration": "Rabbi-shrah li sadri, wa yassir li amri, wahlul 'uqdatam-mil-lisani yafqahu qawli.",
+      "translation": "O Zoti im! Më hap gjoksin tim, më lehtëso punën time dhe më zgjidh nyjen nga gjuha ime që ta kuptojnë fjalën time!",
+      "meaning": "Lutja e madhe për hapjen e zemrës, lehtësimin e provimeve e ligjëratave.",
+      "benefits": [
+        "Lehtësim stresi, komunikimi e provimesh"
+      ],
+      "repetitions": 1,
+      "hadith": [],
+      "quran": [
+        {
+          "surah": "Ta-Ha",
+          "verse": "25-28"
+        }
+      ],
+      "references": [
+        "Kuran"
+      ],
+      "tags": [
+        "musa",
+        "dije",
+        "lehtësim"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "q_3",
+      "title": "Lutja për shtim dijeje (Rabbi zidni ilma)",
+      "arabic": "رَّبِّ زِدْنِي عِلْمًا",
+      "transliteration": "Rabbi zidni 'ilman.",
+      "translation": "O Zoti im, më shto dituri!",
+      "meaning": "Urdhri i Allahut ndaj Profetit ﷺ për të kërkuar shtim të diturisë.",
+      "benefits": [
+        "Bekim në nxënien e dijës fetare e shkencore"
+      ],
+      "repetitions": 1,
+      "hadith": [],
+      "quran": [
+        {
+          "surah": "Ta-Ha",
+          "verse": "114"
+        }
+      ],
+      "references": [
+        "Kuran"
+      ],
+      "tags": [
+        "dije",
+        "mësim"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "q_4",
+      "title": "Lutja e Junusit (A.S.) në barkun e peshkut",
+      "arabic": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+      "transliteration": "La ilaha illa anta subhanaka inni kuntu minadh-dhalimin.",
+      "translation": "Nuk ka Zot tjetër përveç Teje! I lartësuar je Ti! Vërtet unë isha prej gabimtarëve!",
+      "meaning": "Lutja më e fuqishme për daljen nga çdo sprovë, pikëllim apo vështirësi.",
+      "benefits": [
+        "Çdo musliman që lutet me të në vështirësi, Allahu ia pranon lutjen"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sunan at-Tirmidhi",
+          "authenticity": "Sahih",
+          "reference": "3505"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "Al-Anbiya",
+          "verse": "87"
+        }
+      ],
+      "references": [
+        "Kuran, Tirmidhi"
+      ],
+      "tags": [
+        "junus",
+        "vështirësi",
+        "sprovë"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "uluhiyyah",
+  "title": "Teuhidi i Uluhijetit (Adhurimit të Vetëm)",
+  "category": "tawhid",
+  "description": "Drejtimi i të gjitha llojeve të adhurimit – lutjes, frikës, shpresës, mbështetjes e kurbanit – ekskluzivisht te Allahu.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Uluhijetit",
+      "content": "Teuhidi al-Uluhiyyah (i quajtur edhe Teuhid al-Ibadah) domethënë njësimi i Allahut në të gjitha veprat e robërve që bëhen për t'u afruar te Ai. Ky ishte amshueshëm shkaku kryesor i konfliktit mes Profetëve dhe popujve idhujtarë."
+    },
+    {
+      "title": "Llojet Kryesore të Adhurimit",
+      "content": "Adhurimi nuk kufizohet vetëm te namazi apo agjërimi, por përfshin: Adhurimet e zemrës (frika, shpresa, dashuria, tevekkuli), Adhurimet me fjalë (duaja, dhikri, leximi i Kuranit) dhe Adhurimet me gjymtyrë (kurbani, tavafi, sadaka)."
+    },
+    {
+      "title": "Duaja (Lutja) — Shtylla e Adhurimit",
+      "content": "Duaja është bërthama e adhurimit. Drejtimi i duasë te dikush tjetër përveç Allahut (si te varret, evlijatë apo engjëjt) për gjëra që vetëm Allahu ka fuqi t'i kryejë konsiderohet shirk i madh."
+    },
+    {
+      "title": "Frika, Shpresa & Mbështetja (Tevekkuli)",
+      "content": "Besimtari kombinon frikën nga ndëshkimi i Allahut me shpresën në mëshirën e Tij si dy krahët e zogut. Ai i mbështetet vetëm Allahut pasi i kryen shkaqet materiale me përkushtim."
+    }
+  ],
+  "examples": [
+    "Kërkimi i ndihmës (Istigatha) drejtpërdrejt nga Allahu gjatë vështirësive.",
+    "Bërja e kurbanit vetëm me emrin e Allahut dhe për kënaqësinë e Tij.",
+    "Betimi vetëm në Emrin e Allahut e jo në jetën e të tjerëve."
+  ],
+  "quran": [
+    {
+      "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "translation": "Vetëm Ty të adhurojmë dhe vetëm prej Teje ndihmë kërkojmë!",
+      "surah": "Al-Fatiha",
+      "ayah": 5,
+      "explanation": "Deklarata ditore e zotimit për Uluhijet të pastër."
+    },
+    {
+      "arabic": "قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "translation": "Thuaj: 'Vërtet namazi im, kurbani im, jeta ime dhe vdekja ime janë vetëm për Allahun, Zotin e botëve!'",
+      "surah": "Al-An'am",
+      "ayah": 162,
+      "explanation": "Përkushtimi i tërësishëm i ekzistencës njerëzore për Krijuesin."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunan Abi Dawud",
+      "book": "Al-Witr",
+      "number": "1479",
+      "text": "Profeti ﷺ ka thënë: 'Lutja (duaja) është vetë adhurimi!' Më pas lexoi ajetin: 'Zoti juaj ka thënë: Më lutuni Mua, se do t'ju përgjigjem!'",
+      "explanation": "Rëndësia qendrore e lutjes në marrëdhënien me Allahun."
+    }
+  ],
+  "warnings": [
+    "Rreptësisht e ndaluar kërkimi i ndihmës ose i shërimit nga njerëz të vdekur në varreza.",
+    "Kujdes nga betimi në ndonjë gjë tjetër përveç Allahut."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Përdorimi i evlijave si ndërmjetësues te Allahu është i lejuar sikur te mbretërit e tokës.",
+      "clarification": "Allahu nuk i ngjan mbretërve të tokës që kanë nevojë për ndërmjetësues. Kurani e dënoi pikërisht arsyetimin e idhujtarëve që thoshnin: 'Ne i adhurojmë ata vetëm që të na afrojnë te Allahu'."
+    }
+  ],
+  "lessons": [
+    "Çdo vepër e përditshme me nijet të mirë shndërrohet në adhurim.",
+    "Përkushtimi i adhurimit Allahut i jep besimtarit paqe dhe liri nga frika ndaj njerëzve.",
+    "Të gjitha lutjet duhet t'i drejtohen direkt Zotit pa asnjë ndërmjetësues."
+  ],
+  "summary": "Teuhidi i Uluhijetit kërkon që të gjitha adhurimet trupore, materiale e shpirtërore t'i kushtohen vetëm Allahut të Lartësuar.",
+  "references": ["Al-Usool al-Thalatha - Sheikh Muhammad ibn Abd al-Wahhab", "Sahih Muslim"]
+}

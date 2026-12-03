@@ -1,0 +1,28 @@
+{
+  "id": "riyadus_salihin",
+  "title": "Rijadus Salihin (Kopshti i të Mirëve)",
+  "author": "Imam an-Nawawi",
+  "description": "Përmbledhja më praktike e haditheve me udhëzime morale, shpirtërore dhe edukative.",
+  "chapters": [
+    {
+      "id": "sincerity",
+      "title": "Sinqeriteti dhe Qëllimi",
+      "count": 3
+    },
+    {
+      "id": "repentance",
+      "title": "Pendimi (Tevbeja)",
+      "count": 3
+    },
+    {
+      "id": "patience",
+      "title": "Durimi (Sabri)",
+      "count": 4
+    },
+    {
+      "id": "gratitude",
+      "title": "Falënderimi (Shukri)",
+      "count": 3
+    }
+  ]
+}

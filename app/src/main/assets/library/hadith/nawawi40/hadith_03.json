@@ -1,0 +1,46 @@
+{
+  "id": "nawawi_03",
+  "title": "Pesë Shtyllat e Islamit",
+  "collection": "40 Hadithet e Imam Neveviut",
+  "book": "40 Hadithet",
+  "chapter": "Shtyllat e Islamit",
+  "hadithNumber": "3",
+  "arabic": "بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ : شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ ، وَإِقَامِ الصَّلاَةِ ، وَإِيتَاءِ الزَّكَاةِ ، وَحَجِّ الْبَيْتِ ، وَصَوْمِ رَمَضَانَ",
+  "transliteration": "Buniyal-Islamu 'ala khams: Shahadati an la ilaha illallah wa anna Muhammadan Rasulullah...",
+  "translation": "Islami është ngritur mbi pesë shtylla: Dëshmia se nuk ka zot tjetër përveç Allahut dhe se Muhammedi është i Dërguari i Allahut, falja e namazit, dhënia e zekatit, haxhi në Shtëpinë e Allahut dhe agjërimi i Ramadanit.",
+  "narrator": "Abdullah ibn Omer (r.a.)",
+  "authenticity": "Sahih (Muttefequn 'alejhi)",
+  "explanation": "Profeti ﷺ krahasoi strukturën e fesë me një ndërtesë të mbështetur në pesë shtylla kryesore mbajtëse.",
+  "benefits": [
+    "Tregon se veprat praktike janë pjesë integruese e strukturës së Islamit",
+    "Nëse shembet namazi, shembet shtylla kryesore e ndërtesës"
+  ],
+  "lessons": [
+    "Kujdesu për plotësimin e të 5 shtyllave gjatë jetës"
+  ],
+  "relatedQuran": [
+    {
+      "surah": "El-Baqarah",
+      "verse": "177"
+    }
+  ],
+  "relatedHadith": [
+    {
+      "collection": "Buhari",
+      "hadithNumber": "8"
+    }
+  ],
+  "keywords": [
+    "shtyllat",
+    "shehadeti",
+    "namazi",
+    "zekati",
+    "haxhi",
+    "agjërimi"
+  ],
+  "readingTime": 3,
+  "references": [
+    "Sahih Buhari 8",
+    "Sahih Muslim 16"
+  ]
+}

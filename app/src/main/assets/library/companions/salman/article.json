@@ -1,0 +1,65 @@
+{
+  "id": "salman",
+  "title": "Salman el-Farisi (R.A.)",
+  "arabicName": "سلمان الفارسي",
+  "category": "companions",
+  "subtitle": "Kërkuesi i së Vërtetës, Strategu i Hendekut - 'Salmani është prej nesh, Familjes së Profetit (Ahl al-Bayt)'",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Jeta në Persi (Isfahan)", "description": "Lindi në një familje të pasur adhuruese të zjarrit (Magjistë) në Isfahan."},
+    {"event": "Kërkimi i Fejës së Vërtetë", "description": "Uodh nga shtëpia, përqafoi Krishterimin dhe udhëtoi te murgjit më të mëdhenj në Sham e Ammuria."},
+    {"event": "Skllavërimi dhe Arritja në Medine", "description": "U tradhtua nga tregtarët arabë dhe u shit si skllav te një hebre në Jathrib (Medine)."},
+    {"event": "Pranimi i Islamit (622 e.s.)", "description": "Lidhja me Profetin ﷺ duke verifikuar tre shenjat e profetësisë (nuk han sadaka, pranon dhuratë, vula e profetësisë)."},
+    {"event": "Ideja e Hendekut (627 e.s.)", "description": "Propozoi gërmimin e lubes/hendekut mbrojtës rreth Medines gjatë Betejës së Aleancave (Khandaq)."},
+    {"event": "Guvernator i Al-Mada'in", "description": "U bë udhëheqës i kryeqytetit pers pershkatësisht duke jetuar në thjeshtësi extreme."},
+    {"event": "Ndërrimi i Jetës (656 e.s.)", "description": "Ndërroi jetë në Al-Mada'in me pasuri vetëm një enë uji e një shportë."}
+  ],
+  "biography": {
+    "birth": "Lindi në Isfahan (Persi).",
+    "tribe": "Persian (Fars).",
+    "family": "I atë ishte udhëheqës fshati i pasur magjist.",
+    "islamAcceptance": "U bë mysliman pasi Profeti ﷺ e ndihmoi të blinte lirinë nga pronari i tij.",
+    "migration": "Qëndroi në Medine.",
+    "majorEvents": "Gërmimi i Hendekut (Khandaq) që shpëtoi Medinen nga rrethimi i 10,000 luftëtarëve paganë.",
+    "death": "Ndërroi jetë gjatë halifatit të Uthmanit (R.A.)."
+  },
+  "family": {
+    "father": "Mabaddah",
+    "mother": "",
+    "spouses": ["Baqiyyah bint Salama"],
+    "children": []
+  },
+  "characteristics": [
+    "Kërkim i palodhshëm i së vërtetës pa u ndalur para asnjë pengese",
+    "Urtësi, inteligjencë inxhinierike e ushtarake",
+    "Thjeshtësi dhe abstenim nga luksi i pushtetit"
+  ],
+  "contributions": [
+    {"title": "Strategjia e Hendekut (Khandaq)", "description": "Shpëtoi Medinen duke prezantuar taktikën ushtarake perse të hendekut të thellë."},
+    {"title": "Përkthimi i Kuranit", "description": "Përktheu pjesë të Kuranit në gjuhën perse për myslimanët e rinj jo-arabë."}
+  ],
+  "majorEvents": [],
+  "battles": [
+    {"name": "Beteja e Hendekut (627 e.s.)", "role": "Arkitekt dhe strateg", "description": "Gërmimi i hendekut me pjesëmarrjen e vetë Profetit ﷺ."}
+  ],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Al-Mustadrak",
+      "book": "Ma'rifat al-Sahabah",
+      "number": "6541",
+      "text": "Profeti ﷺ ka thënë: 'Salmani është prej nesh, Familja e Shtëpisë së Pejgamberit (Ahl al-Bayt)!'",
+      "explanation": "Nderimi më i lartë familjar që i është bërë një sahabiu jo-arab."
+    }
+  ],
+  "lessons": [
+    "Kërkimi i të vërtetës kërkon kosto dhe sakrificë personale.",
+    "E vërteta islame përqafon përvojat pozitive të të gjithë popujve.",
+    "Thjeshtësia e udhëheqësit fiton zemrat e popullit."
+  ],
+  "relatedCompanions": ["ali", "abu_bakr", "umar"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Salman el-Farisi (R.A.) dëshmoi se udha drejt Allahut nuk njeh kufij gjeografikë apo etnikë.",
+  "references": ["Rijal Hawl al-Rasul", "Al-Isabah - Ibn Hajar"]
+}

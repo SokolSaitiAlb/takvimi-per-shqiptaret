@@ -1,0 +1,62 @@
+{
+  "id": "makkah",
+  "title": "Periudha e Mekës & Qëndresa e Besimtarëve",
+  "category": "history",
+  "description": "Thirrja sekrete dhe publike, persekutimet e Kurejshëve, Bojkoti 3-vjeçar, Emigrimi në Abisini dhe Viti i Pikëllimit.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Da'veti i Fshehtë (3 Vite)", "description": "Thirrja e parë individuale në shtëpinë e El-Arkamit."},
+    {"event": "Da'veti Publik në Safa", "description": "Shpallja e hapur e Islamit nga kodra e Safasë dhe fillimi i opozitës kurejshe."},
+    {"event": "Emigrimi i Parë në Abisini (615 e.s.)", "description": "Ithtarët e parë largohen për te mbreti i drejtë i Abisinisë (En-Naxhashi)."},
+    {"event": "Bojkoti Total në Shi'b Ebi Talib", "description": "Bojkoti ekonomik e shoqëror 3-vjeçar kundër fisit Beni Hashim."},
+    {"event": "Viti i Pikëllimit ('Am al-Huzn)", "description": "Humbja e Ebu Talibit dhe Hatixhes (R.A.), ndjekur nga udhëtimi sprovues në Taif dhe Isra & Mi'radhi."}
+  ],
+  "sections": [
+    {
+      "title": "Da'veti i Fshehtë & Publik",
+      "content": "Për tre vjet, thirrja islame u zhvillua fshehurazi në shtëpinë e El-Arkam ibn Ebi El-Arkam. Kur zbriti ajeti 'E shpall haptazi atë që t'u urdhërua', Profeti ﷺ u ngjit mbi kodrën Safa dhe i thirri fiset e Mekës drejt teuhidit."
+    },
+    {
+      "title": "Persekutimi dhe Emigrimi në Abisini",
+      "content": "Paria e Mekës filloi mundime brutale ndaj myslimanëve të pafuqishëm si Bilal ibn Rabah, Ammar ibn Jasir dhe familjes së tij. Për t'i mbrojtur, Profeti lejon dy valë emigrimi drejt Abisinisë, ku mbreti i krishterë En-Naxhashi u dha mbrojtje të plotë pas dëgjimit të Sures Merjem nga Xha'fer ibn Ebi Talib."
+    },
+    {
+      "title": "Bojkoti & Viti i Pikëllimit",
+      "content": "Gjatë viteve 7-10 të Profetësisë, Kurejshët izoluan myslimanët në luginën Shi'b Ebi Talib pa ushqim e tregti. Pak pas përfundimit të bojkotit, ndërruan jetë mbrojtësi Ebu Talib dhe mbështetësja e madhe Hatixhja (R.A.). Në këtë vit të vështirë, Allahu i dhuroi Profetit milazën mrekulluese të Isra-së dhe Mi'radhit."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ebu Talib", "role": "Xhaxhai Mbrojtës", "description": "Mbrojti Profetin ﷺ me reputacionin e tij fisnor gjatë viteve më të vështira."},
+    {"name": "Xha'fer ibn Ebi Talib", "role": "Zëdhënësi në Abisini", "description": "Mbrojti besimin islam para mbretit En-Naxhashi."},
+    {"name": "En-Naxhashi (Armah)", "role": "Mbreti i Abisinisë", "description": "Sundimtar i drejtë që pranoi emigrantët myslimanë."}
+  ],
+  "quran": [
+    {
+      "arabic": "فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ",
+      "translation": "Shpall haptazi atë që je urdhëruar dhe largohu nga idhulltarët!",
+      "surah": "Al-Hijr",
+      "ayah": 94,
+      "explanation": "Urdhri për kalimin nga da'veti fshehtë në atë publik."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Manaqib al-Ansar",
+      "number": "3852",
+      "text": "Khabbab ibn al-Aratt ka thënë: 'I u ankua Profetit ﷺ kur ishte i mbështetur te hije e Qabesë... Ai tha: Betohem në Allahun, kjo çështje do të plotësohet derisa udhëtari të udhëtojë nga San'a në Hadramaut duke mos iu frikësuar kërkujt përveç Allahut!'",
+      "explanation": "Premtimi profetik për fitoren e fesë edhe në mesin e persekutimeve më të ashpra."
+    }
+  ],
+  "lessons": [
+    "Qëndrueshmëria dhe durimi (Sabri) përballë sprovave të besimit.",
+    "Bujaria dhe sakrifikimi i çdo gjëje materiale për ruajtjen e fesë.",
+    "Diplomacia dhe kërkimi i strehimit te njerëzit e drejtë pavarësisht besimit."
+  ],
+  "relatedArticles": ["first_revelation", "hijrah"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["khadijah", "abu_bakr", "bilal_ibn_rabah", "jaafar_ibn_abi_talib"],
+  "summary": "Periudha mekkase ishte shkolla e durimit, besnikërisë dhe sprovave të mëdha, ku u gatit brumi i gjeneratës së artë të Sahabëve.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sirah Ibn Hisham"]
+}

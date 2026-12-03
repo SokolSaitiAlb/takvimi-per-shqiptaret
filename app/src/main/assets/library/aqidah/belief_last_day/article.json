@@ -1,0 +1,76 @@
+{
+  "id": "belief_last_day",
+  "title": "Besimi në Ditën e Gjykimit (Yawm al-Qiyamah)",
+  "category": "aqidah",
+  "description": "Shenjat e vogla e të mëdha, Ringjallja, Llogaria, Sirati, Peshoreja (Mizan), Xheneti dhe Xhehenemi.",
+  "readingTime": 11,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Shenjat e Kiametit (Vogla & Mëdha)",
+      "content": "Para ardhjes së Ditës së Gjykimit, Allahu ka caktuar shenja paralajmëruese. Shenjat e vogla (si shtimi i injorancës, përhapja e ndërtimeve të larta, largimi i dijes) kanë ndodhur e po ndodhin; kurse shenjat e mëdha (Dalja e Dexhallit, Zbritja e Isait A.S., Yxhujët e Maxhujët, Lindja e Diellit nga Perëndimi) do të ndodhin radhazi si rruza që këputet."
+    },
+    {
+      "title": "Ringjallja & Tubimi (Al-Ba'th wal-Hashr)",
+      "content": "Pas fryrjes së parë e të dytë të Surit nga Israfili, të gjithë njerëzit do të ringjallen fizikisht nga varret dhe do të tubohen para Zotit të botëve zbathur, jashtë e të pafëmijëzuar."
+    },
+    {
+      "title": "Llogaria, Mizani & Sirati",
+      "content": "Në Ditën e Llogarisë secilit do t'i jepet libri i veprave. Veprat do të peshohen në Mizan (Peshoren e Përsosur). Më pas njerëzit do të kalojnë mbi Sirat – urën e vendosur mbi Xhehenem, më të hollë se fija e flokut e më të mprehtë se shpata."
+    },
+    {
+      "title": "Përfundimi Etern: Xheneti & Xhehenemi",
+      "content": "Besimtarët monoteistë do të hyjnë në Xhenet – shtëpinë e kënaqësive të përhershme, ku dhuria më e madhe është shikimi i Fytyrës së Allahut; kurse jobesimtarët e idhujtarët do të hyjnë në Xhehenem."
+    }
+  ],
+  "faq": [
+    {
+      "question": "A e di askush saktësisht se kur do të bëhet Kiameti?",
+      "answer": "Jo, momenti i saktë i Kiametit është prej të padukshmes (Grajb) që e di VETËM Allahu. As engjëlli Xhibril e as Profeti Muhamed ﷺ nuk e dinin orën e saktë."
+    }
+  ],
+  "examples": [
+    "Përgatitja e përditshme me vepra të mira sepse vdekja është kiameti i vogël i secilit prej nesh.",
+    "Falja e gabimeve ndaj njerëzve për të kërkuar lehtësim në llogarinë e Ditës së Gjykimit."
+  ],
+  "quran": [
+    {
+      "arabic": "وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ فَلَا تُظْلَمُ نَفْسٌ شَيْئًا",
+      "translation": "Ne do të vendosim peshoret e drejta për Ditën e Gjykimit, e askujt nuk do t'i bëhet asnjë paudhësi!",
+      "surah": "Al-Anbiya",
+      "ayah": 47,
+      "explanation": "Drejtësia absolute hyjnore në Peshores e Ditës së Gjykimit."
+    },
+    {
+      "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+      "translation": "Kushdo që ka bërë mirë sa pesha e një atomi do ta shohë atë! Dhe kushdo që ka bërë keq sa pesha e një atomi do ta shohë atë!",
+      "surah": "Az-Zalzalah",
+      "ayah": 7-8,
+      "explanation": "Llogaria precize për çdo vepër mikroskopike."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Kitab al-Fitan",
+      "number": "2954",
+      "text": "Profeti ﷺ ka thënë: 'Kiameti nuk do të bëhet derisa të shfaqen dhjetë shenja...' (përmendi Dexhallin, Tymnajën, Kafshën e Tokës, Lindjen e Diellit nga Perëndimi, Zbritjen e Isait etj.).",
+      "explanation": "Shenjat e mëdha të ardhjes së Kiametit."
+    }
+  ],
+  "warnings": [
+    "Kujdes nga marrja e paralajmërimeve false me data specifike se kur do bëhet Kiameti; ato janë mashtrime."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Pas vdekjes shpirti kalon te njerëz të tjerë (Reinkarnacioni).",
+      "clarification": "Reinkarnacioni bie ndesh me Kuranin. Në Islam pas vdekjes vjen jeta e Varrit (Bertzahu) dhe më pas Ringjallja e vetme trupore e shpirtërore."
+    }
+  ],
+  "lessons": [
+    "Kujtimi i Ditës së Gjykimit e zbut zemrën dhe largon padrejtësinë.",
+    "Synimi përfundimtar i besimtarit është fitimi i Xhenetit dhe mbrojtja nga Zjarri."
+  ],
+  "summary": "Besimi në Ditën e Gjykimit është shtylla që i jep përgjegjësi çdo vepre njerëzore, duke garantuar se drejtësia absolute e Allahut do të vendoset për jetën e amshuar.",
+  "references": ["Tafsir Ibn Kathir", "Sahih Muslim"]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "spread_of_islam",
+  "title": "Zgjerimi i Islamit në Botë",
+  "category": "history",
+  "description": "Përhapja e mesazhit islam gjatë udhëheqjes së Halifëve të Drejtë (Khulafa ar-Rashidun) dhe shtrirja në Afrikë, Azi e Evropë.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Kalifati i Ebu Bekrit (632-634 e.s.)", "description": "Bashkimi i Arabisë pas Ridës dhe mbledhja e parë e Kuranit në një mus'haf."},
+    {"event": "Kalifati i Omerit (634-644 e.s.)", "description": "Çlirimi i Jeruzalemit (Al-Quds), Shamit, Irakut, Persisë dhe Egjiptit."},
+    {"event": "Kalifati i Othmanit (644-656 e.s.)", "description": "Standardizimi i Kuranit dhe zgjerimi i flotës detare në Mesdhe."},
+    {"event": "Kalifati i Aliut (656-661 e.s.)", "description": "Mbrojtja e stabilitetit të brendshëm dhe ruajtja e drejtësisë publike."},
+    {"event": "Përhapja në Azi e Evropë", "description": "Mbërritja e Islamit në Indi, Azinë Qendrore, Afrikën Veriore dhe gadishullin Iberik (Andaluzi)."}
+  ],
+  "sections": [
+    {
+      "title": "Epoka e Halifëve të Drejtë (Khulafa ar-Rashidun)",
+      "content": "Pas ndërrimit të jetës së Profetit ﷺ, katër halifët e tij më të afërt udhëhoqën Ummetin me dituri e drejtësi absolute. Ebu Bekri stabilizoi Gadishullin. Omeri organizoi administratën e parë shtetërore moderne (Divani, Posta, Gjyqësori) dhe çliroi Jeruzalemin ku hyri vetë me një rrobë të thjeshtë të arnuar."
+    },
+    {
+      "title": "Përhapja me Tolerancë & Drejtësi",
+      "content": "Islami nuk u përhap me dhunë ushtarake, por përmes tërheqjes shpirtërore e modelit etik. Popujt e perandorive bizantine e persiane të shtypur nga taksat e persekutimi fetar e mirëpritën ushtrinë islame si çliruese. Për herë të parë u garantua liria e plotë e besimit për krishterët e çifutët (Ehl al-Dhimmah)."
+    },
+    {
+      "title": "Tregtarët e Dijetarët në Afrikë e Azi",
+      "content": "Në Azinë Juglindore (Indonezi, Malajzi) dhe Afrikën Perëndimore, Islami hyri pa asnjë përplasje ushtarake, por ekskluzivisht përmes ndershmërisë së tregtarëve myslimanë dhe thirrjes paqësore të dijetarëve sufi."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Umar ibn al-Khattab (R.A.)", "role": "Halifi i Dytë", "description": "Organizoi strukturën administrative dhe çliroi Jeruzalemin (Al-Quds)."},
+    {"name": "Khalid ibn al-Walid (R.A.)", "role": "Shpata e Allahut", "description": "Gjenerali gjenial ushtarak që udhëhoqi betejat e Yarmukut dhe Shamit."},
+    {"name": "'Amr ibn al-'As (R.A.)", "role": "Çliruesi i Egjiptit", "description": "Bëri Egjiptin qendër të madhe të arsimit dhe qytetërimit islam."}
+  ],
+  "quran": [
+    {
+      "arabic": "لَا إِكْرَاهَ فِي الدِّينِ ۖ قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ",
+      "translation": "Nuk ka dhunë në fe! Tashmë është dalluar qartë e vërteta nga e kota!",
+      "surah": "Al-Baqarah",
+      "ayah": 256,
+      "explanation": "Parimi islam që ndalon imponimin e besimit me forcë."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunan Abi Dawud",
+      "book": "Al-Jihad",
+      "number": "3052",
+      "text": "Profeti ﷺ ka thënë: 'Kush shtyp një jomusliman me të cilin kemi marrëveshje ose i ngarkon mbi mundësitë e tij, unë do të jem paditësi i tij Ditën e Gjykimit!'",
+      "explanation": "Mbrojtja e të drejtave të pakicave fetare në shtetin islam."
+    }
+  ],
+  "lessons": [
+    "Drejtësia dhe barazia para ligjit janë çelësi i suksesit të çdo qytetërimi.",
+    "Liria e besimit është e garantuar rreptësisht nga Islami.",
+    "Ndershmëria personale në tregti është mjeti më i fuqishëm i da'vetit."
+  ],
+  "relatedArticles": ["farewell_hajj", "islamic_empires"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["abu_bakr", "umar_ibn_al_khattab", "khalid_ibn_al_walid"],
+  "summary": "Zgjerimi i Islamit ishte një proces civilizues që transformoi botën përmes drejtësisë, shkencës dhe garancive të lirisë fetare.",
+  "references": ["Tarikh at-Tabari", "Al-Bidayah wan-Nihayah"]
+}

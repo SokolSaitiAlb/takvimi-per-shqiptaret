@@ -1,0 +1,69 @@
+{
+  "id": "belief_allah",
+  "title": "Besimi në Allahun (Krijuesin e Gjithësisë)",
+  "category": "aqidah",
+  "description": "Njësimi i Allahut në Zotërim, Adhurim, Emra e Cilësi, si dhe lidhja shpirtërore me Dashurinë, Frikën, Shpresën dhe Tevekkulin.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Njësimi Absolut (Teuhidi)",
+      "content": "Besimi në Allahun është shtylla e parë dhe më e madhe e Imanit. Ai përfshin njohjen se Allahu është i Vetëm në Krijim (Rububijet), i Vetmi që meriton çdo adhurim (Uluhijet) dhe i Përsosur në Emrat e Cilësitë e Tij (Asma wa Sifat)."
+    },
+    {
+      "title": "Dashuria supreme ndaj Allahut (Al-Mahabbah)",
+      "content": "Besimtari e do Allahun mbi çdo gjë dhe mbi çdo njeri. Dashuria ndaj Allahut e nxit njeriut të zbatojë urdhrat e Tij me kënaqësi e jo me detyrim."
+    },
+    {
+      "title": "Frika dhe Shpresa (Al-Khawf wal-Raja')",
+      "content": "Zemra e besimtarit ecën drejt Allahut me dy krahë: Frika nga ndëshkimi dhe Drejtësia e Tij, si dhe Shpresa e madhe në Mëshirën dhe Faljen e Tij të pafundme."
+    },
+    {
+      "title": "Mbështetja Absolute (Tevekkuli)",
+      "content": "Tevekkuli do të thotë t'i mbështetesh Allahut me të gjithë qenien tënde për çdo çështje, pasi të kesh kryer të gjitha shkaqet e mundshme materiale e njerëzore."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Si balancohet Frika dhe Shpresa te besimtari?",
+      "answer": "Gjatë jetës dhe shëndetit, besimtari i mban në baraspeshë të plotë që të mos bëhet mendjemadh e as të mos dëshpërohet. Në prag të vdekjes, mbizotëron shpresa në mëshirën e Allahut."
+    }
+  ],
+  "examples": [
+    "Drejtimi i çdo lutjeje direkte te Allahu pa përdorur ndërmjetësues.",
+    "Të mos u frikësohesh njerëzve kur bën një vepër të drejtë sepse e di se Allahu është Mbrojtësi më i mirë."
+  ],
+  "quran": [
+    {
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      "translation": "Thuaj: 'Ai, Allahu është Një! Allahu është Ai që çdo krijesë i nevojihet! Nuk ka lindur kush e as nuk është i lindur! Dhe askush nuk është i barabartë me Atë!'",
+      "surah": "Al-Ikhlas",
+      "ayah": 1-4,
+      "explanation": "Surja përmbledhëse e pastërtisë së besimit në Allahun."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Iman",
+      "number": "16",
+      "text": "Profeti ﷺ ka thënë: 'Tri gjëra, te kush gjenden, do të shijojë ëmbëlsinë e Imanit: Të jetë Allahu dhe i Dërguari i Tij më i dashur se çdo gjë tjetër...'",
+      "explanation": "Dashuria hyjnore si kusht për shijimin e ëmbëlsisë së besimit."
+    }
+  ],
+  "warnings": [
+    "Mos e ngatërroni Tevekkulin (mbështetjen e vërtetë) me Tavanul-in (pasivitetin dhe moskryerjen e shkaqeve)."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Besimi te Zoti kërkon të heqësh dorë nga punët e shkenca e kësaj bote.",
+      "clarification": "Përkundrazi, feja islame urdhëron punën, mësimin e shkencës dhe mjekësisë si shkaqe, duke i shoqëruar ato me mbështetje te Allahu."
+    }
+  ],
+  "lessons": [
+    "Besimi te Allahu e liron njeriun nga robëria ndaj gjërave materiale.",
+    "Njohja e Emrave të Allahut mbush ditët me paqe dhe shpresë."
+  ],
+  "summary": "Besimi në Allahun është gurthemeli i Akides Islame që bashkon Teuhidin me dashurinë, frikën, shpresën dhe tevekkulin e plotë.",
+  "references": ["Kitab at-Tawhid", "Al-Aqeedah at-Tahawiyyah"]
+}

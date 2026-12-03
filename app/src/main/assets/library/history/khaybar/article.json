@@ -1,0 +1,62 @@
+{
+  "id": "khaybar",
+  "title": "Beteja e Hajberit (Ghazwat Khaybar)",
+  "category": "history",
+  "description": "Çlirimi i kalave të forta të Hajberit në vitin 7 Hixhri, trimëria e Ali ibn Ebi Talib (R.A.) dhe eliminimi i kërcënimit ushtarak në veri.",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Marshi drejt Hajberit", "description": "Myslimanët me 1,400 luftëtarë marshojnë drejt oazës së fortifikuar me 8 kala masive."},
+    {"event": "Rrethimi i Kalave të Para", "description": "Rrethimi dhe rënia e njëpasnjëshme e kalave 'Na'im' dhe 'As-Sa'b'."},
+    {"event": "Flamuri te Ali ibn Ebi Talib (R.A.)", "description": "Profeti ﷺ thotë: 'Nesër do t'ia jap flamurin një njeriu që e do Allahun dhe i Dërguari i Tij, e edhe Allahu e i Dërguari e duan atë!'."},
+    {"event": "Çlirimi i Kalasë Al-Qamus", "description": "Aliu (R.A.) fiton dyluftimin me luftëtarin Marhab dhe hap portën masive të kalasë."},
+    {"event": "Marrëveshja e Paqes", "description": "Banorët e Hajberit kërkojnë marrëveshje për të punuar tokat duke dhënë gjysmën e prodhimit."}
+  ],
+  "sections": [
+    {
+      "title": "Shkaku & Përgatitja",
+      "content": "Hajberi ishte oaza më e fortifikuar bujqësore e ushtarake në veri të Gadishullit Arabik, ku kishin gjetur strehim nxitësit e koalicionit të Ahzabit. Pas Paqes së Hudejbjes, Profeti ﷺ vendosi të siguronte kufijtë e Medines duke eliminuar këtë vatër rreziku."
+    },
+    {
+      "title": "Mrekullia e Aliut (R.A.) & Çlirimi i Kalave",
+      "content": "Kalaja më e fortë Al-Qamus rezistoi për disa ditë. Në mbrëmje, Profeti ﷺ njoftoi se nesër flamuri do t'i jepej njeriut që fiton me ndihmën e Allahut. Të nesërmen thirri Aliun (R.A.) i cili vuante nga një infeksion sysh. Profeti ﷺ i fërkoi sytë me pështymën e tij të bekuar dhe ai u shërua menjëherë. Aliu udhëhoqi sulmin vendimtar."
+    },
+    {
+      "title": "Marrëveshja e Punës & Drejtësia Islame",
+      "content": "Pas fitores, bujqit e Hajberit kërkuan të qëndronin në tokat e tyre në këmbim të 50% të prodhimit bujqësor. Profeti ﷺ e pranoi këtë marrëveshje, duke dërguar çdo vit Abdullah ibn Rawahah për të ndarë prodhimin me ndershmëri të plotë."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ali ibn Ebi Talib (R.A.)", "role": "Komandanti Fimtar", "description": "Shkatërroi mbrojtjen e kalasë Al-Qamus dhe mundi Marhabin."},
+    {"name": "Marhab", "role": "Luftëtari Gjigant i Hajberit", "description": "Luftëtari më i njohur i kalasë i cili u mund në dyluftim nga Aliu."},
+    {"name": "Safijjah bint Huyayy (R.A.)", "role": "Bashkëshortja e Profetit", "description": "E bija e kryetarit të Hajberit që pranoi Islamit dhe u bë Nëna e Besimtarëve."}
+  ],
+  "quran": [
+    {
+      "arabic": "لَّقَدْ رَضِيَ اللَّهُ عَنِ الْمُؤْمِنِينَ إِذْ يُبَايِعُونَكَ تَحْتَ الشَّجَرَةِ فَعَلِمَ مَا فِي قُلُوبِهِمْ فَأَنزَلَ السَّكِينَةَ عَلَيْهِمْ وَأَثَابَهُمْ فَتْحًا قَرِيبًا",
+      "translation": "Allahu qe i kënaqur me besimtarët kur të bënë besëlidhjen nën pemë, e Ai e diti se ç'kishte në zemrat e tyre, prandaj dërgoi qetësinë mbi ta dhe u dha një fitore të afërt (Hajberin)!",
+      "surah": "Al-Fath",
+      "ayah": 18,
+      "explanation": "Prometimi i fitores së Hajberit pas Besëlidhjes së Hudejbjes."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4210",
+      "text": "Profeti ﷺ tha: 'Nesër do t'ia jap këtë flamur një burri përmes duarve të të cilit Allahu do të japë fitoren; ai e do Allahun dhe të Dërguarin e Tij, e edhe Allahu e i Dërguari e duan atë!'",
+      "explanation": "Vlera e jashtëzakonshme e Ali ibn Ebi Talib ditën e Hajberit."
+    }
+  ],
+  "lessons": [
+    "Dobia e zgjidhjes së vatrave të konfliktit me diplomaci dhe forcë parandaluese.",
+    "Ndershmëria financiare në ndarjen e prodhimit me jomuslimanët.",
+    "Bujaria dhe respektimi i dinjitetit të së mundurve."
+  ],
+  "relatedArticles": ["khandaq", "conquest_of_makkah"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["ali_ibn_abi_talib", "safiyyah_bint_huyayy"],
+  "summary": "Beteja e Hajberit konsolidoi sigurinë e shtetit islam në veri dhe vërtetoi trimërinë e pashoqsme të Ali ibn Ebi Talib (R.A.).",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "arabia_before_islam",
+  "title": "Arabia para Islamit (Periudha e Xhahilijetit)",
+  "category": "history",
+  "description": "Gjendja shoqërore, fetare, tregtare dhe morale në Gadishullin Arabik para lindjes së Profetit Muhammad ﷺ.",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Ibrahimi (A.S.) dhe Ismail (A.S.)", "description": "Rindërtimi i Qabesë në Meke dhe vendosja e Monoteizmit (Hanifijeti)."},
+    {"event": "Humbja e Monoteizmit", "description": "Hyrja e idhulltarisë përmes Amr ibn Luhajj al-Khuza'i i cili solli idhullin e parë (Hubal) nga Shami."},
+    {"event": "Viti i Elefantit (570 e.s.)", "description": "Sulmi i Ebrehasë nga Jemeni për shkatërrimin e Qabesë dhe mbrojtja e saj mrekulluese nga Allahu."},
+    {"event": "Ardhja e Profetit ﷺ (570 e.s.)", "description": "Lindja e Muhammedi ﷺ në Mekë gjatë një bote të zhytur në paudhësi."}
+  ],
+  "sections": [
+    {
+      "title": "Gadishulli Arabik & Shoqëria",
+      "content": "Gadishulli Arabik para Islamit ishte i ndarë mes jetës nomade beduine dhe qendrave urbane tregtare si Meka, Jathribi (Medina) dhe Taifi. Shoqëria organizohej rreptësisht mbi baza fisnike patriarkale, ku besnikëria ndaj fisit (Asabijah) ishte mbi çdo ligj moral apo drejtësi."
+    },
+    {
+      "title": "Gjendja Morale & Tregtia",
+      "content": "Pavarësisht mikpritjes dhe gojëtarisë poetike, shoqëria vuante nga padrejtësi të thella: varrosja e vajzave të gjalla nga frika e turpit apo varfërisë, skllavëria e pamëshirshme, kamata e lartë dhe gjakmarrjet ndërfisnore që zgjasnin me dekada."
+    },
+    {
+      "title": "Meka, Qabja dhe Hanifët",
+      "content": "Meka ishte qendra më e rëndësishme ekonomike e fetare. Qabja rrethohej nga mbi 360 idhuj. Megjithatë, mbijetonte një grup i vogël besimtarësh të quajtur 'Hanifë' (si Varaka ibn Nevfel dhe Zejd ibn Amr) që refuzonin idhujtarinë dhe ndiqnin besimin e pastër të Ibrahimit (A.S.)."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Amr ibn Luhajj", "role": "Hyrës i Idhulltarisë", "description": "Njeriu që transformoi besimin monoteist të Mekës në idhulltari."},
+    {"name": "Ebreha el-Ashram", "role": "Guvernatori i Jemenit", "description": "Udhëhoqi ushtrinë e elefantëve drejt Qabesë."},
+    {"name": "Zejd ibn Amr ibn Nufajl", "role": "Hanif", "description": "Kërkoi monoteizmin e pastër të Ibrahimit (A.S.) para fillimit të Shpalljes."}
+  ],
+  "quran": [
+    {
+      "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+      "translation": "A nuk e pate se çfarë bëri Zoti yt me poseduesit e elefantit?",
+      "surah": "Al-Fil",
+      "ayah": 1,
+      "explanation": "Përshkruan mbrojtjen hyjnore të Qabesë nga ushtria e Ebrehasë."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Manaqib",
+      "number": "3521",
+      "text": "Profeti ﷺ ka thënë: 'Unë u dërgova për të plotësuar moralin më të lartë njerëzor.'",
+      "explanation": "Tregon misionin transformues të Islamit për të pastruar normat e shoqërisë xhahilite."
+    }
+  ],
+  "lessons": [
+    "Drita e së vërtetës mund të lindë edhe në errësirën më të thellë shoqërore.",
+    "Refuzimi i supersticioneve dhe rikthimi te monoteizmi i pastër.",
+    "Vlera absolute e jetës njerëzore dhe mbrojtja e të pafuqishmëve."
+  ],
+  "relatedArticles": ["first_revelation", "makkah"],
+  "relatedProphets": ["muhammad", "ibrahim", "ismail"],
+  "relatedCompanions": ["abu_bakr", "khadijah"],
+  "summary": "Arabia para Islamit ishte një shoqëri fisnore e zhytur në idhulltari dhe padrejtësi morale, por që ruante Qabenë e shenjtë dhe përgatitej për lindjen e Dritës Profetike.",
+  "references": ["Ar-Raheeq Al-Makhtum - Safiur Rahman Mubarakpuri", "Al-Bidayah wan-Nihayah"]
+}

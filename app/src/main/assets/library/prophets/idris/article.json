@@ -1,0 +1,101 @@
+{
+  "id": "idris",
+  "name": "Idrisi (A.S.)",
+  "arabicName": "إدريس عليه السلام",
+  "transliteration": "Idris (A.S.)",
+  "category": "prophets",
+  "description": "Profeti i diturisë, shkrimit me pendë dhe matematikës.",
+  "readingTime": 7,
+  "recommendationTags": [
+    "general"
+  ],
+  "timeline": [
+    {
+      "event": "Thirrja",
+      "description": "Thirrja e pasardhësit të Ademit në besim monoteist."
+    },
+    {
+      "event": "Shpikja e Shkrimit",
+      "description": "Përdorimi i parë i pendës për të shkruar e dokumentuar diturinë."
+    },
+    {
+      "event": "Lartësimi",
+      "description": "Lartësimi nga Allahu në një shkallë të lartë qiellore."
+    }
+  ],
+  "biography": [
+    {
+      "title": "Profeti Pioniere i Shkencës dhe Shkrimit",
+      "content": "Idrisi (A.S.) ishte profeti i parë pas Ademit dhe Shitit. Ai njihet si njeriu i parë që përdori pendën për të shkruar, qepi rroba dhe studioi lëvizjen e yjeve e matjen e kohës."
+    }
+  ],
+  "historicalContext": [
+    {
+      "title": "Periudha Pas Ademit",
+      "content": "Njerëzit pas Ademit kishin filluar të harronin udhëzimet hyjnore. Idrisi (A.S.) erdhi për t'i rikthyer në rrugën e drejtë dhe për t'u mësuar arte e shkenca praktike."
+    }
+  ],
+  "miracles": [
+    {
+      "title": "Shkrimi dhe Dituria e Astrologjisë/Shkencave",
+      "description": "Inspirimi hyjnor për të shpikur shkrimin me pendë dhe për të kuptuar lëvizjet qiellore."
+    }
+  ],
+  "characterTraits": [
+    "Durimi",
+    "Kërkimi i diturisë",
+    "Devotshmëria e lartë"
+  ],
+  "familyTree": [
+    {
+      "name": "Idrisi (A.S.)",
+      "relation": "Stërgjysh i Nuhut a.s."
+    },
+    {
+      "name": "Matushelah",
+      "relation": "I biri"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Babil / Egjipt",
+      "description": "Zonat ku supozohet se jetoi dhe predikoi profeti Idris."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَاذْكُرْ فِي الْكِتَابِ إِدْرِيسَ ۚ إِنَّهُ كَانَ صِدِّيقًا نَّبِيًّا وَرَفَعْنَاهُ مَكَانًا عَلِيًّا",
+      "translation": "Dhe përmend në Libër Idrisin! Ai ishte vërtet shumë i sinqertë dhe profet. Dhe Ne e lartësuam atë në një vend të lartë.",
+      "surah": "Merjem",
+      "ayah": 56
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Isra dhe Miraxh",
+      "number": "162",
+      "text": "Profeti Muhammed ﷺ takoi Idrisin a.s. në qiellin e katërt gjatë natës së Miraxhit.",
+      "explanation": "Dëshmon për gradën e lartë shpirtërore të Idrisit a.s."
+    }
+  ],
+  "lessons": [
+    "Shkenca dhe dituria janë pjesë e pandashme e besimit.",
+    "Punimi me duart e veta dhe profesioni janë ndera e besimtarit."
+  ],
+  "faq": [
+    {
+      "question": "Çfarë njihet si kontributi kryesor i Idrisit (A.S.)?",
+      "answer": "Përdorimi i parë i pendës për të shkruar dhe qepja e rrobave."
+    }
+  ],
+  "relatedProphets": [
+    "adem",
+    "nuh"
+  ],
+  "summary": "Profeti Idris (A.S.) ishte profeti i urtësisë, shkrimit dhe devotshmërisë. Ai u lartësua nga Allahu për sinqeritetin e tij të thellë.",
+  "references": [
+    "Kuran i Madhërueshëm",
+    "Tefsiri i Ibën Kethirit"
+  ]
+}

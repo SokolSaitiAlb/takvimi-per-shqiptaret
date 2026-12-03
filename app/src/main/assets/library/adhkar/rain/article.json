@@ -1,0 +1,105 @@
+{
+  "id": "rain",
+  "title": "Lutjet për Shi",
+  "category": "adhkar",
+  "description": "Reshjet e shiut janë kohë mëshire ku lutjet pranohen me lehtësi.",
+  "readingTime": 4,
+  "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+  "transliteration": "Allahumma sayyiban nafi'an",
+  "translation": "O Allah, bëje shi të dobishëm!",
+  "meaning": "Lutje që shiu të sjellë bereqet e jo shkatërrim.",
+  "benefits": [
+    "Shfrytëzim i kohës së pranimit të lutjeve",
+    "Mbrojtje nga përmbytjet e dëmshme",
+    "Kthimi i zemrës te Allahu gjatë fenomeneve natyrore"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih al-Bukhari",
+      "authenticity": "Sahih",
+      "reference": "1032"
+    }
+  ],
+  "quran": [],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "shi",
+    "mëshirë",
+    "rrufe",
+    "erë"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Lutja gjatë shiut nuk refuzohet.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "r_1",
+      "title": "Kur nis të bien shi",
+      "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "transliteration": "Allahumma sayyiban nafi'an.",
+      "translation": "O Allah bëje shi të dobishëm!",
+      "meaning": "Kërkesë për bereqet nga reshjet.",
+      "benefits": [
+        "Koha e reshjeve është kohë pranim lutjesh"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "1032"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "shi",
+        "bereqet"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "r_2",
+      "title": "Kur dëgjohet rrufeja apo bubullima",
+      "arabic": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+      "transliteration": "Subhanalladhi yusabbihur-ra'du bi-hamdihi wal-mala'ikatu min khifatih.",
+      "translation": "I lartësuar është Ai të Cilin bubullima e lavdëron me falënderim, si dhe engjëjt nga frika ndaj Tij.",
+      "meaning": "Ndërgjegjësim mbi madhështinë e Allahut gjatë stuhisë.",
+      "benefits": [
+        "Mbrojtje gjatë stuhisë"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Muwatta Malik",
+          "authenticity": "Sahih",
+          "reference": "1805"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "Ar-Ra'd",
+          "verse": "13"
+        }
+      ],
+      "references": [
+        "Malik"
+      ],
+      "tags": [
+        "rrufe",
+        "bubullimë"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

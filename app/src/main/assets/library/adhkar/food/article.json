@@ -1,0 +1,98 @@
+{
+  "id": "food",
+  "title": "Lutjet e Ushqimit",
+  "category": "adhkar",
+  "description": "Bekimi i ushqimit dhe falënderimi i Allahut për furnizimin e përditshëm.",
+  "readingTime": 4,
+  "arabic": "بِسْمِ اللَّهِ ... الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+  "transliteration": "Bismillah ... Alhamdulillahilladhi at'amana wa saqana wa ja'alana muslimin",
+  "translation": "Me Emrin e Allahut ... Falënderimi i takon Allahut i Cili na ushqeu, na dha të pimë dhe na bëri muslimanë.",
+  "meaning": "Mirënjohje për të mirat e ushqimit dhe pirjes.",
+  "benefits": [
+    "Largimi i shejtanit nga ushqimi",
+    "Shtimi i bereqetit në sofër",
+    "Shpërblim i falënderimit pas çdo kafshate"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sunan Abu Dawud",
+      "authenticity": "Hasan",
+      "reference": "3760"
+    }
+  ],
+  "quran": [],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "ushqim",
+    "sofër",
+    "bereqet"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Hani me dorën e djathtë dhe nga ajo që keni përpara.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "f_1",
+      "title": "Para ngrënies",
+      "arabic": "بِسْمِ اللَّهِ",
+      "transliteration": "Bismillah.",
+      "translation": "Me Emrin e Allahut.",
+      "meaning": "Nisja e ngrënies me emrin e krijuesit.",
+      "benefits": [
+        "Parandalon shejtanin të hajë nga ushqimi juaj"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "2017"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "bismillah",
+        "ushqim"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Nëse harroni në fillim: Bismillahi fi awwalihi wa akhirih."
+    },
+    {
+      "id": "f_2",
+      "title": "Pas ngrënies",
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "transliteration": "Alhamdulillahilladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+      "translation": "Falënderimi i takon Allahut i Cili më ushqeu me këtë dhe ma dha furnizim pa fuqinë e as mundin tim.",
+      "meaning": "Pranim se çdo kafshatë është dhuratë e Allahut.",
+      "benefits": [
+        "Fshihen mëkatet e kaluara të njeriut"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sunan at-Tirmidhi",
+          "authenticity": "Hasan",
+          "reference": "3458"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Tirmidhi"
+      ],
+      "tags": [
+        "falënderim"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

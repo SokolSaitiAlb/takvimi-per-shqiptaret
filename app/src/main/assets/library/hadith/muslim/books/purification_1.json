@@ -1,0 +1,43 @@
+{
+  "id": "muslim_p_1",
+  "title": "Pastërtia është gjysma e besimit",
+  "collection": "Sahih Muslim",
+  "book": "Pastërtia",
+  "chapter": "Vlera e Abdesit",
+  "hadithNumber": "223",
+  "arabic": "الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ...",
+  "transliteration": "At-tuhuru shatrul-iman wal-hamdu lillahi tamla'ul-mizan...",
+  "translation": "Pastërtia është gjysma e besimit, dhe el-Hamdulilah mbush peshojën...",
+  "narrator": "Ebu Malik el-Esh'ari (r.a.)",
+  "authenticity": "Sahih Muslim",
+  "explanation": "Pastërtia fizike dhe shpirtërore janë thelbësore për pranimin e adhurimeve.",
+  "benefits": [
+    "Tepër shpërblim për falënderimin e Allahut",
+    "Namazi është dritë"
+  ],
+  "lessons": [
+    "Kujdesuni për pastërtinë e trupit dhe teshave"
+  ],
+  "relatedQuran": [
+    {
+      "surah": "El-Bekare",
+      "verse": "222"
+    }
+  ],
+  "relatedHadith": [
+    {
+      "collection": "Tirmidhi",
+      "hadithNumber": "3517"
+    }
+  ],
+  "keywords": [
+    "pastërtia",
+    "abdesi",
+    "peshoja",
+    "namazi"
+  ],
+  "readingTime": 3,
+  "references": [
+    "Sahih Muslim 223"
+  ]
+}

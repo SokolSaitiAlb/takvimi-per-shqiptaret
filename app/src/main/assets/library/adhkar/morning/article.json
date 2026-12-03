@@ -1,0 +1,246 @@
+{
+  "id": "morning",
+  "title": "Dhikri i Mëngjesit",
+  "category": "adhkar",
+  "description": "Niseni ditën me mbrojtjen dhe bekimin e Allahut nëpërmjet dhikrit autentik të mëngjesit.",
+  "readingTime": 8,
+  "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ",
+  "transliteration": "Asbahna wa asbahal-mulku lillah, wal-hamdu lillah",
+  "translation": "E arritëm mëngjesin dhe sundimi i takon Allahut, dhe gjithë falënderimi i takon Allahut.",
+  "meaning": "Pranimi i madhështisë së Allahut në çdo agim të ri.",
+  "benefits": [
+    "Mbrojtje nga çdo e keqe e ditës",
+    "Qetësi shpirtërore dhe përqendrim",
+    "Pasaardhës i Sunnetit të Dërguar me shpërblim të palimit"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih Muslim",
+      "authenticity": "Sahih",
+      "reference": "2723"
+    },
+    {
+      "source": "Sunan Abi Dawud",
+      "authenticity": "Sahih",
+      "reference": "5076"
+    }
+  ],
+  "quran": [
+    {
+      "surah": "El-Ahzab",
+      "verse": "41-42"
+    },
+    {
+      "surah": "El-Baqarah",
+      "verse": "255"
+    }
+  ],
+  "references": [
+    "Hisnul Muslim (Kështjella e Muslimanit)",
+    "Sahih et-Targib wa at-Tarhib"
+  ],
+  "tags": [
+    "mëngjes",
+    "adhkar",
+    "mbrojtje",
+    "sunnet",
+    "dhikr"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Lexohet pas namazit të sabahut deri para lindjes ose gjatë mëngjesit.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "m_1",
+      "title": "Ayatul Kursi",
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+      "transliteration": "Allahu la ilaha illa huwal-Hayyul-Qayyum, la ta'khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard...",
+      "translation": "Allahu! Nuk ka zot tjetër përveç Tij, të Gjallit, Vetëbestejshmit! Atë nuk e kap as dremitja as gjumi! Atij i takon çka ka në qiej dhe në tokë...",
+      "meaning": "Verseti më i madh i Kuranit që mbron besimtarin nga shejtani dhe e keqja.",
+      "benefits": [
+        "Mbrojtje nga xhinët dhe shejtani deri në mbrëmje"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "El-Hakim",
+          "authenticity": "Sahih",
+          "reference": "1/562"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "El-Baqarah",
+          "verse": "255"
+        }
+      ],
+      "references": [
+        "Sahih et-Targib 655"
+      ],
+      "tags": [
+        "ayatul-kursi",
+        "mbrojtje"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "m_2",
+      "title": "Tre Kuleth (Ixhlas, Felek, Nas)",
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ... قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ... قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+      "transliteration": "Qul Huwallahu Ahad... Qul a'udhu bi-Rabbil-Falaq... Qul a'udhu bi-Rabbin-Naas...",
+      "translation": "Thuaj: Ai është Allahu, Një i Vetëm... Thuaj: Kërkoj mbrojtje te Zoti i agimit... Thuaj: Kërkoj mbrojtje te Zoti i njerëzve...",
+      "meaning": "Tre suret mbrojtëse gjithëpërfshirëse.",
+      "benefits": [
+        "Të mjaftojnë për çdo gjë gjatë ditës"
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sunan et-Tirmidhi",
+          "authenticity": "Hasan Sahih",
+          "reference": "3575"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "Al-Ikhlas, Al-Falaq, An-Nas",
+          "verse": "112-114"
+        }
+      ],
+      "references": [
+        "Hisnul Muslim"
+      ],
+      "tags": [
+        "surat",
+        "mbrojtje"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Përsëriten nga 3 herë secila."
+    },
+    {
+      "id": "m_3",
+      "title": "Sayyidul Istighfar (Zotëria i kërkimfaljeve)",
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "transliteration": "Allahumma anta Rabbi la ilaha illa ant, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata't, a'udhu bika min sharri ma sana't, abu'u laka bi-ni'matika 'alayya wa abu'u bi-dhanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa ant.",
+      "translation": "O Allah! Ti je Zoti im, nuk ka ilah tjetër përveç Teje. Ti më meke dhe unë jam robi Yt, jam në besën dhe promesën Tënde aq sa kam mundësi. Kërkoj mbrojtje te Ti nga e keqja e asaj që kam bërë. Pranoj mirësinë Tënde ndaj meje dhe pranoj mëkatin tim, prandaj më fal engjëjt e mëkateve se askush s'i fal ato përveç Teje.",
+      "meaning": "Lutja më e lartë e pendimit dhe nënshtrimit ndaj Allahut.",
+      "benefits": [
+        "Kush e thotë me bindje gjatë ditës e vdes, është prej banorëve të Xhenetit"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "6306"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "istighfar",
+        "xhenet"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "m_4",
+      "title": "Mbrojtja me emrin e Allahut",
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "transliteration": "Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim.",
+      "translation": "Me emrin e Allahut, me emrin e të Cilit nuk bën dëm asgjë në tokë e as në qiell, dhe Ai është Dëgjuesi, i Gjithëdijshmi.",
+      "meaning": "Mburojë absolute nga çdo fatkeqësi apo sëmundje e papritur.",
+      "benefits": [
+        "Nuk e godet asnjë fatkeqësi e papritur gjatë ditës"
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sunan Abu Dawud",
+          "authenticity": "Sahih",
+          "reference": "5088"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Abu Dawud, Tirmidhi"
+      ],
+      "tags": [
+        "mbrojtje",
+        "mburojë"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Lexohet 3 herë."
+    },
+    {
+      "id": "m_5",
+      "title": "Pëlqimi me Allahun dhe me Islamat",
+      "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+      "transliteration": "Raditu billahi Rabban, wa bil-Islami dinan, wa bi-Muhammadin sallallahu 'alayhi wa sallama nabiyya.",
+      "translation": "Jam i kënaqur që Allahu është Zoti im, Islami është feja ime dhe Muhammedi ﷺ është profeti im.",
+      "meaning": "Dëshmi e sinqertë e besimit dhe përkushtimit.",
+      "benefits": [
+        "Allahu e ka obligim ta bëjë të kënaqur ditën e gjykimit"
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sunan Abu Dawud",
+          "authenticity": "Sahih",
+          "reference": "5072"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Abu Dawud"
+      ],
+      "tags": [
+        "besim",
+        "kënaqësi"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Lexohet 3 herë."
+    },
+    {
+      "id": "m_6",
+      "title": "Lavdërimi i Allahut (SubhanAllahi wa bihamdihi)",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "transliteration": "SubhanAllahi wa bihamdihi.",
+      "translation": "I lartësuar është Allahu dhe Atij i takon falënderimi.",
+      "meaning": "Pastrimi i Allahut nga çdo e metë dhe lavdërimi i Tij.",
+      "benefits": [
+        "Fshihen mëkatet edhe nëse janë sa shkuma e detit"
+      ],
+      "repetitions": 100,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "2692"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "tasbih",
+        "falje"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Përsëritet 100 herë."
+    }
+  ]
+}

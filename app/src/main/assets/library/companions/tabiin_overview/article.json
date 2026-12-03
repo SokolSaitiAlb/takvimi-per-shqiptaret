@@ -1,0 +1,64 @@
+{
+  "id": "tabiin_overview",
+  "title": "Tabi'inët (Gjenerata Pas Sahabëve)",
+  "arabicName": "التابعين",
+  "category": "companions",
+  "subtitle": "Gjenerata e Dytë e Artë - Ura Mbrojtëse mes Sahabëve dhe Pasardhësve të Ummetit Islam",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Kush janë Tabi'inët?", "description": "Janë myslimanët që u takuan me një apo më shumë Sahabë duke besuar në Islamin dhe vdiqën si besimtarë."},
+    {"event": "Periudha Kohore (632-750 e.s.)", "description": "Lulëzimi i tyre nisi gjatë Halifatit të Katër Halifëve deri në mesin e shekullit të dytë hixhri."},
+    {"event": "Kontributi në Kodifikimin e Shkencave", "description": "Fillimi i sistemimit të Hadithit, Tefsirit, Fikhut dhe Gramatikës Arabe."},
+    {"event": "Të Shtatë Fakihtë e Medines", "description": "Formatizimi i rregullave ligjore islame nga dijetarët më të mëdhenj si Said ibn al-Musayyib."},
+    {"event": "Shembuj të Shquar", "description": "Uways al-Qarani, Hasan al-Basri, Said ibn Jubayr, Umar ibn Abd al-Aziz, Muhammad ibn Sirin, Ata ibn Abi Rabah."}
+  ],
+  "biography": {
+    "birth": "Gjeneratë që lindi gjatë apo menjëherë pas jetës së Profetit ﷺ.",
+    "tribe": "Përfshinte arabë nga të gjitha fiset si dhe jo-arabë (Mawali) nga Persia, Bizanti e Afrika.",
+    "family": "Trashëguan diturinë e drejtpërdrejtë nga Sahabët e mëdhenj.",
+    "islamAcceptance": "Pranuan Islamin përmes kontaktit me Sahabët.",
+    "migration": "U shpërndanë në qendrat kryesore të dijes: Meke, Medine, Kufë, Basra, Damask e Egjipt.",
+    "majorEvents": "Ruajtja e konsensusit të Sahabëve dhe mbrojtja e ajeteve e haditheve nga devijimet.",
+    "death": "Tabiu i fundit i verifikuar ndërroi jetë rreth vitit 180 H."
+  },
+  "family": {},
+  "characteristics": [
+    "Devotshmëri e thellë, agjërim i shpeshtë dhe lot gjatë leximit të Kuranit",
+    "Përkushtim i pakufishëm ndaj mbledhjes me saktësi të çdo hadithi",
+    "Guxim për të këshilluar udhëheqësit politikë pa u frikësuar nga askush përveç Allahut"
+  ],
+  "contributions": [
+    {"title": "Transmetimi i Shkencave të Kuranit dhe Hadithit", "description": "Udhëtoheshin mijëra kilometra për të dëgjuar një hadith të vetëm nga një Sahabi."},
+    {"title": "Mbrojtja e Identitetit Islam", "description": "Formuluan bazat e metodologjisë së interpretimit (Usul al-Fiqh)."}
+  ],
+  "majorEvents": [],
+  "battles": [],
+  "quran": [
+    {
+      "arabic": "وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ وَالَّذِينَ اتَّبَعُوهُم بِإِحْسَانٍ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ",
+      "translation": "Ata që ia kaluan të tjerëve në besim nga Muhaxhirët dhe Ansarët, dhe ata që i pasuan ata me mirësi, Allahu është i kënaqur me ta dhe ata janë të kënaqur me Të...",
+      "surah": "At-Tawbah",
+      "ayah": 100,
+      "explanation": "Nderim hyjnor i përhershëm për Tabi'inët sepse e pasuan rrugën e Sahabëve me mirësi e devotshmëri."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Fada'il al-Sahabah",
+      "number": "3651",
+      "text": "Profeti ﷺ ka thënë: 'Gjenerata më e mirë është gjenerata ime (Sahabët), pastaj ata që vijnë pas tyre (Tabi'inët), pastaj ata që vijnë pas tyre!'",
+      "explanation": "Konfirmimi i pozitës së lartë të Tabi'inëve në hierarkinë e ummetit."
+    }
+  ],
+  "lessons": [
+    "Respektimi i traditës akademike dhe dijetarëve të parë.",
+    "Sinqeriteti në transmetimin e diturisë.",
+    "Devotshmëria personale është fryti kryesor i diturisë."
+  ],
+  "relatedCompanions": ["abu_bakr", "umar", "ali", "aisha", "abu_hurairah"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Tabi'inët me sakrificat e tyre shkencore e shpirtërore garantuan që mesazhi islam të mbërrinte i pastër e i paalteruar te të gjitha gjeneratat e ardhshme.",
+  "references": ["Siyar A'lam al-Nubala", "Tabaqat al-Kubra - Ibn Sa'd"]
+}

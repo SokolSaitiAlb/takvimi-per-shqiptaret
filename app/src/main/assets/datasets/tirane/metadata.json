@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "tirane",
+  "country": "Albania",
+  "countryCode": "AL",
+  "latitude": 41.3273,
+  "longitude": 19.8185,
+  "name": "Tiranë",
+  "nativeName": "Tiranë (Tirana)",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Tirane"
+}

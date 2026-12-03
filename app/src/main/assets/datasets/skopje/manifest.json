@@ -1,0 +1,14 @@
+{
+  "calendarDays": 365,
+  "cityId": "skopje",
+  "files": {
+    "metadata": "metadata.json",
+    "prayers": "prayers_2026.json",
+    "qibla": "qibla.json"
+  },
+  "schemaVersion": 1,
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Skopje",
+  "year": 2026
+}

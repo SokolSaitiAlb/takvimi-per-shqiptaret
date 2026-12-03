@@ -1,0 +1,73 @@
+{
+  "id": "shirk",
+  "title": "Shirku — Rreziku dhe Llojet e Tij",
+  "category": "tawhid",
+  "description": "Kuptimi i shirkut, dallimi mes Shirkut të Madh dhe të Vogël, shembujt nga jeta e përditshme dhe mënyrat e mbrojtjes prej tij.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Çfarë është Shirku?",
+      "content": "Shirku është mëkati më i madh në Islam. Ai do të thotë t'i bësh Allahut shok apo rival në Krijim, Sundim ose Adhurim. Shirku shkatërron të gjitha veprat e mira dhe është i singulari mëkat që nuk falet nëse njeriu vdes pa u penduar."
+    },
+    {
+      "title": "Shirku i Madh (Shirk Akbar)",
+      "content": "Shirku i Madh e nxjerr njeriun tërësisht nga feja islame. Ai përfshin drejtimin e adhurimeve (si lutja, kurbani, frika supreme) te dikush tjetër përveç Allahut, ose besimi se dikush tjetër përveç Zotit e di të padukshmen apo jep furnizim."
+    },
+    {
+      "title": "Shirku i Vogël (Shirk Asghar)",
+      "content": "Shirku i Vogël nuk e nxjerr njeriun nga feja, por është gjynah jashtëzakonisht i rëndë që zvogëlon shpërblimin e veprave. Formë kryesore e tij është Syefaqësia (Rija' - të bësh veprën e mirë që të të lavdërojnë njerëzit) dhe betimi në dikë tjetër përveç Allahut."
+    },
+    {
+      "title": "Si të Mbrohemi nga Shirku?",
+      "content": "Mbrojtja bëhet përmes mësimit të Teuhidit të pastër, pastrimit të nijetit para çdo vepre, leximit të duave të mbrojtjes (si lutja e Profetit Ibrahimi A.S.) dhe largimit nga besëtytnitë."
+    }
+  ],
+  "examples": [
+    "Kërkimi i ndihmës apo zgjidhjes së hallit te faltarët, magjistarët ose varret e njerëzve të mirë.",
+    "Përdorimi i talismanëve, hajmalive apo syrit të kaltër për të larguar mësyshin.",
+    "Bërja e namazit apo sadakasë me qëllim që njerëzit të thonë 'sa besimtar i mirë është'."
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكِ لِمَن يَشَاءُ",
+      "translation": "Shtypësit e vërtetë! Allahu nuk e fal t'i bëhet shok Atij, por i fal mëkatet e tjera më të vogla për kë të dojë!",
+      "surah": "An-Nisa",
+      "ayah": 48,
+      "explanation": "Njoftimi kuranor për rrezikun unik të shirkut të pependuar."
+    },
+    {
+      "arabic": "وَلَقَدْ أُوحِيَ إِلَيْكَ وَإِلَى الَّذِينَ مِن قَبْلِكَ لَئِنْ أَشْرَكْتَ لَيَحْبَطَنَّ عَمَلُكَ",
+      "translation": "Vërtet të është shpallur ty dhe atyre para teje: 'Nëse i bën shok Allahut, të gjitha veprat e tua do të shkatërrohen!'",
+      "surah": "Az-Zumar",
+      "ayah": 65,
+      "explanation": "Pasojat shkatërruese të shirkut mbi të gjitha veprat e mira."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Musnad Ahmad",
+      "book": "Musnad al-Kufiyyin",
+      "number": "23680",
+      "text": "Profeti ﷺ ka thënë: 'Gjëja më e frikshme që frikësohem për ju është Shirku i Vogël!' E pyetën: 'O i Dërguari i Allahut, cili është shirku i vogël?' Ai tha: 'Rija' (Syefaqësia)!'",
+      "explanation": "Paralajmërimi profetik ndaj rrezikut të padukshëm të syefaqësisë."
+    }
+  ],
+  "warnings": [
+    "Shkuarja te magjistarët apo fallxhorët e prish namazin e 40 ditëve dhe mund të çojë në kufër.",
+    "Varja e hajmalive apo syrit të keq është e ndaluar me text të prerë profetik."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Shirku ekzistonte vetëm në kohën e injorancës kur njerëzit adhuronin idhuj guri.",
+      "clarification": "Shirku mund të marrë forma moderne si adhurimi i pasurisë, i pushtetit, i njerëzve apo i dëshirave vetjake."
+    }
+  ],
+  "lessons": [
+    "Kontrollo nijetin tënd rregullisht para se të bësh çdo vepër të mirë.",
+    "Lutju Allahut me duanë e Profetit ﷺ: 'O Allah, kërkoj mbrojtje te Ti të mos Të bëj shirk me vetëdije dhe Të kërkoj falje për atë që nuk e di!'",
+    "Mbështetu vetëm te Allahu për mbrojtje nga dëmet e mësyshi."
+  ],
+  "summary": "Shirku është mëkati më i rëndë që minon besimin islam. Ai ndahet në të Madh e të Vogël dhe kërkon kujdes e mbrojtje të vazhdueshme shpirtërore.",
+  "references": ["Kitab al-Kaba'ir - Imam adh-Dhahabi", "Tafsir Ibn Kathir"]
+}

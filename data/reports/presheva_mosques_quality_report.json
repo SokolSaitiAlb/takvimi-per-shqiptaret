@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "country": "Serbia",
+    "region": "Preševo Valley",
+    "pipeline_timestamp": "2026-08-17 21:32:15Z",
+    "license": "ODbL 1.0 / © OpenStreetMap contributors",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "metrics": {
+    "total_raw_source_records": 220,
+    "total_normalized_candidates": 72,
+    "duplicates_removed": 0,
+    "invalid_coordinates": 0,
+    "records_outside_presheva_scope": 35,
+    "cross_border_excluded": 113,
+    "records_requiring_manual_review": 0,
+    "final_canonical_mosque_count": 72
+  },
+  "coverage_by_municipality": {
+    "Bujanovac": 25,
+    "Medveđa": 3,
+    "Preševo": 44
+  },
+  "extremes": {
+    "largest_municipality": [
+      "Preševo",
+      44
+    ],
+    "smallest_municipality": [
+      "Medveđa",
+      3
+    ]
+  },
+  "metadata_completeness": {
+    "generic_localized_names": 37,
+    "exact_specific_names": 35,
+    "with_phone_contact": 0,
+    "with_website": 0,
+    "with_detailed_street_address": 30
+  }
+}

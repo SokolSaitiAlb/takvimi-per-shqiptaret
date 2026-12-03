@@ -1,0 +1,72 @@
+{
+  "id": "aisha",
+  "title": "Aishe bint Ebu Bekr (R.A.)",
+  "arabicName": "عائشة بنت أبي بكر",
+  "category": "companions",
+  "subtitle": "Humajra, Nëna e Besimtarëve - Mësuesja e Sahabëve dhe Transmetuesja e 2210 Haditheve",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Meke (614 e.s.)", "description": "Lindi në Meke, bija e Ebu Bekr es-Siddik (R.A.)."},
+    {"event": "Martesa me Profetin ﷺ (623 e.s.)", "description": "U martua me Profetin ﷺ në Medine pas Hixhretit."},
+    {"event": "Shpallja e Tayammum dhe Shfajësimit (627 e.s.)", "description": "Lidhja e ngjarjes së Ifk ku Allahu zbriti ajete në Suren An-Nur për të pastruar nderin e saj."},
+    {"event": "Kalimi në Amshim i Profetit ﷺ (632 e.s.)", "description": "Profeti ﷺ ndërroi jetë në dhomën e saj dhe u varros po aty."},
+    {"event": "Mësimdhënia dhe Fikhu (632-678 e.s.)", "description": "U bë referenca më e madhe teologjike e Sahabëve për zgjidhjen e pyetjeve komplekse."},
+    {"event": "Ndërrimi i Jetës (678 e.s.)", "description": "Ndërroi jetë në Medine në moshen 64 vjeçare dhe u varros në Al-Baqi."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 614 e.s.",
+    "tribe": "Banu Taym nga Kurejshët.",
+    "family": "Ati ishte Ebu Bekr es-Siddik dhe e ëma Umm Ruman.",
+    "islamAcceptance": "Lindi në një familje tërësisht myslimane.",
+    "migration": "Bëri Hixhretin në Medine me familjen e saj.",
+    "majorEvents": "Transmetimi i 2210 haditheve të sakta, shpjegimi i moralit të Profetit ﷺ ('Morali i tij ishte vetë Kurani').",
+    "death": "U nda nga kjo jetë më 17 Ramadan 58 H (678 e.s.)."
+  },
+  "family": {
+    "father": "Abu Bakr as-Siddiq (R.A.)",
+    "mother": "Umm Ruman bint Amir",
+    "spouses": ["Muhammedi ﷺ"],
+    "children": []
+  },
+  "characteristics": [
+    "Kujtesë e mrekullueshme dhe inteligjencë brilante",
+    "Njohuri të thella në mjekësi, poezi, gjenealogji dhe fikh",
+    "Bujari absolute - dhuronte mijëra dirhemë ndërsa vetë agjëronte"
+  ],
+  "contributions": [
+    {"title": "Mësuesja e Ummetit", "description": "Sahabët më të mëdhenj shkonin te dhoma e saj për të pyetur rreth normave të fikhut dhe trashëgimisë."},
+    {"title": "Transmetimi i Sunnetit Familjar", "description": "Dokumentoi me precizitet jetën private, adhurimet e natës dhe sjelljen familjare të Profetit ﷺ."}
+  ],
+  "majorEvents": [
+    {"title": "Ajete e Tayammum-it", "description": "Për shkak të humbjes së gjerdanit të saj gjatë udhëtimit, Allahu lehtësoi tejemumin për të gjithë myslimanët."}
+  ],
+  "battles": [],
+  "quran": [
+    {
+      "arabic": "إِنَّ الَّذِينَ جَاءُوا بِالْإِفْكِ عُصْبَةٌ مِّنكُمْ ۚ لَا تَحْسَبُوهُ شَرًّا لَّكُم ۖ بَلْ هُوَ خَيْرٌ لَّكُمْ",
+      "translation": "Ata që shpifën gënjeshtrën (kundër Aishes) janë një grup nga mesi juaj...",
+      "surah": "An-Nur",
+      "ayah": 11,
+      "explanation": "Ajete që shfajësuan Aishën (R.A.) nga qielli dhe do të lexohen deri në Ditën e Gjykimit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4449",
+      "text": "E pyetur për moralin e Profetit ﷺ, Aishe (R.A.) tha: 'Morali i tij ishte vetë Kurani.'",
+      "explanation": "Përshkrimi më sublim dhe gjithëpërfshirës i karakterit profetik."
+    }
+  ],
+  "lessons": [
+    "Gruaja islame mund të arrijë majat më të larta të shkencës dhe teologjisë.",
+    "Kujdesi për saktësinë e transmetimit të diturisë fetare.",
+    "Bujaria dhe sakrifica pa pritur asgjë nga kjo botë."
+  ],
+  "relatedCompanions": ["abu_bakr", "khadijah", "hafsa", "umar"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Aishe bint Ebu Bekr (R.A.) ishte shtylla arsimore e ummetit islam, që ndriçoi rrugën e fikhut dhe etikës islame për të gjitha brezat.",
+  "references": ["Al-Ijabah - Imam al-Zarkashi", "Sahih Bukhari & Muslim"]
+}

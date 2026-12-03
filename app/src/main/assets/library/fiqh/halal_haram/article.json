@@ -1,0 +1,60 @@
+{
+  "id": "halal_haram",
+  "title": "Hallalli dhe Harami në Jetën e Përditshme",
+  "category": "fiqh",
+  "description": "Rregullat për ushqimet, pijet, veshjen, fitimin, marrëdhëniet shoqërore dhe etikën e myslimanit.",
+  "readingTime": 10,
+  "difficulty": "Fillestar",
+  "sections": [
+    {
+      "title": "Kuptimi i Hallallit dhe Haramit",
+      "content": "Hallalli është ajo që Allahu e ka lejuar dhe e ka bërë të dobishme për njeriun; Harami është ajo që Allahu e ka ndaluar rreptësisht sepse sjell dëm fizik, moral apo shpirtëror."
+    },
+    {
+      "title": "Ushqimet dhe Pijet",
+      "content": "Çdo ushqim i pastër e i mirë është hallall. Harame janë: Mishi i derrit, e ngordhura, gjaku i derdhur, kafshët me dhëmbë shqyese (mishngrënësit), si dhe të gjitha pije alkoolike e lëndët narkotike dehëse (Khamr)."
+    },
+    {
+      "title": "Veshja dhe Sfondi Moral",
+      "content": "Veshja e myslimanit duhet të jetë modeste e të mbulojë awretin. Për burrat është haram mbajtja e mëndafshit natyral dhe floririt; për femrat lejohen por kërkohet mbulimi dinjitoz publik."
+    },
+    {
+      "title": "Etika e Fitimit dhe Marrëdhënieve",
+      "content": "Fitimi nga bixhozi, prostitucioni, shitja e alkoolit apo mashtrimi është haram. Myslimani ndërton marrëdhënie njerëzore mbi baza sinqeriteti, paqeje e respekti."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الأَرْضِ حَلالاً طَيِّبًا",
+      "translation": "O ju njerëz! Hani nga ajo që është në tokë e lejuar (hallall) dhe e mirë!",
+      "surah": "Al-Baqarah",
+      "ayah": 168,
+      "explanation": "Urdhri kuranor për konsumimin e gjërave hallall e të pastra."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Kitab al-Zakat",
+      "number": "1015",
+      "text": "Profeti ﷺ tha: 'Vërtet Allahu është i Mirë dhe nuk pranon përveçse të mirën!'... pastaj përmendi një njeri që udhëton gjatë e shtrin duart drejt qiellit: 'O Zot, O Zot!', ndërsa ushqimi i tij është haram, pija haram, veshja haram... si t'i pranohet duaja atij?!",
+      "explanation": "Pasi pasojat e haramit pengojnë pranimin e lutjeve."
+    }
+  ],
+  "examples": [
+    "Verifikimi i përbërësve të ushqimit për t'u siguruar se nuk përmbajnë dhjamë derri apo alkool.",
+    "Fitimi i bukës së gojës me punë të ndershme e të ligjshme."
+  ],
+  "mistakes": [
+    "Mendimi se çdo gjë e dehshme në sasi të pakët lejohet.",
+    "Ndalimi i gjërave të lejuara (hallall) pa argument hyjnor."
+  ],
+  "faq": [
+    {
+      "question": "Cili është rregulli i përgjithshëm në ushqime e gjëra materiale?",
+      "answer": "Rregulli bazë në gjërat e kësaj bote është Lejimi (Al-Asl fil-ashya' al-Ibahah), përveç nëse ka argument të prerë që e ndalon."
+    }
+  ],
+  "summary": "Hallalli dhe Harami janë kufijtë hyjnorë që mbrojnë shëndetin, pasurinë, mendjen dhe shpirtin e besimtarit.",
+  "references": ["Halal and Haram in Islam - Al-Qaradawi", "Sahih Muslim"]
+}

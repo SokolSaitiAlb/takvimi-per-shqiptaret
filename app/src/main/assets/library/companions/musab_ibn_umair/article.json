@@ -1,0 +1,64 @@
+{
+  "id": "musab_ibn_umair",
+  "title": "Musab ibn Umejr (R.A.)",
+  "arabicName": "مصعب بن عمير",
+  "category": "companions",
+  "subtitle": "Musab al-Khayr - Ambasadori i Parë i Islamit dhe Flamurtari i Betejës së Uhudit",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Jeta e Luksit në Meke", "description": "Djaloshi më i bukura e më i pasur i Kurejshëve, i veshur me parfumet e mëndafshat më të shtrenjta."},
+    {"event": "Pranimi i Islamit në Dar al-Arqam (614 e.s.)", "description": "Pranoi Islamin fshehurazi pasi dëgjoi ajetet Kuranore nga Profeti ﷺ."},
+    {"event": "Sprova nga Nëna e tij", "description": "Iu hoq çdo pasuri materiale dhe u burgos nga familja e tij por qëndroi i patundur në besim."},
+    {"event": "Emërimi si Ambasador në Medine (621 e.s.)", "description": "Profeti ﷺ e dërgoi në Jathrib pas Besëlidhjes së Aqabesë për t'u mësuar Kuranin Ansarëve."},
+    {"event": "Çlirimi Shpirtëror i Medines", "description": "Nëpërmjet urtësisë së tij, prijësit e Medines si Sa'd ibn Mu'adh përqafuan Islamin."},
+    {"event": "Rënia Dëshmor në Uhud (625 e.s.)", "description": "Mbrojti flamurin islam deri në frymëmarrjen e fundit kur iu prenë të dyja duart."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke në fisin Banu Abd al-Dar.",
+    "tribe": "Banu Abd al-Dar nga Kurejshët.",
+    "family": "Ati ishte Umair ibn Hashim dhe e ëma Khunas bint Malik.",
+    "islamAcceptance": "Pranoi Islamin në Dar al-Arqam.",
+    "migration": "Mësoi dhe përgatiti Medinen për Hixhretin e Profetit ﷺ.",
+    "majorEvents": "Thirrja me urtësi që bëri që çdo shtëpi në Medine të hynte në Islam.",
+    "death": "U bë dëshmor në Uhud në vitin 3 H (625 e.s.)."
+  },
+  "family": {
+    "father": "Umair ibn Hashim",
+    "mother": "Khunas bint Malik",
+    "spouses": ["Hammanah bint Jahsh"],
+    "children": ["Zaynab"]
+  },
+  "characteristics": [
+    "Braktisje e plotë e kënaqësive kalimtare për shpërblimin e amshuar",
+    "Urtësi, diplomaci e rrallë dhe gojëtari magjepsëse në Dawah",
+    "Trimëri e palëkundur si flamurtar i ushtrisë islame"
+  ],
+  "contributions": [
+    {"title": "Përgatitja e Medines për Hixhret", "description": "Arriti të mbledhë dhe edukojë Ansarët duke hapur rrugën për krijimin e Shtetit të Parë Islam."}
+  ],
+  "majorEvents": [],
+  "battles": [
+    {"name": "Beteja e Badrve", "role": "Flamurtar", "description": "Mbajti flamurin e bardhë të Profetit ﷺ."},
+    {"name": "Beteja e Uhudit", "role": "Flamurtar dhe Dëshmor", "description": "Mbrojti flamurin me trupin e tij. Kur u varros, pëlhura e shkurtër nuk i mbulonte këmbët e tij dhe Profeti ﷺ qau."}
+  ],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Jana'iz",
+      "number": "1276",
+      "text": "Khabbab thotë: 'Bëmë Hixhret me Profetin ﷺ për kënaqësinë e Allahut. Musab ibn Umejr u vra ditën e Uhudit dhe nuk na la asgjë përveç një rrobe të vjetër... Profeti ﷺ na tha t'i mbulonim kokën me të e këmbët me barin Ikhkhir.'",
+      "explanation": "Dëshmi emocionale për sakrificën materiale të Musabit."
+    }
+  ],
+  "lessons": [
+    "Pasuria e vërtetë është besimi në zemër.",
+    "Urtësia dhe fjala e ngrohtë janë çelësi i suksesit në ftesën islame.",
+    "Sakrifica e rinisë ostentohet përjetësisht nga Allahu."
+  ],
+  "relatedCompanions": ["abu_bakr", "ali", "hamza"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Musab ibn Umejr (R.A.) ishte lulja e Mekës që u bë ambasadori i dritës në Medine dhe flamurtari i pavdekshëm i Uhudit.",
+  "references": ["Rijal Hawl al-Rasul", "Sahih Bukhari"]
+}

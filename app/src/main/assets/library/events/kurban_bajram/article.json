@@ -1,0 +1,72 @@
+{
+  "id": "kurban_bajram",
+  "title": "Kurban Bajrami",
+  "category": "events",
+  "description": "Festa e sakrificës në kujtim të Ibrahimit a.s. dhe përfundimi i Haxhit.",
+  "readingTime": 15,
+  "eventMonth": "Dhu al-Hixhxhah",
+  "heroImage": "ic_eid_adha",
+  "introduction": "Kurban Bajrami (Eid al-Adha) është festa e dytë madhështore në Islam. Ajo përkon me përfundimin e riteve të Haxhit dhe përkujton gatishmërinë e Profetit Ibrahim a.s. për të sakrifikuar djalin e tij, Ismailin, për hir të Allahut.",
+  "timeline": [
+    {
+      "event": "Dita e Arafatit",
+      "description": "Nëntë Dhul-Hixhxhe, dita para Bajramit, ku haxhinjtë qëndrojnë në Arafat."
+    },
+    {
+      "event": "Namazi i Bajramit",
+      "description": "Falja në mëngjesin e ditës së 10-të të Dhul-Hixhxhes."
+    },
+    {
+      "event": "Therja e Kurbanit",
+      "description": "Pas namazit të Bajramit fillon therja e kurbanit dhe shpërndarja e mishit."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Historia e Ibrahimit dhe Ismailit",
+      "content": "Allahu e sprovoi Ibrahimin duke i kërkuar në ëndërr të flijonte djalin e tij të vetëm (në atë kohë), Ismailin. Kur të dy u bindën ndaj urdhrit, Allahu e zëvendësoi Ismailin me një dash nga xheneti. Ky akt simbolizon dorëzimin e plotë ndaj Zotit."
+    },
+    {
+      "title": "Rregullat e Kurbanit",
+      "content": "Mishi i kurbanit rekomandohet të ndahet në tre pjesë: një e treta për familjen, një e treta për të afërmit/miqtë dhe një e treta për të varfërit."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+      "translation": "Prandaj falu për Zotin tënd dhe ther kurban.",
+      "surah": "El Keuther",
+      "ayah": 2
+    },
+    {
+      "arabic": "لَن يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا وَلَٰكِن يَنَالُهُ التَّقْوَىٰ مِنكُمْ",
+      "translation": "Tek Allahu nuk arrin as mishi, as gjaku i tyre, por tek Ai arrin devotshmëria juaj.",
+      "surah": "El Haxh",
+      "ayah": 37
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunen Tirmidhiu",
+      "book": "Therja e Kurbanit",
+      "number": "1493",
+      "text": "Nuk ka vepër më të dashur te Allahu në Ditën e Kurbanit sesa derdhja e gjakut (therja e kurbanit).",
+      "explanation": "Ky hadith tregon se akti i flijimit për hir të Zotit në këtë ditë ka një vlerë të jashtëzakonshme."
+    }
+  ],
+  "sunnah": [
+    "Mosngrënia asgjë para namazit të Kurban Bajramit derisa të hahet nga mishi i kurbanit (për ata që therin).",
+    "Therja e kurbanit me dorën tënde (nëse ke mundësi) dhe duke përmendur emrin e Allahut (Bismil-lah, Allahu Ekber)."
+  ],
+  "recommendedActs": [
+    "Shtimi i tekbireve (Tekbiret e Teshrikut) pas çdo namazi farz nga dita e Arafatit deri në ditën e 13-të të Dhul-Hixhxhes."
+  ],
+  "mistakes": [
+    "Shitja e mishit apo e lëkurës së kurbanit.",
+    "Dhënia e mishit kasapit si kompensim për punën e tij (kompensimi duhet dhënë nga pasuria tjetër)."
+  ],
+  "summary": "Kurban Bajrami është festa e dorëzimit ndaj Krijuesit, tejkalimit të egos dhe ndarjes së mirësive me të tjerët.",
+  "references": [
+    "Ahkam el-Udh-hijeh (Rregullat e Kurbanit)"
+  ]
+}

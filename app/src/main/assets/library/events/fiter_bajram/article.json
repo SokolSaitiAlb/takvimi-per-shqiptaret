@@ -1,0 +1,64 @@
+{
+  "id": "fiter_bajram",
+  "title": "Fitër Bajrami",
+  "category": "events",
+  "description": "Festa e gëzimit pas përfundimit të agjërimit të Ramazanit.",
+  "readingTime": 12,
+  "eventMonth": "Sheual",
+  "heroImage": "ic_eid_fitr",
+  "introduction": "Fitër Bajrami është një nga dy festat kryesore në Islam. Kjo ditë feston përfundimin me sukses të muajit të agjërimit të Ramazanit dhe shpreh falënderimin ndaj Allahut.",
+  "timeline": [
+    {
+      "event": "Zekatul Fitri",
+      "description": "Jepet lëmosha e Fitrit para namazit të Bajramit për të pastruar agjëruesin dhe gëzuar të varfërit."
+    },
+    {
+      "event": "Namazi i Bajramit",
+      "description": "Falja në xhemat herët në mëngjes, e ndjekur nga hutbeja (fjalimi)."
+    },
+    {
+      "event": "Vizitat",
+      "description": "Vizita te të afërmit, shkëmbimi i dhuratave dhe gëzimi familjar."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Gëzimi i Fitër Bajramit",
+      "content": "Kjo është dita kur myslimanët gëzohen për dhuntinë e adhurimit dhe shpresojnë në pranimin e veprave. Agjërimi në këtë ditë është i ndaluar rreptësisht."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَلِتُكْمِلُوا الْعِدَّةَ وَلِتُكَبِّرُوا اللَّهَ عَلَىٰ مَا هَدَاكُمْ وَلَعَلَّكُمْ تَشْكُرُونَ",
+      "translation": "...që të plotësoni numrin, të madhëroni Allahun për atë që ju ka udhëzuar dhe që të jeni mirënjohës.",
+      "surah": "El Bekare",
+      "ayah": 185
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Libri i Dy Bajrameve",
+      "number": "952",
+      "text": "Ditët e Minal (dhe Bajramet) janë ditë ngrënieje, pirjeje dhe përmendjeje të Allahut.",
+      "explanation": "Tregon se festa shoqërohet me mirëqenie dhe me dhikër."
+    }
+  ],
+  "sunnah": [
+    "Marrja e guslit (larja e trupit) para namazit të Bajramit",
+    "Ngrënia e disa hurmave (në numër tek) para se të dilet për namaz",
+    "Shkuarja nga një rrugë dhe kthimi nga një rrugë tjetër"
+  ],
+  "recommendedActs": [
+    "Shpeshtimi i tekbireve (Allahu Ekber)",
+    "Shkëmbimi i urimeve ('TekabelAllahu minna ue minkum')"
+  ],
+  "mistakes": [
+    "Mosdhënia e Zekatul Fitrit para namazit",
+    "Kufizimi i festës vetëm në varreza ose ngatërrimi i saj me rite zie."
+  ],
+  "summary": "Fitër Bajrami është festa ku falënderimi, lëmosha, namazi dhe dashuria vëllazërore bashkohen në një.",
+  "references": [
+    "Fikhu i Sunetit"
+  ]
+}

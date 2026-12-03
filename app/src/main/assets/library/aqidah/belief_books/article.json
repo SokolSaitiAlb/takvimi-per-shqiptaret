@@ -1,0 +1,76 @@
+{
+  "id": "belief_books",
+  "title": "Besimi në Librat Hyjnorë",
+  "category": "aqidah",
+  "description": "Librat e shpallur nga Allahu: Teurati, Zeburi, Inxhili dhe Kurani i Nderuar, si dhe dallimi mes shpalljeve origjinale dhe ndryshimeve njerëzore.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Çfarë është Besimi në Librat Hyjnorë?",
+      "content": "Besimi se Allahu u ka shpallur librave profetëve të Tij Fjalën e Tij të Vërtetë me udhëzim, dritë dhe rregulla jetësore për popujt e tyre. Besimtari mysliman beson në origjinën hyjnore të të gjithë librave të shpallur."
+    },
+    {
+      "title": "Librat e Përmendur me Emra",
+      "content": "Kurani përmend me emra disa nga librat hyjnorë: Fletët e Ibrahimit (Suhuf), Teurati (i shpallur Musait A.S.), Zeburi (i dhënë Davudit A.S.), Inxhili (i shpallur Isait A.S.) dhe Kurani i Madhërishëm (i shpallur Muhamedit ﷺ)."
+    },
+    {
+      "title": "Ndryshimet Njerëzore vs. Origjinali",
+      "content": "Librat e mëparshëm u ترashëguan nga njerëzit por me kalimin e kohës pësuan ndryshime, shtime e pakësime (Tahrif) nga dorëshkrimet njerëzore. Prandaj tekstit aktual të tyre nuk i mbetet garanci origjinale."
+    },
+    {
+      "title": "Kurani — Libri i Fundit & I Ruajtur",
+      "content": "Kurani është Shpallja e fundit hyjnore që anuloi zbatimin e rregullave të librave të mëparshëm (Muhejmin). Allahu ka marrë Përsipër Ruajtjen e Kuranit nga çdo ndryshim apo humbje deri në Ditën e Gjykimit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Pse Kurani nuk pësoi ndryshime si librat e tjerë?",
+      "answer": "Sepse ruajtjen e librave të mëparshëm Allahu ua la në dorë dijetarëve të atyre popujve, kurse ruajtjen e Kuranit Allahu e mori Përsipër Vetë me Garanci Hyjnore."
+    }
+  ],
+  "examples": [
+    "Respektimi i traditës monoteiste të profetëve të mëparshëm duke mbrojtur të vërtetën kuranore.",
+    "Leximi dhe meditimi i përditshëm mbi ajetet e Kuranit si Udhërrëfyes i vetëm i pacenuar."
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+      "translation": "Vërtet, Ne e kemi shpallur Kuranin dhe Ne me siguri jemi Ruajtësit e tij!",
+      "surah": "Al-Hijr",
+      "ayah": 9,
+      "explanation": "Garancia hyjnore e ruajtjes së Kuranit nga çdo tjetërsim."
+    },
+    {
+      "arabic": "وَأَنْزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ مِنَ الْكِتَابِ وَمُهَيْمِنًا عَلَيْهِ",
+      "translation": "Dhe Ne të shpallëm ty (Muhamed) Librin me të Vërtetën, si vërtetues të librave të mëparshëm dhe mbizotërues (gjykatës) mbi ta!",
+      "surah": "Al-Ma'idah",
+      "ayah": 48,
+      "explanation": "Roli i Kuranit si mbizotërues dhe peshore e së vërtetës për të gjitha shpalljet."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-I'tisam",
+      "number": "7363",
+      "text": "Profeti ﷺ tha: 'Mos i besoni e as mos i përgënjeshtroni (qorrasi) ehlin e librit (për detajet e tyre), por thuani: Besojmë në atë që na është shpallur neve dhe në atë që u është shpallur juve!'",
+      "explanation": "Qëndrimi me maturi ndaj detajeve historike të mbetura në librat e mëparshëm."
+    }
+  ],
+  "warnings": [
+    "Nuk lejohet përdorimi i dhjatës së vjetër apo të re si burim legjislacioni ose besimi pas shpalljes së Kuranit."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Myslimanët nuk besojnë se Teurati apo Inxhili ishin libra hyjnorë.",
+      "clarification": "Ne besojmë me bindje se origjinalet e shpallura Musait dhe Isait ishin Fjala e Allahut. Ajo që nuk besojmë janë ndryshimet e mëvonshme njerëzore."
+    }
+  ],
+  "lessons": [
+    "Kurani është mrekullia më e madhe e gjallë sot në duart tona.",
+    "Zbatimi i udhëzimeve kuranore sjell sukses në çdo sferë të jetës."
+  ],
+  "summary": "Besimi në Librat Hyjnorë kërkon besimin te të gjitha shpalljet origjinale dhe pranimin e Kuranit si Libër të Fundit e të Ruajtur nga Zoti.",
+  "references": ["Tafsir al-Tabari", "Sahih al-Bukhari"]
+}

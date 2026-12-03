@@ -1,0 +1,49 @@
+{
+  "id": "umre",
+  "title": "Umre",
+  "category": "Adhurimet",
+  "description": "Udhëzues i plotë për Umren, ritet dhe dallimet nga Haxhi.",
+  "readingTime": 10,
+  "difficulty": "E Lehtë",
+  "heroImage": "ic_umrah",
+  "introduction": "Umreja është vizita e Shtëpisë së Shenjtë në çdo kohë të vitit. Njihet si 'Haxhi i vogël' dhe është një adhurim i madh që pastron shpirtin.",
+  "sections": [
+    {
+      "title": "Çfarë është Umreja",
+      "content": "Umre do të thotë vizitë e Qabesë për të kryer rite të caktuara: Ihram, Tavaf, Sa'ji dhe Rruajtje ose Shkurtim i flokëve."
+    },
+    {
+      "title": "Dallimi mes Umres dhe Haxhit",
+      "content": "Ndërsa Haxhi bëhet në një kohë të caktuar dhe ka rite si Arafati e Muzdelifja, Umreja mund të kryhet gjatë gjithë vitit dhe është më e shkurtër në rite."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ",
+      "translation": "Dhe plotësoni Haxhin dhe Umren për hir të Allahut.",
+      "surah": "Al Baqarah",
+      "ayah": 196
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Libri i Haxhit",
+      "number": "1349",
+      "text": "Një Umre deri në Umren tjetër është shlyerje (e gjynaheve) për atë që është mes tyre.",
+      "explanation": "Ky hadith tregon vlerën e madhe të përsëritjes së Umres."
+    }
+  ],
+  "sunnah": [
+    "Kryerja e Umres gjatë Ramazanit (që barazohet me një Haxh)",
+    "Dhikri gjatë Tavafit"
+  ],
+  "mistakes": [
+    "Mosmbajtja e saktë e Ihramit",
+    "Garat dhe shtytjet gjatë Tavafit dhe prekjes së Gurit të Zi"
+  ],
+  "summary": "Umreja është një mundësi e artë për pendim dhe ripërtëritje të besimit në çdo kohë.",
+  "references": [
+    "Libri i Umres - Ibën Uthejmin"
+  ]
+}

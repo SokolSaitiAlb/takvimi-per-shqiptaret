@@ -1,0 +1,64 @@
+{
+  "id": "khadijah",
+  "title": "Hatixhe bint Huvejlid (R.A.)",
+  "arabicName": "خديجة بنت خويلد",
+  "category": "companions",
+  "subtitle": "Nëna e Besimtarëve, Besimtarja e Parë dhe Mbështetësja më e Madhe e Profetit ﷺ",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Meke (555 e.s.)", "description": "Lindi në Meke në familjen fisnike Asad nga fisi Kurejsh, e njohur si Et-Tahirah (E Pastra)."},
+    {"event": "Martesa me Profetin ﷺ (595 e.s.)", "description": "U martua me Muhammadin ﷺ kur ai ishte 25 vjeç dhe ajo 40 vjeçe, për shkak të besnikërisë së tij."},
+    {"event": "Fllimi i Shpalljes (610 e.s.)", "description": "E mbështeti Profetin ﷺ në çastet e para të shpalljes në Hira duke i thënë: 'Allahu kurrë nuk të turpëron t'i!'"},
+    {"event": "Pranimi i Islamit", "description": "U bë personi i parë absolut në tokë që përqafoi Islamin."},
+    {"event": "Boykoti në Shi'b Abi Talib (617-619 e.s.)", "description": "Harxhoi të gjithë pasurinë e saj për të ushqyer myslimanët gjatë bllokadës."},
+    {"event": "Viti i Pikëllimit (Am al-Huzn - 619 e.s.)", "description": "Ndërroi jetë 3 vjet para Hixhretit, duke lënë një zbrazëtirë të thellë në zemrën e Profetit ﷺ."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 555 e.s.",
+    "tribe": "Banu Asad nga Kurejshët.",
+    "family": "Ate ishte Huwaylid ibn Asad. Fëmijët me Profetin ﷺ përfshijnë Kasimin, Abdullahun, Zejneben, Rukajjen, Umm Kulthumin dhe Fatimen.",
+    "islamAcceptance": "Personi i parë që besoi pa asnjë hezitim.",
+    "migration": "Qëndroi në Meke ku mbrojti myslimanët me pasurinë e saj.",
+    "majorEvents": "Përballimi i bojkotit me durim dhe dhurimi i Pallatit në Xhenet të premtuar nga Xhibrili.",
+    "death": "Vdiq në Meke në muajin Ramadan të vitit të 10-të të Pejgamberllëkut."
+  },
+  "family": {
+    "father": "Huwaylid ibn Asad",
+    "mother": "Fatima bint Za'idah",
+    "spouses": ["Muhammedi ﷺ"],
+    "children": ["Qasim", "Abdullah", "Zaynab", "Ruqayyah", "Umm Kulthum", "Fatima al-Zahra (R.A.)"]
+  },
+  "characteristics": [
+    "Besnikëri, urtësi dhe pjekuri e lartë shpirtërore",
+    "Bujari e pakufishme për përhapjen e së vërtetës",
+    "Mbështetje emocionale dhe psikologjike për Profetin ﷺ"
+  ],
+  "contributions": [
+    {"title": "Mbështetja e Shpalljes", "description": "Ngushëlloi dhe çoi Profetin ﷺ te kushëriri i saj Waraqah ibn Nawfal."},
+    {"title": "Financimi i Dawah-it të Parë", "description": "Vuri tërë pasurinë e saj tregtare në dispozicion të myslimanëve të pafuqishëm."}
+  ],
+  "majorEvents": [
+    {"title": "Përshëndetja nga Engjëlli Xhibril", "description": "Xhibrili i solli selamin e Allahut dhe i dha sihariqin e një shtëpie prej perlash në Xhenet."}
+  ],
+  "battles": [],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Khabar al-Anbiya",
+      "number": "3815",
+      "text": "Profeti ﷺ ka thënë: 'Gruaja më e mirë në tokë në kohën e saj ishte Merjeme, bija e Imranit, dhe gruaja më e mirë në tokë në kohën e saj është Hatixhja, bija e Huvejlidit.'",
+      "explanation": "Tregon statusin e saj suprem në mesin e të gjitha grave të njerëzimit."
+    }
+  ],
+  "lessons": [
+    "Rol i madh i gruas në mbështetjen e besimit dhe familjes.",
+    "Dashuria dhe përkushtimi i sinqertë mbijetojnë çdo sprovë materiale.",
+    "Generoziteti i sinqertë shpërblehet me Xhenet që në këtë botë."
+  ],
+  "relatedCompanions": ["aisha", "fatima", "abu_bakr", "ali"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Hatixhe bint Huvejlid (R.A.) mbetet shembulli më i ndritur i besnikërisë, urtësisë dhe dashurisë amfore në historinë islame.",
+  "references": ["Al-Isabah fi Tamyiz al-Sahabah - Ibn Hajar", "Sahih Bukhari"]
+}

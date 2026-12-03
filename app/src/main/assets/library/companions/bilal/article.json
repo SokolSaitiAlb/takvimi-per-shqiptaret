@@ -1,0 +1,64 @@
+{
+  "id": "bilal",
+  "title": "Bilal ibn Rebah (R.A.)",
+  "arabicName": "بلال بن رباح",
+  "category": "companions",
+  "subtitle": "Muezini i Parë i Profetit ﷺ - Heroi i Qëndresës, 'Ahad! Ahad!' dhe Zëri i Ezanit",
+  "readingTime": 7,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Meke (580 e.s.)", "description": "Lindi si skllav me origjinë etiopiane në Meke."},
+    {"event": "Pranimi i Islamit dhe Torturat (610-615 e.s.)", "description": "Pranoi Islamin ndër të parët dhe u torturua barbarisht në rërën e nxehtë nga Umayyah ibn Khalaf."},
+    {"event": "Çlirimi nga Ebu Bekri (615 e.s.)", "description": "Ebu Bekr es-Siddik e bleu dhe e liroi menjëherë për hir të Allahut."},
+    {"event": "Ezani i Parë në Histori (623 e.s.)", "description": "Profeti ﷺ e përzgjodhi si muezinrin e parë zyrtar të Islamit në Medine."},
+    {"event": "Ezani mbi Qabe (630 e.s.)", "description": "U ngjit mbi çatinë e Qabesë ditën e Çlirimit të Mekës për të thirrur Ezanin."},
+    {"event": "Gradi në Sham dhe Ndërrimi i Jetës (640 e.s.)", "description": "Mori pjesë në çlirimin e Shamit ku u nda nga kjo jetë në Damask."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 580 e.s.",
+    "tribe": "Banu Jumah (skllav i lindur).",
+    "family": "Ati ishte Rabah dhe e ëma Hamamah.",
+    "islamAcceptance": "I shtati person në tokë që shpalli publikisht Islamin.",
+    "migration": "Bëri Hixhretin në Medine.",
+    "majorEvents": "Thirrja e Ezanit, mbajtja e arkës financiare të Profetit ﷺ.",
+    "death": "U nda nga kjo jetë rreth vitit 640 e.s. (20 H) në Damask."
+  },
+  "family": {
+    "father": "Rabah",
+    "mother": "Hamamah",
+    "spouses": ["Hind al-Khawlaniyyah"],
+    "children": []
+  },
+  "characteristics": [
+    "Qëndrueshmëri e hekurt përballë torturave ('Ahad, Ahad! - Një, Një!')",
+    "Zë i mrekullueshëm, depërtues dhe melankolik i thirrjes së Ezanit",
+    "Besnikëri e përjetshme ndaj Profetit ﷺ"
+  ],
+  "contributions": [
+    {"title": "Muezini i Pejgamberit ﷺ", "description": "Vendosi melodinë dhe protokollin e thirrjes së Ezanit pesë herë në ditë."},
+    {"title": "Simbol i Anti-Racizmit", "description": "Në Islam, vlera e njeriut përcaktohet vetëm nga devotshmëria (Taqwa), jo nga ngjyra apo origjina."}
+  ],
+  "majorEvents": [],
+  "battles": [
+    {"name": "Beteja e Badrve", "role": "Luftëtar", "description": "Përballi dhe mposhti ish-shtypësin e tij Umayyah ibn Khalaf."}
+  ],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Fada'il al-Sahabah",
+      "number": "3754",
+      "text": "Omer ibn el-Hattabi thoshte: 'Ebu Bekri është zotëria ynë (Sayyiduna) dhe ai ka liruar zotërinë tonë (Bilalin)!'",
+      "explanation": "Tregon nderimin më të lartë që udhëheqësit e Kurejshëve kishin për Bilalin."
+    }
+  ],
+  "lessons": [
+    "Besimi i vërtetë e çliron shpirtin edhe pse trupi është në pranga.",
+    "Barazia absolute e njerëzve në fe.",
+    "Rëndësia e Ezanit dhe respektit për muezinët."
+  ],
+  "relatedCompanions": ["abu_bakr", "umar", "ali"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Bilal ibn Rebah (R.A.) është zëri i pavdekshëm i besimit që triumfoi mbi racizmin dhe tiraninë.",
+  "references": ["Rijal Hawl al-Rasul - Khalid Muhammad Khalid", "Sahih Bukhari"]
+}

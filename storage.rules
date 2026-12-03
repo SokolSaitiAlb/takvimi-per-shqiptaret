@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user is the owner of the storage directory
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Public directories (e.g. Quran recited audio files): Read for anyone, write only for authenticated admin
+    match /audio/{allPaths=**} {
+      allow read: if true;
+      allow write: if false; // Only admin writes permitted
+    }
+
+    // Private directories: Users can only upload and download files in their own backup folders
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}

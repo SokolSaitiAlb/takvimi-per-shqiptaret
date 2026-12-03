@@ -1,0 +1,73 @@
+{
+  "id": "kufr",
+  "title": "Kufri — Nocioni, Llojet dhe Rregullat e Gjykimit",
+  "category": "tawhid",
+  "description": "Kuptimi teologjik i kufrit (mosbesimit), llojet e tij, rreziku i madh i tekfirit me ngutësi dhe maturia e dijetarëve në gjykime.",
+  "readingTime": 9,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Kufrit",
+      "content": "Kufri në aspektin gjuhësor do të thotë 'mbulim' apo 'fshehje'. Në teologjinë islame, kufri është kundërshtari i besimit (Imanit) – domethënë mosbesimi ose mohimi i diçkaje që dihet se është pjesë e fesë së shpallur nga Allahu."
+    },
+    {
+      "title": "Llojet e Kufrit të Madh",
+      "content": "Dijetarët e kanë ndarë Kufrin e Madh në disa lloje: Kufr al-Takdhib (mohim i drejtpërdrejtë), Kufr al-Iba' wal-Istikbar (mendjemadhësi si e Iblisit), Kufr al-Shakk (dyshimi në të vërtetën), Kufr al-I'rad (shmangie e plotë nga feja), dhe Kufr al-Nifaq (hipokrizi)."
+    },
+    {
+      "title": "Rreziku i Tekfirit (Shpalljes së dikujt si jomusliman)",
+      "content": "Gjykimi për daljen e një personi të caktuar nga Islami (Tekfiri i individit) është një çështje jashtëzakonisht e rëndë që i takon VETËM gjykatave islame dhe dijetarëve të thelluar. Myslimanët e thjeshtë duhet të ruhen maksimalisht nga etiketimi i të tjerëve."
+    },
+    {
+      "title": "Kushtet & Pengesat para Gjykimit",
+      "content": "Edhe nëse një fjalë apo vepër është kufër, personi që e bën mund të mos konsiderohet kafir për shkak të pengesave si: Injoranca e arsyetuar (Xhehli), Detyrimi me forcë (Ikrahu), ose Gabimi i padashur nga tronditja e madhe."
+    }
+  ],
+  "examples": [
+    "Mohimi me vetëdije i detyrimit të namazit apo i një ajeti kuranor.",
+    "Bërja tallje ose përqeshje me simbolet e fesë, me Profetin ﷺ apo me Kuranin.",
+    "Mosbesimi në Ekzistencën e Allahut ose në Ditën e Gjykimit."
+  ],
+  "quran": [
+    {
+      "arabic": "مَن كَفَرَ بِاللَّهِ مِن بَعْدِ إِيمَانِهِ إِلَّا مَنْ أُكْرِهَ وَقَلْبُهُ مُطْمَئِنٌّ بِالْإِيمَانِ",
+      "translation": "Kush e mohon Allahun pas besimit të tij – përveç atij që detyrohet me forcë ndërsa zemra e tij është e qetë me besim...",
+      "surah": "An-Nahl",
+      "ayah": 106,
+      "explanation": "Dallimi mes detyrimit fizik dhe kufrit me dëshirë e zgjedhje."
+    },
+    {
+      "arabic": "قُلْ أَبِاللَّهِ وَآيَاتِهِ وَرَسُولِهِ كُنتُمْ تَسْتَهْزِئُونَ ۝ لَا تَعْتَذِرُوا قَدْ كَفَرْتُم بَعْدَ إِيمَانِكُمْ",
+      "translation": "Thuaj: 'A me Allahun, ajetet e Tij dhe me të Dërguarin e Tij po talleshit?! Mos kërkoni arsyetime, ju keni mohuar pas besimit tuaj!'",
+      "surah": "At-Tawbah",
+      "ayah": 65-66,
+      "explanation": "Rreziku shkatërrues i përqeshjes me simbolet fetare."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Adab",
+      "number": "6104",
+      "text": "Profeti ﷺ ka thënë: 'Kush i thotë vëllait të tij mysliman: O Kafir!, kjo fjalë kthehet patjetër te njëri prej të dyve!'",
+      "explanation": "Paralajmërimi drithërues profetik kundër nxitimit në tekfir."
+    }
+  ],
+  "warnings": [
+    "Mos e shpallni askënd kafir sepse ka bërë një gjynah të madh (si vjedhja apo gënjeshtra), për sa kohë ai nuk e konsideron atë gjynah si të lejuar (Halal).",
+    "Ruani gjuhën absolutisht nga përdorimi i fjalës kafir ndaj myslimanëve."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Çdokush që bën një vepër kufri bëhet menjëherë jomusliman pa asnjë hetim.",
+      "clarification": "Jo, dijetarët sqarojnë se ekziston dallim mes fjalës/veprës që është kufër dhe personit të caktuar (Mu'ajjan), i cili mund të ketë pengesa si injoranca apo keqkuptimi."
+    }
+  ],
+  "lessons": [
+    "Ruaj besimin tënd duke iu shmangur talljeve apo diskutimeve që godasin fenë.",
+    "Ji i matur dhe i respektueshëm, duke ia lënë gjykimet e thella dijetarëve të autorizuar.",
+    "Lutju Allahut rregullisht për qëndrueshmëri në fe: 'O Ndryshues i zemrave, përforcoje zemrën time në fenë Tënde!'."
+  ],
+  "summary": "Kufri është mohimi i së vërtetës hyjnore. Etiketimi i tij kërkon dituri të thellë e kujdes ekstrem, ndërsa ruajtja e gjuhës nga tekfiri është detyrë e çdo besimtari.",
+  "references": ["Majmu' al-Fatawa - Ibn Taymiyyah", "Sahih al-Bukhari"]
+}

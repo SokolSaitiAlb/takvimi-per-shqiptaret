@@ -1,0 +1,28 @@
+{
+  "id": "muslim",
+  "title": "Sahih Muslim",
+  "author": "Imam Muslim",
+  "description": "Koleksioni i dytë më autentik me renditje të përsosur metodologjike.",
+  "books": [
+    {
+      "id": "faith",
+      "title": "Libri i Besimit",
+      "count": 4
+    },
+    {
+      "id": "purification",
+      "title": "Libri i Pastërtisë (Tahareti)",
+      "count": 3
+    },
+    {
+      "id": "prayer",
+      "title": "Libri i Namazit",
+      "count": 4
+    },
+    {
+      "id": "fasting",
+      "title": "Libri i Agjërimit",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "mevlud",
+  "title": "Mevludi",
+  "category": "events",
+  "description": "Përkujtimi i lindjes së vulës së profetëve, Muhamedit ﷺ.",
+  "readingTime": 15,
+  "eventMonth": "Rebi'ul Euuel",
+  "heroImage": "ic_mevlud",
+  "introduction": "Mevludi përkujton lindjen e Profetit Muhamed ﷺ, ngjarja që i solli mëshirë njerëzimit. Ky përkujtim është rasti më i mirë për të rinovuar dashurinë dhe ndjekjen e rrugës së tij.",
+  "timeline": [
+    {
+      "event": "Viti i Elefantit",
+      "description": "Profeti ﷺ u lind në Mekë në Vitin e Elefantit (rreth vitit 570 pas Krishtit)."
+    },
+    {
+      "event": "Dita e Hënë",
+      "description": "U lind ditën e hënë, siç ka treguar vetë kur është pyetur pse agjëronte të hënave."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Domethënia e Mevludit",
+      "content": "Përtej përkujtimit të ditëlindjes, Mevludi na fton të reflektojmë mbi moralin e lartë (Ahlak) të Profetit ﷺ dhe misionin e tij."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
+      "translation": "Ne nuk të kemi dërguar ty (o Muhamed) për tjetër gjë, vetëm se si mëshirë për të gjitha botërat.",
+      "surah": "El Enbija",
+      "ayah": 107
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Libri i Agjërimit",
+      "number": "1162",
+      "text": "Kur Profeti ﷺ u pyet për agjërimin e ditës së hënë, tha: 'Në atë ditë jam lindur dhe në atë ditë më ka filluar Shpallja.'",
+      "explanation": "Profeti ﷺ e falënderonte Allahun për jetën e tij përmes adhurimit."
+    }
+  ],
+  "sunnah": [
+    "Dërgimi i sa më shumë salavateve",
+    "Studimi i Sirës (historisë së Profetit ﷺ)",
+    "Agjërimi ditën e hënë"
+  ],
+  "recommendedActs": [
+    "Leximi i Kuranit",
+    "Ushtrimi i moralit të bukur me të tjerët"
+  ],
+  "mistakes": [
+    "Kufizimi i dashurisë ndaj Profetit ﷺ vetëm në një ditë, duke harruar ndjekjen e Sunetit të tij gjatë gjithë vitit."
+  ],
+  "summary": "Dashuria për Profetin ﷺ shprehet duke njohur jetën e tij dhe duke ndjekur mësimet e tij çdo ditë.",
+  "references": [
+    "Sira e Ibën Hishamit",
+    "Nektari i Vulur i Xhenetit"
+  ]
+}
