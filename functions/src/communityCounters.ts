@@ -70,4 +70,101 @@ export class CommunityCounterService {
       });
     });
   }
+
+  /**
+   * Reconciles one engagement document's presence. Firestore triggers can arrive
+   * out of order, so the source event timestamp prevents stale events reversing
+   * a newer create/delete operation.
+   */
+  async applyStateEvent(
+    eventKey: string,
+    engagementKey: string,
+    postId: string,
+    counter: CommunityCounterField,
+    isPresent: boolean,
+    eventTimestamp: string
+  ): Promise<void> {
+    if (!eventKey || eventKey.includes("/") || eventKey === "." || eventKey === "..") {
+      throw new Error("Invalid community counter event key");
+    }
+    if (!engagementKey || !postId || postId.includes("/")) {
+      throw new Error("Invalid community engagement or post identifier");
+    }
+    if (counter !== "likeCount" && counter !== "commentCount") {
+      throw new Error("Invalid community counter field");
+    }
+    if (typeof isPresent !== "boolean") {
+      throw new Error("Invalid community engagement state");
+    }
+    const eventTime = Date.parse(eventTimestamp);
+    if (!Number.isFinite(eventTime)) {
+      throw new Error("Invalid community event timestamp");
+    }
+
+    const stateId = createHash("sha256").update(engagementKey).digest("hex");
+    const eventRef = this.db.collection("communityCounterEvents").doc(eventKey);
+    const stateRef = this.db.collection("communityCounterState").doc(stateId);
+    const postRef = this.db.collection("communityPosts").doc(postId);
+
+    await this.db.runTransaction(async (transaction) => {
+      const eventSnapshot = await transaction.get(eventRef);
+      if (eventSnapshot.exists) return;
+
+      const stateSnapshot = await transaction.get(stateRef);
+      const previousEventTime = stateSnapshot.exists ? stateSnapshot.get("eventTime") : undefined;
+      if (typeof previousEventTime === "number" && eventTime <= previousEventTime) {
+        transaction.set(eventRef, {
+          state: "STALE",
+          postId,
+          counter,
+          processedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+        return;
+      }
+
+      const wasPresent = stateSnapshot.exists && stateSnapshot.get("isPresent") === true;
+      const delta = isPresent === wasPresent ? 0 : (isPresent ? 1 : -1);
+      const postSnapshot = await transaction.get(postRef);
+
+      transaction.set(stateRef, {
+        postId,
+        counter,
+        isPresent,
+        eventTime,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+
+      if (!postSnapshot.exists) {
+        transaction.set(eventRef, {
+          state: "POST_NOT_FOUND",
+          postId,
+          counter,
+          delta,
+          processedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+        return;
+      }
+
+      if (delta !== 0) {
+        const rawCurrentValue = postSnapshot.get(counter);
+        const currentValue = rawCurrentValue === undefined || rawCurrentValue === null ? 0 : rawCurrentValue;
+        if (typeof currentValue !== "number" || !Number.isSafeInteger(currentValue) || currentValue < 0) {
+          throw new Error("Community counter has an invalid stored value");
+        }
+        transaction.update(postRef, {
+          [counter]: Math.max(0, currentValue + delta),
+          counterUpdatedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      }
+
+      transaction.set(eventRef, {
+        state: "PROCESSED",
+        postId,
+        counter,
+        delta,
+        processedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+    });
+  }
+
 }
