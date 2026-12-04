@@ -335,7 +335,7 @@ class FirebaseCommunityRepositoryImpl(
     override suspend fun toggleLike(postId: String): Result<Boolean> {
         val userResult = authRepository.ensureAuthenticated()
         val user = userResult.getOrNull() ?: return Result.failure(IllegalStateException("Përdoruesi nuk është i kyçur"))
-        val fs = firestore ?: return Result.success(true)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
 
         return try {
             val likeRef = fs.collection("communityPosts")
@@ -418,7 +418,7 @@ class FirebaseCommunityRepositoryImpl(
             moderationStatus = ModerationStatus.PUBLISHED
         )
 
-        val fs = firestore ?: return Result.success(comment)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
         return try {
             val data = hashMapOf(
                 "authorId" to comment.authorId,
@@ -471,7 +471,7 @@ class FirebaseCommunityRepositoryImpl(
     override suspend fun deleteComment(postId: String, commentId: String): Result<Unit> {
         val userResult = authRepository.ensureAuthenticated()
         val user = userResult.getOrNull() ?: return Result.failure(IllegalStateException("Përdoruesi nuk është i kyçur"))
-        val fs = firestore ?: return Result.success(Unit)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
 
         return try {
             val commentRef = fs.collection("communityPosts")
