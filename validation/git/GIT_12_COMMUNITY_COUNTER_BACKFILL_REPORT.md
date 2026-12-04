@@ -15,6 +15,8 @@ Provide a controlled, repeatable reconciliation utility for the pre-existing Fir
 
 - Added `functions/scripts/backfillCommunityCounters.js`.
 - Added the npm script `backfill:community-counters`.
+- Added CI syntax validation with `node --check` for the migration utility.
+- Added CI-only ephemeral debug keystore generation; no signing key is committed or reused for release signing.
 - Default execution is **DRY RUN** and performs no writes.
 - Apply mode requires both `--apply` and an exact active project confirmation:
   `--confirm-maintenance-window=<project-id>`.
