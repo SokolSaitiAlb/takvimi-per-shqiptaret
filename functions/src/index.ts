@@ -34,24 +34,28 @@ export const verifySupporterPurchase = functions.https.onCall(
  * Cloud Pub/Sub Trigger: playBillingRtdn
  * Ingests Real-Time Developer Notifications (RTDN) published by Google Play to the configured Pub/Sub topic.
  */
-export const playBillingRtdn = functions.pubsub
+export const playBillingRtdn = functions.runWith({ failurePolicy: true }).pubsub
   .topic("play-billing-rtdn")
   .onPublish(async (message, context) => {
-    try {
-      const messageBody = message.data
-        ? Buffer.from(message.data, "base64").toString()
-        : null;
+    const messageBody = message.data
+      ? Buffer.from(message.data, "base64").toString()
+      : null;
 
-      if (!messageBody) {
-        safeLog("warn", "rtdn_empty_message_data", "RTDN_PARSE");
-        return;
-      }
-
-      const rtdnPayload = JSON.parse(messageBody);
-      const messageId = context && context.eventId ? String(context.eventId) : undefined;
-      await entitlementAuthority.handleRtdnNotification(rtdnPayload, messageId);
-    } catch (error: any) {
-      safeLog("error", "rtdn_message_processing_failed", classifySafeError(error));
-      // Do not re-throw if it's a permanent parsing failure, allowing Pub/Sub ack
+    if (!messageBody) {
+      safeLog("warn", "rtdn_empty_message_data", "RTDN_PARSE");
+      return;
     }
+
+    let rtdnPayload: unknown;
+    try {
+      rtdnPayload = JSON.parse(messageBody);
+    } catch (error: any) {
+      // Malformed payloads are permanent input errors; acknowledge instead of retrying.
+      safeLog("warn", "rtdn_invalid_json", classifySafeError(error));
+      return;
+    }
+
+    const messageId = context && context.eventId ? String(context.eventId) : undefined;
+    // Operational failures must escape the handler so Pub/Sub retries the delivery.
+    await entitlementAuthority.handleRtdnNotification(rtdnPayload as VerificationRequest, messageId);
   });
