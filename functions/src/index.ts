@@ -5,6 +5,7 @@ import { EntitlementAuthorityService } from "./entitlementAuthority";
 import { VerificationRequest, VerificationResponse } from "./types";
 import { safeLog, classifySafeError } from "./safeLogging";
 import { CommunityCounterService } from "./communityCounters";
+import { removeUserLeaderboardEntries } from "./leaderboardAuthority";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -83,25 +84,7 @@ export const removeMyLeaderboardEntries = functions.https.onCall(
       );
     }
 
-    const uid = context.auth.uid;
-    const periods = ["WEEKLY", "MONTHLY", "ALL_TIME"];
-    const categories = ["OVERALL_KHAIR", "DHIKR", "QURAN", "FASTING", "PRAYER"];
-    const batch = db.batch();
-    let removed = 0;
-
-    for (const period of periods) {
-      for (const category of categories) {
-        const rankingRef = db
-          .collection("communityLeaderboards")
-          .doc(`${period}_${category}`)
-          .collection("rankings")
-          .doc(uid);
-        batch.delete(rankingRef);
-        removed += 1;
-      }
-    }
-
-    await batch.commit();
+    const removed = await removeUserLeaderboardEntries(db, context.auth.uid);
     return { removed };
   }
 );
