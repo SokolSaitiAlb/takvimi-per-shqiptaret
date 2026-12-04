@@ -120,38 +120,11 @@ class DefaultSupporterEntitlementVerifier : SupporterEntitlementVerifier {
 
             val response = callableResult.data as? Map<*, *>
                 ?: return VerificationResult.Failed("Përgjigje e pavlefshme nga serveri.")
-            val verified = response["verified"] as? Boolean ?: false
-            val verifiedProductId = response["productId"] as? String
-            val status = response["status"] as? String
-            val expiryTimeMillis = (response["expiryTimeMillis"] as? Number)?.toLong()
-            val autoRenewing = response["autoRenewing"] as? Boolean
-            val orderId = response["orderId"] as? String
 
-            if (!verified) {
-                val reason = response["reason"] as? String
-                return VerificationResult.Failed(
-                    reason ?: "Google Play nuk e konfirmoi abonimin.",
-                    isTransient = status == "VERIFICATION_FAILED"
-                )
-            }
-
-            if (
-                verifiedProductId != productId.trim() ||
-                status !in ACTIVE_STATUSES ||
-                expiryTimeMillis == null ||
-                expiryTimeMillis <= System.currentTimeMillis() ||
-                autoRenewing == null
-            ) {
-                Log.e(TAG, "Rejected malformed or inconsistent authoritative verification response")
-                return VerificationResult.Failed(
-                    "Serveri ktheu të dhëna të paplota ose jokonsistente për abonimin."
-                )
-            }
-
-            VerificationResult.Verified(
-                expiryTimeMillis = expiryTimeMillis,
-                autoRenewing = autoRenewing,
-                orderId = orderId
+            parseAuthoritativeVerificationResponse(
+                response = response,
+                expectedProductId = productId.trim(),
+                nowMillis = System.currentTimeMillis()
             )
         } catch (cancelled: CancellationException) {
             throw cancelled
