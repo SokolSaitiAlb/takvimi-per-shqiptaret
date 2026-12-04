@@ -6,7 +6,7 @@
 **Baseline source:** `integrate-android`  
 **Baseline commit:** `5b8987361747390f3577753ae745eed8267194a5`  
 **Target:** `main` (`d3dfa80b1f721218cda15374e51327e2b97cde53`)  
-**Report status:** Initial evidence captured; remediation not yet complete.
+**Report status:** Initial evidence captured; first remediation set committed to an isolated branch; CI verification remains pending.
 
 ## Executive decision
 
@@ -41,9 +41,55 @@ Job: **Build & Test** (`144665077680`)
 | `assembleDebug` | SKIPPED |
 | `bundleRelease` | SKIPPED |
 
-The test log reports **291 tests completed, 39 failed**. The failures share the reported exception `java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170`. The current log excerpt identifies the common exception but does not yet establish its root cause. It must not be “fixed” by guessing or by suppressing tests. Retrieve the XML/HTML test report or reproduce the failing task to identify the precise SDK/provider mismatch.
+The test log reports **291 tests completed, 39 failed**. The failures share `java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170`. The workflow configured JDK 17 while Robolectric 4.16 requires Java 21 to execute Android API 36 tests. Robolectric's release notes explicitly state that API 36 tests require JDK 21; its compatibility table confirms Java 21 for Android 16/API 36. This is a confirmed environment mismatch, not 39 independent application defects. Sources: [Robolectric 4.16 release notes](https://github.com/robolectric/robolectric/releases/tag/robolectric-4.16) and [Robolectric compatibility table](https://robolectric.org/compatibility_table/).
 
 Lint completed successfully in 7m 15s. Compilation emitted numerous warnings; these are not currently treated as the cause of the CI failure.
+
+
+## Remediation work committed to isolated branch
+
+Working branch: `agent/git-07-verification`  
+Base: `integrate-android` at `5b8987361747390f3577753ae745eed8267194a5`  
+Current branch is ahead by 7 commits at the time of the initial comparison; no commits were made to `main` or `integrate-android`.
+
+### Implemented changes
+
+1. **Billing verification now fails closed on the Android client.**
+   - Removed the locally fabricated subscription expiry and synthetic order ID.
+   - The client now calls the authenticated Firebase callable `verifySupporterPurchase`.
+   - The client verifies that the currently authenticated Firebase UID matches the purchase owner UID.
+   - Only a well-formed server response with `verified=true`, exact product identity, an active/cancelled-but-active status, a future expiry, and an explicit auto-renewing value can produce `VerificationResult.Verified`.
+   - Server errors, malformed payloads, mismatched products, missing fields, and expired responses do not grant entitlement.
+   - Transient function/network failures are surfaced as retryable; cancellation is propagated.
+
+2. **Firebase Functions Android dependency added.**
+   - Added the Firebase Functions artifact through the existing Firebase BoM.
+   - Wired `implementation(libs.firebase.functions)` into the Android app.
+
+3. **Billing response regression tests added.**
+   - Added five plain JUnit tests covering valid server response, server rejection, product mismatch, expired entitlement, and missing authoritative fields.
+   - These tests are committed but have not yet been executed in CI.
+
+4. **Android CI corrected for API 36 Robolectric.**
+   - Updated CI from JDK 17 to JDK 21.
+   - Added push triggers for `integrate-android` and `agent/**` branches.
+   - Debug APK build and test-report upload now run even if an earlier verification step fails.
+   - Release bundle is skipped with a clear notice when release signing secrets are not configured; no signing credentials were added.
+
+### Verification status after implementation
+
+- Source diff reviewed against `integrate-android`.
+- No modifications to `main` or PR #1's source branch.
+- GitHub Actions has not returned a run for the remediation branch commits. The connector-created commits did not produce a visible push run in the Actions API at verification time.
+- Therefore no successful build/test result is claimed. The next required evidence is an actual CI run on this exact branch head.
+
+### Remaining blockers
+
+- **P1:** Confirm the Firebase Android app is configured for the same Firebase project as the deployed callable function. Do not add credentials or guess project IDs.
+- **P1:** Reconcile Android application ID `com.aistudio.takvimi.kwtp` with backend/RTDN package identity `com.albkestrel.takvimi_per_shqiptaret`. This remains intentionally untouched because package migration is outside PR #1's stated scope.
+- **P2:** Correct RTDN transient failure acknowledgement/retry semantics and add tests.
+- **P2:** Replace client-forgeable Firestore community counters with a server-authoritative or transactionally enforced design and rules tests.
+- **Verification:** Run JDK 21 lint, all unit tests, debug APK, Functions build/tests, and Firebase rules/emulator tests. Run a signed release bundle only when the authorized signing environment is available.
 
 ## Open PR review findings
 
@@ -93,5 +139,5 @@ Five unresolved, non-outdated inline review threads were returned:
 
 ## Current outcome
 
-**BLOCK — remediation and repeatable verification required.**  
-This report records the initial GitHub baseline only. It does not claim that any blocker has been fixed.
+**BLOCK — first security remediation is implemented but unverified.**  
+Do not merge. The next decision depends on successful CI evidence and resolution of the remaining P1/P2 blockers.
