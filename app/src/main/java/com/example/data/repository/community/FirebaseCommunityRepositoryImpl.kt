@@ -260,8 +260,8 @@ class FirebaseCommunityRepositoryImpl(
         if (trimmedReflection.length < 3) {
             return Result.failure(IllegalArgumentException("Reflektimi duhet të ketë të paktën 3 karaktere."))
         }
-        if (trimmedReflection.length > 2500) {
-            return Result.failure(IllegalArgumentException("Reflektimi nuk mund të kalojë 2500 karaktere."))
+        if (trimmedReflection.length > 2000) {
+            return Result.failure(IllegalArgumentException("Reflektimi nuk mund të kalojë 2000 karaktere."))
         }
         if (canonicalReferenceId.isBlank()) {
             return Result.failure(IllegalArgumentException("Referenca kanonike fetare është e pavlefshme."))
@@ -357,7 +357,7 @@ class FirebaseCommunityRepositoryImpl(
             }.await()
             Result.success(isLiked)
         } catch (e: Exception) {
-            Result.success(true)
+            Result.failure(e)
         }
     }
 
@@ -428,14 +428,16 @@ class FirebaseCommunityRepositoryImpl(
                 "createdAt" to System.currentTimeMillis(),
                 "moderationStatus" to ModerationStatus.PUBLISHED.name
             )
+            // Read the parent before creating the comment so a later read failure
+            // cannot make a successfully-created comment look like a failed operation.
+            val postDoc = fs.collection("communityPosts").document(postId).get().await()
+            val postAuthorId = postDoc.getString("authorId") ?: ""
+
             val docRef = fs.collection("communityPosts")
                 .document(postId)
                 .collection("comments")
                 .add(data)
                 .await()
-
-            val postDoc = fs.collection("communityPosts").document(postId).get().await()
-            val postAuthorId = postDoc.getString("authorId") ?: ""
 
             // commentCount is maintained by the trusted Firestore onCreate trigger.
 
@@ -462,7 +464,7 @@ class FirebaseCommunityRepositoryImpl(
 
             Result.success(comment.copy(id = docRef.id))
         } catch (e: Exception) {
-            Result.success(comment)
+            Result.failure(e)
         }
     }
 
@@ -489,7 +491,7 @@ class FirebaseCommunityRepositoryImpl(
             }
             Result.success(Unit)
         } catch (e: Exception) {
-            Result.success(Unit)
+            Result.failure(e)
         }
     }
 
