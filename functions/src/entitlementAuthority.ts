@@ -11,6 +11,25 @@ import { hashToken, redactUid } from "./sanitizer";
 import { GooglePlayDeveloperService, GooglePlaySubscriptionStatus } from "./googlePlayService";
 import { safeLog, classifySafeError } from "./safeLogging";
 
+export type RtdnClaimDecision = "skip" | "busy" | "claim";
+
+/** Pure lease policy: only completed messages may be acknowledged as duplicates. */
+export function resolveRtdnClaimDecision(
+  state: unknown,
+  claimedAt: unknown,
+  nowMillis: number,
+  leaseMillis: number
+): RtdnClaimDecision {
+  if (state === "PROCESSED") return "skip";
+  if (
+    state === "PROCESSING" &&
+    typeof claimedAt === "number" &&
+    Number.isFinite(claimedAt) &&
+    nowMillis - claimedAt < leaseMillis
+  ) return "busy";
+  return "claim";
+}
+
 export class EntitlementAuthorityService {
   private db: admin.firestore.Firestore;
   private googlePlayService: GooglePlayDeveloperService;
@@ -436,16 +455,8 @@ export class EntitlementAuthorityService {
         const now = Date.now();
         if (doc.exists) {
           const data = doc.data() || {};
-          const state = data.state;
-          const claimedAt = typeof data.claimedAt === "number" ? data.claimedAt : 0;
-          if (state === "PROCESSED") {
-            return "skip";
-          }
-          if (state === "PROCESSING" && now - claimedAt < LEASE_MS) {
-            // Do not acknowledge a redelivery while another worker owns the lease:
-            // the original worker may have crashed before committing the entitlement.
-            return "busy";
-          }
+          const decision = resolveRtdnClaimDecision(data.state, data.claimedAt, now, LEASE_MS);
+          if (decision === "skip" || decision === "busy") return decision;
           // expired lease or FAILED -> re-claim
           transaction.set(ref, {
             state: "PROCESSING",
