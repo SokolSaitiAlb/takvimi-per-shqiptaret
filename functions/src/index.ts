@@ -57,5 +57,5 @@ export const playBillingRtdn = functions.runWith({ failurePolicy: true }).pubsub
 
     const messageId = context && context.eventId ? String(context.eventId) : undefined;
     // Operational failures must escape the handler so Pub/Sub retries the delivery.
-    await entitlementAuthority.handleRtdnNotification(rtdnPayload as VerificationRequest, messageId);
+    await entitlementAuthority.handleRtdnNotification(rtdnPayload as Parameters<typeof entitlementAuthority.handleRtdnNotification>[0], messageId);
   });
