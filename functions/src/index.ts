@@ -37,7 +37,9 @@ export const onCommunityLikeDeleted = functions.firestore
 
 export const onCommunityCommentCreated = functions.firestore
   .document("communityPosts/{postId}/comments/{commentId}")
-  .onCreate(async (_snapshot, context) => {
+  .onCreate(async (snapshot, context) => {
+    // Pending comments are not visible in the community feed and must not inflate public counts.
+    if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
     await communityCounterService.applyEvent(
       `comment-created-${context.eventId}`,
       context.params.postId,
@@ -48,7 +50,9 @@ export const onCommunityCommentCreated = functions.firestore
 
 export const onCommunityCommentDeleted = functions.firestore
   .document("communityPosts/{postId}/comments/{commentId}")
-  .onDelete(async (_snapshot, context) => {
+  .onDelete(async (snapshot, context) => {
+    // Only previously published comments contributed to the public aggregate.
+    if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
     await communityCounterService.applyEvent(
       `comment-deleted-${context.eventId}`,
       context.params.postId,
