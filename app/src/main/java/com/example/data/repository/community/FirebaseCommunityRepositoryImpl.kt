@@ -2,7 +2,6 @@ package com.example.data.repository.community
 
 import android.content.Context
 import com.example.data.models.community.*
-import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.tasks.await
@@ -261,8 +260,8 @@ class FirebaseCommunityRepositoryImpl(
         if (trimmedReflection.length < 3) {
             return Result.failure(IllegalArgumentException("Reflektimi duhet të ketë të paktën 3 karaktere."))
         }
-        if (trimmedReflection.length > 2500) {
-            return Result.failure(IllegalArgumentException("Reflektimi nuk mund të kalojë 2500 karaktere."))
+        if (trimmedReflection.length > 2000) {
+            return Result.failure(IllegalArgumentException("Reflektimi nuk mund të kalojë 2000 karaktere."))
         }
         if (canonicalReferenceId.isBlank()) {
             return Result.failure(IllegalArgumentException("Referenca kanonike fetare është e pavlefshme."))
@@ -336,7 +335,7 @@ class FirebaseCommunityRepositoryImpl(
     override suspend fun toggleLike(postId: String): Result<Boolean> {
         val userResult = authRepository.ensureAuthenticated()
         val user = userResult.getOrNull() ?: return Result.failure(IllegalStateException("Përdoruesi nuk është i kyçur"))
-        val fs = firestore ?: return Result.success(true)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
 
         return try {
             val likeRef = fs.collection("communityPosts")
@@ -344,21 +343,21 @@ class FirebaseCommunityRepositoryImpl(
                 .collection("likes")
                 .document(user.uid)
 
-            val doc = likeRef.get().await()
-            val isLiked = if (doc.exists()) {
-                likeRef.delete().await()
-                fs.collection("communityPosts").document(postId)
-                    .update("likeCount", FieldValue.increment(-1)).await()
-                false
-            } else {
-                likeRef.set(mapOf("createdAt" to System.currentTimeMillis())).await()
-                fs.collection("communityPosts").document(postId)
-                    .update("likeCount", FieldValue.increment(1)).await()
-                true
-            }
+            // Like document is the source of truth. A Firestore trigger updates likeCount
+            // exactly once; the client never writes aggregate counters.
+            val isLiked = fs.runTransaction { transaction ->
+                val doc = transaction.get(likeRef)
+                if (doc.exists()) {
+                    transaction.delete(likeRef)
+                    false
+                } else {
+                    transaction.set(likeRef, mapOf("createdAt" to System.currentTimeMillis()))
+                    true
+                }
+            }.await()
             Result.success(isLiked)
         } catch (e: Exception) {
-            Result.success(true)
+            Result.failure(e)
         }
     }
 
@@ -419,7 +418,7 @@ class FirebaseCommunityRepositoryImpl(
             moderationStatus = ModerationStatus.PUBLISHED
         )
 
-        val fs = firestore ?: return Result.success(comment)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
         return try {
             val data = hashMapOf(
                 "authorId" to comment.authorId,
@@ -429,17 +428,18 @@ class FirebaseCommunityRepositoryImpl(
                 "createdAt" to System.currentTimeMillis(),
                 "moderationStatus" to ModerationStatus.PUBLISHED.name
             )
+            // Read the parent before creating the comment so a later read failure
+            // cannot make a successfully-created comment look like a failed operation.
+            val postDoc = fs.collection("communityPosts").document(postId).get().await()
+            val postAuthorId = postDoc.getString("authorId") ?: ""
+
             val docRef = fs.collection("communityPosts")
                 .document(postId)
                 .collection("comments")
                 .add(data)
                 .await()
 
-            val postDoc = fs.collection("communityPosts").document(postId).get().await()
-            val postAuthorId = postDoc.getString("authorId") ?: ""
-
-            fs.collection("communityPosts").document(postId)
-                .update("commentCount", FieldValue.increment(1)).await()
+            // commentCount is maintained by the trusted Firestore onCreate trigger.
 
             // Dispatch reply notification to post author if not self
             if (postAuthorId.isNotBlank() && postAuthorId != user.uid) {
@@ -464,14 +464,14 @@ class FirebaseCommunityRepositoryImpl(
 
             Result.success(comment.copy(id = docRef.id))
         } catch (e: Exception) {
-            Result.success(comment)
+            Result.failure(e)
         }
     }
 
     override suspend fun deleteComment(postId: String, commentId: String): Result<Unit> {
         val userResult = authRepository.ensureAuthenticated()
         val user = userResult.getOrNull() ?: return Result.failure(IllegalStateException("Përdoruesi nuk është i kyçur"))
-        val fs = firestore ?: return Result.success(Unit)
+        val fs = firestore ?: return Result.failure(IllegalStateException("Firestore nuk është inicializuar."))
 
         return try {
             val commentRef = fs.collection("communityPosts")
@@ -483,16 +483,15 @@ class FirebaseCommunityRepositoryImpl(
             if (doc.exists()) {
                 val authorId = doc.getString("authorId") ?: ""
                 if (authorId == user.uid) {
+                    // Deleting the comment triggers the trusted server-side counter decrement.
                     commentRef.delete().await()
-                    fs.collection("communityPosts").document(postId)
-                        .update("commentCount", FieldValue.increment(-1)).await()
                 } else {
                     return Result.failure(IllegalAccessException("Nuk keni leje të fshini këtë koment"))
                 }
             }
             Result.success(Unit)
         } catch (e: Exception) {
-            Result.success(Unit)
+            Result.failure(e)
         }
     }
 

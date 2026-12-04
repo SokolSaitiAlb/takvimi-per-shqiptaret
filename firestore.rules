@@ -127,32 +127,23 @@ service cloud.firestore {
                        request.resource.data.userReflection is string &&
                        request.resource.data.userReflection.size() <= 2000;
 
-      // Updating a post: author can update userReflection; or interaction counters can be incremented/decremented by 1
-      allow update: if isAuthenticated() && (
-                       // Author updating their post
-                       (resource.data.authorId == request.auth.uid &&
-                        request.resource.data.authorId == resource.data.authorId &&
-                        request.resource.data.postType == resource.data.postType &&
-                        request.resource.data.canonicalReferenceId == resource.data.canonicalReferenceId &&
-                        request.resource.data.likeCount == resource.data.likeCount &&
-                        request.resource.data.commentCount == resource.data.commentCount &&
-                        request.resource.data.moderationStatus == resource.data.moderationStatus) ||
-                       // Interaction updates: likeCount ± 1
-                       (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount']) &&
-                        (request.resource.data.likeCount == resource.data.likeCount + 1 ||
-                         request.resource.data.likeCount == resource.data.likeCount - 1)) ||
-                       // Interaction updates: commentCount ± 1
-                       (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount']) &&
-                        (request.resource.data.commentCount == resource.data.commentCount + 1 ||
-                         request.resource.data.commentCount == resource.data.commentCount - 1))
-                     );
+      // Authors may edit only their reflection. Engagement counters are updated by
+      // trusted Firestore triggers after like/comment document changes.
+      allow update: if isAuthenticated() &&
+                       resource.data.authorId == request.auth.uid &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['userReflection']) &&
+                       request.resource.data.userReflection is string &&
+                       request.resource.data.userReflection.size() <= 2000;
 
       allow delete: if isAuthenticated() && resource.data.authorId == request.auth.uid;
 
       // Likes subcollection (one like doc per UID)
       match /likes/{userId} {
         allow read: if true;
-        allow create, delete: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         request.resource.data.createdAt is number &&
+                         get(/databases/$(database)/documents/communityPosts/$(postId)).data.moderationStatus == 'PUBLISHED';
+        allow delete: if isOwner(userId);
         allow update: if false;
       }
 
@@ -162,6 +153,7 @@ service cloud.firestore {
                        (isAuthenticated() && resource.data.authorId == request.auth.uid);
 
         allow create: if isAuthenticated() &&
+                         get(/databases/$(database)/documents/communityPosts/$(postId)).data.moderationStatus == 'PUBLISHED' &&
                          request.resource.data.authorId == request.auth.uid &&
                          request.resource.data.moderationStatus in ['PUBLISHED', 'PENDING'] &&
                          request.resource.data.text is string &&
@@ -214,6 +206,16 @@ service cloud.firestore {
                        request.resource.data.reporterUid == request.auth.uid &&
                        request.resource.data.status == 'PENDING';
       allow read, update, delete: if false; // Only accessible via Cloud Functions / Admin SDK
+    }
+
+    // Idempotency ledger for server-side engagement counter triggers.
+    match /communityCounterEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Per-like/comment state used to reconcile out-of-order trigger delivery.
+    match /communityCounterState/{stateId} {
+      allow read, write: if false;
     }
 
     // Global Community Milestones - Public read, server/backend-authoritative write only

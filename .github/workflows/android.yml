@@ -2,9 +2,9 @@ name: Android CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "integrate-android", "agent/**" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "integrate-android" ]
 
 jobs:
   build:
@@ -15,10 +15,10 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
         cache: gradle
 
@@ -31,12 +31,64 @@ jobs:
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest
 
+    - name: Generate ephemeral debug keystore
+      run: |
+        if [ ! -f debug.keystore ]; then
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+        fi
+
     - name: Build Debug APK
+      if: always()
       run: ./gradlew assembleDebug
 
     - name: Build Release Bundle
-      run: ./gradlew bundleRelease
+      if: always()
       env:
         KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
         STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      run: |
+        if [ -z "$KEYSTORE_PATH" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+          echo "::notice::Release bundle skipped because release signing secrets are not configured."
+          exit 0
+        fi
+        ./gradlew bundleRelease
+
+    - name: Upload Android test reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: android-test-reports
+        path: |
+          app/build/test-results/testDebugUnitTest/**/*.xml
+          app/build/reports/tests/testDebugUnitTest/**
+        if-no-files-found: warn
+        retention-days: 14
+
+  functions:
+    name: Firebase Functions Build & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: npm
+        cache-dependency-path: functions/package-lock.json
+
+    - name: Install Functions dependencies
+      run: npm ci
+      working-directory: functions
+
+    - name: Build Functions
+      run: npm run build
+      working-directory: functions
+
+    - name: Run Functions tests
+      run: npm test
+      working-directory: functions
