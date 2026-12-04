@@ -71,6 +71,42 @@ export const onCommunityCommentDeleted = functions.firestore
 
 
 /**
+ * Removes the authenticated user's public leaderboard entries after they opt out.
+ * Client Firestore writes are denied; Admin SDK is the only deletion authority.
+ */
+export const removeMyLeaderboardEntries = functions.https.onCall(
+  async (_data, context): Promise<{ removed: number }> => {
+    if (!context.auth || !context.auth.uid) {
+      throw new functions.https.HttpsError(
+        "unauthenticated",
+        "Kërkohet autentikimi për të hequr të dhënat e renditjes."
+      );
+    }
+
+    const uid = context.auth.uid;
+    const periods = ["WEEKLY", "MONTHLY", "ALL_TIME"];
+    const categories = ["OVERALL_KHAIR", "DHIKR", "QURAN", "FASTING", "PRAYER"];
+    const batch = db.batch();
+    let removed = 0;
+
+    for (const period of periods) {
+      for (const category of categories) {
+        const rankingRef = db
+          .collection("communityLeaderboards")
+          .doc(`${period}_${category}`)
+          .collection("rankings")
+          .doc(uid);
+        batch.delete(rankingRef);
+        removed += 1;
+      }
+    }
+
+    await batch.commit();
+    return { removed };
+  }
+);
+
+/**
  * Callable Cloud Function: verifySupporterPurchase
  * Validates a Google Play purchase token server-authoritatively against Google Play Developer API
  * and updates Firestore user entitlement documents.
