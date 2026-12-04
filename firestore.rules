@@ -140,7 +140,9 @@ service cloud.firestore {
       // Likes subcollection (one like doc per UID)
       match /likes/{userId} {
         allow read: if true;
-        allow create: if isOwner(userId) && request.resource.data.createdAt is number;
+        allow create: if isOwner(userId) &&
+                         request.resource.data.createdAt is number &&
+                         get(/databases/$(database)/documents/communityPosts/$(postId)).data.moderationStatus == 'PUBLISHED';
         allow delete: if isOwner(userId);
         allow update: if false;
       }
@@ -151,6 +153,7 @@ service cloud.firestore {
                        (isAuthenticated() && resource.data.authorId == request.auth.uid);
 
         allow create: if isAuthenticated() &&
+                         get(/databases/$(database)/documents/communityPosts/$(postId)).data.moderationStatus == 'PUBLISHED' &&
                          request.resource.data.authorId == request.auth.uid &&
                          request.resource.data.moderationStatus in ['PUBLISHED', 'PENDING'] &&
                          request.resource.data.text is string &&
