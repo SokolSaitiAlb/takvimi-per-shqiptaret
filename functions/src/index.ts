@@ -4,11 +4,59 @@ import { GooglePlayDeveloperService } from "./googlePlayService";
 import { EntitlementAuthorityService } from "./entitlementAuthority";
 import { VerificationRequest, VerificationResponse } from "./types";
 import { safeLog, classifySafeError } from "./safeLogging";
+import { CommunityCounterService } from "./communityCounters";
 
 admin.initializeApp();
 const db = admin.firestore();
 const googlePlayService = new GooglePlayDeveloperService();
 const entitlementAuthority = new EntitlementAuthorityService(db, googlePlayService);
+const communityCounterService = new CommunityCounterService(db);
+
+/** Server-owned engagement counters; Firestore retries are deduplicated by event ID. */
+export const onCommunityLikeCreated = functions.firestore
+  .document("communityPosts/{postId}/likes/{userId}")
+  .onCreate(async (_snapshot, context) => {
+    await communityCounterService.applyEvent(
+      `like-created-${context.eventId}`,
+      context.params.postId,
+      "likeCount",
+      1
+    );
+  });
+
+export const onCommunityLikeDeleted = functions.firestore
+  .document("communityPosts/{postId}/likes/{userId}")
+  .onDelete(async (_snapshot, context) => {
+    await communityCounterService.applyEvent(
+      `like-deleted-${context.eventId}`,
+      context.params.postId,
+      "likeCount",
+      -1
+    );
+  });
+
+export const onCommunityCommentCreated = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onCreate(async (_snapshot, context) => {
+    await communityCounterService.applyEvent(
+      `comment-created-${context.eventId}`,
+      context.params.postId,
+      "commentCount",
+      1
+    );
+  });
+
+export const onCommunityCommentDeleted = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onDelete(async (_snapshot, context) => {
+    await communityCounterService.applyEvent(
+      `comment-deleted-${context.eventId}`,
+      context.params.postId,
+      "commentCount",
+      -1
+    );
+  });
+
 
 /**
  * Callable Cloud Function: verifySupporterPurchase
