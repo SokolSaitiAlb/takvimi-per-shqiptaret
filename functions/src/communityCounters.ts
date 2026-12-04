@@ -111,8 +111,8 @@ export class CommunityCounterService {
       if (eventSnapshot.exists) return;
 
       const stateSnapshot = await transaction.get(stateRef);
-      const previousEventTime = stateSnapshot.exists ? stateSnapshot.get("eventTime") : undefined;
-      if (typeof previousEventTime === "number" && eventTime <= previousEventTime) {
+      const previousEventTimestamp = stateSnapshot.exists ? stateSnapshot.get("eventTimestamp") : undefined;
+      if (typeof previousEventTimestamp === "string" && eventTimestamp <= previousEventTimestamp) {
         transaction.set(eventRef, {
           state: "STALE",
           postId,
@@ -130,7 +130,7 @@ export class CommunityCounterService {
         postId,
         counter,
         isPresent,
-        eventTime,
+        eventTimestamp,
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       });
 
