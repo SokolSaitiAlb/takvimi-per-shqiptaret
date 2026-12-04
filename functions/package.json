@@ -9,7 +9,8 @@
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
-    "test": "mocha --reporter spec --timeout 5000 'lib/__tests__/**/*.spec.js'"
+    "test": "mocha --reporter spec --timeout 5000 'lib/__tests__/**/*.spec.js'",
+    "backfill:community-counters": "node scripts/backfillCommunityCounters.js"
   },
   "engines": {
     "node": "20"
