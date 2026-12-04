@@ -89,4 +89,33 @@ describe("CommunityCounterService", () => {
     expect(corruptValueRejected).to.equal(true);
     expect(invalidDeltaRejected).to.equal(true);
   });
+
+  it("reconciles create then delete to a zero count", async () => {
+    const { db, store } = makeFakeDb({ likeCount: 0 });
+    const service = new CommunityCounterService(db);
+    const key = "communityPosts/post-1/likes/user-1";
+    await service.applyStateEvent("create-1", key, "post-1", "likeCount", true, "2026-12-04T10:00:00.000Z");
+    await service.applyStateEvent("delete-1", key, "post-1", "likeCount", false, "2026-12-04T10:00:01.000Z");
+    expect(store.get("communityPosts/post-1")?.likeCount).to.equal(0);
+  });
+
+  it("ignores an older create event delivered after a newer delete", async () => {
+    const { db, store } = makeFakeDb({ likeCount: 0 });
+    const service = new CommunityCounterService(db);
+    const key = "communityPosts/post-1/likes/user-2";
+    await service.applyStateEvent("delete-newer", key, "post-1", "likeCount", false, "2026-12-04T10:00:02.000Z");
+    await service.applyStateEvent("create-older", key, "post-1", "likeCount", true, "2026-12-04T10:00:01.000Z");
+    expect(store.get("communityPosts/post-1")?.likeCount).to.equal(0);
+    const state = Array.from(store.entries()).find(([path]) => path.startsWith("communityCounterState/"))?.[1];
+    expect(state?.isPresent).to.equal(false);
+  });
+
+  it("does not apply a duplicate event twice", async () => {
+    const { db, store } = makeFakeDb({ commentCount: 0 });
+    const service = new CommunityCounterService(db);
+    const key = "communityPosts/post-1/comments/comment-1";
+    await service.applyStateEvent("comment-created-event", key, "post-1", "commentCount", true, "2026-12-04T10:00:00.000Z");
+    await service.applyStateEvent("comment-created-event", key, "post-1", "commentCount", true, "2026-12-04T10:00:00.000Z");
+    expect(store.get("communityPosts/post-1")?.commentCount).to.equal(1);
+  });
 });
