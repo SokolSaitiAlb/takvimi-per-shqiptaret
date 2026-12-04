@@ -35,7 +35,7 @@ class SupporterEntitlementVerifierResponseTest {
     @Test
     fun serverRejectionNeverGrantsEntitlement() {
         val result = parseAuthoritativeVerificationResponse(
-            mapOf("verified" to false, "status" to "VERIFICATION_FAILED", "reason" to "API unavailable"),
+            mapOf("verified" to false, "status" to "VERIFICATION_FAILED", "reason" to "Please try again later"),
             BillingProductValidator.PRODUCT_MONTHLY,
             now
         )
