@@ -251,7 +251,8 @@ describe("Phase 3.32D — Safe Logging", () => {
       const capInfo = capture("info");
       const capWarn = capture("warn");
       try {
-        await svc.handleRtdnNotification({
+        try {
+          await svc.handleRtdnNotification({
           version: "1.0",
           packageName: "com.albkestrel.takvimi_per_shqiptaret",
           eventTimeMillis: "123",
@@ -261,7 +262,8 @@ describe("Phase 3.32D — Safe Logging", () => {
             purchaseToken: token,
             subscriptionId: "supporter_monthly"
           }
-        } as any);
+          } as any);
+        } catch { /* Expected: unregistered RTDN tokens are retried. */ }
       } finally { capInfo.restore(); capWarn.restore(); }
       const all = [...capInfo.calls, ...capWarn.calls];
       for (const c of all) {

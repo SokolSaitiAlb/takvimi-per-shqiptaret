@@ -24,7 +24,18 @@ class SupporterBillingLifecycleUnitTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        verifier = DefaultSupporterEntitlementVerifier()
+        verifier = object : SupporterEntitlementVerifier {
+            override suspend fun verifyPurchase(
+                purchaseToken: String,
+                productId: String,
+                userId: String?,
+                isAutoRenewing: Boolean
+            ): VerificationResult = VerificationResult.Verified(
+                expiryTimeMillis = System.currentTimeMillis() + 30L * 24 * 60 * 60 * 1000,
+                autoRenewing = isAutoRenewing,
+                orderId = "GPA.test-" + BillingTokenSanitizer.hashToken(purchaseToken).take(12)
+            )
+        }
         repository = SupporterEntitlementRepository(context, verifier)
         accessController = SupporterAccessController(repository)
     }

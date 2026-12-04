@@ -241,7 +241,9 @@ describe("Phase 3.32E — RTDN Security", () => {
       const { db, store } = makeFakeDb({ [hash]: { uid } });
       const gp = makeGpService(async () => { throw new Error("Google Play API verification failed"); });
       const svc = new EntitlementAuthorityService(db, gp);
-      await svc.handleRtdnNotification(makeRtdn(), "msg-fail");
+      let retryRequested = false;
+      try { await svc.handleRtdnNotification(makeRtdn(), "msg-fail"); } catch { retryRequested = true; }
+      expect(retryRequested).to.equal(true);
       const dedupDoc = store["rtdnProcessedMessages/msg-fail"];
       expect(dedupDoc).to.exist;
       expect(dedupDoc.state).to.not.equal("PROCESSED");
@@ -253,8 +255,10 @@ describe("Phase 3.32E — RTDN Security", () => {
       // first attempt fails
       const gpFail = makeGpService(async () => { throw new Error("Google Play API verification failed"); });
       const svcFail = new EntitlementAuthorityService(db, gpFail);
-      await svcFail.handleRtdnNotification(makeRtdn(), "msg-retry");
-      expect(store["rtdnProcessedMessages/msg-retry"].state).to.not.equal("PROCESSED");
+      let retryRequested = false;
+      try { await svcFail.handleRtdnNotification(makeRtdn(), "msg-retry"); } catch { retryRequested = true; }
+      expect(retryRequested).to.equal(true);
+      expect(store["rtdnProcessedMessages/msg-retry"].state).to.equal("FAILED");
       // mark as old lease by tampering claimedAt
       store["rtdnProcessedMessages/msg-retry"].claimedAt = Date.now() - 120000;
       store["rtdnProcessedMessages/msg-retry"].state = "FAILED";
@@ -402,7 +406,7 @@ describe("Phase 3.32E — RTDN Security", () => {
       const origError = (require("firebase-functions") as any).logger.error;
       (require("firebase-functions") as any).logger.error = (m: any, c: any) => { calls.push({ m, c }); };
       try {
-        await svc.handleRtdnNotification(makeRtdn(), "msg-leak");
+        try { await svc.handleRtdnNotification(makeRtdn(), "msg-leak"); } catch { /* Expected: Pub/Sub must retry operational failures. */ }
       } finally {
         (require("firebase-functions") as any).logger.error = origError;
       }

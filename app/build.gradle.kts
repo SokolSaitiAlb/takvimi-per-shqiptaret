@@ -33,12 +33,6 @@ android {
       }
       // Production release MUST fail closed: never fall back to debug.keystore or androiddebugkey.
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
   }
 
   buildTypes {
@@ -59,9 +53,6 @@ android {
       matchingFallbacks += listOf("debug")
       applicationIdSuffix = ".internal"
       versionNameSuffix = "-internal"
-    }
-    debug {
-      signingConfig = signingConfigs.getByName("debugConfig")
     }
   }
 
@@ -133,6 +124,7 @@ dependencies {
   implementation(platform(libs.firebase.bom))
   implementation(libs.firebase.auth)
   implementation(libs.firebase.firestore)
+  implementation(libs.firebase.functions)
   implementation(libs.firebase.messaging)
   // implementation(libs.firebase.ai)
   implementation(libs.kotlinx.coroutines.android)

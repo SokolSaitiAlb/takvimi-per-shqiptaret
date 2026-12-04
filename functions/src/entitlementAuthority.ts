@@ -11,6 +11,25 @@ import { hashToken, redactUid } from "./sanitizer";
 import { GooglePlayDeveloperService, GooglePlaySubscriptionStatus } from "./googlePlayService";
 import { safeLog, classifySafeError } from "./safeLogging";
 
+export type RtdnClaimDecision = "skip" | "busy" | "claim";
+
+/** Pure lease policy: only completed messages may be acknowledged as duplicates. */
+export function resolveRtdnClaimDecision(
+  state: unknown,
+  claimedAt: unknown,
+  nowMillis: number,
+  leaseMillis: number
+): RtdnClaimDecision {
+  if (state === "PROCESSED") return "skip";
+  if (
+    state === "PROCESSING" &&
+    typeof claimedAt === "number" &&
+    Number.isFinite(claimedAt) &&
+    nowMillis - claimedAt < leaseMillis
+  ) return "busy";
+  return "claim";
+}
+
 export class EntitlementAuthorityService {
   private db: admin.firestore.Firestore;
   private googlePlayService: GooglePlayDeveloperService;
@@ -290,9 +309,13 @@ export class EntitlementAuthorityService {
         safeLog("info", "rtdn_duplicate_message_skipped", "RTDN_VALIDATION", { notificationType });
         return;
       }
+      if (claimResult === "busy") {
+        safeLog("info", "rtdn_message_lease_busy", "RTDN_VALIDATION", { notificationType });
+        throw new Error("RTDN message is currently being processed; retry after lease");
+      }
       if (claimResult === "error") {
-        safeLog("warn", "rtdn_claim_failed", "RTDN_VALIDATION", { notificationType });
-        return;
+        safeLog("error", "rtdn_claim_failed", "RTDN_VALIDATION", { notificationType });
+        throw new Error("RTDN message claim failed");
       }
     }
 
@@ -303,7 +326,9 @@ export class EntitlementAuthorityService {
     if (!tokenRegistryDoc.exists) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("warn", "rtdn_unindexed_purchase_token", "PURCHASE_NOT_FOUND");
-      return;
+      // A notification may arrive before the client-side purchase verification has
+      // registered the token. Retry instead of permanently acknowledging the event.
+      throw new Error("RTDN purchase token is not registered yet");
     }
 
     const uid = tokenRegistryDoc.data()?.uid;
@@ -328,7 +353,7 @@ export class EntitlementAuthorityService {
     } catch (error: any) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("error", "rtdn_reverification_failed", classifySafeError(error), { uid: redactUid(uid) });
-      return;
+      throw new Error("RTDN Google Play re-verification failed");
     }
 
     // E2: verified product identity must equal subscriptionId.
@@ -407,7 +432,7 @@ export class EntitlementAuthorityService {
     } catch (error: any) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("error", "rtdn_transaction_failed", classifySafeError(error), { uid: redactUid(uid) });
-      return;
+      throw new Error("RTDN entitlement transaction failed");
     }
 
     await this._finalizeRtdnMessage(normalizedMessageId, "PROCESSED");
@@ -421,7 +446,7 @@ export class EntitlementAuthorityService {
 
   // --- RTDN deduplication helpers ---
 
-  private async _claimRtdnMessage(messageId: string): Promise<"claimed" | "skip" | "error"> {
+  private async _claimRtdnMessage(messageId: string): Promise<"claimed" | "skip" | "busy" | "error"> {
     const ref = this.db.collection("rtdnProcessedMessages").doc(messageId);
     const LEASE_MS = 60 * 1000;
     try {
@@ -430,14 +455,8 @@ export class EntitlementAuthorityService {
         const now = Date.now();
         if (doc.exists) {
           const data = doc.data() || {};
-          const state = data.state;
-          const claimedAt = typeof data.claimedAt === "number" ? data.claimedAt : 0;
-          if (state === "PROCESSED") {
-            return "skip";
-          }
-          if (state === "PROCESSING" && now - claimedAt < LEASE_MS) {
-            return "skip";
-          }
+          const decision = resolveRtdnClaimDecision(data.state, data.claimedAt, now, LEASE_MS);
+          if (decision === "skip" || decision === "busy") return decision;
           // expired lease or FAILED -> re-claim
           transaction.set(ref, {
             state: "PROCESSING",

@@ -21,7 +21,23 @@ class SupporterEntitlementSecurityUnitTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        verifier = DefaultSupporterEntitlementVerifier()
+        verifier = object : SupporterEntitlementVerifier {
+            override suspend fun verifyPurchase(
+                purchaseToken: String,
+                productId: String,
+                userId: String?,
+                isAutoRenewing: Boolean
+            ): VerificationResult {
+                if (!BillingProductValidator.isValidSupporterProduct(productId) ||
+                    purchaseToken.isBlank() || purchaseToken.length < 8
+                ) return VerificationResult.Failed("Invalid test purchase")
+                return VerificationResult.Verified(
+                    expiryTimeMillis = System.currentTimeMillis() + 30L * 24 * 60 * 60 * 1000,
+                    autoRenewing = isAutoRenewing,
+                    orderId = "GPA.test-" + BillingTokenSanitizer.hashToken(purchaseToken).take(12)
+                )
+            }
+        }
         repository = SupporterEntitlementRepository(context, verifier)
     }
 
@@ -68,18 +84,14 @@ class SupporterEntitlementSecurityUnitTest {
      */
     @Test
     fun testVerificationBoundaryValidPurchase() = runBlocking {
-        val result = verifier.verifyPurchase(
+        // Production verification must fail closed without a configured authenticated Firebase user.
+        val productionVerifier = DefaultSupporterEntitlementVerifier()
+        val result = productionVerifier.verifyPurchase(
             purchaseToken = "valid_play_billing_token_xyz_12345",
             productId = BillingProductValidator.PRODUCT_MONTHLY,
             userId = "user_123"
         )
-
-        assertTrue(result is VerificationResult.Verified)
-        val verified = result as VerificationResult.Verified
-        assertNotNull(verified.expiryTimeMillis)
-        assertTrue(verified.expiryTimeMillis!! > System.currentTimeMillis())
-        assertTrue(verified.autoRenewing)
-        assertNotNull(verified.orderId)
+        assertTrue(result is VerificationResult.Failed)
     }
 
     /**
