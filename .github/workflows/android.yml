@@ -86,3 +86,30 @@ jobs:
     - name: Run Functions tests
       run: npm test
       working-directory: functions
+
+  firestore-rules:
+    name: Firestore Security Rules Emulator Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+    - name: Set up Node.js 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install rules test dependencies
+      run: npm install --no-audit --no-fund
+      working-directory: firestore-tests
+
+    - name: Run Firestore Rules Emulator suite
+      run: npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-takvimi-firestore-rules "npm test"
+      working-directory: firestore-tests
