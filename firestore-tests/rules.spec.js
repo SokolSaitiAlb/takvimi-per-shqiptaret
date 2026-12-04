@@ -127,6 +127,40 @@ describe("Firestore community security rules", function () {
     ));
   });
 
+
+  it("denies clients creating leaderboard scores, even for their own UID", async function () {
+    const db = testEnv.authenticatedContext("user-1").firestore();
+    await assertFails(setDoc(
+      doc(db, "communityLeaderboards/ALL_TIME_DHIKR/rankings/user-1"),
+      {
+        displayName: "User",
+        contributionScore: 100000,
+        period: "ALL_TIME",
+        category: "DHIKR",
+        updatedAt: Date.now(),
+      },
+    ));
+  });
+
+  it("denies clients changing or deleting existing leaderboard scores", async function () {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(
+        doc(context.firestore(), "communityLeaderboards/ALL_TIME_DHIKR/rankings/user-1"),
+        {
+          displayName: "User",
+          contributionScore: 10,
+          period: "ALL_TIME",
+          category: "DHIKR",
+          updatedAt: Date.now(),
+        },
+      );
+    });
+    const db = testEnv.authenticatedContext("user-1").firestore();
+    const ranking = doc(db, "communityLeaderboards/ALL_TIME_DHIKR/rankings/user-1");
+    await assertFails(updateDoc(ranking, { contributionScore: 100000 }));
+    await assertFails(deleteDoc(ranking));
+  });
+
   it("denies client reads and writes to the counter event ledger", async function () {
     const db = testEnv.authenticatedContext("user-1").firestore();
     const eventRef = doc(db, "communityCounterEvents/event-1");
