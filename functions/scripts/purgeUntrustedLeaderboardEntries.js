@@ -13,6 +13,8 @@ const admin = require("firebase-admin");
 
 const PAGE_SIZE = 100;
 const MAX_BATCH_WRITES = 400;
+const PERIODS = ["WEEKLY", "MONTHLY", "ALL_TIME"];
+const CATEGORIES = ["OVERALL_KHAIR", "DHIKR", "QURAN", "FASTING", "PRAYER"];
 
 function parseArgs(argv) {
   const projectArg = argv.find(value => value.startsWith("--confirm-project="));
@@ -56,7 +58,7 @@ async function main() {
   }
 
   const db = admin.firestore();
-  const boards = await db.collection("communityLeaderboards").get();
+  let boardsScanned = 0;
   let scanned = 0;
   let deleted = 0;
   let batch = db.batch();
@@ -69,29 +71,37 @@ async function main() {
     batchWrites = 0;
   }
 
-  for (const board of boards.docs) {
-    let query = board.ref.collection("rankings")
-      .orderBy(admin.firestore.FieldPath.documentId())
-      .limit(PAGE_SIZE);
-    while (true) {
-      const page = await query.get();
-      if (page.empty) break;
+  // Enumerate known board IDs explicitly: Firestore does not list a parent
+  // document merely because it has a rankings subcollection.
+  for (const period of PERIODS) {
+    for (const category of CATEGORIES) {
+      boardsScanned += 1;
+      const rankings = db.collection("communityLeaderboards")
+        .doc(`${period}_${category}`)
+        .collection("rankings");
+      let lastDocument = null;
 
-      for (const ranking of page.docs) {
-        scanned += 1;
-        if (args.apply) {
-          batch.delete(ranking.ref);
-          batchWrites += 1;
-          deleted += 1;
-          if (batchWrites >= MAX_BATCH_WRITES) await flush();
+      while (true) {
+        let query = rankings
+          .orderBy(admin.firestore.FieldPath.documentId())
+          .limit(PAGE_SIZE);
+        if (lastDocument) query = query.startAfter(lastDocument);
+        const page = await query.get();
+        if (page.empty) break;
+
+        for (const ranking of page.docs) {
+          scanned += 1;
+          if (args.apply) {
+            batch.delete(ranking.ref);
+            batchWrites += 1;
+            deleted += 1;
+            if (batchWrites >= MAX_BATCH_WRITES) await flush();
+          }
         }
-      }
 
-      if (page.size < PAGE_SIZE) break;
-      query = board.ref.collection("rankings")
-        .orderBy(admin.firestore.FieldPath.documentId())
-        .startAfter(page.docs[page.docs.length - 1])
-        .limit(PAGE_SIZE);
+        lastDocument = page.docs[page.docs.length - 1];
+        if (page.size < PAGE_SIZE) break;
+      }
     }
   }
 
@@ -99,7 +109,7 @@ async function main() {
   console.log(JSON.stringify({
     mode: args.apply ? "APPLIED" : "DRY_RUN_COMPLETE",
     projectId,
-    boardDocumentsScanned: boards.size,
+    boardKeysScanned: boardsScanned,
     rankingDocumentsFound: scanned,
     rankingDocumentsDeleted: args.apply ? deleted : 0,
     writesPerformed: args.apply
