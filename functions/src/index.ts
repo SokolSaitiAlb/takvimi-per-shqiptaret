@@ -16,22 +16,26 @@ const communityCounterService = new CommunityCounterService(db);
 export const onCommunityLikeCreated = functions.firestore
   .document("communityPosts/{postId}/likes/{userId}")
   .onCreate(async (_snapshot, context) => {
-    await communityCounterService.applyEvent(
+    await communityCounterService.applyStateEvent(
       `like-created-${context.eventId}`,
+      `communityPosts/${context.params.postId}/likes/${context.params.userId}`,
       context.params.postId,
       "likeCount",
-      1
+      true,
+      context.timestamp
     );
   });
 
 export const onCommunityLikeDeleted = functions.firestore
   .document("communityPosts/{postId}/likes/{userId}")
   .onDelete(async (_snapshot, context) => {
-    await communityCounterService.applyEvent(
+    await communityCounterService.applyStateEvent(
       `like-deleted-${context.eventId}`,
+      `communityPosts/${context.params.postId}/likes/${context.params.userId}`,
       context.params.postId,
       "likeCount",
-      -1
+      false,
+      context.timestamp
     );
   });
 
@@ -40,11 +44,13 @@ export const onCommunityCommentCreated = functions.firestore
   .onCreate(async (snapshot, context) => {
     // Pending comments are not visible in the community feed and must not inflate public counts.
     if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
-    await communityCounterService.applyEvent(
+    await communityCounterService.applyStateEvent(
       `comment-created-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
       context.params.postId,
       "commentCount",
-      1
+      true,
+      context.timestamp
     );
   });
 
@@ -53,11 +59,13 @@ export const onCommunityCommentDeleted = functions.firestore
   .onDelete(async (snapshot, context) => {
     // Only previously published comments contributed to the public aggregate.
     if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
-    await communityCounterService.applyEvent(
+    await communityCounterService.applyStateEvent(
       `comment-deleted-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
       context.params.postId,
       "commentCount",
-      -1
+      false,
+      context.timestamp
     );
   });
 
