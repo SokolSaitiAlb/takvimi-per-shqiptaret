@@ -47,7 +47,8 @@ internal fun parseAuthoritativeVerificationResponse(
         val reason = response["reason"] as? String
         return VerificationResult.Failed(
             reason ?: "Google Play nuk e konfirmoi abonimin.",
-            isTransient = status == "VERIFICATION_FAILED"
+            isTransient = status == "VERIFICATION_FAILED" &&
+                reason?.contains("Please try again", ignoreCase = true) == true
         )
     }
 
