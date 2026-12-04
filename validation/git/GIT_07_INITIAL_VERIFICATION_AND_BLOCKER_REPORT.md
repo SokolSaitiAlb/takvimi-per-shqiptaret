@@ -6,13 +6,13 @@
 **Baseline source:** `integrate-android`  
 **Baseline commit:** `5b8987361747390f3577753ae745eed8267194a5`  
 **Target:** `main` (`d3dfa80b1f721218cda15374e51327e2b97cde53`)  
-**Report status:** Initial evidence captured; first remediation set committed to an isolated branch; CI verification remains pending.
+**Report status:** First remediation set and RTDN retry hardening are committed to an isolated branch; CI run `47394571437` completed successfully for head `6ea2650a419c39af6818f6f245f9288e2c0c736e`.
 
 ## Executive decision
 
 **GIT.07: BLOCKED. PR #1 is not ready for final review or merge authorization.**
 
-The GitHub Actions run associated with the baseline commit failed. The Android lint task passed, but the unit-test task failed and caused the debug APK and release bundle steps to be skipped.
+The baseline GitHub Actions run failed because Robolectric API 36 was executed on JDK 17. The isolated remediation branch now has a complete successful CI run. PR #1 itself remains unchanged and is not approved for merge.
 
 ## Verified GitHub state
 
@@ -50,7 +50,7 @@ Lint completed successfully in 7m 15s. Compilation emitted numerous warnings; th
 
 Working branch: `agent/git-07-verification`  
 Base: `integrate-android` at `5b8987361747390f3577753ae745eed8267194a5`  
-Current branch is ahead by 11 commits at the latest comparison; no commits were made to `main` or `integrate-android`.
+Current branch is ahead by 26 commits at the latest comparison; no commits were made to `main` or `integrate-android`.
 
 ### Implemented changes
 
@@ -78,19 +78,25 @@ Current branch is ahead by 11 commits at the latest comparison; no commits were 
 
 ### Verification status after implementation
 
-- Source diff reviewed against `integrate-android`.
-- No modifications to `main` or PR #1's source branch.
-- Draft verification PR #2 was opened from `agent/git-07-verification` into `integrate-android` solely to trigger CI on the isolated remediation branch. It is not a merge authorization and must remain unmerged.
-- GitHub Actions run `47385243257` is executing against head `1ce435776f74ac69c1c64715273a1a62d9bae1ee`; JDK 21 setup passed and `lintDebug` was in progress at the last check.
-- No successful build/test result is claimed until the run completes and its artifacts are inspected.
+- Draft verification PR #2 is open from `agent/git-07-verification` into `integrate-android`; it remains a draft and must remain unmerged.
+- Latest complete run: [47394571437](https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/actions/runs/47394571437), head `6ea2650a419c39af6818f6f245f9288e2c0c736e`.
+- Android lint: PASS.
+- Android unit tests: PASS (Gradle restored the task result from its build cache; source/test inputs are unchanged from the preceding successful Android verification).
+- Debug APK: PASS.
+- Release bundle task: PASS. This does not prove that the bundle was signed with the authorized Play upload key.
+- Firebase Functions TypeScript build: PASS.
+- Firebase Functions tests: PASS, 208 passing.
+- Android test-report artifact uploaded: `android-test-reports`, artifact ID `15870883574`.
+- No modifications to `main`, `integrate-android`, or PR #1's source branch.
 
 ### Remaining blockers
 
-- **P1:** Confirm the Firebase Android app is configured for the same Firebase project as the deployed callable function. Do not add credentials or guess project IDs.
-- **P1:** Reconcile Android application ID `com.aistudio.takvimi.kwtp` with backend/RTDN package identity `com.albkestrel.takvimi_per_shqiptaret`. This remains intentionally untouched because package migration is outside PR #1's stated scope.
-- **P2:** Correct RTDN transient failure acknowledgement/retry semantics and add tests.
-- **P2:** Replace client-forgeable Firestore community counters with a server-authoritative or transactionally enforced design and rules tests.
-- **Verification:** Run JDK 21 lint, all unit tests, debug APK, Functions build/tests, and Firebase rules/emulator tests. Run a signed release bundle only when the authorized signing environment is available.
+- **P1 — Firebase Android runtime configuration:** No tracked `google-services.json` was found at repository root or `app/`, and the Android Gradle file does not apply the Google Services plugin. Confirm whether configuration is injected externally and identify the intended Firebase project. Do not invent project IDs or commit secrets.
+- **P1 — Package identity mismatch:** Android `applicationId` is `com.aistudio.takvimi.kwtp`; backend Google Play package allowlist and RTDN validator expect `com.albkestrel.takvimi_per_shqiptaret`. This remains intentionally untouched. Changing an Android application ID can be a Play Store identity migration and requires an explicit decision.
+- **P2 — Firestore community counter integrity:** authenticated clients can change `likeCount` and `commentCount` by ±1 without proving a corresponding like/comment operation. Leaderboard scores are also client-writable within permissive bounds. A server-authoritative design and rules/emulator tests remain required.
+- **P2 — Dependency advisories:** `npm ci` reports 13 dependency vulnerabilities (12 moderate, 1 high). Exact advisory/package mapping has not yet been captured; do not run `npm audit fix --force` blindly.
+- **Release signing:** CI built the release bundle task, but the authorized Play upload key/signature has not been validated.
+- **Firebase rules/emulator tests:** Not yet present in the current CI verification path.
 
 ## Open PR review findings
 
@@ -140,5 +146,8 @@ Five unresolved, non-outdated inline review threads were returned:
 
 ## Current outcome
 
-**BLOCK — first security remediation is implemented but unverified.**  
-Do not merge. The next decision depends on successful CI evidence and resolution of the remaining P1/P2 blockers.
+**GIT.07 CI VERIFICATION: PASS. OVERALL RELEASE READINESS: BLOCKED.**
+
+The CI remediation and RTDN retry changes are now verified on the isolated branch. The repository is not production/release-ready while Firebase Android configuration, Play package identity, Firestore community write integrity, dependency advisories, and authorized release signing remain unresolved.
+
+Do not merge PR #1 or PR #2. No merge authorization has been granted.
