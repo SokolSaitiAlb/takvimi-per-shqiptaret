@@ -291,8 +291,8 @@ export class EntitlementAuthorityService {
         return;
       }
       if (claimResult === "error") {
-        safeLog("warn", "rtdn_claim_failed", "RTDN_VALIDATION", { notificationType });
-        return;
+        safeLog("error", "rtdn_claim_failed", "RTDN_VALIDATION", { notificationType });
+        throw new Error("RTDN message claim failed");
       }
     }
 
@@ -303,7 +303,9 @@ export class EntitlementAuthorityService {
     if (!tokenRegistryDoc.exists) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("warn", "rtdn_unindexed_purchase_token", "PURCHASE_NOT_FOUND");
-      return;
+      // A notification may arrive before the client-side purchase verification has
+      // registered the token. Retry instead of permanently acknowledging the event.
+      throw new Error("RTDN purchase token is not registered yet");
     }
 
     const uid = tokenRegistryDoc.data()?.uid;
@@ -328,7 +330,7 @@ export class EntitlementAuthorityService {
     } catch (error: any) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("error", "rtdn_reverification_failed", classifySafeError(error), { uid: redactUid(uid) });
-      return;
+      throw new Error("RTDN Google Play re-verification failed");
     }
 
     // E2: verified product identity must equal subscriptionId.
@@ -407,7 +409,7 @@ export class EntitlementAuthorityService {
     } catch (error: any) {
       await this._finalizeRtdnMessage(normalizedMessageId, "FAILED");
       safeLog("error", "rtdn_transaction_failed", classifySafeError(error), { uid: redactUid(uid) });
-      return;
+      throw new Error("RTDN entitlement transaction failed");
     }
 
     await this._finalizeRtdnMessage(normalizedMessageId, "PROCESSED");
