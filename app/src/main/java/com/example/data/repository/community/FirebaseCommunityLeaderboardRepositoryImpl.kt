@@ -9,6 +9,7 @@ import com.example.data.models.community.*
 import com.example.data.repository.UserPreferencesRepository
 import com.example.data.repository.cosmetics.CosmeticRepository
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
@@ -333,43 +334,13 @@ class FirebaseCommunityLeaderboardRepositoryImpl(
         }
     }
 
+    /**
+     * Public publishing is intentionally disabled until activity is represented by
+     * server-verifiable events. Local Room metrics are user-controlled and cannot
+     * establish authoritative public leaderboard scores.
+     */
     override suspend fun syncMyContribution(): Result<Unit> = withContext(Dispatchers.IO) {
-        val privacy = observePrivacySettings().first()
-        if (!privacy.optInLeaderboard) {
-            return@withContext Result.success(Unit)
-        }
-
-        val fs = firestore ?: return@withContext Result.success(Unit)
-        val user = authRepository.currentUser.value ?: return@withContext Result.success(Unit)
-
-        try {
-            for (period in LeaderboardPeriod.values()) {
-                for (category in LeaderboardCategory.values()) {
-                    val myEntry = getMyContribution(period, category).getOrNull()
-                    if (myEntry != null && myEntry.contributionScore > 0) {
-                        val docRef = fs.collection("communityLeaderboards")
-                            .document("${period.name}_${category.name}")
-                            .collection("rankings")
-                            .document(user.uid)
-
-                        val data = mapOf(
-                            "displayName" to myEntry.displayName,
-                            "avatarFrameId" to myEntry.avatarFrameId,
-                            "profileBackgroundId" to myEntry.profileBackgroundId,
-                            "activeBadgeId" to myEntry.activeBadgeId,
-                            "contributionScore" to myEntry.contributionScore,
-                            "period" to period.name,
-                            "category" to category.name,
-                            "updatedAt" to System.currentTimeMillis()
-                        )
-                        docRef.set(data).await()
-                    }
-                }
-            }
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.success(Unit) // fail-safe
-        }
+        Result.success(Unit)
     }
 
     override suspend fun getGlobalMilestones(): Result<List<CommunityMilestone>> = withContext(Dispatchers.IO) {
@@ -464,34 +435,21 @@ class FirebaseCommunityLeaderboardRepositoryImpl(
 
     override suspend fun updatePrivacySettings(settings: CommunityPrivacySettings): Result<Unit> = withContext(Dispatchers.IO) {
         try {
+            // Persist the user's local preference first so the UI immediately reflects opt-out.
             userPreferencesRepository.saveCommunityPrivacySettings(
                 optInLeaderboard = settings.optInLeaderboard,
                 showCosmetics = settings.showCosmeticsInLeaderboard,
                 showBadges = settings.showBadgesInLeaderboard
             )
 
-            // If user opted out, remove remote score document from public rankings to respect privacy immediately
-            if (!settings.optInLeaderboard) {
-                val fs = firestore
-                val user = authRepository.currentUser.value
-                if (fs != null && user != null) {
-                    try {
-                        for (period in LeaderboardPeriod.values()) {
-                            for (category in LeaderboardCategory.values()) {
-                                fs.collection("communityLeaderboards")
-                                    .document("${period.name}_${category.name}")
-                                    .collection("rankings")
-                                    .document(user.uid)
-                                    .delete()
-                            }
-                        }
-                    } catch (e: Exception) {
-                        // ignore network errors
-                    }
-                }
-            } else {
-                syncMyContribution()
+            if (!settings.optInLeaderboard && authRepository.currentUser.value != null) {
+                // Firestore client writes are denied; the callable uses Admin SDK authority.
+                FirebaseFunctions.getInstance()
+                    .getHttpsCallable("removeMyLeaderboardEntries")
+                    .call()
+                    .await()
             }
+            // Opt-in records consent only. It does not publish an unverified local score.
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

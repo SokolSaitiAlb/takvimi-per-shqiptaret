@@ -5,6 +5,7 @@ import { EntitlementAuthorityService } from "./entitlementAuthority";
 import { VerificationRequest, VerificationResponse } from "./types";
 import { safeLog, classifySafeError } from "./safeLogging";
 import { CommunityCounterService } from "./communityCounters";
+import { removeUserLeaderboardEntries } from "./leaderboardAuthority";
 
 admin.initializeApp();
 const db = admin.firestore();
@@ -69,6 +70,24 @@ export const onCommunityCommentDeleted = functions.firestore
     );
   });
 
+
+/**
+ * Removes the authenticated user's public leaderboard entries after they opt out.
+ * Client Firestore writes are denied; Admin SDK is the only deletion authority.
+ */
+export const removeMyLeaderboardEntries = functions.https.onCall(
+  async (_data, context): Promise<{ removed: number }> => {
+    if (!context.auth || !context.auth.uid) {
+      throw new functions.https.HttpsError(
+        "unauthenticated",
+        "Kërkohet autentikimi për të hequr të dhënat e renditjes."
+      );
+    }
+
+    const removed = await removeUserLeaderboardEntries(db, context.auth.uid);
+    return { removed };
+  }
+);
 
 /**
  * Callable Cloud Function: verifySupporterPurchase
