@@ -224,32 +224,11 @@ service cloud.firestore {
       allow write: if false; // Server/Admin managed only to prevent client tampering with global counters
     }
 
-    // Community Leaderboard - Public read, authenticated users can publish/delete their own contribution
+    // Leaderboard entries are server-owned. Client-local activity metrics are not
+    // tamper-resistant evidence and must never be accepted as public contribution scores.
     match /communityLeaderboards/{boardKey}/rankings/{userId} {
       allow read: if true;
-      allow create: if isOwner(userId) &&
-                       request.resource.data.contributionScore is number &&
-                       request.resource.data.contributionScore >= 0 &&
-                       request.resource.data.contributionScore <= 100000 &&
-                       request.resource.data.displayName is string &&
-                       request.resource.data.displayName.size() <= 50 &&
-                       request.resource.data.period in ['WEEKLY', 'MONTHLY', 'ALL_TIME'] &&
-                       request.resource.data.category in ['OVERALL_KHAIR', 'DHIKR', 'QURAN', 'FASTING', 'PRAYER'] &&
-                       request.resource.data.updatedAt is number &&
-                       request.resource.data.updatedAt <= request.time.toMillis() + 60000;
-      allow update: if isOwner(userId) &&
-                       request.resource.data.contributionScore is number &&
-                       request.resource.data.contributionScore >= 0 &&
-                       request.resource.data.contributionScore <= 100000 &&
-                       request.resource.data.contributionScore <= resource.data.contributionScore + 5000 &&
-                       request.resource.data.displayName is string &&
-                       request.resource.data.displayName.size() <= 50 &&
-                       request.resource.data.period == resource.data.period &&
-                       request.resource.data.category == resource.data.category &&
-                       request.resource.data.updatedAt is number &&
-                       request.resource.data.updatedAt <= request.time.toMillis() + 60000 &&
-                       request.resource.data.updatedAt >= resource.data.updatedAt;
-      allow delete: if isOwner(userId);
+      allow write: if false; // Only trusted Admin SDK code may publish or remove rankings.
     }
   }
 }
