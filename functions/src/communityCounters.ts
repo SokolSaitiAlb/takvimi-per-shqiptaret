@@ -1,4 +1,5 @@
 import * as admin from "firebase-admin";
+import { createHash } from "crypto";
 
 export type CommunityCounterField = "likeCount" | "commentCount";
 
