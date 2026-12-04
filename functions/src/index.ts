@@ -70,6 +70,25 @@ export const onCommunityCommentDeleted = functions.firestore
   });
 
 
+/** Keep public comment counts in sync when moderation publishes or unpublishes a comment. */
+export const onCommunityCommentModerationChanged = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onUpdate(async (change, context) => {
+    const wasPublished = change.before.get("moderationStatus") === "PUBLISHED";
+    const isPublished = change.after.get("moderationStatus") === "PUBLISHED";
+    if (wasPublished === isPublished) return;
+
+    await communityCounterService.applyStateEvent(
+      `comment-moderation-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
+      context.params.postId,
+      "commentCount",
+      isPublished,
+      context.timestamp
+    );
+  });
+
+
 /**
  * Callable Cloud Function: verifySupporterPurchase
  * Validates a Google Play purchase token server-authoritatively against Google Play Developer API
