@@ -102,7 +102,11 @@ class DefaultSupporterEntitlementVerifier : SupporterEntitlementVerifier {
             return VerificationResult.Failed("Token i blerjes është i pavlefshëm")
         }
 
-        val authenticatedUid = FirebaseAuth.getInstance().currentUser?.uid
+        val authenticatedUid = try {
+            FirebaseAuth.getInstance().currentUser?.uid
+        } catch (_: IllegalStateException) {
+            null
+        }
         if (authenticatedUid.isNullOrBlank() || userId.isNullOrBlank() || authenticatedUid != userId) {
             Log.w(TAG, "Rejected verification: authenticated user context mismatch")
             return VerificationResult.Failed("Duhet të kyçeni me llogarinë që zotëron blerjen.")
