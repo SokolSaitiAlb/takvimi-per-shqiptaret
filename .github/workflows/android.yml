@@ -79,6 +79,22 @@ jobs:
       run: npm ci
       working-directory: functions
 
+    - name: Audit Functions dependency advisories
+      continue-on-error: true
+      run: |
+        npm audit --json > npm-audit.json || true
+        node -e 'const a=require("./npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) { const via=(v.via || []).map(x => typeof x === "string" ? x : `${x.name}: ${x.title || x.url || x.range || "advisory"}`); console.log(JSON.stringify({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via})); }'
+      working-directory: functions
+
+    - name: Upload dependency audit report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: functions-npm-audit
+        path: functions/npm-audit.json
+        if-no-files-found: warn
+        retention-days: 14
+
     - name: Build Functions
       run: npm run build
       working-directory: functions
