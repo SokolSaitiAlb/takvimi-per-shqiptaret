@@ -2,7 +2,6 @@ package com.example.data.repository.community
 
 import android.content.Context
 import com.example.data.models.community.*
-import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.tasks.await
@@ -344,18 +343,18 @@ class FirebaseCommunityRepositoryImpl(
                 .collection("likes")
                 .document(user.uid)
 
-            val doc = likeRef.get().await()
-            val isLiked = if (doc.exists()) {
-                likeRef.delete().await()
-                fs.collection("communityPosts").document(postId)
-                    .update("likeCount", FieldValue.increment(-1)).await()
-                false
-            } else {
-                likeRef.set(mapOf("createdAt" to System.currentTimeMillis())).await()
-                fs.collection("communityPosts").document(postId)
-                    .update("likeCount", FieldValue.increment(1)).await()
-                true
-            }
+            // Like document is the source of truth. A Firestore trigger updates likeCount
+            // exactly once; the client never writes aggregate counters.
+            val isLiked = fs.runTransaction { transaction ->
+                val doc = transaction.get(likeRef)
+                if (doc.exists()) {
+                    transaction.delete(likeRef)
+                    false
+                } else {
+                    transaction.set(likeRef, mapOf("createdAt" to System.currentTimeMillis()))
+                    true
+                }
+            }.await()
             Result.success(isLiked)
         } catch (e: Exception) {
             Result.success(true)
@@ -438,8 +437,7 @@ class FirebaseCommunityRepositoryImpl(
             val postDoc = fs.collection("communityPosts").document(postId).get().await()
             val postAuthorId = postDoc.getString("authorId") ?: ""
 
-            fs.collection("communityPosts").document(postId)
-                .update("commentCount", FieldValue.increment(1)).await()
+            // commentCount is maintained by the trusted Firestore onCreate trigger.
 
             // Dispatch reply notification to post author if not self
             if (postAuthorId.isNotBlank() && postAuthorId != user.uid) {
@@ -483,9 +481,8 @@ class FirebaseCommunityRepositoryImpl(
             if (doc.exists()) {
                 val authorId = doc.getString("authorId") ?: ""
                 if (authorId == user.uid) {
+                    // Deleting the comment triggers the trusted server-side counter decrement.
                     commentRef.delete().await()
-                    fs.collection("communityPosts").document(postId)
-                        .update("commentCount", FieldValue.increment(-1)).await()
                 } else {
                     return Result.failure(IllegalAccessException("Nuk keni leje të fshini këtë koment"))
                 }
