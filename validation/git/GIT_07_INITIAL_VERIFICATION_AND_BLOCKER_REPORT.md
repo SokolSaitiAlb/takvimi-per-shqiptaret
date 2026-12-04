@@ -50,7 +50,7 @@ Lint completed successfully in 7m 15s. Compilation emitted numerous warnings; th
 
 Working branch: `agent/git-07-verification`  
 Base: `integrate-android` at `5b8987361747390f3577753ae745eed8267194a5`  
-Current branch is ahead by 7 commits at the time of the initial comparison; no commits were made to `main` or `integrate-android`.
+Current branch is ahead by 11 commits at the latest comparison; no commits were made to `main` or `integrate-android`.
 
 ### Implemented changes
 
@@ -80,8 +80,9 @@ Current branch is ahead by 7 commits at the time of the initial comparison; no c
 
 - Source diff reviewed against `integrate-android`.
 - No modifications to `main` or PR #1's source branch.
-- GitHub Actions has not returned a run for the remediation branch commits. The connector-created commits did not produce a visible push run in the Actions API at verification time.
-- Therefore no successful build/test result is claimed. The next required evidence is an actual CI run on this exact branch head.
+- Draft verification PR #2 was opened from `agent/git-07-verification` into `integrate-android` solely to trigger CI on the isolated remediation branch. It is not a merge authorization and must remain unmerged.
+- GitHub Actions run `47385243257` is executing against head `1ce435776f74ac69c1c64715273a1a62d9bae1ee`; JDK 21 setup passed and `lintDebug` was in progress at the last check.
+- No successful build/test result is claimed until the run completes and its artifacts are inspected.
 
 ### Remaining blockers
 
@@ -106,7 +107,7 @@ Five unresolved, non-outdated inline review threads were returned:
 
 3. **P2 — Firebase Android client configuration appears incomplete.**  
    File: `app/build.gradle.kts`.  
-   Firebase Auth, Firestore and Messaging dependencies are present, but the reviewed Gradle file does not apply the Google Services plugin or show Firebase Android configuration. Confirm intended Firebase project ownership and safe configuration strategy; do not commit service-account credentials or real secrets.
+   Firebase Auth, Firestore and Messaging dependencies are present, but the reviewed Gradle file does not apply the Google Services plugin, the Android manifest has no custom Firebase initialization, and neither root nor `app/` contains a tracked `google-services.json`. Confirm whether configuration is injected externally at build time and identify the intended Firebase project before wiring it. Do not commit service-account credentials or real secrets.
 
 4. **P2 — RTDN transient verification failure may be acknowledged rather than retried.**  
    File: `functions/src/entitlementAuthority.ts`.  
