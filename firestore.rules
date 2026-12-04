@@ -213,6 +213,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Per-like/comment state used to reconcile out-of-order trigger delivery.
+    match /communityCounterState/{stateId} {
+      allow read, write: if false;
+    }
+
     // Global Community Milestones - Public read, server/backend-authoritative write only
     match /communityMilestones/{milestoneId} {
       allow read: if true;
