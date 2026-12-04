@@ -290,6 +290,10 @@ export class EntitlementAuthorityService {
         safeLog("info", "rtdn_duplicate_message_skipped", "RTDN_VALIDATION", { notificationType });
         return;
       }
+      if (claimResult === "busy") {
+        safeLog("info", "rtdn_message_lease_busy", "RTDN_VALIDATION", { notificationType });
+        throw new Error("RTDN message is currently being processed; retry after lease");
+      }
       if (claimResult === "error") {
         safeLog("error", "rtdn_claim_failed", "RTDN_VALIDATION", { notificationType });
         throw new Error("RTDN message claim failed");
@@ -423,7 +427,7 @@ export class EntitlementAuthorityService {
 
   // --- RTDN deduplication helpers ---
 
-  private async _claimRtdnMessage(messageId: string): Promise<"claimed" | "skip" | "error"> {
+  private async _claimRtdnMessage(messageId: string): Promise<"claimed" | "skip" | "busy" | "error"> {
     const ref = this.db.collection("rtdnProcessedMessages").doc(messageId);
     const LEASE_MS = 60 * 1000;
     try {
@@ -438,7 +442,9 @@ export class EntitlementAuthorityService {
             return "skip";
           }
           if (state === "PROCESSING" && now - claimedAt < LEASE_MS) {
-            return "skip";
+            // Do not acknowledge a redelivery while another worker owns the lease:
+            // the original worker may have crashed before committing the entitlement.
+            return "busy";
           }
           // expired lease or FAILED -> re-claim
           transaction.set(ref, {
