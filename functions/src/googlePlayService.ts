@@ -135,11 +135,11 @@ export function classifyError(error: any): SafeErrorCategory {
   ) {
     return "API_UNAVAILABLE";
   }
-  if (status === 400 || /invalid|bad request|malformed/.test(msg)) {
-    return "INVALID_REQUEST";
-  }
   if (/empty response|missing|invalid response/.test(msg)) {
     return "INVALID_RESPONSE";
+  }
+  if (status === 400 || /invalid|bad request|malformed/.test(msg)) {
+    return "INVALID_REQUEST";
   }
   return "UNKNOWN_FAILURE";
 }
@@ -190,7 +190,11 @@ export function parseRfc3339ToMillis(value: string): number {
   const daysInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
   if (day < 1 || day > daysInMonth) throw new Error("Invalid subscription expiry");
 
-  const fracMs = frac ? Math.round(Number("0." + frac) * 1000) : 0;
+  // RFC 3339 allows arbitrary fractional-second precision, while epoch
+  // milliseconds hold three digits. Truncate instead of rounding: rounding
+  // .9999 to 1000ms carries into the next second and fails the round-trip
+  // calendar check below.
+  const fracMs = frac ? Number((frac + "000").slice(0, 3)) : 0;
   if (!Number.isFinite(fracMs)) throw new Error("Invalid subscription expiry");
 
   const offsetMs = offsetSign * (offsetHour * 60 + offsetMinute) * 60 * 1000;

@@ -101,6 +101,10 @@ jobs:
       run: npm test
       working-directory: functions
 
+    - name: Run community counter backfill tests
+      run: npm run test:backfill
+      working-directory: functions
+
   firestore-rules:
     name: Firestore Security Rules Emulator Tests
     runs-on: ubuntu-latest

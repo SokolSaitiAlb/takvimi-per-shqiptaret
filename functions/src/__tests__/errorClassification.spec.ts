@@ -84,11 +84,10 @@ describe("Phase 3.32F — classifyError matrix (F2)", () => {
   it("INVALID_RESPONSE on missing message", () => {
     expect(classifyError(mk("missing field"))).to.equal("INVALID_RESPONSE");
   });
-  it("INVALID_RESPONSE on invalid response message (current ordering -> INVALID_REQUEST)", () => {
-    // Note: classifier checks INVALID_REQUEST (/invalid/) before INVALID_RESPONSE,
-    // so "invalid response" is currently classified as INVALID_REQUEST. Documented as
-    // a minor ordering quirk in the Phase 3.32F report (not fixed in test-only phase).
-    expect(classifyError(mk("invalid response"))).to.equal("INVALID_REQUEST");
+  it("INVALID_RESPONSE on invalid response message (D2 regression)", () => {
+    expect(classifyError(mk("invalid response"))).to.equal("INVALID_RESPONSE");
+    expect(classifyError(mk("invalid response body"))).to.equal("INVALID_RESPONSE");
+    expect(classifyError(mk("missing field"))).to.equal("INVALID_RESPONSE");
   });
 
   it("UNKNOWN_FAILURE on unknown error", () => {

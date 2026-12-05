@@ -35,6 +35,15 @@ debug.keystore
 functions/node_modules/
 functions/lib/
 
+# Firestore rules test artifacts
+firestore-tests/node_modules/
+firestore-tests/package-lock.json
+
+# Firestore Rules emulator tests
+firestore-tests/node_modules/
+firestore-tests/firestore-debug.log
+firestore-tests/ui-debug.log
+
 # Python
 __pycache__/
 *.pyc
