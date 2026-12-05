@@ -4,7 +4,7 @@
 **Repository:** `SokolSaitiAlb/takvimi-per-shqiptaret`
 **Branch:** `agent/git-17b-backend`
 **Implementation commit:** `d3b60ffa24d9a753753e3cc1b906f5db63a520d3`
-**Final pushed head:** `d36d56ba1b183bb41a04e62640dde1aa84756d4a`
+**Final pushed head:** `571f18788fa5ccfae762fe5f7fa4b5617936f863`
 **Final push:** 2026-12-05 (`git push origin agent/git-17b-backend`)
 **Date:** 2026-12-05
 **Scope:** Publication and CI verification only. No merge, deployment, production data write, or GIT.18 work.
@@ -17,7 +17,7 @@
 |---|---|
 | **BACKEND LOCALLY VALIDATED** | **YES** — Functions build, 219 unit tests, 15 backfill tests, 23 rules tests passed locally. |
 | **BACKEND PUBLISHED** | **YES** — `agent/git-17b-backend` pushed at `d36d56ba1b183bb41a04e62640dde1aa84756d4a`; draft PR #9 opened at that head. |
-| **BACKEND CI VERIFIED** | **YES** — GitHub Actions runs `47578994415` (head `ae05bbf`), `47579834377` (head `96e754b`), and `47580329995` (head `d36d56b`) all succeeded on all three jobs (Functions, backfill, rules, plus Android build/test). |
+| **BACKEND CI VERIFIED** | **YES** — GitHub Actions runs `47578994415` (head `ae05bbf`), `47579834377` (head `96e754b`), `47580329995` (head `d36d56b`), and `47580723016` (head `571f187`) all succeeded on all three jobs (Functions, backfill, rules, plus Android build/test). |
 | **GLOBAL GIT.17B COMPLETE** | **NO** — Android/UI/product acceptance and PR chain reconciliation remain open. |
 
 The backend implementation is **not merged** and **not deployed**.
@@ -75,7 +75,7 @@ Result: exit 0; remote branch created and tracking set.
 - **Title:** `[DRAFT] GIT.17B - Backend counter reconciliation, Play parser fixes, and rules coverage`
 - **State:** OPEN, draft
 - **Head branch:** `agent/git-17b-backend`
-- **Head SHA:** `d36d56ba1b183bb41a04e62640dde1aa84756d4a`
+- **Head SHA:** `571f18788fa5ccfae762fe5f7fa4b5617936f863`
 - **Base branch:** `agent/git-15-activity-event-architecture`
 - **Base SHA:** `a84186755ec76cd94af14bd28c678c92411a9b97`
 - **Mergeable:** `MERGEABLE`
@@ -93,6 +93,20 @@ The base is the current head of `agent/git-15-activity-event-architecture` (PR #
 | Field | Value |
 |---|---|
 | Workflow | `Android CI` |
+| Run ID | `47580723016` |
+| Event | `push` |
+| Head SHA | `571f18788fa5ccfae762fe5f7fa4b5617936f863` |
+| Status | `completed` |
+| Conclusion | **`success`** |
+| Created | 2026-12-05T23:07:51Z |
+| Completed | 2026-12-05T23:08:50Z |
+| URL | https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/actions/runs/47580723016 |
+
+Final implementation-evidence run:
+
+| Field | Value |
+|---|---|
+| Workflow | `Android CI` |
 | Run ID | `47580329995` |
 | Event | `push` |
 | Head SHA | `d36d56ba1b183bb41a04e62640dde1aa84756d4a` |
@@ -102,7 +116,7 @@ The base is the current head of `agent/git-15-activity-event-architecture` (PR #
 | Completed | 2026-12-05T23:04:41Z |
 | URL | https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/actions/runs/47580329995 |
 
-Final implementation-evidence run:
+Final implementation run:
 
 | Field | Value |
 |---|---|
@@ -136,26 +150,26 @@ No `pull_request` run was expected because the workflow's `pull_request` trigger
 
 | Job | Job ID | Conclusion | Duration |
 |---|---|---|---|
-| Build & Test (Android) | `145863064414` | **success** | 60s |
-| Firebase Functions Build & Tests | `145863064657` | **success** | 18s |
-| Firestore Security Rules Emulator Tests | `145863064673` | **success** | 44s |
+| Build & Test (Android) | `145864303940` | **success** | 56s |
+| Firebase Functions Build & Tests | `145864303936` | **success** | 18s |
+| Firestore Security Rules Emulator Tests | `145864303690` | **success** | 44s |
 
 ### Verified steps and counts
 
-Final CI run `47580329995` on head `d36d56ba1b183bb41a04e62640dde1aa84756d4a`:
+Final CI run `47580723016` on head `571f18788fa5ccfae762fe5f7fa4b5617936f863`:
 
-Firebase Functions job (`145863064657`):
+Firebase Functions job (`145864303936`):
 
 - `Validate migration utility syntax` — success
 - `Build Functions` — success
 - `Run Functions tests` — **219 passing**
 - `Run community counter backfill tests` — **15 passing**
 
-Firestore Rules job (`145863064673`):
+Firestore Rules job (`145864303690`):
 
 - `Run Firestore Rules Emulator suite` — **23 passing** (`Script exited successfully (code 0)`)
 
-Android job (`145863064414`):
+Android job (`145864303940`):
 
 - `Check Lint` — success
 - `Run Unit Tests` — success
@@ -231,7 +245,7 @@ was merged.
 3. **PR #9 is a draft and unmerged.** No merge review or approval has occurred.
 4. **Backfill is not production-verified.** No live or emulator Firestore run with production-shaped
    data, no maintenance window, no export/backup.
-5. **Resolved:** the execution-report commit was pushed and its CI run (`47580329995`) completed
+5. **Resolved:** the execution-report commit was pushed and its CI run (`47580723016`) completed
    with conclusion `success`; no publication blocker remains.
 
 ---
@@ -251,8 +265,8 @@ was merged.
 
 ## NEXT ACTION
 
-1. Final pushed head is `d36d56ba1b183bb41a04e62640dde1aa84756d4a` (execution-report commit); CI run
-   `47580329995` on that SHA completed with conclusion `success`. Nothing further to push for this step.
+1. Final pushed head is `571f18788fa5ccfae762fe5f7fa4b5617936f863` (execution-report commit); CI run
+   `47580723016` on that SHA completed with conclusion `success`. Nothing further to push for this step.
 2. Review PR #9 and keep it unmerged until the stack order is approved.
 3. Execute the forward-merge procedure for PR #5 → #7 → #8 one branch at a time, waiting for CI on
    each pushed merge commit; do not force-push.
