@@ -22,6 +22,16 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    - name: Materialize Google Services configuration from secret
+      env:
+        GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      run: |
+        if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+          echo "::error::Google Services configuration could not be materialized: secret 'GOOGLE_SERVICES_JSON' is not configured."
+          exit 1
+        fi
+        printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
@@ -65,6 +75,84 @@ jobs:
           app/build/reports/tests/testDebugUnitTest/**
         if-no-files-found: warn
         retention-days: 14
+
+    - name: Clean up materialized Google Services configuration
+      if: always()
+      run: rm -f app/google-services.json
+
+  firebase-config:
+    name: Firebase Production Configuration Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Verify GOOGLE_SERVICES_JSON secret presence
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Firebase production configuration validation failed: secret 'GOOGLE_SERVICES_JSON' is not configured."
+            exit 1
+          fi
+
+      - name: Materialize app/google-services.json from secret
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Validate Google Services JSON syntax and package identifiers
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+
+          path = "app/google-services.json"
+          try:
+              with open(path, "r") as f:
+                  cfg = json.load(f)
+          except Exception as exc:
+              sys.exit(f"Google Services JSON validation failed: unable to parse JSON ({exc}).")
+
+          clients = cfg.get("client") or []
+          package_names = sorted({
+              (c.get("client_info") or {}).get("android_client_info", {}).get("package_name")
+              for c in clients
+              if (c.get("client_info") or {}).get("android_client_info", {}).get("package_name")
+          })
+
+          expected_package = "com.albkelerik.takvimi_per_shqiptaret"
+          if expected_package not in package_names:
+              sys.exit(
+                  f"Google Services JSON validation failed: expected package {expected_package} "
+                  f"not found; found packages: {package_names}"
+              )
+
+          api_keys = []
+          for c in clients:
+              keys = c.get("api_key") or []
+              for k in keys:
+                  if isinstance(k, dict) and k.get("current_key"):
+                      api_keys.append(k["current_key"])
+          if not api_keys:
+              sys.exit("Google Services JSON validation failed: no current API key found.")
+
+          print(f"Google Services JSON validated. Verified package identifiers: {', '.join(package_names)}")
+
+      - name: Validate production Google Services task
+        run: ./gradlew :app:processDebugGoogleServices
+
+      - name: Clean up materialized app/google-services.json
+        if: always()
+        run: rm -f app/google-services.json
 
   functions:
     name: Firebase Functions Build & Tests
