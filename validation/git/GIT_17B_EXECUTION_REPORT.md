@@ -4,8 +4,9 @@
 **Repository:** `SokolSaitiAlb/takvimi-per-shqiptaret`
 **Branch:** `agent/git-17b-backend`
 **Implementation commit:** `d3b60ffa24d9a753753e3cc1b906f5db63a520d3`
-**Report/evidence commit (pushed head):** `ae05bbfe590c78d7fae6ac91e8d7b0cef567bab3`
-**Date:** 2026-12-05
+**Final pushed head:** `96e754b35de67d323de3fda5a67003bdde2b0d9c`
+**Final push:** 2026-12-06 (`git push origin agent/git-17b-backend`)
+**Date:** 2026-12-06
 **Scope:** Publication and CI verification only. No merge, deployment, production data write, or GIT.18 work.
 
 ---
@@ -15,8 +16,8 @@
 | Level | State |
 |---|---|
 | **BACKEND LOCALLY VALIDATED** | **YES** — Functions build, 219 unit tests, 15 backfill tests, 23 rules tests passed locally. |
-| **BACKEND PUBLISHED** | **YES** — `agent/git-17b-backend` pushed at `ae05bbf`; draft PR #9 opened. |
-| **BACKEND CI VERIFIED** | **YES for `ae05bbf`** — GitHub Actions run `47578994415` succeeded on all three jobs (Functions, backfill, rules, plus Android build/test). |
+| **BACKEND PUBLISHED** | **YES** — `agent/git-17b-backend` pushed at `96e754b35de67d323de3fda5a67003bdde2b0d9c`; draft PR #9 opened at that head. |
+| **BACKEND CI VERIFIED** | **YES** — GitHub Actions run `47578994415` (head `ae05bbf`) and run `47579834377` (head `96e754b`) both succeeded on all three jobs (Functions, backfill, rules, plus Android build/test). |
 | **GLOBAL GIT.17B COMPLETE** | **NO** — Android/UI/product acceptance and PR chain reconciliation remain open. |
 
 The backend implementation is **not merged** and **not deployed**.
@@ -30,9 +31,9 @@ The backend implementation is **not merged** and **not deployed**.
 Performed before push:
 
 - Branch: `agent/git-17b-backend`
-- HEAD: `ae05bbfe590c78d7fae6ac91e8d7b0cef567bab3`
+- HEAD: `96e754b35de67d323de3fda5a67003bdde2b0d9c`
 - Implementation commit present: `d3b60ffa24d9a753753e3cc1b906f5db63a520d3`
-- Report commit present: `ae05bbfe590c78d7fae6ac91e8d7b0cef567bab3`
+- Report commit present: `96e754b35de67d323de3fda5a67003bdde2b0d9c`
 - Merge base with `agent/git-15-activity-event-architecture`: `a84186755ec76cd94af14bd28c678c92411a9b97` (exact head of the base branch).
 - Worktree clean before staging and after commit.
 - No generated artifacts tracked (`node_modules`, `debug.keystore`, `local.properties`, emulator logs).
@@ -64,7 +65,7 @@ git push -u origin agent/git-17b-backend
 
 Result: exit 0; remote branch created and tracking set.
 
-- Remote head after push: `ae05bbfe590c78d7fae6ac91e8d7b0cef567bab3`
+- Final pushed head: `96e754b35de67d323de3fda5a67003bdde2b0d9c`
 - No force-push, no rebase, no history rewrite.
 
 ### Pull request
@@ -74,7 +75,7 @@ Result: exit 0; remote branch created and tracking set.
 - **Title:** `[DRAFT] GIT.17B - Backend counter reconciliation, Play parser fixes, and rules coverage`
 - **State:** OPEN, draft
 - **Head branch:** `agent/git-17b-backend`
-- **Head SHA:** `ae05bbfe590c78d7fae6ac91e8d7b0cef567bab3`
+- **Head SHA:** `96e754b35de67d323de3fda5a67003bdde2b0d9c`
 - **Base branch:** `agent/git-15-activity-event-architecture`
 - **Base SHA:** `a84186755ec76cd94af14bd28c678c92411a9b97`
 - **Mergeable:** `MERGEABLE`
@@ -88,6 +89,20 @@ The base is the current head of `agent/git-15-activity-event-architecture` (PR #
 ## CI VERIFICATION
 
 ### Exact workflow run
+
+| Field | Value |
+|---|---|
+| Workflow | `Android CI` |
+| Run ID | `47579834377` |
+| Event | `push` |
+| Head SHA | `96e754b35de67d323de3fda5a67003bdde2b0d9c` |
+| Status | `completed` |
+| Conclusion | **`success`** |
+| Created | 2026-12-05T22:58:22Z |
+| Completed | 2026-12-05T22:59:19Z |
+| URL | https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/actions/runs/47579834377 |
+
+Previous implementation-evidence run:
 
 | Field | Value |
 |---|---|
@@ -107,24 +122,26 @@ No `pull_request` run was expected because the workflow's `pull_request` trigger
 
 | Job | Job ID | Conclusion | Duration |
 |---|---|---|---|
-| Firestore Security Rules Emulator Tests | `145858876066` | **success** | 42s |
-| Build & Test (Android) | `145858876287` | **success** | 7m23s |
-| Firebase Functions Build & Tests | `145858876321` | **success** | 21s |
+| Build & Test (Android) | `145861525703` | **success** | 55s |
+| Firebase Functions Build & Tests | `145861525614` | **success** | 18s |
+| Firestore Security Rules Emulator Tests | `145861525435` | **success** | 47s |
 
 ### Verified steps and counts
 
-Firebase Functions job (`145858876321`):
+Final CI run `47579834377` on head `96e754b35de67d323de3fda5a67003bdde2b0d9c`:
+
+Firebase Functions job (`145861525614`):
 
 - `Validate migration utility syntax` — success
 - `Build Functions` — success
 - `Run Functions tests` — **219 passing**
 - `Run community counter backfill tests` — **15 passing**
 
-Firestore Rules job (`145858876066`):
+Firestore Rules job (`145861525435`):
 
 - `Run Firestore Rules Emulator suite` — **23 passing** (`Script exited successfully (code 0)`)
 
-Android job (`145858876287`):
+Android job (`145861525703`):
 
 - `Check Lint` — success
 - `Run Unit Tests` — success
@@ -200,8 +217,8 @@ was merged.
 3. **PR #9 is a draft and unmerged.** No merge review or approval has occurred.
 4. **Backfill is not production-verified.** No live or emulator Firestore run with production-shaped
    data, no maintenance window, no export/backup.
-5. **The execution report commit itself must go through CI** when pushed; its run is separate from
-   run `47578994415`.
+5. **Resolved:** the execution-report commit was pushed and its CI run (`47579834377`) completed
+   with conclusion `success`; no publication blocker remains.
 
 ---
 
@@ -220,7 +237,8 @@ was merged.
 
 ## NEXT ACTION
 
-1. Push this execution report; wait for and record the documentation-commit CI run.
+1. Final pushed head is `96e754b35de67d323de3fda5a67003bdde2b0d9c` (execution-report commit); CI run
+   `47579834377` on that SHA completed with conclusion `success`. Nothing further to push for this step.
 2. Review PR #9 and keep it unmerged until the stack order is approved.
 3. Execute the forward-merge procedure for PR #5 → #7 → #8 one branch at a time, waiting for CI on
    each pushed merge commit; do not force-push.
