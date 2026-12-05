@@ -64,3 +64,25 @@ This utility does **not** pause services, export backups, deploy functions, or a
 
 **GIT.13 IMPLEMENTATION: UTILITY ADDED; NOT PRODUCTION-VERIFIED.**  
 The tool is safe-by-default, but its apply path remains operationally gated and requires emulator/integration validation before use.
+
+## Addendum — GIT.17B correction (2026-12-05)
+
+Superseding detail: the initial utility did not reconcile stale or tombstoned
+`communityCounterState` documents, and it did not provide executable coverage for its reconciliation
+contract. GIT.17B corrected this in commit `d3b60ffa24d9a753753e3cc1b906f5db63a520d3`:
+
+- Deleted engagements are now tombstoned (`isPresent: false`), never left present and not deleted.
+- Deleted-then-recreated engagements are restored to present with the newer source timestamp.
+- `eventTimestamp` is preserved with `max(existing, source)` semantics so newer trigger state is not
+  downgraded; tombstones use `max(existing, runTimestamp)`.
+- Repeated apply runs are idempotent and avoid rewriting unchanged post counters or
+  `counterUpdatedAt`.
+- Dry-run remains write-free; apply still requires the exact project confirmation.
+- Pagination and the Firestore 500-write batch ceiling are preserved.
+- `functions/test/backfillCommunityCounters.spec.js` covers 15 reconciliation behaviors.
+- Trigger-schema parity is maintained by writing `engagementPath` into state documents.
+
+Validation on the `agent/git-17b-backend` branch: `npm run build` exit 0, `npm test` **219 passing**,
+`npm run test:backfill` **15 passing**, and the Firestore Rules emulator suite **23 passing**. No
+production backfill, migration, or deployment was performed. See
+`validation/git/GIT_17B_BACKEND_IMPLEMENTATION_REPORT.md`.
