@@ -89,12 +89,20 @@ jobs:
       run: node --check scripts/purgeUntrustedLeaderboardEntries.js
       working-directory: functions
 
+    - name: Validate migration utility syntax
+      run: node --check scripts/backfillCommunityCounters.js
+      working-directory: functions
+
     - name: Build Functions
       run: npm run build
       working-directory: functions
 
     - name: Run Functions tests
       run: npm test
+      working-directory: functions
+
+    - name: Run community counter backfill tests
+      run: npm run test:backfill
       working-directory: functions
 
   firestore-rules:

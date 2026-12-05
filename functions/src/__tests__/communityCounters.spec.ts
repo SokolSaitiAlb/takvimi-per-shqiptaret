@@ -110,6 +110,51 @@ describe("CommunityCounterService", () => {
     expect(state?.isPresent).to.equal(false);
   });
 
+
+  it("reconciles comment moderation publish and unpublish transitions exactly once", async () => {
+    const { db, store } = makeFakeDb({ commentCount: 2 });
+    const service = new CommunityCounterService(db);
+    const key = "communityPosts/post-1/comments/comment-moderation-1";
+
+    await service.applyStateEvent(
+      "comment-published-event",
+      key,
+      "post-1",
+      "commentCount",
+      true,
+      "2026-12-04T10:00:00.000Z"
+    );
+    await service.applyStateEvent(
+      "comment-published-event",
+      key,
+      "post-1",
+      "commentCount",
+      true,
+      "2026-12-04T10:00:00.000Z"
+    );
+    expect(store.get("communityPosts/post-1")?.commentCount).to.equal(3);
+
+    await service.applyStateEvent(
+      "comment-unpublished-event",
+      key,
+      "post-1",
+      "commentCount",
+      false,
+      "2026-12-04T10:00:01.000Z"
+    );
+    expect(store.get("communityPosts/post-1")?.commentCount).to.equal(2);
+
+    await service.applyStateEvent(
+      "comment-republished-event",
+      key,
+      "post-1",
+      "commentCount",
+      true,
+      "2026-12-04T10:00:02.000Z"
+    );
+    expect(store.get("communityPosts/post-1")?.commentCount).to.equal(3);
+  });
+
   it("does not apply a duplicate event twice", async () => {
     const { db, store } = makeFakeDb({ commentCount: 0 });
     const service = new CommunityCounterService(db);
@@ -117,5 +162,16 @@ describe("CommunityCounterService", () => {
     await service.applyStateEvent("comment-created-event", key, "post-1", "commentCount", true, "2026-12-04T10:00:00.000Z");
     await service.applyStateEvent("comment-created-event", key, "post-1", "commentCount", true, "2026-12-04T10:00:00.000Z");
     expect(store.get("communityPosts/post-1")?.commentCount).to.equal(1);
+  });
+
+  it("counts duplicate create deliveries for the same engagement only once", async () => {
+    const { db, store } = makeFakeDb({ likeCount: 0 });
+    const service = new CommunityCounterService(db);
+    const key = "communityPosts/post-1/likes/user-1";
+    await service.applyStateEvent("create-delivery-a", key, "post-1", "likeCount", true, "2026-12-04T10:00:00.000Z");
+    await service.applyStateEvent("create-delivery-b", key, "post-1", "likeCount", true, "2026-12-04T10:00:00.000Z");
+    expect(store.get("communityPosts/post-1")?.likeCount).to.equal(1);
+    const state = Array.from(store.entries()).find(([path]) => path.startsWith("communityCounterState/"))?.[1];
+    expect(state?.engagementPath).to.equal(key);
   });
 });
