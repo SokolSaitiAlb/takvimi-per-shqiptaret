@@ -24,14 +24,14 @@ Implemented in this slice:
    root declaration `alias(libs.plugins.google.services) apply false`, app declaration
    `alias(libs.plugins.google.services)`.
 2. **Phase 3 — Production application ID:** corrected production `applicationId` to
-   `com.albkelerik.takvimi_per_shqiptaret`; beta suffix `.beta` retained;
+   `com.albkestrel.takvimi_per_shqiptaret`; beta suffix `.beta` retained;
    internal suffix `.internal` retained.
 3. **Phase 4 — GitHub Actions secret integration:** build job materializes `app/google-services.json`
    from secret `GOOGLE_SERVICES_JSON` (via environment variable, never by echoing the secret);
    fails with a clear, non-sensitive `::error::` message if the secret is missing; cleanup step
    (`if: always()`) removes the materialized file; new `Firebase Production Configuration Validation`
    job verifies secret presence, materializes the file, validates JSON syntax plus expected package
-   identifiers (`com.albkelerik.takvimi_per_shqiptaret`) plus API key presence without printing values,
+   identifiers (`com.albkestrel.takvimi_per_shqiptaret`) plus API key presence without printing values,
    runs `./gradlew :app:processDebugGoogleServices`, and cleans up.
 4. **Phase 5 — Firebase initialization assessment:** no explicit `FirebaseApp.initializeApp` exists in
    app source; initialization is expected via Firebase Android SDK auto-init (`FirebaseInitProvider`) fed
@@ -53,7 +53,7 @@ any purchase/billing/RTDN/backend deployment changes. Those remain in later phas
   `.github/workflows/android.yml`, validation docs.
 - Searches performed for `com.aistudio.takvimi.kwtp`, `com.example`, `FirebaseApp`, `FirebaseAuth`,
   `google-services`, `GOOGLE_SERVICES_JSON` (via `git grep`).
-- Evidence: production package strings `com.albkelerik.takvimi_per_shqiptaret` (PRODUCTION_README,
+- Evidence: production package strings `com.albkestrel.takvimi_per_shqiptaret` (PRODUCTION_README,
   source packages); debug package `com.aistudio.takvimi.kwtp` in `app/build.gradle.kts`; namespace
   `com.example` in `app/build.gradle.kts`.
 
@@ -65,7 +65,7 @@ any purchase/billing/RTDN/backend deployment changes. Those remain in later phas
 
 ### Phase 3 — Production application ID
 
-- `applicationId` changed from `com.aistudio.takvimi.kwtp` to `com.albkelerik.takvimi_per_shqiptaret`.
+- `applicationId` changed from `com.aistudio.takvimi.kwtp` to `com.albkestrel.takvimi_per_shqiptaret`.
 - Beta (`create("beta")`) keeps `applicationIdSuffix = ".beta"`.
 - Internal (`create("internal")`) keeps `applicationIdSuffix = ".internal"`.
 - **Namespace decision:** namespace retained as `com.example` in this slice; changing it would require a
@@ -111,16 +111,16 @@ any purchase/billing/RTDN/backend deployment changes. Those remain in later phas
 |---|---|---|
 | `gradle/libs.versions.toml` | +`googleServices = "4.4.2"`, +plugin alias | Phase 2 version catalog wiring |
 | `build.gradle.kts` | +`alias(libs.plugins.google.services) apply false` | Phase 2 root declaration |
-| `app/build.gradle.kts` | +`alias(libs.plugins.google.services)`, applicationId → `com.albkelerik.takvimi_per_shqiptaret` | Phases 2/3 |
+| `app/build.gradle.kts` | +`alias(libs.plugins.google.services)`, applicationId → `com.albkestrel.takvimi_per_shqiptaret` | Phases 2/3 |
 | `.github/workflows/android.yml` | +materialize/cleanup in build; new `firebase-config` job | Phase 4 |
 | `.gitignore` | +`app/google-services.json` + variant paths | Phase 4 exclusion |
 | `validation/GIT_18/*` | +4 reports | Phase 7 |
 
 ## 4. Application ID Verification
 
-- Production: `com.albkelerik.takvimi_per_shqiptaret` (was `com.aistudio.takvimi.kwtp`).
-- Beta: `com.albkelerik.takvimi_per_shqiptaret.beta` (suffix policy preserved).
-- Internal: `com.albkelerik.takvimi_per_shqiptaret.internal` (suffix policy preserved).
+- Production: `com.albkestrel.takvimi_per_shqiptaret` (was `com.aistudio.takvimi.kwtp`).
+- Beta: `com.albkestrel.takvimi_per_shqiptaret.beta` (suffix policy preserved).
+- Internal: `com.albkestrel.takvimi_per_shqiptaret.internal` (suffix policy preserved).
 - Namespace: `com.example` retained (decision documented; migration deferred).
 
 ## 5. Google Services Plugin Version
@@ -140,7 +140,7 @@ any purchase/billing/RTDN/backend deployment changes. Those remain in later phas
 
 - Local: plugin wired; no local `app/google-services.json`; init not runnable locally; `assembleDebug`
   fails closed at `processDebugGoogleServices` (missing file).
-- Expected CI: file materialized → `processDebugGoogleServices` validates package `com.albkelerik.takvimi_per_shqiptaret`.
+- Expected CI: file materialized → `processDebugGoogleServices` validates package `com.albkestrel.takvimi_per_shqiptaret`.
 
 ## 8. Remaining Blockers / Risks (summary)
 

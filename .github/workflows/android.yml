@@ -129,7 +129,7 @@ jobs:
               if (c.get("client_info") or {}).get("android_client_info", {}).get("package_name")
           })
 
-          expected_package = "com.albkelerik.takvimi_per_shqiptaret"
+          expected_package = "com.albkestrel.takvimi_per_shqiptaret"
           if expected_package not in package_names:
               sys.exit(
                   f"Google Services JSON validation failed: expected package {expected_package} "

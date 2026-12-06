@@ -20,7 +20,7 @@ Review of the GIT.18 changes for secret handling, Firebase configuration safety,
    upload; no unrelated-job exposure.
 3. **Fail-closed behavior:** build tasks fail clearly when `app/google-services.json` is missing; secret
    presence failure emits `::error::` and exits non-zero.
-4. **Beta/internal safety:** production base application ID `com.albkelerik.takvimi_per_shqiptaret` with
+4. **Beta/internal safety:** production base application ID `com.albkestrel.takvimi_per_shqiptaret` with
    suffixes `.beta` / `.internal`; Google Services task will fail for suffixed variants until separately
    registered Firebase applications exist for those package IDs (documented decision; no silent use of
    production config for beta/internal).

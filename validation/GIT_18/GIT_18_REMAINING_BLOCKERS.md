@@ -15,7 +15,7 @@
    accepted as server-side identity / fail closed". Requires broader architectural decision; not changed
    in this slice (documented per mission instruction).
 4. **Beta/internal Firebase registrations:** separate Firebase applications for
-   `com.albkelerik.takvimi_per_shqiptaret.beta` / `.internal` not yet available; variants fail clearly
+   `com.albkestrel.takvimi_per_shqiptaret.beta` / `.internal` not yet available; variants fail clearly
    via Google Services task until registered (documented decision).
 5. **Firebase Functions Android SDK / App Check / backend callable integration:** outside GIT.18 slice;
    tracked under Phase 3.33 backlog.
