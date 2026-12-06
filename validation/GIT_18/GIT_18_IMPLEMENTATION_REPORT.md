@@ -145,3 +145,18 @@ any purchase/billing/RTDN/backend deployment changes. Those remain in later phas
 ## 8. Remaining Blockers / Risks (summary)
 
 See `GIT_18_REMAINING_BLOCKERS.md` and `GIT_18_SECURITY_REVIEW.md`.
+
+## 9. GIT.18A — Package ID Verification Outcome
+
+- Approved production application ID verified against the pre-existing canonical production package
+  (`PRODUCTION_README.md`, backend allowlist, phase audits, and canonical source packages).
+- The GIT.18 slice used a mistyped production application identifier during the implementation;
+  during the GIT.18A final implementation review it was corrected.
+- Corrections applied consistently across `app/build.gradle.kts` (`applicationId`), the
+  `.github/workflows/android.yml` expected package check, and the `validation/GIT_18/` reports.
+- Verified that the corrected production `applicationId`, beta/internal suffixed IDs, and CI expected
+  package now resolve to the approved production package; no occurrences of the mistyped identifier
+  remain in tracked repository files.
+- Namespace retention (`com.example`) and unrelated package namespaces were not modified.
+- Full runtime Firebase initialization validation and identity fail-closed work remain tracked in
+  `GIT_18_REMAINING_BLOCKERS.md`.
