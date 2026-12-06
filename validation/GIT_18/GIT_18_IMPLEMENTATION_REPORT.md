@@ -160,3 +160,15 @@ See `GIT_18_REMAINING_BLOCKERS.md` and `GIT_18_SECURITY_REVIEW.md`.
 - Namespace retention (`com.example`) and unrelated package namespaces were not modified.
 - Full runtime Firebase initialization validation and identity fail-closed work remain tracked in
   `GIT_18_REMAINING_BLOCKERS.md`.
+
+
+## 10. PR #10 review corrections — 2026-12-06
+
+The independent review identified fork-secret handling, incomplete Firebase project identity checks, stale validation reports, and a missing beta config ignore entry. The corrective commit addresses these items:
+
+- Fork pull requests use a disposable, non-production Google Services fixture for Android build/test steps. Production Firebase validation is gated to pushes and same-repository pull requests only. Untrusted fork code is never run through `pull_request_target` with secrets.
+- The trusted Firebase validator now asserts project ID `takvimi-per-shqiptaret-a3b7b`, project number `57994900462`, Android App ID `1:57994900462:android:31c8074b6523ae2c7654ff`, expected package, and API-key presence.
+- `.gitignore` now excludes `app/src/beta/google-services.json`.
+- Test results and blocker reports were reconciled with the prior CI run `47619418845` and explicitly distinguish CI checks from pending device/runtime authentication verification.
+
+The corrections are source changes only until the new head completes CI. The earlier CI run does not validate these changes. Firebase runtime authentication, anonymous UID architecture, beta/internal app registration, and deployment remain out of scope. No production deployment, billing activation, migration, backfill, or merge is authorized by this correction itself.
