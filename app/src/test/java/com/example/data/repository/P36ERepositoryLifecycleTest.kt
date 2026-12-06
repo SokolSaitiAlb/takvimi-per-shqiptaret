@@ -281,22 +281,30 @@ class P36ERepositoryLifecycleTest {
     fun `cancellation propagates instead of being retried`() = runBlocking {
         val startsBefore = LocationRepository.settingsCollectorStarts.get()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val started = CompletableDeferred<Unit>()
 
-        LocationRepository(
-            context = context,
-            preferencesManager = LocationPreferencesManager(context),
-            datasetResolver = DatasetResolver(context),
-            scope = scope,
-            settingsFlowOverride = flow { throw CancellationException("cancelled") }
-        )
+        try {
+            LocationRepository(
+                context = context,
+                preferencesManager = LocationPreferencesManager(context),
+                datasetResolver = DatasetResolver(context),
+                scope = scope,
+                settingsFlowOverride = flow {
+                    started.complete(Unit)
+                    throw CancellationException("cancelled")
+                }
+            )
 
-        withTimeout(5_000) {
-            while (LocationRepository.activeSettingsCollectors.get() != 0) {
-                delay(10)
+            withTimeout(5_000) { started.await() }
+            withTimeout(5_000) {
+                while (LocationRepository.activeSettingsCollectors.get() != 0) {
+                    delay(10)
+                }
             }
+            assertEquals(startsBefore + 1, LocationRepository.settingsCollectorStarts.get())
+        } finally {
+            scope.cancel()
         }
-        assertEquals(startsBefore + 1, LocationRepository.settingsCollectorStarts.get())
-        scope.cancel()
     }
 
     @Test
