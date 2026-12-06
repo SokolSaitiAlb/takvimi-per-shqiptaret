@@ -51,3 +51,10 @@ __pycache__/
 # Native build
 .externalNativeBuild/
 .cxx/
+
+# Firebase Android configuration (materialized only from CI secret GOOGLE_SERVICES_JSON)
+app/google-services.json
+app/src/debug/google-services.json
+app/src/release/google-services.json
+app/src/internal/google-services.json
+app/src/beta/google-services.json
