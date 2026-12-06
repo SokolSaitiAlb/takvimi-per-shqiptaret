@@ -22,15 +22,39 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Materialize Google Services configuration from secret
+    - name: Materialize Google Services configuration
       env:
         GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
       run: |
-        if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-          echo "::error::Google Services configuration could not be materialized: secret 'GOOGLE_SERVICES_JSON' is not configured."
-          exit 1
+        if [ "$IS_FORK_PR" = "true" ]; then
+          echo "::notice::Using an ephemeral non-production Firebase fixture for an untrusted fork PR."
+          cat > app/google-services.json <<'JSON'
+        {
+          "project_info": {
+            "project_number": "000000000000",
+            "project_id": "ci-fork-fixture",
+            "storage_bucket": "ci-fork-fixture.invalid"
+          },
+          "client": [{
+            "client_info": {
+              "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+              "android_client_info": {
+                "package_name": "com.albkestrel.takvimi_per_shqiptaret"
+              }
+            },
+            "api_key": [{"current_key": "ci-fork-fixture-not-a-real-key"}]
+          }],
+          "configuration_version": "1"
+        }
+        JSON
+        else
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Google Services configuration unavailable: secret 'GOOGLE_SERVICES_JSON' is required for trusted builds."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
         fi
-        printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
@@ -82,6 +106,7 @@ jobs:
 
   firebase-config:
     name: Firebase Production Configuration Validation
+    if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false) }}
     runs-on: ubuntu-latest
 
     steps:
@@ -109,7 +134,7 @@ jobs:
         run: |
           printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
-      - name: Validate Google Services JSON syntax and package identifiers
+      - name: Validate Google Services JSON syntax, package, and Firebase project identity
         run: |
           python3 - <<'PY'
           import json
@@ -130,11 +155,31 @@ jobs:
           })
 
           expected_package = "com.albkestrel.takvimi_per_shqiptaret"
-          if expected_package not in package_names:
+          expected_project_id = "takvimi-per-shqiptaret-a3b7b"
+          expected_project_number = "57994900462"
+          expected_mobile_app_id = "1:57994900462:android:31c8074b6523ae2c7654ff"
+
+          project_info = cfg.get("project_info") or {}
+          if project_info.get("project_id") != expected_project_id:
+              sys.exit("Google Services JSON validation failed: unexpected Firebase project_id.")
+          if str(project_info.get("project_number", "")) != expected_project_number:
+              sys.exit("Google Services JSON validation failed: unexpected Firebase project_number.")
+
+          matching_clients = [
+              c for c in clients
+              if (c.get("client_info") or {}).get("android_client_info", {}).get("package_name") == expected_package
+          ]
+          if not matching_clients:
               sys.exit(
                   f"Google Services JSON validation failed: expected package {expected_package} "
                   f"not found; found packages: {package_names}"
               )
+          mobile_app_ids = {
+              (c.get("client_info") or {}).get("mobilesdk_app_id")
+              for c in matching_clients
+          }
+          if expected_mobile_app_id not in mobile_app_ids:
+              sys.exit("Google Services JSON validation failed: unexpected Android mobilesdk_app_id.")
 
           api_keys = []
           for c in clients:
@@ -145,7 +190,7 @@ jobs:
           if not api_keys:
               sys.exit("Google Services JSON validation failed: no current API key found.")
 
-          print(f"Google Services JSON validated. Verified package identifiers: {', '.join(package_names)}")
+          print("Google Services JSON validated: expected project, project number, Android app ID, package, and API key are present.")
 
       - name: Validate production Google Services task
         run: ./gradlew :app:processDebugGoogleServices
