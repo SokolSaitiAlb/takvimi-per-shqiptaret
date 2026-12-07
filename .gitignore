@@ -37,7 +37,6 @@ functions/lib/
 
 # Firestore rules test artifacts
 firestore-tests/node_modules/
-firestore-tests/package-lock.json
 
 # Firestore Rules emulator tests
 firestore-tests/node_modules/
