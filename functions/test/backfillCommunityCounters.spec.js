@@ -521,6 +521,7 @@ describe("GIT.17B community counter backfill", function () {
       expect(summary.pendingCommentsExcluded).to.equal(1);
       expect(db.read("communityPosts/post-1").commentCount).to.equal(1);
       expect(db.read(statePathFor(published)).isPresent).to.equal(true);
+      expect(db.read(statePathFor(published)).engagementPath).to.equal(published);
       expect(db.read(statePathFor(pending)).isPresent).to.equal(false);
       expect(db.read(statePathFor("communityPosts/post-1/comments/rejected-comment"))).to.equal(undefined);
     });

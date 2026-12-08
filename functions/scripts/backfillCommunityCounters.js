@@ -289,7 +289,8 @@ async function reconcileCommunityCounters(options) {
       expectedState.set(stateDocumentId(path), {
         postId: post.id,
         counter: "commentCount",
-        eventTimestamp
+        eventTimestamp,
+        engagementPath: path
       });
       commentCount += 1;
       publishedCommentsScanned += 1;
