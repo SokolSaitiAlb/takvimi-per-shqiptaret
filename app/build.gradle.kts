@@ -33,12 +33,6 @@ android {
       }
       // Production release MUST fail closed: never fall back to debug.keystore or androiddebugkey.
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
   }
 
   buildTypes {
@@ -61,7 +55,6 @@ android {
       versionNameSuffix = "-internal"
     }
     debug {
-      signingConfig = signingConfigs.getByName("debugConfig")
     }
   }
 
