@@ -10,7 +10,9 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "test": "mocha --reporter spec --timeout 5000 'lib/__tests__/**/*.spec.js'",
-    "purge:untrusted-leaderboards": "node scripts/purgeUntrustedLeaderboardEntries.js"
+    "test:backfill": "mocha --reporter spec --timeout 10000 'test/**/*.spec.js'",
+    "purge:untrusted-leaderboards": "node scripts/purgeUntrustedLeaderboardEntries.js",
+    "backfill:community-counters": "node scripts/backfillCommunityCounters.js"
   },
   "engines": {
     "node": "20"

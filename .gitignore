@@ -35,6 +35,15 @@ debug.keystore
 functions/node_modules/
 functions/lib/
 
+# Firestore rules test artifacts
+firestore-tests/node_modules/
+firestore-tests/package-lock.json
+
+# Firestore Rules emulator tests
+firestore-tests/node_modules/
+firestore-tests/firestore-debug.log
+firestore-tests/ui-debug.log
+
 # Python
 __pycache__/
 *.pyc
@@ -42,3 +51,10 @@ __pycache__/
 # Native build
 .externalNativeBuild/
 .cxx/
+
+# Firebase Android configuration (materialized only from CI secret GOOGLE_SERVICES_JSON)
+app/google-services.json
+app/src/debug/google-services.json
+app/src/release/google-services.json
+app/src/internal/google-services.json
+app/src/beta/google-services.json

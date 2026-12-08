@@ -131,6 +131,9 @@ export class CommunityCounterService {
         counter,
         isPresent,
         eventTimestamp,
+        // Retain the source path so reconciliation tooling can identify the
+        // engagement behind the SHA-256 state document without guessing.
+        engagementPath: engagementKey,
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       });
 

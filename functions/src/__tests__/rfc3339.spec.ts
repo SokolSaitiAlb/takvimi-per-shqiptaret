@@ -24,12 +24,19 @@ describe("Phase 3.32F — RFC3339 expiry parser (F1)", () => {
     it("valid three fractional digits", () => {
       expect(parseRfc3339ToMillis("2026-01-01T00:00:00.999Z")).to.equal(1767225600999);
     });
-    it("valid more than three fractional digits (rounds)", () => {
-      // current behavior: Math.round(Number("0."+frac)*1000)
+    it("valid more than three fractional digits (truncates)", () => {
       expect(parseRfc3339ToMillis("2026-01-01T00:00:00.123456Z")).to.equal(1767225600123);
     });
     it("valid long fractional portion", () => {
       expect(parseRfc3339ToMillis("2026-01-01T00:00:00.9994Z")).to.equal(1767225600999);
+    });
+    it("valid fractional second above .9994 does not roll into the next second", () => {
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.9999Z")).to.equal(1767225600999);
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.999999Z")).to.equal(1767225600999);
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.9995Z")).to.equal(1767225600999);
+    });
+    it("valid sub-millisecond fraction truncates to zero", () => {
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.0009Z")).to.equal(1767225600000);
     });
     it("valid epoch boundary (1s after epoch)", () => {
       expect(parseRfc3339ToMillis("1970-01-01T00:00:01Z")).to.equal(1000);
@@ -81,12 +88,16 @@ describe("Phase 3.32F — RFC3339 expiry parser (F1)", () => {
     });
   });
 
-  describe("fractional-second rounding defect (regression)", () => {
-    // RFC 3339 allows fractional seconds; .9999 (999.9ms) rounds to 1000ms and is
-    // currently rejected by the round-trip calendar check. Documented as a known defect.
-    it("REGRESSION: .9999 should be accepted but currently throws", () => {
-      // This test documents the defect. If the parser is fixed, update expectation.
-      expect(() => parseRfc3339ToMillis("2026-01-01T00:00:00.9999Z")).to.throw("Invalid subscription expiry");
+  describe("fractional-second precision (D1 regression)", () => {
+    it("accepts .9999 and truncates to millisecond precision", () => {
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.9999Z")).to.equal(1767225600999);
+    });
+    it("accepts .9999999 without carrying into the next second", () => {
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.9999999Z")).to.equal(1767225600999);
+    });
+    it("truncates sub-millisecond digits instead of rounding", () => {
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.0009Z")).to.equal(1767225600000);
+      expect(parseRfc3339ToMillis("2026-01-01T00:00:00.1239Z")).to.equal(1767225600123);
     });
   });
 });

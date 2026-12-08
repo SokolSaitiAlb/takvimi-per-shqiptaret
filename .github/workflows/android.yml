@@ -22,6 +22,40 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
+    - name: Materialize Google Services configuration
+      env:
+        GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
+      run: |
+        if [ "$IS_FORK_PR" = "true" ]; then
+          echo "::notice::Using an ephemeral non-production Firebase fixture for an untrusted fork PR."
+          cat > app/google-services.json <<'JSON'
+        {
+          "project_info": {
+            "project_number": "000000000000",
+            "project_id": "ci-fork-fixture",
+            "storage_bucket": "ci-fork-fixture.invalid"
+          },
+          "client": [{
+            "client_info": {
+              "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+              "android_client_info": {
+                "package_name": "com.albkestrel.takvimi_per_shqiptaret"
+              }
+            },
+            "api_key": [{"current_key": "ci-fork-fixture-not-a-real-key"}]
+          }],
+          "configuration_version": "1"
+        }
+        JSON
+        else
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Google Services configuration unavailable: secret 'GOOGLE_SERVICES_JSON' is required for trusted builds."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+        fi
+
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
@@ -32,6 +66,7 @@ jobs:
       run: ./gradlew testDebugUnitTest
 
     - name: Generate ephemeral debug keystore
+      if: always()
       run: |
         if [ ! -f debug.keystore ]; then
           keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
@@ -66,6 +101,105 @@ jobs:
         if-no-files-found: warn
         retention-days: 14
 
+    - name: Clean up materialized Google Services configuration
+      if: always()
+      run: rm -f app/google-services.json
+
+  firebase-config:
+    name: Firebase Production Configuration Validation
+    if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false) }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Verify GOOGLE_SERVICES_JSON secret presence
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Firebase production configuration validation failed: secret 'GOOGLE_SERVICES_JSON' is not configured."
+            exit 1
+          fi
+
+      - name: Materialize app/google-services.json from secret
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Validate Google Services JSON syntax, package, and Firebase project identity
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+
+          path = "app/google-services.json"
+          try:
+              with open(path, "r") as f:
+                  cfg = json.load(f)
+          except Exception as exc:
+              sys.exit(f"Google Services JSON validation failed: unable to parse JSON ({exc}).")
+
+          clients = cfg.get("client") or []
+          package_names = sorted({
+              (c.get("client_info") or {}).get("android_client_info", {}).get("package_name")
+              for c in clients
+              if (c.get("client_info") or {}).get("android_client_info", {}).get("package_name")
+          })
+
+          expected_package = "com.albkestrel.takvimi_per_shqiptaret"
+          expected_project_id = "takvimi-per-shqiptaret-a3b7b"
+          expected_project_number = "57994900462"
+          expected_mobile_app_id = "1:57994900462:android:31c8074b6523ae2c7654ff"
+
+          project_info = cfg.get("project_info") or {}
+          if project_info.get("project_id") != expected_project_id:
+              sys.exit("Google Services JSON validation failed: unexpected Firebase project_id.")
+          if str(project_info.get("project_number", "")) != expected_project_number:
+              sys.exit("Google Services JSON validation failed: unexpected Firebase project_number.")
+
+          matching_clients = [
+              c for c in clients
+              if (c.get("client_info") or {}).get("android_client_info", {}).get("package_name") == expected_package
+          ]
+          if not matching_clients:
+              sys.exit(
+                  f"Google Services JSON validation failed: expected package {expected_package} "
+                  f"not found; found packages: {package_names}"
+              )
+          mobile_app_ids = {
+              (c.get("client_info") or {}).get("mobilesdk_app_id")
+              for c in matching_clients
+          }
+          if expected_mobile_app_id not in mobile_app_ids:
+              sys.exit("Google Services JSON validation failed: unexpected Android mobilesdk_app_id.")
+
+          api_keys = []
+          for c in clients:
+              keys = c.get("api_key") or []
+              for k in keys:
+                  if isinstance(k, dict) and k.get("current_key"):
+                      api_keys.append(k["current_key"])
+          if not api_keys:
+              sys.exit("Google Services JSON validation failed: no current API key found.")
+
+          print("Google Services JSON validated: expected project, project number, Android app ID, package, and API key are present.")
+
+      - name: Validate production Google Services task
+        run: ./gradlew :app:processDebugGoogleServices
+
+      - name: Clean up materialized app/google-services.json
+        if: always()
+        run: rm -f app/google-services.json
+
   functions:
     name: Firebase Functions Build & Tests
     runs-on: ubuntu-latest
@@ -89,12 +223,20 @@ jobs:
       run: node --check scripts/purgeUntrustedLeaderboardEntries.js
       working-directory: functions
 
+    - name: Validate migration utility syntax
+      run: node --check scripts/backfillCommunityCounters.js
+      working-directory: functions
+
     - name: Build Functions
       run: npm run build
       working-directory: functions
 
     - name: Run Functions tests
       run: npm test
+      working-directory: functions
+
+    - name: Run community counter backfill tests
+      run: npm run test:backfill
       working-directory: functions
 
   firestore-rules:
