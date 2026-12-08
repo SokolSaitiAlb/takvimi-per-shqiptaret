@@ -1,0 +1,60 @@
+{
+  "id": "wudu",
+  "title": "Abdesi (Pastrimi Ritual)",
+  "category": "fiqh",
+  "description": "Kushtet, farzet, sunetet, mustehabet, mekruhet, si merret abdesi hap pas hapi dhe gjërat që e prishin atë.",
+  "readingTime": 10,
+  "difficulty": "Fillestar",
+  "sections": [
+    {
+      "title": "Kushtet dhe Farzet e Abdesit",
+      "content": "Farzet (detyrimet) e abdesit janë katër sipas ajetit kuranor: 1) Larja e fytyrës; 2) Larja e duarve bashkë me bërrylat; 3) Fshirja (mes-hi) e një pjese të kokës; 4) Larja e këmbëve deri te kyçet. Po ashtu bën pjesë Nijeti dhe Renditja."
+    },
+    {
+      "title": "Sunetet dhe Mustehabet e Abdesit",
+      "content": "Sunetet e fortë përfshijnë: Thënia 'Bismillah', larja e pëllëmbëve 3 herë, shpëlarja e gojës (Madmadah) dhe hundës (Istinshaq) 3 herë, fshirja e veshëve dhe zbatimi i çdo veprimi nga tri herë."
+    },
+    {
+      "title": "Gjërat që e Prishin Abdesin",
+      "content": "Abdesi prishet me: 1) Çdo gjë që dalë nga dy rrugët (urina, feçet, gazrat); 2) Gjumi i thellë ku humbet vetëdija; 3) Humbja e mendjes (alvanosja, dehuria); 4) Prekja e organit seksual drejtpërdrejt pa pengesë (sipas një mendimi fikhu)."
+    },
+    {
+      "title": "Mekruhet dhe Gabimet gjatë Abdesit",
+      "content": "Është mekruh (e urryer): Shpenzimi i tepërt i ujit, goditja e fortë e ujit në fytyrë, flitja e bisedave të kotë gjatë abdesit dhe lënia e ndonjë pjese të paprekur nga uji."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "يَا أَيُّهَا الَّذِينَ آَمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُؤُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ",
+      "translation": "O ju që besuat! Kur të ngriheni për të falur namazin, lani fytyrat tuaja dhe duart tuaja deri në bërryla, fshini kokat tuaja dhe lani këmbët tuaja deri në kyçe!",
+      "surah": "Al-Ma'idah",
+      "ayah": 6,
+      "explanation": "Ajeti bazë i legjislacionit të abdesit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Wudu",
+      "number": "137",
+      "text": "Profeti ﷺ ka thënë: 'Nuk pranohet namazi i atij që i është prishur abdesi, derisa të marrë abdes përsëri!'",
+      "explanation": "Abdesi si kusht absolut i namazit."
+    }
+  ],
+  "examples": [
+    "Marrja e abdesit me qetësi dhe me spërkatje minimale të ujit për të respektuar sunetin profetik.",
+    "Fshirja e çorapeve (Mes-hi) gjatë udhëtimit apo të ftohtit sipas rregullave të fikhut."
+  ],
+  "mistakes": [
+    "Derdhja e ujit me me bollëk të tepruar nga rubineti.",
+    "Harresa e larjes së thonjve ose pjesëve të kaltra në kyçet e këmbës."
+  ],
+  "faq": [
+    {
+      "question": "A e prish gjakderdhja e pakët abdesin?",
+      "answer": "Gjaku i pakët që nuk rrjedh nuk e prish abdesin sipas shumicës së dijetarëve."
+    }
+  ],
+  "summary": "Abdesi është pastrimi ritual i domosdoshëm me kushte, farze e sunete fikhe për të hyrë në komunikim me Allahun në namaz.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

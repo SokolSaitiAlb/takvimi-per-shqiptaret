@@ -1,0 +1,62 @@
+{
+  "id": "conquest_of_makkah",
+  "title": "Çlirimi i Mekës (Fath Makkah)",
+  "category": "history",
+  "description": "Ngjarja madhështore e Ramazanit të vitit 8 Hixhri, hyrja paqësore me 10,000 ushtarë, pastrimi i Qabesë nga idhujt dhe amnistia e përgjithshme e Profetit ﷺ.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Prishja e Traktatit të Hudejbjes", "description": "Beni Bekr (aleatët e Kurejshëve) sulmojnë fisin Khuza'a (aleatët e myslimanëve) brenda territorit të shenjtë."},
+    {"event": "Marshimi Sekret prej 10,000 Ushtarësh", "description": "Profeti ﷺ ushtron fshehtësi të plotë diplomatike për të hyrë pa gjakderdhje në Mekë."},
+    {"event": "Ndezja e Zjarreve në Marr az-Zahran", "description": "Pranim i Islamit nga Ebu Sufjani para hyrjes në qytet."},
+    {"event": "Hyrja Triumfuese me Përulësi", "description": "Profeti ﷺ hyn me kokën e ulur mbi deve aq sa mjekra i prekte sadlon."},
+    {"event": "Pastrimi i Qabesë & Amnistia e Përgjithshme", "description": "Rrëzimi i 360 idhujve me shkop dhe thirrja historike: 'Shkoni, ju jeni të lirë!'."}
+  ],
+  "sections": [
+    {
+      "title": "Shkaku & Përgatitja Strategjike",
+      "content": "Paqja e Hudejbjes garantonte armëpushim 10-vjeçar. Megjithatë, Kurejshët ndihmuan fisin Beni Bekr në masakrimin e fisit Khuza'a. Profeti ﷺ mori vendim të rëndësishëm për marrjen e Mekës pa gjakderdhje. Ai urdhëroi mobilizim të fshehtë derisa 10,000 ushtarë rrethuan Mekën nga të katërt anët."
+    },
+    {
+      "title": "Hyrja me Përulësi & Rrëzimi i Idhujve",
+      "content": "Më 20 Ramazan të vitit 8 Hixhri, ushtria islame hyri në Mekë në katër kolona. Profeti ﷺ ecni i përunjur duke lexuar Suren Al-Fath. Ai hyri në oborrin e Qabesë dhe me shkopin e tij prekte idhujt duke thënë: 'Erdhi e Vërteta dhe u shkatërrua e Vota!'. Të 360 idhujt u rrëzuan një nga një."
+    },
+    {
+      "title": "Amnistia Historike & Falja Mbretërore",
+      "content": "Pasi pastroi Qabenë, Kurejshët mblodhën të tmerruar duke pritur ndëshkimin për 20 vjet persekutimi e luftërash. Profeti ﷺ i pyeti: 'O Kurejshë, çfarë mendoni se do të bëj me ju?'. Ata thanë: 'Mëshirë! Ti je një vëlla i fisëm e bir i një vëllai të fisëm!'. Profeti ﷺ tha fjalët e Jusufit (A.S.): 'Sot nuk ka qortim mbi ju! Shkoni, se jeni të lirë!'."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ebu Sufjan ibn Harb (R.A.)", "role": "Kryetari i Mekës", "description": "Pranoi Islamit natën para çlirimit dhe shtëpia e tij u shpall zonë sigurie."},
+    {"name": "Ikrimah ibn Ebi Xhehl (R.A.)", "role": "Udhhëheqësi Ushtarak", "description": "Mori amnistinë e veçantë dhe u bë luftëtar heroik i Islamit."},
+    {"name": "Bilal ibn Rabah (R.A.)", "role": "Ezani mbi Qabe", "description": "U ngjit mbi çatinë e Qabesë për të thirrur ezanin e parë të çlirimit."}
+  ],
+  "quran": [
+    {
+      "arabic": "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+      "translation": "Kur të vijë ndihma e Allahut dhe fitorja (çlirimi), dhe t'i shohësh njerëzit duke u futur në fenë e Allahut me grupe...!",
+      "surah": "An-Nasr",
+      "ayah": 1,
+      "explanation": "Sura e shpallur për Çlirimin e Mekës."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4286",
+      "text": "Profeti ﷺ thoshte ndërsa godiste idhujt rreth Qabesë: 'Erdhi e vërteta dhe u zhduk e kota! Me të vërtetë e kota është e destinuar të zhduket!'",
+      "explanation": "Shkatërrimi i idhulltarisë në djepin e monoteizmit."
+    }
+  ],
+  "lessons": [
+    "Fitorja e vërtetë shoqërohet me përulësi e falënderim ndaj Allahut, jo me mendjemadhësi.",
+    "Falja dhe madhështia e shpirtit mposhtin urrejtjen më shpejt se shpata.",
+    "Rëndësia e mbajtjes së marrëveshjeve dhe mbrojtjes së aleatëve."
+  ],
+  "relatedArticles": ["makkah", "hunayn"],
+  "relatedProphets": ["muhammad", "yusuf"],
+  "relatedCompanions": ["abu_sufyan", "bilal_ibn_rabah", "khalid_ibn_al_walid"],
+  "summary": "Çlirimi i Mekës ishte triumfi i paqes, faljes dhe monoteizmit, i cili hapi rrugën për përqafimin e Islamit nga i gjithë Gadishulli Arabik.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

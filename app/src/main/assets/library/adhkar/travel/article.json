@@ -1,0 +1,110 @@
+{
+  "id": "travel",
+  "title": "Lutjet e Udhëtimit",
+  "category": "adhkar",
+  "description": "Lutjet autentike gjatë udhëtimit, hipjes në makinë apo aeroplan, dhe kthimit.",
+  "readingTime": 5,
+  "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ",
+  "transliteration": "Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun.",
+  "translation": "I lartësuar është Ai që na e nënshtroi këtë mjet, sepse ne vetë nuk kishim fuqi ta bënim këtë, dhe ne te Zoti ynë do të kthehemi.",
+  "meaning": "Falënderim për mjetin e transportit dhe përkujtim i udhëtimit përfundimtar te Allahu.",
+  "benefits": [
+    "Mbrojtje gjatë rrugës nga aksidentet",
+    "Lehtësim i vështirësive të udhëtimit",
+    "Pranim i lutjeve gjatë rrugëtimit"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih Muslim",
+      "authenticity": "Sahih",
+      "reference": "1342"
+    }
+  ],
+  "quran": [
+    {
+      "surah": "Az-Zukhruf",
+      "verse": "13-14"
+    }
+  ],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "udhëtim",
+    "mjet",
+    "makinë",
+    "mbrojtje"
+  ],
+  "difficulty": "E mesme",
+  "audio": "",
+  "notes": "Thuhet sapo të uleni në mjetin e udhëtimit.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "t_1",
+      "title": "Lutja e hipjes në mjet",
+      "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ",
+      "transliteration": "Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin...",
+      "translation": "I lartësuar është Ai që na e nënshtroi këtë...",
+      "meaning": "Lutja kur hipet në veturë, autobus, aeroplan apo anije.",
+      "benefits": [
+        "Ruan udhëtarin gjatë gjithë rrugës"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "1342"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "Az-Zukhruf",
+          "verse": "13-14"
+        }
+      ],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "udhëtim",
+        "mjet"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "t_2",
+      "title": "Lutja e kthimit nga udhëtimi",
+      "arabic": "آيِبُونَ تائِبُونَ عابِدُونَ لِرَبِّنا حامِدُونَ",
+      "transliteration": "Aayibuna ta'ibuna 'abiduna li-Rabbina hamidun.",
+      "translation": "Po kthehemi, të penduar, adhurues dhe falënderues ndaj Zotit tonë.",
+      "meaning": "Falënderim për mbërritjen shëndosh e mirë në shtëpi.",
+      "benefits": [
+        "Përmbyllje me adhurim dhe falënderim"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "1797"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "kthim",
+        "udhëtim"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

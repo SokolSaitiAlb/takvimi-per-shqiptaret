@@ -1,0 +1,73 @@
+{
+  "id": "bidah",
+  "title": "Bidati (Shpikjet në Fe)",
+  "category": "tawhid",
+  "description": "Përkufizimi i bidatit në fe, rreziku i tij ndaj Sunetit të Profetit ﷺ, dallimi mes risive fetare dhe atyre دنیave, dhe udhëzimi i sahabëve.",
+  "readingTime": 8,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Bidatit në Fe",
+      "content": "Bidat në aspektin fetar quhet çdo rregull, ritual apo mënyrë adhurimi e shpikur në fe pas përfundimit të shpalljes, me të cilën kërkohet afria te Allahu por që nuk ka bazë nga Kurani apo Suneti i Profetit ﷺ."
+    },
+    {
+      "title": "Dallimi mes Bidatit dhe Sunetit",
+      "content": "Suneti është rruga e ndjekur nga Profeti ﷺ dhe Sahabët e tij. Ndërsa bidati është shtimi ose pakësimi i ritualeve fetare pa argument hyjnor. Feja islame është plotësuar plotësisht gjatë jetës së Profetit ﷺ."
+    },
+    {
+      "title": "Risitë Fetare vs. Zhvillimet Teknollogjike",
+      "content": "Është me rëndësi jetike të dallohet mes bidatit në FE (p.sh. shpikja e një namazi të ri) dhe risive në JETËN MATERIALE (si makinat, kompjuterët, aplikacionet). Zhvillimet teknologjike janë të lejuara (Mubah) dhe të dobishme."
+    },
+    {
+      "title": "Pasojat e Bidatit në Shoqëri",
+      "content": "Bidati shkatërron Sunetin: sa herë që ringjalle një bidat, vdes një Sunet profetik. Ai po ashtu e paraqet fenë sikur të ishte e paplotësuar nga Allahu."
+    }
+  ],
+  "examples": [
+    "Caktimi i numrave apo formave të veçanta të dhikrit që nuk janë transmetuar në Sunet.",
+    "Krijimi i festave apo ritualeve fetare me besimin se kanë shpërblim të veçantë pa pasur tekst kuranor ose profetik.",
+    "Lutja me zë të lartë në grup pas namazit me formula të shpikura."
+  ],
+  "quran": [
+    {
+      "arabic": "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا",
+      "translation": "Sot përsosa për ju fenë tuaj, plotësova mirësinë Tim ndaj jush dhe zgjodha për ju Islamin fe!",
+      "surah": "Al-Ma'idah",
+      "ayah": 3,
+      "explanation": "Argument se feja u kompletua dhe nuk ka nevojë për shtesa njerëzore."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Sulh",
+      "number": "2697",
+      "text": "Nëna e Besimtarëve Aishja (R.A.) tregon se Profeti ﷺ ka thënë: 'Kush shpik në këtë çështjen tonë (në fe) diçka që nuk është nga ajo, ajo është e refuzuar!'",
+      "explanation": "Rregulli i artë se çdo ritual fetar pa argument refuzohet nga Allahu."
+    },
+    {
+      "collection": "Sahih Muslim",
+      "book": "Al-Jumu'ah",
+      "number": "867",
+      "text": "Profeti ﷺ thoshte në çdo ligjëratë: 'Fjala më e mirë është Libri i Allahut, udhëzimi më i mirë është udhëzimi i Muhammadit ﷺ, dhe gjërat më të këqija janë shpikjet në fe (bidatet), e çdo bidat është humbje!'",
+      "explanation": "Qëndrimi i prerë i Profetit ﷺ ndaj bidateve fetare."
+    }
+  ],
+  "warnings": [
+    "Mos kryeni asnjë adhurim me nijet afrimi te Zoti pa u siguruar se ka bazë të saktë nga Suneti.",
+    "Nuk lejohet të thuhet 'kjo është një risi e mirë në fe' për diçka që bie ndesh me Sunetin."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Përdorimi i teknologjisë si Takvimi apo Audio-Kurani është bidat.",
+      "clarification": "Gabim! Mjetet teknologjike janë mjete jetësore (Uasail) që ndihmojnë në zbatimin e Sunetit, jo shpikje në vetë akiden apo ibadetin."
+    }
+  ],
+  "lessons": [
+    "Kapuni pas Sunetit autentik të Profetit ﷺ me dhëmbëllorë.",
+    "Sasia e veprave nuk ka vlerë nëse nuk plotësohet kushti i ndjekjes (Ittiba') së Sunetit.",
+    "Të mësosh Sunetin është mbrojtja më e mirë nga renia në bidate."
+  ],
+  "summary": "Bidati është shpikja e adhurimeve të reja në fe pa argument kuranor apo profetik. Ai refuzohet nga Allahu dhe dëmton Sunetin e vërtetë.",
+  "references": ["Al-I'tisam - Imam al-Shatibi", "Sahih Muslim"]
+}

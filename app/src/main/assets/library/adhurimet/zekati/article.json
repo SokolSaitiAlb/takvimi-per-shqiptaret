@@ -1,0 +1,47 @@
+{
+  "id": "zekati",
+  "title": "Zekati",
+  "category": "Adhurimet",
+  "description": "Pastrimi i pasurisë dhe detyrimi ndaj të varfërve.",
+  "readingTime": 15,
+  "difficulty": "E Vështirë",
+  "heroImage": "ic_zakat",
+  "introduction": "Zekati është shtylla e tretë e Islamit dhe është e drejta që i takon të varfërve në pasurinë e të pasurve.",
+  "sections": [
+    {
+      "title": "Çfarë është Nisabi",
+      "content": "Nisabi është sasia minimale e pasurisë që e bën zekatin obligim. Për arin është 85 gramë, dhe për argjendin rreth 595 gramë."
+    },
+    {
+      "title": "Kujt i jepet Zekati",
+      "content": "Kurani përmend 8 kategori: të varfërit, të ngratët, punonjësit e zekatit, ata që u duhen zbutur zemrat (për islam), lirimi i robërve, ata me borxhe, në rrugë të Allahut, dhe udhëtari i mbetur në rrugë."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ",
+      "translation": "Faleni namazin dhe jepni Zekatin.",
+      "surah": "Al Baqarah",
+      "ayah": 43
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Zekati",
+      "number": "1395",
+      "text": "Njoftoji ata se Allahu u ka bërë obligim zekatin në pasuritë e tyre, që u merret të pasurve të tyre dhe u jepet të varfërve të tyre.",
+      "explanation": "Zekati kthen ekuilibrin social."
+    }
+  ],
+  "sunnah": [
+    "Dhënia e zekatit te të afërmit e varfër që nuk i ke nën kujdestari (merr dyfish shpërblim)"
+  ],
+  "mistakes": [
+    "Vonimi i Zekatit përtej një viti hixhri"
+  ],
+  "summary": "Zekati pastron zemrën nga koprracia dhe afron besimtarët.",
+  "references": [
+    "Zekati në Islam"
+  ]
+}

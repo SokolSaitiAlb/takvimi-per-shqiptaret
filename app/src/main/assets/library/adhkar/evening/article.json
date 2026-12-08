@@ -1,0 +1,141 @@
+{
+  "id": "evening",
+  "title": "Dhikri i Mbrëmjes",
+  "category": "adhkar",
+  "description": "Përmbylleni ditën me kujtesën e Allahut dhe mbrojtje gjatë natës.",
+  "readingTime": 8,
+  "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ",
+  "transliteration": "Amsayna wa amsal-mulku lillah, wal-hamdu lillah",
+  "translation": "E arritëm mbrëmjen dhe sundimi i takon Allahut, dhe falënderimi i takon Allahut.",
+  "meaning": "Kujtesë dhe mbrojtje me ardhjen e natës.",
+  "benefits": [
+    "Mbrojtje nga të këqijat e natës",
+    "Fjetje e qetë nën ruajtjen e Allahut",
+    "Marrja e shpërblimit të adhkarit të natës"
+  ],
+  "repetitions": 1,
+  "hadith": [
+    {
+      "source": "Sahih Muslim",
+      "authenticity": "Sahih",
+      "reference": "2723"
+    }
+  ],
+  "quran": [
+    {
+      "surah": "El-Ahzab",
+      "verse": "41-42"
+    }
+  ],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "mbrëmje",
+    "adhkar",
+    "mbrojtje",
+    "natë"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Lexohet pas namazit të ikindisë ose akshamit.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "e_1",
+      "title": "Ayatul Kursi për Mbrëmje",
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
+      "transliteration": "Allahu la ilaha illa huwal-Hayyul-Qayyum...",
+      "translation": "Allahu! Nuk ka zot tjetër përveç Tij, të Gjallit, Vetëbestejshmit...",
+      "meaning": "Verseti mbrojtës për natën.",
+      "benefits": [
+        "Mbrojtje nga shejtani gjatë gjithë natës deri në agim"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "El-Hakim",
+          "authenticity": "Sahih",
+          "reference": "1/562"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "El-Baqarah",
+          "verse": "255"
+        }
+      ],
+      "references": [
+        "Hisnul Muslim"
+      ],
+      "tags": [
+        "ayatul-kursi",
+        "mbrëmje"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "e_2",
+      "title": "Kërkimi i mbrojtjes me fjalët e përsosura të Allahut",
+      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "transliteration": "A'udhu bi-kalimatillahit-tammati min sharri ma khalaq.",
+      "translation": "Kërkoj mbrojtje me fjalët e përsosura të Allahut nga e keqja e asaj që Ai ka krijuar.",
+      "meaning": "Mbrojtje nga helmi, kafshët dëmtuese dhe çdo e keqe e natës.",
+      "benefits": [
+        "Nuk i bën dëm asnjë krijesë apo helm gjatë natës"
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "2709"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "mbrojtje",
+        "helm",
+        "natë"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Lexohet 3 herë në mbrëmje."
+    },
+    {
+      "id": "e_3",
+      "title": "Sayyidul Istighfar në Mbrëmje",
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ...",
+      "transliteration": "Allahumma anta Rabbi la ilaha illa anta khalaqtani...",
+      "translation": "O Allah, Ti je Zoti im, nuk ka ilah tjetër përveç Teje...",
+      "meaning": "Lutja supreme e pendimit para gjumit.",
+      "benefits": [
+        "Kush e lexon në mbrëmje me bindje e vdes atë natë, hyn në Xhenet"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih al-Bukhari",
+          "authenticity": "Sahih",
+          "reference": "6306"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Bukhari"
+      ],
+      "tags": [
+        "istighfar",
+        "xhenet"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": ""
+    }
+  ]
+}

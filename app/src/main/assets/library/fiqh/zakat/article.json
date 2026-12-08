@@ -1,0 +1,67 @@
+{
+  "id": "zakat",
+  "title": "Zekati (Purifikimi i Pasurisë)",
+  "category": "fiqh",
+  "description": "Kush obligohet, nisabi, llojet e pasurisë, 8 kategoritë e përfituesve, llogaritja e 2.5% dhe gabimet e zakonshme.",
+  "readingTime": 11,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Kuptimi dhe Obligimi i Zekatit",
+      "content": "Zekati është shtylla e katërt e Islamit. Ai është e drejtë e caktuar hyjnore në pasurinë e të pasurve për t'u shpërndarë te nevojtarët, me qëllim pastrimin e shpirtit nga koprracia dhe zhvillimin e shoqërisë."
+    },
+    {
+      "title": "Nisabi dhe Kushtet e Obligimit",
+      "content": "Zekati obligohet kur: 1) Pasuria arrin pragun minimal (Nisabin) i cili është i barabartë me 85 gram ar të pastër (ose vlerën e tij monetare); 2) Kalon një vit i plotë hënor (Haul) mbi zotërimin e kësaj pasurie të frytshme."
+    },
+    {
+      "title": "Përqindja dhe Llogaritja (2.5%)",
+      "content": "Për paratë e gatshme, arin, argjendin dhe mallrat e tregtisë, përqindja e zekatit që jepet është 2.5% (ose 1/40) e pasurisë totale që kalon nisabin."
+    },
+    {
+      "title": "Të Tretët që e Meritojnë Zekatin (8 Kategoritë)",
+      "content": "Kurani ka përcaktuar me saktësi 8 kategoritë: 1) Të varfërit (Al-Fuqara'); 2) Të nevojtarët (Al-Masakin); 3) Punonjësit e zekatit; 4) Ata që u përftohet zemra me Islam; 5) Çlirimi i skllevërve/të burgosurve; 6) Të zhyturit në borxhe; 7) Në rrugë të Allahut; 8) Udhëtari i mbetur rrugëve."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَأَقِيمُوا الصَّلاةَ وَآَتُوا الزَّكَاةَ",
+      "translation": "Faleni namazin dhe jepeni Zekatin!",
+      "surah": "Al-Baqarah",
+      "ayah": 43,
+      "explanation": "Urdhri kuranor i përsëritur dhjetëra herë për dhënien e zekatit."
+    },
+    {
+      "arabic": "إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا...",
+      "translation": "Sadakatë (Zekati) janë vetëm për të varfërit, të nevojtarët, punonjësit për mbledhjen e tij...",
+      "surah": "At-Tawbah",
+      "ayah": 60,
+      "explanation": "Kategorizimi hyjnor i 8 përfituesve të zekatit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Zakat",
+      "number": "1395",
+      "text": "Profeti ﷺ i tha Muadhit kur e dërgoi në Jemen: 'Mësoju atyre se Allahu u ka obliguar zekatin në pasuritë e tyre, që merret nga të pasurit e tyre dhe u jepet të varfërve të tyre!'",
+      "explanation": "Roli social e fetar i zekatit."
+    }
+  ],
+  "examples": [
+    "Llogaritja e të gjitha kursimeve vjetore që kalojnë 85g ar dhe nxjerrja e 2.5% për t'ia dhënë familjeve të varfra.",
+    "Dhënia e Zekatit të Fitrit në fund të Ramazanit para namazit të Bajramit."
+  ],
+  "mistakes": [
+    "Mendimi se zekati është thjesht sadaka vullnetare kur të duash.",
+    "Dhënia e zekatit prindërve ose fëmijëve (të cilët e kanë obligim ushqimin nga ne)."
+  ],
+  "faq": [
+    {
+      "question": "A i jepet zekati vëllait apo motrës së varfër?",
+      "answer": "Po! Nëse vëllai apo motra janë të varfër dhe nuk i ke nën kujdestari direkte financiare, dhënia e zekatit atyre ka dy shpërblime: Zekat dhe Afërsi Familjare."
+    }
+  ],
+  "summary": "Zekati është shtylla ekonomike e Islamit që purifikon pasurinë duke dhënë 2.5% te kategoritë e caktuara kurano-shkencore.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

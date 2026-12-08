@@ -1,0 +1,61 @@
+{
+  "id": "first_revelation",
+  "title": "Fillimi i Shpalljes në Shpellën Hira",
+  "category": "history",
+  "description": "Zbritja e ajeteve të para të Kuranit përmes Melekut Xhibril (A.S.) në shpellën Hira gjatë Muajit Ramazan.",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Veçimi në Shpellën Hira", "description": "Profeti ﷺ kalonte netë me radhë në meditim e adhurim të pastër në malin En-Nur."},
+    {"event": "Nata e Kadrit (610 e.s.)", "description": "Ardhja e papritur e Melekut Xhibril me urdhrin e parë hyjnor 'Lexo!' (Ikra)."},
+    {"event": "Kthimi te Hatixhja (R.A.)", "description": "Profeti ﷺ kthehet i dridhur dhe merr mbështetjen e palëkundur të bashkëshortes së tij."},
+    {"event": "Takimi me Varaka ibn Nevfel", "description": "Konfirmimi i misionit profetik nga dijetari i njohur i Shkrimeve të Parashikuara."}
+  ],
+  "sections": [
+    {
+      "title": "Meditimi në Shpellën Hira",
+      "content": "Kur Profeti Muhammad ﷺ iu afrua moshës 40-vjeçare, zemra e tij ndjente nevojë të thellë për t'u veçuar nga idhulltaria dhe zhurma e Mekës. Ai ngjitej në shpellën Hira në malin En-Nur, ku adhuronte Allahun me besimin e Ibrahimit (A.S.)."
+    },
+    {
+      "title": "Zbritja e Xhibrilit dhe 'Ikra!'",
+      "content": "Në vitin 610 e.s., gjatë Muajit të Bekuar Ramazan, Meleku Xhibril i u shfaq në formën e tij hyjnore dhe i tha: 'Lexo!'. Profeti u përgjigj: 'Unë nuk di të lexoj'. Xhibrili e shtrëngoi tri herë dhe më pas zbriti 5 ajetet e para të Sures Al-Alaq."
+    },
+    {
+      "title": "Roli i Hatixhes dhe Varaka ibn Nevfel",
+      "content": "Me zemër që i rrihte fort, Profeti u kthye në shtëpi te Hatixhja (R.A.) duke i thënë: 'Më mbuloni, më mbuloni!'. Hatixhja e qetësoi me fjalët e famshme: 'Allahu kurrë nuk të turpëron ty, sepse ti mban lidhjet familjare, ndihmon të dobëtit dhe ushqen mysafirin'. Më pas e dërgoi te kushëriri i saj Varaka ibn Nevfel, i cili konfirmoi: 'Ky është Namusi (Xhibrili) që i pat zbritur Musait'."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Xhibrili (A.S.)", "role": "Mali i Shpalljes", "description": "Engjëlli i ngarkuar me dërgimin e Shpalljeve Hyjnore te Profetët."},
+    {"name": "Hatixhe bint Khuvajlid (R.A.)", "role": "Nëna e Besimtarëve", "description": "Personi i parë që besoi në mesazhin e Islamit."},
+    {"name": "Varaka ibn Nevfel", "role": "Dijetar Hanif", "description": "Paralajmëroi se populli i Mekës do ta nxirrte Profetin ﷺ nga vendlindja e tij."}
+  ],
+  "quran": [
+    {
+      "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+      "translation": "Lexo në emrin e Zotit tënd, i Cili krijoi çdo gjë!",
+      "surah": "Al-Alaq",
+      "ayah": 1,
+      "explanation": "Ajeti i parë absolut i shpallur i Kuranit tekerim."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Bad' al-Wahy",
+      "number": "3",
+      "text": "Hatixhja i tha: 'Për Allahun, Allahu kurrë nuk do të të poshtërojë ty! Ti i bashkon të afërmit, i ndihmon të varfrit dhe vepron gjithmonë me të drejtën.'",
+      "explanation": "Përshkruan karakterin e përsosur të Profetit ﷺ që garantonte mbështetjen hyjnore."
+    }
+  ],
+  "lessons": [
+    "Dituria dhe leximi janë themelet e para të qytetërimit islam.",
+    "Mbështetja familjare është kyçe gjatë sprovave dhe detyrave të mëdha.",
+    "Morali i lartë njerëzor është mburoja më e fortë e një udhëheqësi."
+  ],
+  "relatedArticles": ["arabia_before_islam", "makkah"],
+  "relatedProphets": ["muhammad", "musa", "isa"],
+  "relatedCompanions": ["khadijah", "abu_bakr"],
+  "summary": "Fillimi i Shpalljes në Shpellën Hira shënoi pikënimisjen e Islamit, ku me ajat e para 'Ikra' njerëzimi u fdua drejt dritës së diturisë dhe monoteizmit.",
+  "references": ["Sahih Al-Bukhari - Bad' al-Wahy", "Ar-Raheeq Al-Makhtum"]
+}

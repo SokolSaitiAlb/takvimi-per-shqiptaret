@@ -1,0 +1,61 @@
+{
+  "id": "miraxh",
+  "title": "Isra dhe Miraxhi",
+  "category": "events",
+  "description": "Udhëtimi i madhërishëm i Profetit ﷺ në qiell.",
+  "readingTime": 12,
+  "eventMonth": "Rexheb",
+  "heroImage": "ic_miraj",
+  "introduction": "Isra dhe Miraxhi është një nga mrekullitë më të mëdha të Profetit Muhamed ﷺ, ku ai u udhëhoq nga Meka në Kuds (Isra) dhe më pas u ngjit në qiej (Miraxh).",
+  "timeline": [
+    {
+      "event": "Isra",
+      "description": "Udhëtimi gjatë natës nga Mesxhid el-Haram (Mekë) në Mesxhid el-Aksa (Jeruzalem) mbi kalin Buraq."
+    },
+    {
+      "event": "Miraxhi",
+      "description": "Ngjitja në shtatë qiejt dhe biseda e drejtpërdrejtë me Krijuesin."
+    },
+    {
+      "event": "Urdhri i Namazit",
+      "description": "Gjatë këtij udhëtimi, Allahu obligoi faljen e pesë namazeve ditore."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Vlera e Këtij Udhëtimi",
+      "content": "Ky udhëtim ndodhi pas Vitit të Pikëllimit, kur Profeti ﷺ kishte humbur xhaxhain e tij, Ebu Talibin, dhe gruan e tij të dashur, Hatixhen. Allahu e thirri atë në qiell për ta ngushëlluar dhe për t'i treguar shenjat e Tij të mëdha."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا",
+      "translation": "I dëlirë nga të metat është Ai që robin e Vet e kaloi në një pjesë të natës prej Mesxhidi Haramit deri në Mesxhidi Aksa, rrethinën e së cilës e kemi bekuar, për t'i treguar atij disa nga argumentet Tona.",
+      "surah": "El Isra",
+      "ayah": 1
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Libri i Namazit",
+      "number": "349",
+      "text": "Namazet janë pesë në numër, por kanë shpërblimin e pesëdhjetëve. Unë nuk e ndryshoj fjalën Time.",
+      "explanation": "Ky hadith tregon se pesë namazet e përditshme kanë shpërblimin si të ishin 50, ashtu siç u urdhëruan fillimisht."
+    }
+  ],
+  "sunnah": [
+    "Kujdesi i madh për pesë kohët e namazit si lidhja jonë hyjnore."
+  ],
+  "recommendedActs": [
+    "Ndreqja e lidhjeve me namazin",
+    "Shtimi i lutjeve dhe dhikrit"
+  ],
+  "mistakes": [
+    "Mendimi se Isra dhe Miraxhi ishin vetëm një ëndërr. Në fakt ishte udhëtim me trup dhe shpirt."
+  ],
+  "summary": "Namazi është 'Miraxhi' i besimtarit, mënyra se si ne lidhemi drejtpërdrejt me Zotin çdo ditë.",
+  "references": [
+    "Sira en-Nebeuije"
+  ]
+}

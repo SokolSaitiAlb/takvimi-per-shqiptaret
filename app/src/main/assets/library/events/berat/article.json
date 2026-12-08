@@ -1,0 +1,55 @@
+{
+  "id": "berat",
+  "title": "Nata e Beratit",
+  "category": "events",
+  "description": "Nata e mesit të muajit Shaban, një natë e mëshirës dhe faljes.",
+  "readingTime": 10,
+  "eventMonth": "Shaban",
+  "heroImage": "ic_berat",
+  "introduction": "Nata e Beratit, ose nata e 15-të e muajit Shaban, konsiderohet në traditën islame si një natë ku Allahu i fal robërit e Tij me bujari të madhe.",
+  "timeline": [
+    {
+      "event": "Mesi i Shabanit",
+      "description": "Kjo natë bie në datën 15 të muajit Shaban, pak para ardhjes së Ramazanit."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Kuptimi i Beratit",
+      "content": "Berat do të thotë shpëtim, pafajësi ose falje. Quhet kështu sepse Allahu liron shumë njerëz nga mëkatet e tyre në këtë natë."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ",
+      "translation": "Ai është që pranon pendimin e robërve të Tij dhe fal tëqijat.",
+      "surah": "Esh-Shura",
+      "ayah": 25
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunen Ibën Maxheh",
+      "book": "Kreu i Faljes",
+      "number": "1390",
+      "text": "Allahu i Madhëruar e vështron krijimin e Tij në natën e mesit të Shabanit dhe ua fal të gjithëve, përveç atij që i bën shirk (shok Allahut) ose atij që mban mëri e urrejtje në zemër.",
+      "explanation": "Ky hadith thekson rëndësinë e pastrimit të zemrës nga urrejtja dhe mëritë për të merituar faljen e Zotit."
+    }
+  ],
+  "sunnah": [
+    "Agjërimi gjatë ditëve të Shabanit",
+    "Pastrimi i zemrës nga smira dhe mëria"
+  ],
+  "recommendedActs": [
+    "Kërkimi i faljes (Istigfari)",
+    "Pajtimi me njerëzit me të cilët jemi fjalosur"
+  ],
+  "mistakes": [
+    "Shpikja e namazeve të veçanta vetëm për këtë natë që nuk janë transmetuar nga Profeti ﷺ.",
+    "Besimi se në këtë natë përcaktohet fati i njeriut (që në fakt ndodh në Natën e Kadrit)."
+  ],
+  "summary": "Nata e Beratit është ftesë për të pastruar zemrat nga urrejtja, në mënyrë që të hyjmë në Ramazan me një shpirt të pastër.",
+  "references": [
+    "Letaif el-Mearif - Ibën Rexheb"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "cities": [
+    {
+      "country": "Kosovo",
+      "countryCode": "XK",
+      "datasetPath": "prishtina",
+      "id": "prishtina",
+      "name": "Prishtina",
+      "nativeName": "Prishtinë (Prishtina)",
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "country": "Albania",
+      "countryCode": "AL",
+      "datasetPath": "tirane",
+      "id": "tirane",
+      "name": "Tiranë",
+      "nativeName": "Tiranë (Tirana)",
+      "timezone": "Europe/Tirane"
+    },
+    {
+      "country": "North Macedonia",
+      "countryCode": "MK",
+      "datasetPath": "skopje",
+      "id": "skopje",
+      "name": "Skopje",
+      "nativeName": "Skopje (Shkup)",
+      "timezone": "Europe/Skopje"
+    },
+    {
+      "country": "Serbia",
+      "countryCode": "RS",
+      "datasetPath": "beograd",
+      "id": "beograd",
+      "name": "Beograd",
+      "nativeName": "Beograd (Belgrade)",
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "country": "Germany",
+      "countryCode": "DE",
+      "datasetPath": "hamburg",
+      "id": "hamburg",
+      "name": "Hamburg",
+      "nativeName": "Hamburg",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "country": "Montenegro",
+      "countryCode": "ME",
+      "datasetPath": "katun",
+      "id": "katun",
+      "name": "Katun",
+      "nativeName": "Katun (Budva)",
+      "timezone": "Europe/Podgorica"
+    }
+  ],
+  "datasetVersion": "2026.1",
+  "generatedAt": "2026-08-19T19:03:01Z",
+  "schemaVersion": 1
+}

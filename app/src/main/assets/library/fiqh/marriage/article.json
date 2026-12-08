@@ -1,0 +1,60 @@
+{
+  "id": "marriage",
+  "title": "Martesa në Islam (Nikahu)",
+  "category": "fiqh",
+  "description": "Kuptimi i Nikahut, kushtet e saktësisë, Mehri, të drejtat dhe obligimet e bashkëshortëve dhe edukimi familjar.",
+  "readingTime": 10,
+  "difficulty": "Mesatare",
+  "sections": [
+    {
+      "title": "Kuptimi dhe Shenjtëria e Nikahut",
+      "content": "Martesa në Islam është kontratë e shenjtë (Mithaqan Ghaleezan) mes një burri dhe një gruaje, e bazuar në dashuri, mëshirë, mirëkuptim dhe respekt për të ndërtuar një familje të shëndoshë."
+    },
+    {
+      "title": "Kushtet e Saktësisë së Nikahut",
+      "content": "1) Pëlqimi i lirë i të dy bashkëshortëve; 2) Prania e Kujdestarit (Velijut) të nuses; 3) Prania e dy dëshmitarëve myslimanë të drejtë; 4) Përcaktimi i Mehrit (dhuratës martesore të gruas); 5) Mosprania e pengesave sheriate."
+    },
+    {
+      "title": "Mehri dhe Të Drejtat e Gruas",
+      "content": "Mehri është e drejtë ekskluzive e gruas të cilën burri ia jep me kënaqësi. Po ashtu gruaja ka të drejtë të plotë për ushqim, strehim, veshje e trajtim me respekt e dashuri."
+    },
+    {
+      "title": "Të Drejtat e Burrit & Edukimi Familjar",
+      "content": "Burri ka të drejtën e udhëheqjes me përgjegjësi (Kavvamah), respektit dhe ruajtjes së shtëpisë e nderit bashkëshortor. Edukimi i fëmijëve bëhet mbi baza islame me bashkëpunim mutual."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَمِنْ آَيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً",
+      "translation": "Dhe nga argumentet e Tij është se krijoi për ju nga lloji juaj bashkëshortët, që të gjeni qetësi te ato, dhe vendosi mes meje e saj dashuri dhe mëshirë!",
+      "surah": "Ar-Rum",
+      "ayah": 21,
+      "explanation": "Qëllimi sublim i martesës islame: Qetësia, Dashuria dhe Mëshira."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Nikah",
+      "number": "5066",
+      "text": "Profeti ﷺ ka thënë: 'O ju të rinj! Kushdo nga ju që ka mundësi financiare e trupore për martesë, le të martohet! Sepse ajo uul më shumë shikimin dhe ruan moralin...'",
+      "explanation": "Nxitja profetike për ndërtimin e familjes."
+    }
+  ],
+  "examples": [
+    "Dhënia e Mehrit nuses direkt në pronësi të saj pa ia marrë familja apo burri.",
+    "Kujdesi dhe ndihma e burrit në punët e shtëpisë sipas shembullit profetik."
+  ],
+  "mistakes": [
+    "Detyrimi i vajzës për t'u martuar pa pëlqimin e saj të lirë.",
+    "Teprimi i çmendur me shpenzimet e dasmës duke hyrë në borxhe e kamatë."
+  ],
+  "faq": [
+    {
+      "question": "A lejohet që prindërit t'ia marrin me forcë Mehrin vajzës së tyre?",
+      "answer": "Jo, Mehri i takon plotësisht vetëm gruas dhe askush nuk ka të drejtë t'i marrë asnjë cent pa lejen e saj."
+    }
+  ],
+  "summary": "Nikahu është pakt i shenjtë islam që mbron moralin, garanton të drejtat e bashkëshortëve dhe krijon familje me dashuri e mëshirë.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

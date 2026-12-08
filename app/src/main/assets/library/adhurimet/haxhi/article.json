@@ -1,0 +1,50 @@
+{
+  "id": "haxhi",
+  "title": "Haxhi",
+  "category": "Adhurimet",
+  "description": "Udhëzues gjithëpërfshirës mbi Haxhin: shtyllat, kushtet dhe ritet e tij.",
+  "readingTime": 15,
+  "difficulty": "Mesatare",
+  "heroImage": "ic_hajj",
+  "introduction": "Haxhi është shtylla e pestë e Islamit dhe një obligim për çdo musliman që ka mundësi fizike dhe financiare. Është një udhëtim shpirtëror në Mekë, i mbushur me rite që kujtojnë devotshmërinë e Profetit Ibrahim dhe Ismail (paqja qoftë mbi ta).",
+  "sections": [
+    {
+      "title": "Çfarë është Haxhi",
+      "content": "Haxhi është një pelegrinazh i shenjtë në Qabe, Shtëpinë e Allahut. Fjala 'Haxh' gjuhësisht do të thotë 'qëllim për të vizituar një vend të shenjtë'. Ai kryhet gjatë muajit Dhu al-Hixhxhah."
+    },
+    {
+      "title": "Kushtet dhe Farzet",
+      "content": "Për të qenë obligim Haxhi, personi duhet të jetë: musliman, i rritur, i mençur, i lirë dhe të ketë mundësi financiare e fizike (Istita'ah). Farzet e Haxhit janë katër: 1. Ihrami (hyrja në gjendjen e shenjtë) 2. Qëndrimi në Arafat 3. Tavafi i Ziyare-s 4. Sa'ji mes Safasë dhe Merves."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا",
+      "translation": "Dhe për hir të Allahut është detyrim mbi njerëzit Haxhi i Shtëpisë, për ata që kanë mundësi.",
+      "surah": "Al Imran",
+      "ayah": 97
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Al-Bukhari",
+      "book": "Libri i Haxhit",
+      "number": "1521",
+      "text": "Kush bën Haxh për hir të Allahut dhe nuk flet fjalë të ndyra e nuk bën mëkate, kthehet nga Haxhi si në ditën kur e ka lindur nëna e tij.",
+      "explanation": "Ky hadith tregon se Haxhi i pranuar fshin të gjitha mëkatet e mëparshme."
+    }
+  ],
+  "sunnah": [
+    "Veshja e Ihramit të bardhë dhe të pastër",
+    "Përsëritja e shpeshtë e Telbijes (Lebbejk All-llahumme Lebbejk...)"
+  ],
+  "mistakes": [
+    "Shtyrja e Haxhit kur personi ka mundësi",
+    "Humbja e kohës me blerje e biseda të kota në vend që të bëhet dhikër"
+  ],
+  "summary": "Haxhi është mundësia e jetës për të pastruar shpirtin dhe për t'u afruar me Krijuesin. Zbatimi i saktë i riteve dhe sinqeriteti janë çelësi për një Haxh të pranuar.",
+  "references": [
+    "Fikhu es-Sunneh - Sejid Sabik",
+    "Fetvatë e Komisionit të Përhershëm"
+  ]
+}

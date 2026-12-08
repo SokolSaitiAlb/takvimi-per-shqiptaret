@@ -1,0 +1,60 @@
+{
+  "id": "tayammum",
+  "title": "Tejemumi (Pastrimi me Dhe të Pastër)",
+  "category": "fiqh",
+  "description": "Kur lejohet tejemumi, kushtet, si merret tejemumi dhe kur prishet ai.",
+  "readingTime": 8,
+  "difficulty": "Fillestar",
+  "sections": [
+    {
+      "title": "Kuptimi dhe Lehtësimi i Tejemumit",
+      "content": "Tejemumi është zëvendësues i abdesit dhe guslit me përdorimin e dheut të pastër ose sipërfaqes natyrale tokësore, kur mungon uji ose përdorimi i tij shkakton dëm shëndetësor. Ai është lehtësim nga mëshira e Allahut."
+    },
+    {
+      "title": "Rastet kur Lejohet Tejemumi",
+      "content": "Tejemumi lejohet kur: 1) Nuk ka ujë fare ose uji i pranishëm mjafton vetëm për të pirë; 2) Përdorimi i ujit për shkak të sëmundjes ose të ftohtit ekstrem mund të shkaktojë dëmtim të shëndetit; 3) Pamundësia fizike për të arritur te uji."
+    },
+    {
+      "title": "Si merret Tejemumi?",
+      "content": "1) Bëhet nijeti për tejemum; 2) Thotë Bismillah; 3) Godet një herë me pëllëmbë mbi dheun ose gurin e pastër; 4) Fshin me to gjithë fytyrën; 5) Fshin pëllëmbët e duarve me njëra-tjetrën deri te kyçet."
+    },
+    {
+      "title": "Kur Prishet Tejemumi?",
+      "content": "Tejemumi prishet me çdo gjë që e prish abdesin apo guslin, si dhe me praninë e ujit dhe mundësinë për ta përdorur atë."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُمْ مِنْهُ",
+      "translation": "...e nuk gjeni ujë, atëherë bëni tejemum me dhe të pastër, duke fshirë me të fytyrat tuaja dhe duart tuaja!",
+      "surah": "Al-Ma'idah",
+      "ayah": 6,
+      "explanation": "Legjislacioni kuranor për tejemumin."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Kitab al-Tayammum",
+      "number": "335",
+      "text": "Profeti ﷺ ka thënë: 'Më janë dhënë pesë gjëra që nuk i janë dhënë askujt para meje: Më është bërë e gjithë toka xhami (vendfalje) dhe e pastër (zëvendësuese me tejemum)...'",
+      "explanation": "Përparësia e këtij umeti me pastrimin përmes dheut."
+    }
+  ],
+  "examples": [
+    "Kryerja e tejemumit nga një i sëmurë në spital i cili nuk mund të përdorë ujë pa rrezikuar shëndetin.",
+    "Bërja e tejemumit gjatë udhëtimit në shkretëtirë ku mungon uji."
+  ],
+  "mistakes": [
+    "Mendimi se tejemumi kërkon larjen e duarve deri në bërryla me dhe.",
+    "Bërja e tejemumit kur uji është i pranishëm dhe mund të përdoret lehtësisht."
+  ],
+  "faq": [
+    {
+      "question": "A bëhet tejemumi mbi mur apo gur nëse nuk ka dhe të lirë?",
+      "answer": "Po, lejohet mbi çdo sipërfaqe natyrale tokësore si guri, pluhuri mbi mur apo rëra."
+    }
+  ],
+  "summary": "Tejemumi është zëvendësuesi ritual me dhe të pastër kur uji mungon apo dëmton shëndetin.",
+  "references": ["Fiqh us-Sunnah", "Sahih al-Bukhari"]
+}

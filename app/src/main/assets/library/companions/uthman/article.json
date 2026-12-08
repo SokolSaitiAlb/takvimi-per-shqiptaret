@@ -1,0 +1,76 @@
+{
+  "id": "uthman",
+  "title": "Uthman ibn Affan (R.A.)",
+  "arabicName": "عثمان بن عفان",
+  "category": "companions",
+  "subtitle": "Dhul-Nurajn (Zotëruesi i dy dritave) - Halifi i Tretë i Drejtë dhe Unifikuesi i Mus'hafit",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Taif (576 e.s.)", "description": "Lindi në familjen mjaft të pasur Omeyyade të fisit Kurejsh."},
+    {"event": "Pranimi i Islamit (611 e.s.)", "description": "U bë mysliman ndër të parët me ftesën e Ebu Bekrit (R.A.)."},
+    {"event": "Hixhreti në Abisini (615 e.s.)", "description": "Bëri Hixhretin e dyfishtë me bashkëshorten e tij Rukajje, bijën e Profetit ﷺ."},
+    {"event": "Blerja e Pusit Ruma (623 e.s.)", "description": "Bleu pusin e ujit nga një hebre dhe ua dhuroi pa pagesë të gjithë banorëve të Medines."},
+    {"event": "Pajisja e Ushtrisë së Tabukut (630 e.s.)", "description": "Financoi dhe pajisi vetë një të tretën e tërë ushtrisë islame."},
+    {"event": "Halifati (644 e.s.)", "description": "U zgjodh Halifi i Tretë pas rënies dëshmor të Omeri-t."},
+    {"event": "Standardizimi i Kuranit (651 e.s.)", "description": "Përgatiti dhe shpërndau kopjet zyrtare të Kuranit në të gjitha krahinat islame."},
+    {"event": "Rënia Dëshmor (656 e.s.)", "description": "U vra tradhtisht ndërsa po lexonte Kuranin në shtëpinë e tij."}
+  ],
+  "biography": {
+    "birth": "Lindi në Taif rreth vitit 576 e.s.",
+    "tribe": "Banu Umayya nga Kurejshët.",
+    "family": "Ati ishte Affan ibn Abi al-As dhe e ëma Arwa bint Kurayz. U martua me dy bijat e Profetit ﷺ (Rukajje dhe Umm Kulthum).",
+    "islamAcceptance": "I pari nga fisnikët tregtarë që pranoi Islamin.",
+    "migration": "Emigroi dy herë: së pari në Abisini dhe më pas në Medine.",
+    "majorEvents": "Financimi i zgjerimit të Xhamisë së Profetit, blerja e pusit Ruma, dhe unifikimi i leximit të Kuranit.",
+    "death": "U bë dëshmor më 18 Dhul-Hijjyah 35 H (656 e.s.)."
+  },
+  "family": {
+    "father": "Affan ibn Abi al-As",
+    "mother": "Arwa bint Kurayz",
+    "spouses": ["Rukajje (R.A.)", "Umm Kulthum (R.A.)", "Naila bint al-Farafisa"],
+    "children": ["Abdullah", "Amr", "Aban", "Umar", "Maryam"]
+  },
+  "characteristics": [
+    "Skrupulozitet dhe turp (Haja) i jashtëzakonshëm i adhuruar nga engjëjt",
+    "Bujari legjendare në financimin e shërbimeve publike",
+    "Butësi, durim dhe dashuri për paqen mes myslimanëve"
+  ],
+  "contributions": [
+    {"title": "Mus'hafi Othmanik", "description": "Standardizoi Kuranin në dialektin kurejshit dhe dërgoi kopje origjinale në Meke, Kufe, Basra dhe Sham."},
+    {"title": "Zgjerimi i Xhamisë së Profetit", "description": "Blerja e tokës rrethuese për të dyfishuar hapësirën e Xhamisë së Pejgamberit ﷺ."}
+  ],
+  "majorEvents": [
+    {"title": "Jaish al-Usrah (Ushtria e Vështirësisë)", "description": "Siguroi qindra deve, kuaj dhe flori për ushtrinë e Tabukut."}
+  ],
+  "battles": [
+    {"name": "Betejat Pas Badrve", "role": "Mbështetës logjistik e luftëtar", "description": "Nuk mori pjesë vetëm në Badr sepse po kujdesej për bashkëshorten e tij të sëmurë Rukajje me urdhër të Profetit ﷺ."}
+  ],
+  "quran": [
+    {
+      "arabic": "أَمَّنْ هُوَ قَانِتٌ آنَاءَ اللَّيْلِ سَاجِدًا وَقَائِمًا يَحْذَرُ الْآخِرَةَ وَيَرْجُو رَحْمَةَ رَبِّهِ",
+      "translation": "A është i barabartë ai që falet gjatë natës, duke bërë sexhde e duke qëndruar në këmbë, i cili i frikësohet Botës Tjetër...",
+      "surah": "Az-Zumar",
+      "ayah": 9,
+      "explanation": "Përshkruan përkushtimin e thellë të Uthmanit në faljen e namazit të natës me leximin e tërë Kuranit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Fada'il al-Sahabah",
+      "number": "2401",
+      "text": "Profeti ﷺ ka thënë: 'A të mos e kem turp një njeri prej të cilit kanë turp edhe Melaqet (engjëjt)?'",
+      "explanation": "Dëshmi për moralin e lartë dhe turpin e madh të Uthmanit (R.A.)."
+    }
+  ],
+  "lessons": [
+    "Përdorimi i pasurisë private për dobinë e përgjithshme publike.",
+    "Ruajtja e unitetit të Kuranit është detyrë e secilës gjeneratë.",
+    "Durimi përballë sprovave dhe padrejtësive pa shkaktuar gjakderdhje mes vëllezërve."
+  ],
+  "relatedCompanions": ["abu_bakr", "umar", "ali"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Uthman ibn Affan (R.A.) ishte heroi i madh i bamirësisë dhe ruajtësi permanent i Tekstit të Shenjtë të Kuranit.",
+  "references": ["Al-Bidayah wan-Nihayah", "Sahih Bukhari"]
+}

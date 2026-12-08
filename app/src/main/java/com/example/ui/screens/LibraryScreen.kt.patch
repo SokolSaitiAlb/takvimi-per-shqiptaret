@@ -1,0 +1,20 @@
+--- app/src/main/java/com/example/ui/screens/LibraryScreen.kt
++++ app/src/main/java/com/example/ui/screens/LibraryScreen.kt
+@@ -118,6 +118,17 @@
+                 modifier = Modifier.fillMaxSize()
+             ) {
+                 item {
++                    LibraryCategoryCard(
++                        title = "Ngjarjet Islame",
++                        description = "Mëso rreth ngjarjeve më të rëndësishme në historinë Islame.",
++                        icon = Icons.Default.Event,
++                        color = Color(0xFF1E88E5), // Blue
++                        onClick = { onCategoryClick("events") }
++                    )
++                    Spacer(modifier = Modifier.height(12.dp))
++                }
++                
++                item {
+                     LibraryCategoryCard(
+                         title = "Adhurimet",
+                         description = "Gjithçka rreth namazit, agjërimit, zekatit dhe haxhit.",

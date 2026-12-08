@@ -1,0 +1,76 @@
+{
+  "id": "ali",
+  "title": "Ali ibn Ebi Talib (R.A.)",
+  "arabicName": "علي بن أبي طالب",
+  "category": "companions",
+  "subtitle": "Asadullah (Luani i Allahut) - Halifi i Katërt i Drejtë, Porta e Dijes dhe Guximtari i Madh",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja brenda Qabesë (601 e.s.)", "description": "Lindi në Meke në shtëpinë e Ebu Talibit, u rrit nën kujdesin e drejtpërdrejtë të Profetit ﷺ."},
+    {"event": "Pranimi i Islamit (610 e.s.)", "description": "Fëmija i parë që pranoi Islamin në moshen 10 vjeçare."},
+    {"event": "Sakrifica gjatë Hixhretit (622 e.s.)", "description": "Fjeti në shtratin e Profetit ﷺ për të mashtruar atentatorët kurejshitë."},
+    {"event": "Martesa me Fatimen (R.A.) (624 e.s.)", "description": "U martua me bijën e dashur të Profetit ﷺ, Fatimen, babai i Hasanit dhe Hysenit."},
+    {"event": "Çlirimi i Kalasë së Hajbarit (628 e.s.)", "description": "Udhëhoqi sulmin fitimtar duke ngritur flamurin islam mbi kështjellat e pamposhtura."},
+    {"event": "Halifati (656 e.s.)", "description": "U zgjodh Halifi i Katërt i Drejtë gjatë trazirave me uragane politike."},
+    {"event": "Rënia Dëshmor (661 e.s.)", "description": "U godit pabesisht nga Abdur-Rahman ibn Muljam gjatë Namazit të Agimit në Kufë."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 601 e.s.",
+    "tribe": "Banu Hashim nga Kurejshët.",
+    "family": "Ati ishte Ebu Talib (xhai i Profetit ﷺ) dhe e ëma Fatima bint Asad. Bashkëshortja e tij ishte Fatima al-Zahra (R.A.).",
+    "islamAcceptance": "I pari prej fëmijëve që përqafoi të vërtetën islame.",
+    "migration": "Qëndroi në Meke për t'ju kthyer amanetet njerëzve dhe më pas eci vetëm në Medine.",
+    "majorEvents": "Lider ushtarak, gjykatës suprem i shtetit islam, dhe mësues i shkencave të fikhut e gjuhës.",
+    "death": "U bë dëshmor më 21 Ramadan 40 H (661 e.s.) në Kufë."
+  },
+  "family": {
+    "father": "Abu Talib ibn Abd al-Muttalib",
+    "mother": "Fatima bint Asad",
+    "spouses": ["Fatima al-Zahra (R.A.)", "Umamah bint Abi al-As", "Umm al-Banin"],
+    "children": ["Hasan (R.A.)", "Hysen (R.A.)", "Zaynab", "Umm Kulthum", "Abbas"]
+  },
+  "characteristics": [
+    "Guxim i pashoq në fushëbetejë",
+    "Njohuri e thellë gjyqësore dhe teologjike ('Unë jam qyteti i dijës, ndërsa Aliu është porta e saj')",
+    "Askesë, thjeshtësi dhe bujari ndaj të varfërve"
+  ],
+  "contributions": [
+    {"title": "Gjykatësi i Ummetit", "description": "Profeti ﷺ e dërgoi në Jemen si gjykatës, ku zgjidhi çështjet me drejtësi dhe dituri supreme."},
+    {"title": "Mbrojtja e Gjuhës Arabe", "description": "Urdhëroi Ebu el-Aswad el-Du'ali për krijimin e rregullave të para të gramatikës arabe (Nahv)."}
+  ],
+  "majorEvents": [
+    {"title": "Nata e Hixhretit", "description": "Mbulimi në shtratin e Profetit ﷺ me rrezikim të drejtpërdrejtë të jetës."}
+  ],
+  "battles": [
+    {"name": "Beteja e Badrve", "role": "Kampion i dyluftimit", "description": "Vrau udhëheqësit paganë në dyluftimin hyrës."},
+    {"name": "Beteja e Hajbarit", "role": "Komandant i Përgjithshëm", "description": "Shkuloi portën e rëndë të kështjellës Marhab me fuqi të mrekullueshme."}
+  ],
+  "quran": [
+    {
+      "arabic": "وَمِنَ النَّاسِ مَن يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ ۗ وَاللَّهُ رَءُوفٌ بِالْعِبَادِ",
+      "translation": "Ka nga njerëzit që e shesin veten e tyre për të kërkuar kënaqësinë e Allahut...",
+      "surah": "Al-Baqarah",
+      "ayah": 207,
+      "explanation": "U shpall në nderim të Alisë (R.A.) kur ai fjeti në shtratin e Profetit ﷺ natën e Hixhretit."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sunan at-Tirmidhi",
+      "book": "Al-Manaqib",
+      "number": "3723",
+      "text": "Profeti ﷺ ka thënë: 'Kushdo që më ka mua për mbrojtës (Mawla), atëherë edhe Aliu është mbrojtës i tij.'",
+      "explanation": "Dëshmi për vendin e lartë dhe dashurinë që myslimanët duhet të ushqejnë për Aliun."
+    }
+  ],
+  "lessons": [
+    "Sakrifica e rinisë në rrugën e të vërtetës.",
+    "Kërkimi i dijës dhe zbatimi i saj me urtësi e drejtësi.",
+    "Të qëndruarit vigjilent e stoik edhe në trazirat më të vështira."
+  ],
+  "relatedCompanions": ["abu_bakr", "umar", "uthman", "khadijah", "fatima"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Ali ibn Ebi Talib (R.A.) sintetizoi herozmin ushtarak me diturinë më të thellë islame, duke mbetur frymëzim për të gjithë besimtarët.",
+  "references": ["Nahj al-Balagha", "Al-Bidayah wan-Nihayah", "Sunan Tirmidhi"]
+}

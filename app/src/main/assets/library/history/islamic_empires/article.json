@@ -1,0 +1,62 @@
+{
+  "id": "islamic_empires",
+  "title": "Perandoritë Islame & Qytetërimi Botëror",
+  "category": "history",
+  "description": "Nga Rashidunët, Umajadët e Kordobës, Abasidët e Bagdadit deri te Perandoria Osmane në Stamboll — arritjet në shkencë, arkitekturë e filozofit.",
+  "readingTime": 10,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Kalifati Rashidun (632-661 e.s.)", "description": "Formimi i bazave të shtetit islam mbi parimet profetike."},
+    {"event": "Dinastia Umajade (661-750 e.s.)", "description": "Ndërtimi i Kupolës së Shkëmbit në Jeruzalem dhe shtrirja nga Spanja (Andaluzia) në Kina."},
+    {"event": "Kalifati Abasid & Epoka e Artë (750-1258 e.s.)", "description": "Lulëzimi i 'Bayt al-Hikmah' (Shtëpia e Urtësisë) në Bagdad, shpikja e algjebrës, mjekësisë moderne e optikës."},
+    {"event": "Sulltanati i Andaluzisë (Kordoba)", "description": "Qendra e shkencës dhe tolerancës evropiane me universitete e biblioteka madhështore."},
+    {"event": "Perandoria Osmane (1299-1922 e.s.)", "description": "Çlirimi i Stambollit më 1453 nga Sulltan Mehmet Fatihu dhe mbrojtja e Ummetit për 6 shekuj."}
+  ],
+  "sections": [
+    {
+      "title": "Epoka e Artë e Shkencës Islame (Abasidët)",
+      "content": "Gjatë Kalifatit Abasid në Bagdad, institucioni 'Bayt al-Hikmah' mblodhi dijetarët më të mëdhenj të botës. Shkencëtarët myslimanë si Al-Khwarizmi (babai i algjebrës e algoritmeve), Ibn Sina / Avicenna (autori i 'Kanonit të Mjekësisë'), Ibn al-Haytham (babai i optikës) dhe Al-Biruni revolucionarizuan të gjitha shkencat e natyrës."
+    },
+    {
+      "title": "Andaluzia — Ura e Shkencës me Evropën",
+      "content": "Në Kordobë, Granadë e Sevilje, myslimanët ndërtuan qytetërimin më të zhvilluar të Evropës Mesjetare. Universiteti i Kordobës dhe Biblioteka me mbi 400,000 vëllime ishin vatrat ku studentët evropianë mësonin filozofinë, astronominë, arkitekturën dhe mjekësinë."
+    },
+    {
+      "title": "Perandoria Osmane & Arkitektura",
+      "content": "Perandoria Osmane bashkoi Lindjen me Perëndimin. Me çlirimin e Stambollit më 1453 nga Sulltan Mehmet Fatihu (i paralajmëruar në hadith), Osmanët ndërtuan kryevepra arkitekturore si Xhamia Suleymaniye nga Mimar Sinani dhe mbrojtën tokat islame, përfshirë Ballkanin."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Al-Khwarizmi", "role": "Matematikan Gjeni", "description": "Shpikësi i Algjebrës dhe koncepsionit të Algoritmeve."},
+    {"name": "Ibn Sina (Avicenna)", "role": "Princi i Mjekëve", "description": "Mjeku e filozofi librat e të cilit u përdorën në universitetet evropiane për 500 vjet."},
+    {"name": "Sulltan Mehmet II (Fatihu)", "role": "Çliruesi i Konstantinopojës", "description": "Prindëroi çlirimin e Stambollit në moshen 21-vjeçare."}
+  ],
+  "quran": [
+    {
+      "arabic": "قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ",
+      "translation": "Thuaj: 'A janë të barabartë ata që dinë dhe ata që nuk dinë?'",
+      "surah": "Az-Zumar",
+      "ayah": 9,
+      "explanation": "Nxitja e pashme e Kuranit për kërkimin e dijes shkencore e shpirtërore."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Musnad Ahmad",
+      "book": "Musnad al-Mukaththirin",
+      "number": "18189",
+      "text": "Profeti ﷺ ka thënë: 'Konstantinopoja do të çlirohet patjetër! Sa udhëheqës i mirë është ai udhëheqës, dhe sa ushtri e mirë është ajo ushtri!'",
+      "explanation": "Paralajmërimi i çlirimit të Stambollit nga Sulltan Mehmet Fatihu."
+    }
+  ],
+  "lessons": [
+    "Besimi islam është nxitësi më i madh i shkencës, arsimit dhe përparimit teknik.",
+    "Lulëzimi i qytetërimeve vjen përmes hapjes ndaj dijes dhe tolerancës ndaj të tjerëve.",
+    "Arkitektura dhe arti islam pasqyrojnë bukurinë dhe harmoninë hyjnore."
+  ],
+  "relatedArticles": ["spread_of_islam", "balkan_history"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["ali_ibn_abi_talib", "muawiyah"],
+  "summary": "Perandoritë islame i dhuruan botës Epokën e Artë të Shkencës, algjebrën, mjekësinë moderne dhe monumentet arkitekturore që mbeten krenari e njerëzimit.",
+  "references": ["History of the Islamic World - Ira Lapidus", "The Decline and Fall of the Ottoman Empire"]
+}

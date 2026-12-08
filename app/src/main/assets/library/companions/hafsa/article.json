@@ -1,0 +1,60 @@
+{
+  "id": "hafsa",
+  "title": "Hafsa bint Omer (R.A.)",
+  "arabicName": "حفصة بنت عمر",
+  "category": "companions",
+  "subtitle": "Nëna e Besimtarëve, Ruajtësja e Mus'hafit të Parë dhe Agjëruesja e Natës",
+  "readingTime": 6,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lindja në Meke (605 e.s.)", "description": "Lindi në Meke pesë vjet para fillimit të Shpalljes."},
+    {"event": "Martesa e parë me Khunais", "description": "U martua me Khunais ibn Hudhafah i cili u bë dëshmor në Badr."},
+    {"event": "Martesa me Profetin ﷺ (625 e.s.)", "description": "U martua me Profetin ﷺ në vitin 3 H pas rënies dëshmor të bashkëshortit."},
+    {"event": "Amaneti i Mus'hafit Origjinal (634 e.s.)", "description": "Ebu Bekri dhe Omeri ia dorëzuan Hafsës kopjen e parë të Kuranit për ta ruajtur."},
+    {"event": "Kopjimi i Kuranit te Uthmani (651 e.s.)", "description": "I dorëzoi Mus'hafin Halifit Uthman për të bërë kopjet zyrtare shtetërore."},
+    {"event": "Ndërrimi i Jetës (665 e.s.)", "description": "Ndërroi jetë gjatë udhëheqjes së Muawiyah-s dhe u varros në Al-Baqi."}
+  ],
+  "biography": {
+    "birth": "Lindi në Meke rreth vitit 605 e.s.",
+    "tribe": "Banu Adi nga Kurejshët.",
+    "family": "Ati ishte Omer ibn el-Hattab dhe e ëma Zaynab bint Madh'un.",
+    "islamAcceptance": "Pranoi Islamin me të atin Omerin në Meke.",
+    "migration": "Bëri Hixhretin në Medine.",
+    "majorEvents": "Përzgjedhja e saj si ruajtësja më e besueshme e Mus'hafit të Parë të shkruar të Kuranit.",
+    "death": "U nda nga kjo jetë në muajin Sha'ban 45 H (665 e.s.)."
+  },
+  "family": {
+    "father": "Umar ibn al-Khattab (R.A.)",
+    "mother": "Zaynab bint Madh'un",
+    "spouses": ["Khunais ibn Hudhafah", "Muhammedi ﷺ"],
+    "children": []
+  },
+  "characteristics": [
+    "Devotshmëri e madhe me agjërim e falje të shpeshta të natës (Sawwamah, Qawwamah)",
+    "Aftësi të shkëlqyera leximi dhe shkrimi në një kohë kur pak njerëz dinin shkrim",
+    "Sinqeritet dhe ruajtje e amanetit"
+  ],
+  "contributions": [
+    {"title": "Ruajtja e Mus'hafit të Parë", "description": "Mbrojti dhe ruajti koleksionin e parë të shkruar Kuranor për më shumë se dy dekada."}
+  ],
+  "majorEvents": [],
+  "battles": [],
+  "quran": [],
+  "hadith": [
+    {
+      "collection": "Sunan Abu Dawood",
+      "book": "Al-Sunnah",
+      "number": "4740",
+      "text": "Xhibrili i tha Profetit ﷺ: 'Kthehu te Hafsa, sepse ajo është agjëruese e falëse e madhe e natës, dhe ajo është bashkëshortja jote në Xhenet!'",
+      "explanation": "Dëshmi hyjnore për pozitën e saj të lartë shpirtërore."
+    }
+  ],
+  "lessons": [
+    "Rëndësia e arsimimit të femrës islame.",
+    "Ruajtja me përkushtim e sekreteve dhe amaneteve fetare."
+  ],
+  "relatedCompanions": ["umar", "aisha", "uthman", "abu_bakr"],
+  "relatedProphets": ["muhammad"],
+  "summary": "Hafsa bint Omer (R.A.) luajti një rol historik kyç në ruajtjen e Fjalës së Allahut për të gjithë brezat pasues.",
+  "references": ["Al-Isabah - Ibn Hajar", "Sahih al-Bukhari"]
+}

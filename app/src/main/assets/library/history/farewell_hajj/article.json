@@ -1,0 +1,62 @@
+{
+  "id": "farewell_hajj",
+  "title": "Haxhi i Lamtumirës (Hajjat al-Wada')",
+  "category": "history",
+  "description": "Haxhi i vetëm i kryer nga Profeti Muhammad ﷺ në vitin 10 Hixhri, Hytbja historike në Arafat që vendosi Deklaratën Universale të Të Drejtave të Njeriut.",
+  "readingTime": 8,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Nisja nga Medina", "description": "Profeti ﷺ niset me mbi 100,000 besimtarë drejt Mekës për kryerjen e Haxhit."},
+    {"event": "Qëndrimi në Arafat (9 Dhul-Hijjah)", "description": "Dita madhështore e Arafatit ku Profeti ﷺ mbajti Hytben e Lamtumirës."},
+    {"event": "Zbritja e Ajetit të Përsosjes së Fesë", "description": "Shpallja e ajetit 'Sot përsosa për ju fenë tuaj...' gjatë qëndrimit në Arafat."},
+    {"event": "Ritet e Mina-s & Kthimi në Medinë", "description": "Mësimi i imtësishëm i riteve të Haxhit: 'Mësoni nga unë ritet tuaja!'."},
+    {"event": "Afrimi i Ndërrimit të Jetës", "description": "Përgatitja shpirtërore e Ummetit për kalimin e Profetit ﷺ te Refik al-A'la."}
+  ],
+  "sections": [
+    {
+      "title": "Hytbja Historike e Arafatit",
+      "content": "Më 9 Dhul-Hijjah të vitit 10 Hixhri, para më shumë se 120,000 haxhinjve në luginën e Urana-s në Arafat, Profeti ﷺ mbajti ligjëratën më përmbajtësore për dinjitetin e njeriut. Ai e nisi me thirrjen e famshme: 'O njerëz, dëgjoni fjalët e mia, sepse nuk e di se a do t'ju takoj më në këtë vend pas këtij viti!'."
+    },
+    {
+      "title": "Parimet Kryesore të Hytbes",
+      "content": "Profeti ﷺ shpalli shenjtërinë e jetës, pasurisë dhe nderit të njeriut. Ai aboloi të gjitha zakonet xhahilite të gjakmarrjes e kamatës. Ai theksoi barazinë absolute njerëzore: 'Nuk ka asnjë epërsi arabi ndaj jo-arabit, as i bardhi ndaj të ziut, përveçse me devotshmëri (Taqwa)'. Po ashtu, porositi rreptësisht për mbrojtjen dhe respektimin e të drejtave të grave."
+    },
+    {
+      "title": "Përfundimi i Shpalljes & Dëshmia",
+      "content": "Në fund të Hytbes, Profeti ﷺ ngriti gishtin tregues drejt qiellit dhe i pyeti njerëzit: 'A e kam përcjellë mesazhin?'. Të gjithë u përgjigjën me një zë: 'Po, dëshmojmë!'. Ai tha tri herë: 'O Allah, dëshmo!'. Më pas zbriti ajeti: 'Sot përsosa për ju fenë tuaj, plotësova mirësinë Tim ndaj jush dhe zgjodha Islamit fe për ju!'."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Rabi'ah ibn Umayyah ibn Khalaf", "role": "Përsëritësi i Zërit", "description": "Repetoi fjalët e Hytbes së Profetit ﷺ me zë të lartë për turmën gjigante."},
+    {"name": "Ebu Bekr es-Siddik (R.A.)", "role": "Sahabi Vizionar", "description": "Chau se ajeti i përsosjes së fesë paralajmëronte afërsinë e ndërrimit të jetës së Profetit."},
+    {"name": "Umar ibn al-Khattab (R.A.)", "role": "Qajti në Arafat", "description": "Chau domethënien shpirtërore të përfundimit të shpalljes."}
+  ],
+  "quran": [
+    {
+      "arabic": "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا",
+      "translation": "Sot përsosa për ju fenë tuaj, plotësova mirësinë Tim ndaj jush dhe zgjodha për ju Islamin fe!",
+      "surah": "Al-Ma'idah",
+      "ayah": 3,
+      "explanation": "Ajeti i shpallur në Arafat gjatë Haxhit të Lamtumirës."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Al-Hajj",
+      "number": "1218",
+      "text": "Profeti ﷺ tha në Hytben e Lamtumirës: 'Njerëzimi është nga Ademi, e Ademi u krijua nga balta. Nuk ka meritë arabi ndaj jo-arabit përveçse me devotshmëri... Ju kam lënë diçka që po iu përmbajtët kurrë nuk do të humbisni: Librin e Allahut!'",
+      "explanation": "Testamenti i përhershëm moral e kushtetues i Profetit ﷺ."
+    }
+  ],
+  "lessons": [
+    "Shenjtëria e jetës, nderit dhe pasurisë private të çdo qenieje njerëzore.",
+    "Barazia rracore e kombëtare pa asnjë diskriminim.",
+    "Respektimi i dinjitetit të gruas si partnere e barabartë në shoqëri."
+  ],
+  "relatedArticles": ["conquest_of_makkah", "spread_of_islam"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["abu_bakr", "rabiah_ibn_umayyah"],
+  "summary": "Haxhi i Lamtumirës u bë kurora e profetësisë ku u shpallën të drejtat universale të njeriut dhe u dorëzua i plotë mesazhi hyjnor.",
+  "references": ["Sahih Muslim - Kitab al-Hajj", "Ar-Raheeq Al-Makhtum"]
+}

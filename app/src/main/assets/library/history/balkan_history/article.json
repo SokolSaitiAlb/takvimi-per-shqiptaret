@@ -1,0 +1,62 @@
+{
+  "id": "balkan_history",
+  "title": "Historia Islame në Ballkan & te Shqiptarët",
+  "category": "history",
+  "description": "Përhapja e Islamit ndër shqiptarë, roli i dijetarëve, xhamitë historike, trashëgimia kulturore dhe ruajtja e identitetit kombëtar e fetar.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Kontaktet e Para (Shek. XIII-XIV)", "description": "Lidhjet e para të tregtarëve myslimanë dhe dervishëve me trojet shqiptare."},
+    {"event": "Periudha Osmane (Shek. XV-XIX)", "description": "Përqafimi gradual i Islamit nga popullsia shqiptare dhe ngritja e qendrave qytetare (Shkodra, Berat, Prizren, Prishtinë, Gjirokastër)."},
+    {"event": "Ngritja e Xhamive Historike", "description": "Ndërtimi i kryeveprave arkitekturore si Xhamia e Et'hem Beut në Tiranë, Xhamia e Sinan Pashës në Prizren dhe Xhamia e Plumbit në Shkodër."},
+    {"event": "Roli i Dijetarëve & Rilindja Kombëtare", "description": "Kontributi i dijetarëve e hoxhallarëve shqiptarë (Sami Frashëri, Hoxha Tahsim, Hafiz Ali Korça, Ymer Prizreni) në mbrojtjen e gjuhës shqipe dhe trojeve kombëtare."},
+    {"event": "Sfida e Shekullit XX & Rilindja e Sotme", "description": "Qëndresa ndaj regjimit ateist komunist dhe rindërtimi i jetës fetare në Shqipëri, Kosovë e Maqedoninë e Veriut."}
+  ],
+  "sections": [
+    {
+      "title": "Përqafimi i Islamit ndër Shqiptarë",
+      "content": "Gjatë periudhës osmane, shqiptarët përqafuan Islamit në mënyrë masive. Ky proces u nxit nga afërsia e parimeve monoteiste islame me traditën vendase, mbrojtja gjeopolitike kundër asimilimit sllavo-bizantin dhe mundësitë e barabarta për ngritje në administratën e lartë perandorake."
+    },
+    {
+      "title": "Dijetarët Shqiptarë & Rilindja Kombëtare",
+      "content": "Dijetarët myslimanë luajtën rol kryesor në Lidhjen e Prizrenit (1878) dhe Rilindjen Kombëtare. Ymer Prizreni, Hafiz Ali Korça, Sami Frashëri e Hoxha Tahsim ishin mbështetësit më të mëdhenj të shkronjave shqipe, shkollave të para dhe pavarësisë së Shqipërisë më 1912."
+    },
+    {
+      "title": "Trashëgimia Arkitekturore & Toleranca Fetare",
+      "content": "Xhamitë e vjetra në Shkodër, Berat, Gjirokastër, Prizren e Shkup mbeten monumente të arkitekturës botërore. Shqiptarët njihen në të gjithë botën për modelin unik të harmonisë e tolerancës fetare mes myslimanëve e të krishterëve."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Ymer Prizreni", "role": "Udhëheqësi i Lidhjes së Prizrenit", "description": "Hoxha e patriotit i cili udhëhoqi organizatën e parë politike-ushtarake gjithëshqiptare."},
+    {"name": "Hafiz Ali Korça", "role": "Dijetar e Përkthyes", "description": "Përkthyesi i parë i Kuranit në gjuhën shqipe dhe mbrojtës i gjuhës kombëtare."},
+    {"name": "Sami Frashëri", "role": "Ideologu i Rilindjes", "description": "Ideologu i madh shqiptar dhe enciklopedisti i shquar i botës islame."}
+  ],
+  "quran": [
+    {
+      "arabic": "وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا",
+      "translation": "Dhe ju bëmë popuj e fise që të njiheni ndërmjet vete!",
+      "surah": "Al-Hujurat",
+      "ayah": 13,
+      "explanation": "Parimi islam i diversitetit kombëtar e gjuhësor si mirësi hyjnore."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Iman",
+      "number": "13",
+      "text": "Profeti ﷺ ka thënë: 'Asnjëri prej jush nuk ka besuar plotësisht derisa të dojë për vëllanë e tij atë që do për veten e vet!'",
+      "explanation": "Themelet e vëllazërisë dhe harmonisë shoqërore."
+    }
+  ],
+  "lessons": [
+    "Islami ruajti identitetin dhe ekzistencën e popullit shqiptar në shekujt më të vështirë të historisë.",
+    "Harmonia dhe respekti ndërfetar është pasuria më e çmuar e shoqërisë shqiptare.",
+    "Dija, atdhedashuria dhe besimi te Allahu ecin krah për krah."
+  ],
+  "relatedArticles": ["islamic_empires", "spread_of_islam"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["ali_ibn_abi_talib"],
+  "summary": "Historia islame në trojet shqiptare është histori e përqafimit të besimit monoteist, zhvillimit të kulturës, mbrojtjes së identitetit kombëtar dhe harmonisë shembullore ndërfetare.",
+  "references": ["Historia e Shqipërisë - Akademia e Shkencave", "Përqafimi i Islamit te Shqiptarët - H. Kalesi"]
+}

@@ -1,0 +1,13 @@
+{
+  "calculationMethod": "Muslim World League (Fajr: 18.0°, Isha: 17.0°)",
+  "cityId": "skopje",
+  "country": "North Macedonia",
+  "countryCode": "MK",
+  "latitude": 41.9982,
+  "longitude": 21.426,
+  "name": "Skopje",
+  "nativeName": "Skopje (Shkup)",
+  "source": "NamazVakti.com",
+  "sourceClassification": "ASTRONOMICAL_MWL",
+  "timezone": "Europe/Skopje"
+}

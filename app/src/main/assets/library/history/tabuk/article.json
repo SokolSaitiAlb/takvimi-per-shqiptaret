@@ -1,0 +1,62 @@
+{
+  "id": "tabuk",
+  "title": "Beteja e Tebukut (Ghazwat Tabuk / Xhajsh al-'Usrah)",
+  "category": "history",
+  "description": "Fushata e fundit ushtarake e Profetit Muhammad ﷺ në vitin 9 Hixhri, përgatitja në kohë vape e varfërie ('Usrah) dhe përballja me Perandorinë Bizantine.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Lajmi për Mobilizimin Bizantin", "description": "Lajmet se Perandori Bizantin Herakli po mbledh ushtri masive në veri të Shamit."},
+    {"event": "Përgatitja e Ushtrisë së Vështirësisë (Xhajsh al-'Usrah)", "description": "Mobilizimi i madh financiar ku Othmani (R.A.) dhuron 300 deve e 1000 dinarë flori."},
+    {"event": "Marshi i Gjatë në Vapën e Shkretëtirës", "description": "30,000 myslimanë udhëtojnë qindra kilometra drejt kufirit me Shamin."},
+    {"event": "Tërhiqja e Ushtrisë Bizantine", "description": "Bizantinët tërhiqen nga frika pa filluar dyluftimet e drejtpërdrejta."},
+    {"event": "Pendimi i Tre Sahabëve që Mbetën Mbrapa", "description": "Historia prekëse e Ka'b ibn Malik, Murarah ibn al-Rabi' dhe Hilal ibn Umayyah."}
+  ],
+  "sections": [
+    {
+      "title": "Mobilizimi në Kohën e Vështirësisë",
+      "content": "Në verën e nxehtë të vitit 9 Hixhri, kur fruta t'i pjekura prisnin vjeljen në Medinë, u përhap lajmi se ushtria bizantine po përgatitej për mësymje. Profeti ﷺ shpalli hapur synimin e fushatës për të testuar sinqeritetin e besimtarëve. Kjo fushatë u quajt 'Ushtria e Vështirësisë' (Xhajsh al-'Usrah)."
+    },
+    {
+      "title": "Sacrificat Financiale të Sahabëve",
+      "content": "Për financimin e ushtrisë prej 30,000 luftëtarësh, Ebu Bekri (R.A.) solli të gjithë pasurinë e tij shtëpiake. Omeri (R.A.) solli gjysmën e pasurisë. Othman ibn Affan (R.A.) pajisi një të tretën e ushtrisë duke dhuruar 300 deve të ngarkuara me pajisje dhe 1000 dinarë flori, për të cilin Profeti ﷺ tha: 'Çfarëdo që të bëjë Othmani pas kësaj dite, nuk i bën dëm!'."
+    },
+    {
+      "title": "Rezultati i Fushatës & Pendimi i Ka'b ibn Malik",
+      "content": "Kur ushtria islame mbërriti në Tebuk, Bizantinët u frikësuan nga vendosmëria e myslimanëve dhe u tërhoqën prapa kufijve të tyre. Profeti ﷺ nënshkroi marrëveshje paqeje me fiset e kufirit. Pas kthimit në Medinë, zbritën ajetet që pranuan pendimin e sinqertë të tri sahabëve që patën mbetur mbrapa pa arsye."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Othman ibn Affan (R.A.)", "role": "Financuesi i Ushtrisë", "description": "Pajisi një të tretën e ushtrisë Xhajsh al-'Usrah."},
+    {"name": "Ka'b ibn Malik (R.A.)", "role": "Sahabi i Penduar", "description": "Tregon historinë e vetërrëfimit të sinqertë dhe faljes hyjnore."},
+    {"name": "Herakli (Heraclius)", "role": "Perandori Bizantin", "description": "Mbledhësi i trupave bizantine në veri."}
+  ],
+  "quran": [
+    {
+      "arabic": "لَّقَد تَّابَ اللَّهُ عَلَى النَّبِيِّ وَالْمُهَاجِرِينَ وَالْأَنصَارِ الَّذِينَ اتَّبَعُوهُ فِي سَاعَةِ الْعُسْرَةِ",
+      "translation": "Allahu jau pranoi pendimin Profetit, Muhaxhirëve dhe Ensarëve që e ndoqën atë në orën e vështirësisë!",
+      "surah": "At-Tawbah",
+      "ayah": 117,
+      "explanation": "Pranimi i veprës sublime të pjesëmarrësve në Tebuk."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "4418",
+      "text": "Profeti ﷺ tha kur doli për Tebuk: 'Ka disa njerëz në Medinë që në çdo luginë e rrugë që keni përshkuar, ata kanë qenë me ju me qëllim, por i ka penguar arsyeja e justifikuar!'",
+      "explanation": "Shpërblimi i nijetit të sinqertë edhe kur trupi nuk mund të udhëtojë."
+    }
+  ],
+  "lessons": [
+    "Sacrifikimi financiar i pakufizuar në kohë krizash për mbrojtjen e atdheut e besimit.",
+    "Sinqeriteti në rrëfimin e gabimit është rruga e vetme drejt faljes hyjnore.",
+    "Fuqia e parandalimit ushtarak përmes tregimit të vendosmërisë."
+  ],
+  "relatedArticles": ["hunayn", "farewell_hajj"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["othman_ibn_affan", "abu_bakr", "umar_ibn_al_khattab"],
+  "summary": "Beteja e Tebukut shënoi marshimin e fundit profetik, ku sprova e vapës e varfërisë zbuloi besnikërinë e thellë të besimtarëve dhe fuqizoi autoritetin ndërkombëtar të shtetit islam.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

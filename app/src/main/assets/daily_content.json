@@ -1,0 +1,29 @@
+{
+  "comment": "Preconfigured daily pairings for rotation which can be parsed or fallback to deterministic offsets to handle larger datasets",
+  "featured_days": [
+    {
+      "day_index": 1,
+      "dhikr_id": "dhikr_morning_1",
+      "dua_id": "dua_morning_1",
+      "hadith_id": "hadith_faith_1"
+    },
+    {
+      "day_index": 2,
+      "dhikr_id": "dhikr_protection_1",
+      "dua_id": "dua_protection_1",
+      "hadith_id": "hadith_character_1"
+    },
+    {
+      "day_index": 3,
+      "dhikr_id": "dhikr_gratitude_1",
+      "dua_id": "dua_rizq_1",
+      "hadith_id": "hadith_knowledge_1"
+    },
+    {
+      "day_index": 4,
+      "dhikr_id": "dhikr_prayer_1",
+      "dua_id": "dua_prayer_1",
+      "hadith_id": "hadith_prayer_1"
+    }
+  ]
+}

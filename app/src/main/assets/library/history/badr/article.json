@@ -1,0 +1,62 @@
+{
+  "id": "badr",
+  "title": "Beteja e Bedrit (Ghazwat Badr)",
+  "category": "history",
+  "description": "Beteja e parë vendimtare midis të mirës dhe të keqes ('Yaum al-Furqan') më 17 Ramazan të vitit 2 Hixhri.",
+  "readingTime": 9,
+  "heroImage": "",
+  "timeline": [
+    {"event": "Dalja për Karavanin e Ebu Sufjanit", "description": "Myslimanët dalin me 313 veta për të marrë mbrapsht pasurinë e grabitur nga Kurejshët."},
+    {"event": "Ndryshimi i Plani & Ushtria Mekkase", "description": "Ebu Sufjani shmang karavanin, por Ebu Xhehli këmbëngul për luftë me 1000 ushtarë të armatosur dhi."},
+    {"event": "Dyluftimet e Para", "description": "Hamza, Aliu dhe Ubejde ibn al-Harith fitojnë dyluftimet e para përballë parësisë kurejshe."},
+    {"event": "Zbritja e Engjëjve", "description": "Allahu dërgon 1000 engjëj për të ndihmuar besimtarët pas lutjes së zjarrtë të Profetit ﷺ."},
+    {"event": "Fitorja Madhështore", "description": "Vrasja e Ebu Xhehlit dhe 70 krerëve kurejshë, marrja e 70 robërve dhe triumfi i besimit."}
+  ],
+  "sections": [
+    {
+      "title": "Shkaku & Përgatitja",
+      "content": "Pasi Kurejshët kishin konfiskuar të gjithë pasurinë e myslimanëve që emigruan në Medinë, Profeti ﷺ vendosi të ndërpriste karavanin e tyre tregtar të udhëhequr nga Ebu Sufjani. Megjithatë, karavani u shpëtua dhe Kurejshët dërguan një ushtri prej 1000 luftëtarësh me synim shkatërrimin e tërësishëm të myslimanëve."
+    },
+    {
+      "title": "Konsultimi & Lutja e Profetit",
+      "content": "Profeti ﷺ u konsultua me Ensarët dhe Muhaxhirët. Sa'd ibn Mu'adh tha fjalët historike: 'O i Dërguari i Allahut, po të na futësh në këtë det, do të hyjmë me ty!'. Në natën e betejës, Profeti ﷺ u lut me lot në sy në çadrën e tij: 'O Allah, nëse shkatërrohet kjo pakicë sot, nuk do të adhurohesh më mbi tokë!'."
+    },
+    {
+      "title": "Përfundimi dhe Trajtimi i Robërve",
+      "content": "Me ndihmën e Allahut dhe zbritjen e engjëjve, myslimanët korrën një fitore të jashtëzakonshme. Profeti ﷺ vendosi një standard të paprecedentë në historinë ushtarake: robërit e luftës që dinin të shkruanin e të lexonin liroheshin nëse u mësonin shkrim-leximin 10 fëmijëve medinas."
+    }
+  ],
+  "historicalFigures": [
+    {"name": "Hamza ibn 'Abd al-Muttalib (R.A.)", "role": "Luftëtari i Allahut", "description": "Trimi i madh që udhëhoqi vijën e parë të betejës."},
+    {"name": "Ebu Xhehl (Amr ibn Hisham)", "role": "Udhëheqësi Kurejsh", "description": "Armiku më i betuar i Islamit i cili u vra në Bedër."},
+    {"name": "Sa'd ibn Mu'adh (R.A.)", "role": "Përfaqësuesi i Ensarëve", "description": "Konfirmoi besnikërinë e plotë të Ensarëve për luftën e drejtë."}
+  ],
+  "quran": [
+    {
+      "arabic": "وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ ۖ فَاتَّقُوا اللَّهَ لَعَلَّكُمْ تَشْكُرُونَ",
+      "translation": "Allahu u ndihmoi juve në Bedër kur ishit të paktë në numër, prandaj kijeni frikë Allahun që të falënderoni!",
+      "surah": "Ali 'Imran",
+      "ayah": 123,
+      "explanation": "Ajeti që kujton fitoren hyjnore në Bedër."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "book": "Al-Maghazi",
+      "number": "3953",
+      "text": "Profeti ﷺ tha ditën e Bedrit: 'Ky është Xhibrili i hipur në calën e tij të luftës, me armët e tij gati!'",
+      "explanation": "Dëshmi për pjesëmarrjen e engjëjve në betejën e Bedrit."
+    }
+  ],
+  "lessons": [
+    "Fitorja nuk varet nga numri apo armatimi, por nga besimi dhe ndihma hyjnore.",
+    "Konsultimi (Shura) me bashkëpunëtorët para çdo vendimi të rëndësishëm.",
+    "Humanizmi i lartë islam në trajtimin e robërve të luftës."
+  ],
+  "relatedArticles": ["madinah", "uhud"],
+  "relatedProphets": ["muhammad"],
+  "relatedCompanions": ["ali_ibn_abi_talib", "hamza_ibn_abd_al_muttalib", "sad_ibn_muadh"],
+  "summary": "Beteja e Bedrit ishte Dita e Dallimit ('Yaum al-Furqan') që vërtetoi fuqinë e besimit mbi forcën materiale dhe ngriti autoritetin e shtetit islam.",
+  "references": ["Ar-Raheeq Al-Makhtum", "Sahih Al-Bukhari"]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "muharrem",
+  "title": "Muharremi",
+  "category": "events",
+  "description": "Muaji i parë i kalendarit Islam dhe një nga katër muajt e shenjtë.",
+  "readingTime": 10,
+  "eventMonth": "Muharrem",
+  "heroImage": "ic_muharram",
+  "introduction": "Muharremi është muaji i parë i kalendarit hixhri dhe një nga katër muajt e shenjtë. Ai shënon fillimin e vitit të ri islamik dhe përmban ditë të rëndësishme si dita e Ashurasë.",
+  "timeline": [
+    {
+      "event": "Fillimi i Vitit",
+      "description": "Viti i ri hixhri fillon me muajin Muharrem."
+    },
+    {
+      "event": "Hixhreti",
+      "description": "Edhe pse ndodhi në muaj të tjerë, kalendari fillon bazuar në ngjarjen e Hixhretit të Profetit ﷺ."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Muaj i Shenjtë",
+      "content": "Allahu e ka veçuar këtë muaj si të shenjtë. Lufta në këtë muaj është e ndaluar dhe mëkatet rëndojnë më shumë, por edhe veprat e mira shpërblehen shumëfish."
+    }
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ",
+      "translation": "Numri i muajve te Allahu është dymbëdhjetë muaj në librin e Allahut, që nga dita kur Ai krijoi qiejt dhe tokën. Prej tyre katër janë të shenjtë.",
+      "surah": "Et-Teube",
+      "ayah": 36
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Libri i Agjërimit",
+      "number": "1163",
+      "text": "Agjërimi më i vlefshëm pas atij të Ramazanit është agjërimi në muajin e Allahut, Muharrem.",
+      "explanation": "Tregon se agjërimi vullnetar është shumë i preferuar në këtë muaj."
+    }
+  ],
+  "sunnah": [
+    "Agjërimi i ditës së Ashurasë (10 Muharrem)",
+    "Agjërimi i ditës së 9-të të Muharremit bashkë me të 10-ën"
+  ],
+  "recommendedActs": [
+    "Shtimi i agjërimit nafile",
+    "Shtimi i dhikrit dhe sadakasë"
+  ],
+  "mistakes": [
+    "Besimi se muaji Muharrem sjell fatkeqësi (besim i kotë).",
+    "Shmangia e martesave ose festave në këtë muaj pa asnjë bazë fetare."
+  ],
+  "summary": "Muharremi është një mundësi për të nisur vitin e ri hixhri me adhurime dhe pastrim të shpirtit, veçanërisht përmes agjërimit.",
+  "references": [
+    "Fazael el-Eukat"
+  ]
+}

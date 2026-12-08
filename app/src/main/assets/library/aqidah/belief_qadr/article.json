@@ -1,0 +1,76 @@
+{
+  "id": "belief_qadr",
+  "title": "Besimi në Kader (Përcaktimin Hyjnor)",
+  "category": "aqidah",
+  "description": "Katër shkallët e Kaderit (Dituria, Shkrimi, Vullneti, Krijimi) dhe marrëdhënia me përgjegjësinë e vullnetin e lirë të njeriut.",
+  "readingTime": 10,
+  "heroImage": "",
+  "sections": [
+    {
+      "title": "Kuptimi i Kaderit",
+      "content": "Kaderi do të thotë besimi se Allahu ka ditur, ka shkruar, ka dëshiruar dhe ka krijuar çdo gjë që ndodh në gjithësi nga e kaluara, e tashmëja e e ardhmja me urtësi absolute."
+    },
+    {
+      "title": "Katër Shkallët e Kaderit (Maratib al-Qadar)",
+      "content": "Besimi i plotë në Kader kërkon pohimin e 4 shkallëve: 1) Dituria e Allahut që përfshin çdo gjë; 2) Shkrimi i të gjitha ngjarjeve në Lehvi Mahfudz (Tabelën e Ruajtur) 50 mijë vjet para se të krijoheshin qiejt e toka; 3) Vullneti (Mashi'ah) hyjnor që zbatohet pa asnjë pengesë; 4) Krijimi (Khalaq) i çdo qenieje e vepre."
+    },
+    {
+      "title": "Vullneti i Njeriut & Përgjegjësia Moral",
+      "content": "Allahu i ka dhënë njeriut mendje, vullnet të lirë e mundësi zgjedhjeje për veprat e tij. Njeriu nuk është i detyruar me forcë (si gjethe në erë), por zgjedh rrugën me dëshirën e tij dhe mban përgjegjësi të plotë për zgjedhjet."
+    },
+    {
+      "title": "Dobitë e Besimit te Kaderi",
+      "content": "Besimi te Kaderi largon dëshpërimin kur godet ndonjë fatkeqësi, sepse e di se ajo nuk mund të shmangej, si dhe largon mendjemadhësinë kur arrin sukses, sepse mirësia i takon Allahut."
+    }
+  ],
+  "faq": [
+    {
+      "question": "A e ndryshon Duaja (Lutja) Kaderin?",
+      "answer": "Në Sunet përmendet se 'Nuk e kthen Kaderin asgjë përveç Duasë'. Kjo do të thotë se vetë duaja dhe ndryshimi përmes saj ishin të shkruara që më parë në Diturinë e Allahut."
+    }
+  ],
+  "examples": [
+    "Thënia 'Elhamdulilah ala kulli hal' (Falënderimi i takon Allahut në çdo gjendje) kur përballesh me një humbje apo sprovë.",
+    "Mos thënia 'Ah sikur të kisha bërë kështu...', sepse thënia 'sikur' i hap derën punës së shejtanit."
+  ],
+  "quran": [
+    {
+      "arabic": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
+      "translation": "Vërtet, Ne çdo gjë e kemi krijuar me përcaktim të saktë (Kader)!",
+      "surah": "Al-Qamar",
+      "ayah": 49,
+      "explanation": "Afirmimi kuranor se gjithçka zhvillohet sipas masës hyjnore."
+    },
+    {
+      "arabic": "مَا أَصَابَ مِنْ مُصِيبَةٍ فِي الأَرْضِ وَلا فِي أَنْفُسِكُمْ إِلا فِي كِتَابٍ مِنْ قَبْلِ أَنْ نَبْرَأَهَا",
+      "translation": "Nuk ndodh asnjë fatkeqësi në tokë e as në vetet tuaja, pa qenë e shkruar në Libër para se ta krijojmë atë!",
+      "surah": "Al-Hadid",
+      "ayah": 22,
+      "explanation": "Shkrimi i të gjitha ngjarjeve që më parë në Lehvi Mahfudz."
+    }
+  ],
+  "hadith": [
+    {
+      "collection": "Sahih Muslim",
+      "book": "Kitab al-Qadar",
+      "number": "2653",
+      "text": "Profeti ﷺ ka thënë: 'Allahu i ka shkruar përcaktimet e krijesave pesëdhjetë mijë vjet para se të krijonte qiejt dhe tokën, ndërsa Arshi i Tij ishte mbi ujë!'",
+      "explanation": "Koha origjinale e shkrimit të Kaderit hyjnor."
+    }
+  ],
+  "warnings": [
+    "Mos përdorni Kaderin si arsyetim për të bërë gjynahe apo për të mos u falur; sepse ju nuk e dini se çfarë është shkruar para se ta bëni zgjedhjen."
+  ],
+  "commonMisunderstandings": [
+    {
+      "misunderstanding": "Nëse gjithçka është e shkruar, atëherë s'ka kuptim të punojmë apo të lutemi.",
+      "clarification": "Profeti ﷺ u përgjigj pikërisht ndaj kësaj pyetjeje duke thënë: 'Veproni! Sepse secilit do t'i lehtësohet ajo për të cilën është krijuar!'."
+    }
+  ],
+  "lessons": [
+    "Besimi te Kaderi garanton stabilitet psikologjik absolut gjatë krizave.",
+    "Allahu nuk bën kurrë padrejtësi; urtësia e Tij është më e madhe se kuptimi ynë momental."
+  ],
+  "summary": "Besimi në Kader është pohimi se Dituria, Shkrimi, Vullneti dhe Krijimi i Allahut përfshijnë gjithçka, ndërsa njeriu posedon vullnetin e lirë e përgjegjësinë për veprat e tij.",
+  "references": ["Sharh al-Aqeedah al-Wasitiyyah", "Sahih Muslim"]
+}

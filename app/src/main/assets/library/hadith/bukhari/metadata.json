@@ -1,0 +1,38 @@
+{
+  "id": "bukhari",
+  "title": "Sahih Buhari",
+  "author": "Imam el-Buhari",
+  "description": "Libri më autentik i mbledhur i thënieve dhe veprave të Profetit Muhammed ﷺ.",
+  "books": [
+    {
+      "id": "faith",
+      "title": "Libri i Besimit (Imani)",
+      "count": 5
+    },
+    {
+      "id": "prayer",
+      "title": "Libri i Namazit",
+      "count": 5
+    },
+    {
+      "id": "fasting",
+      "title": "Libri i Agjërimit",
+      "count": 4
+    },
+    {
+      "id": "zakat",
+      "title": "Libri i Zekatit",
+      "count": 3
+    },
+    {
+      "id": "hajj",
+      "title": "Libri i Haxhit",
+      "count": 3
+    },
+    {
+      "id": "manners",
+      "title": "Libri i Moralit (Edebit)",
+      "count": 4
+    }
+  ]
+}

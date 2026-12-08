@@ -1,0 +1,164 @@
+{
+  "id": "after_prayer",
+  "title": "Dhikri pas Namazit",
+  "category": "adhkar",
+  "description": "Zbukuroni dhe plotësoni namazin tuaj me dhikrin e transmetuar pas farzeve.",
+  "readingTime": 5,
+  "arabic": "أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ",
+  "transliteration": "Astaghfirullah, Astaghfirullah, Astaghfirullah",
+  "translation": "Kërkoj falje te Allahu, Kërkoj falje te Allahu, Kërkoj falje te Allahu.",
+  "meaning": "Kërkim falje për ndonjë lëshim gjatë faljes së namazit.",
+  "benefits": [
+    "Plotësimi i mangësive të namazit",
+    "Pasaardhës i rregullt i Sunnetit",
+    "Shpërblime të mëdha ditore"
+  ],
+  "repetitions": 3,
+  "hadith": [
+    {
+      "source": "Sahih Muslim",
+      "authenticity": "Sahih",
+      "reference": "591"
+    }
+  ],
+  "quran": [],
+  "references": [
+    "Hisnul Muslim"
+  ],
+  "tags": [
+    "namaz",
+    "tasbih",
+    "sunnet"
+  ],
+  "difficulty": "E lehtë",
+  "audio": "",
+  "notes": "Thuhet menjëherë pas dhënies së selamit në namazet farz.",
+  "favorite": false,
+  "sections": [
+    {
+      "id": "ap_1",
+      "title": "Kërkimfalja dhe Paqja",
+      "arabic": "أَسْتَغْفِرُ اللَّهَ (٣) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      "transliteration": "Astaghfirullah (3x). Allahumma antas-Salam wa minkas-Salam tabarakta ya Dhal-Jalali wal-Ikram.",
+      "translation": "Kërkoj falje te Allahu (3x). O Allah, Ti je Paqja dhe prej Teje vjen paqja. I bekuar je Ti, o Possedues i Madhështisë dhe Nderimit.",
+      "meaning": "Lutja e parë menjëherë pas selamit.",
+      "benefits": [
+        "Sunnet i konfirmuar pas çdo farzi"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "591"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "namaz",
+        "istighfar"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "ap_2",
+      "title": "Tesbihati 33-33-33 (SubhanAllah, Alhamdulillah, Allahu Akbar)",
+      "arabic": "سُبْحَانَ اللَّهِ (٣٣) الْحَمْدُ لِلَّهِ (٣٣) اللَّهُ أَكْبَرُ (٣٣)",
+      "transliteration": "SubhanAllah (33x), Alhamdulillah (33x), Allahu Akbar (33x).",
+      "translation": "Lavdi i qoftë Allahut (33x), Falënderimi i takon Allahut (33x), Allahu është më i Madhi (33x).",
+      "meaning": "Cikli kryesor i tesbihut pas namazit.",
+      "benefits": [
+        "Falje e mëkateve edhe nëse janë sa shkuma e detit"
+      ],
+      "repetitions": 33,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "597"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "tasbih",
+        "tahmid",
+        "takbir"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Me plotësimin e të 100-tës: La ilaha illallahu wahdahu la sharika lah..."
+    },
+    {
+      "id": "ap_3",
+      "title": "Plotësimi i 100-tës",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir.",
+      "translation": "Nuk ka ilah tjetër përveç Allahut të Vetëm e pa ortak. Atij i takon sundimi dhe falënderimi dhe Ai është i Fuqishëm për çdo gjë.",
+      "meaning": "Deklarimi i njëshmërisë pas tesbihut.",
+      "benefits": [
+        "Plotëson dhikrin prej 100 tesbiheve"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sahih Muslim",
+          "authenticity": "Sahih",
+          "reference": "597"
+        }
+      ],
+      "quran": [],
+      "references": [
+        "Muslim"
+      ],
+      "tags": [
+        "teuhid"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": ""
+    },
+    {
+      "id": "ap_4",
+      "title": "Ayatul Kursi pas Namazit",
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
+      "transliteration": "Allahu la ilaha illa huwal-Hayyul-Qayyum...",
+      "translation": "Allahu! Nuk ka zot tjetër përveç Tij, të Gjallit, Vetëbestejshmit...",
+      "meaning": "Verseti më i lartë pas namazit.",
+      "benefits": [
+        "Nuk e pengon asgjë nga hyrja në Xhenet përveç vdekjes"
+      ],
+      "repetitions": 1,
+      "hadith": [
+        {
+          "source": "Sunan an-Nasa'i",
+          "authenticity": "Sahih",
+          "reference": "9928"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "El-Baqarah",
+          "verse": "255"
+        }
+      ],
+      "references": [
+        "An-Nasa'i"
+      ],
+      "tags": [
+        "ayatul-kursi",
+        "xhenet"
+      ],
+      "difficulty": "E mesme",
+      "audio": "",
+      "notes": "Lexohet pas çdo namazi farz."
+    }
+  ]
+}

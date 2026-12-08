@@ -1,0 +1,3154 @@
+[
+  {
+    "type": "node",
+    "id": 4948150930,
+    "lat": 42.4567346,
+    "lon": 21.4324352,
+    "tags": {
+      "amenity": "place_of_worship",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "node",
+    "id": 4951201687,
+    "lat": 42.3725095,
+    "lon": 21.4181873,
+    "tags": {
+      "amenity": "place_of_worship",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "node",
+    "id": 6380604668,
+    "lat": 42.3314862,
+    "lon": 21.4673816,
+    "tags": {
+      "amenity": "place_of_worship",
+      "denomination": "Muslim",
+      "name": "Xhamia Godenit",
+      "religion": "muslim",
+      "wheelchair": "no"
+    }
+  },
+  {
+    "type": "node",
+    "id": 10913178105,
+    "lat": 42.6741409,
+    "lon": 21.6867645,
+    "tags": {
+      "addr:street": "Bejtullah Kqiku",
+      "amenity": "school",
+      "grades": "1-9",
+      "name": "Shkolla e Velegllaves",
+      "name:en": "Shkolla e Velegllaves",
+      "opening_hours": "24/7",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "node",
+    "id": 11286681976,
+    "lat": 42.549678,
+    "lon": 21.5973981,
+    "tags": {
+      "addr:city": "Kamenice",
+      "addr:housenumber": "598",
+      "addr:postcode": "62000",
+      "addr:street": "Rafet Isufi",
+      "amenity": "place_of_worship",
+      "name": "Xhamia e Madhe e Koretinit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 91096578,
+    "center": {
+      "lat": 42.468257,
+      "lon": 21.7559941
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 91097076,
+    "center": {
+      "lat": 42.4741327,
+      "lon": 21.7440482
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "name:sq": "Varrezat e Ternocit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 91098442,
+    "center": {
+      "lat": 42.3829125,
+      "lon": 21.7323152
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "name": "Varrezat e Poshtme",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 91609795,
+    "center": {
+      "lat": 42.298185,
+      "lon": 21.6413058
+    },
+    "tags": {
+      "addr:housenumber": "50",
+      "addr:street": "Норча",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name:sq": "Xhamija e Norçes",
+      "ref:RS:kucni_broj": "6149714",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 244517448,
+    "center": {
+      "lat": 42.5465788,
+      "lon": 21.6797306
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "name": "Varrezat E fshatit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 255774448,
+    "center": {
+      "lat": 42.5478006,
+      "lon": 21.6795
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhamia",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 280201295,
+    "center": {
+      "lat": 42.423197,
+      "lon": 21.4863217
+    },
+    "tags": {
+      "addr:city": "Velekince",
+      "addr:postcode": "60000",
+      "addr:street": "Morava",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia vjetër",
+      "name:en": "Old Mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 306022214,
+    "center": {
+      "lat": 42.3821549,
+      "lon": 21.7331297
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "building:levels": "2",
+      "height": "25",
+      "name": "Xhamija e Poshtme",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 311309882,
+    "center": {
+      "lat": 42.3019798,
+      "lon": 21.5327244
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 338763634,
+    "center": {
+      "lat": 42.5720135,
+      "lon": 21.7556377
+    },
+    "tags": {
+      "addr:housenumber": "69a",
+      "addr:street": "Муховац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "int_name": "Dzamija Muhovac",
+      "name": "Џамија Муховац",
+      "name:sq": "Xhamia Muhoc",
+      "name:sr": "Џамија Муховац",
+      "name:sr-Latn": "Džamija Muhovac",
+      "ref:RS:kucni_broj": "6098511",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 352403854,
+    "center": {
+      "lat": 42.283946,
+      "lon": 21.3903205
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 378998629,
+    "center": {
+      "lat": 42.2841174,
+      "lon": 21.6987598
+    },
+    "tags": {
+      "addr:housenumber": "113",
+      "addr:street": "Чукарка",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name": "Xhamija e Cukarkes",
+      "ref:RS:kucni_broj": "6152035",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 381386274,
+    "center": {
+      "lat": 42.2556051,
+      "lon": 21.6632391
+    },
+    "tags": {
+      "addr:housenumber": "200",
+      "addr:street": "Миратовац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6149303",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 381395185,
+    "center": {
+      "lat": 42.2608959,
+      "lon": 21.6643302
+    },
+    "tags": {
+      "addr:housenumber": "46",
+      "addr:street": "Миратовац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6149159",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 386858030,
+    "center": {
+      "lat": 42.6342822,
+      "lon": 21.3931207
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 392450259,
+    "center": {
+      "lat": 42.4239979,
+      "lon": 21.4895022
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e fshatit Velekincë",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 412949511,
+    "center": {
+      "lat": 42.4721192,
+      "lon": 21.4563439
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia Dardania II",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 429974098,
+    "center": {
+      "lat": 42.7353147,
+      "lon": 21.4406614
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 442178992,
+    "center": {
+      "lat": 42.16144,
+      "lon": 21.6671444
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 443610364,
+    "center": {
+      "lat": 42.4272999,
+      "lon": 21.4817905
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia e Fshatiti Velekincë",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 446498878,
+    "center": {
+      "lat": 42.3224928,
+      "lon": 21.3590176
+    },
+    "tags": {
+      "addr:city": "Viti",
+      "addr:postcode": "61000",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhamia e Vitisë",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 459215761,
+    "center": {
+      "lat": 42.4468303,
+      "lon": 21.472077
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "description": "Adresa nuk është e saktë!",
+      "name": "Xhamia \"Ebu Hanife\"",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460151743,
+    "center": {
+      "lat": 42.4621798,
+      "lon": 21.470942
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:street": "Esat Berisha",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "loc_name": "Xhamia e Vogel",
+      "name": "Xhamia \"Mulla Idrizi\"",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460152384,
+    "center": {
+      "lat": 42.4646966,
+      "lon": 21.4699647
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "Adem Jashari",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "internet_access": "wlan",
+      "name": "Xhamia Madhe",
+      "opening_hours": "24/7",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460202585,
+    "center": {
+      "lat": 42.4677835,
+      "lon": 21.4677607
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "Adem Jashari",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "building:levels": "2",
+      "denomination": "sunni",
+      "description": "Atik Mosque, otherwise known as Madrasah Mosque, was built in the 17th century. It is the first mosque built in the city. The notes speak of the completion of the works in 1606, but there are also writings that speak of the year 1609.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/Xhamia_Atik.jpg",
+      "name": "Xhamia Medresesë '' Atik Xhamia''",
+      "name:en": "Mosque of Madrasah",
+      "religion": "muslim",
+      "start_date": "1606",
+      "wikidata": "Q25572431",
+      "wikipedia": "sq:Xhamia Atik"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460316631,
+    "center": {
+      "lat": 42.4536209,
+      "lon": 21.4554846
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia \"El Kudus\"",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460319601,
+    "center": {
+      "lat": 42.42161,
+      "lon": 21.4199593
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia e Fshatit Cërrnicë",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460340736,
+    "center": {
+      "lat": 42.4107805,
+      "lon": 21.5711362
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460341244,
+    "center": {
+      "lat": 42.409194,
+      "lon": 21.5701549
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460341783,
+    "center": {
+      "lat": 42.4031629,
+      "lon": 21.5706883
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "Rruga Pogragjë - Llovcë",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia e Llovcës",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 460416072,
+    "center": {
+      "lat": 42.4645244,
+      "lon": 21.3262965
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "name": "Varrezat e Fshatit Gadish",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 484329658,
+    "center": {
+      "lat": 42.152151,
+      "lon": 21.595508
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 484330935,
+    "center": {
+      "lat": 42.2581242,
+      "lon": 21.399045
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 484332266,
+    "center": {
+      "lat": 42.302173,
+      "lon": 21.3864334
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 490744481,
+    "center": {
+      "lat": 42.5544054,
+      "lon": 21.6562113
+    },
+    "tags": {
+      "addr:city": "Muçivërc",
+      "addr:postcode": "62070",
+      "addr:street": "Pajazit Bojku",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia e fshatit Muçivërc",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 504669702,
+    "center": {
+      "lat": 42.4567361,
+      "lon": 21.4324413
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 504669703,
+    "center": {
+      "lat": 42.4567069,
+      "lon": 21.4316954
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 505088518,
+    "center": {
+      "lat": 42.3482149,
+      "lon": 21.4213825
+    },
+    "tags": {
+      "addr:street": "Kenan Halimi",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia Aziz Sadiku",
+      "name:en": "Aziz Sadiku Mosque",
+      "name:sq": "Xhamia Aziz Sadiku-Skifteraj",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 505088521,
+    "center": {
+      "lat": 42.3725006,
+      "lon": 21.4181819
+    },
+    "tags": {
+      "building": "mosque"
+    }
+  },
+  {
+    "type": "way",
+    "id": 505088523,
+    "center": {
+      "lat": 42.4255037,
+      "lon": 21.4518437
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 543534842,
+    "center": {
+      "lat": 42.3875505,
+      "lon": 21.7436267
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "building:levels": "2",
+      "denomination": "sunni",
+      "height": "20",
+      "name:sq": "Xhamija e Korbajve",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 583125134,
+    "center": {
+      "lat": 42.8178649,
+      "lon": 21.3443326
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 587437388,
+    "center": {
+      "lat": 42.4529933,
+      "lon": 21.5064162
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 640048700,
+    "center": {
+      "lat": 42.4899681,
+      "lon": 21.5243136
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "name": "Varrezat e Kmetocit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 645232753,
+    "center": {
+      "lat": 42.4907973,
+      "lon": 21.5228473
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 646288788,
+    "center": {
+      "lat": 42.4783195,
+      "lon": 21.5257217
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 650706966,
+    "center": {
+      "lat": 42.4602136,
+      "lon": 21.4541469
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:housenumber": "1",
+      "addr:postcode": "60000",
+      "addr:street": "Nijazi Osmani",
+      "amenity": "school",
+      "denomination": "sunni",
+      "name": "Sadullah Brestovci",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 654263470,
+    "center": {
+      "lat": 42.4720498,
+      "lon": 21.4689794
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 659272961,
+    "center": {
+      "lat": 42.4200083,
+      "lon": 21.6075809
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 673618546,
+    "center": {
+      "lat": 42.4539525,
+      "lon": 21.5609974
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 673876593,
+    "center": {
+      "lat": 42.3540532,
+      "lon": 21.7437616
+    },
+    "tags": {
+      "addr:housenumber": "397",
+      "addr:street": "Биљача",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "building:levels": "2",
+      "height": "15",
+      "name:sq": "Xhamija e Poshtme",
+      "ref:RS:kucni_broj": "6102110",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 673978367,
+    "center": {
+      "lat": 42.3798431,
+      "lon": 21.740497
+    },
+    "tags": {
+      "building": "mosque",
+      "building:levels": "2",
+      "height": "22",
+      "name:sq": "Xhamija e Shimshirve"
+    }
+  },
+  {
+    "type": "way",
+    "id": 674816629,
+    "center": {
+      "lat": 42.4727468,
+      "lon": 21.5695146
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 674816638,
+    "center": {
+      "lat": 42.4738759,
+      "lon": 21.571691
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 675789493,
+    "center": {
+      "lat": 42.4597534,
+      "lon": 21.5231739
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 676052834,
+    "center": {
+      "lat": 42.3929742,
+      "lon": 21.6899498
+    },
+    "tags": {
+      "addr:housenumber": "16",
+      "addr:street": "Летовица",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name:sq": "Xhamije e Eperme",
+      "ref:RS:kucni_broj": "6100876",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 676570033,
+    "center": {
+      "lat": 42.4731527,
+      "lon": 21.7401848
+    },
+    "tags": {
+      "addr:housenumber": "16",
+      "addr:street": "Велики Трновац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name:sq": "Xhamija e Re",
+      "ref:RS:kucni_broj": "6103353",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 677217999,
+    "center": {
+      "lat": 42.3842604,
+      "lon": 21.5944872
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia e Sllubicës",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 677255586,
+    "center": {
+      "lat": 42.4370787,
+      "lon": 21.5126019
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 677530117,
+    "center": {
+      "lat": 42.4775589,
+      "lon": 21.7402472
+    },
+    "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Велики Трновац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name:sq": "Xhamija e Mesit",
+      "ref:RS:kucni_broj": "6103352",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 682965950,
+    "center": {
+      "lat": 42.5695793,
+      "lon": 21.7547853
+    },
+    "tags": {
+      "amenity": "school",
+      "denomination": "sunni",
+      "int_name": "OS „Midjeni”",
+      "name": "ОШ „Миђени”",
+      "name:sq": "Sh.f. \"Migjeni\"",
+      "name:sr": "ОШ „Миђени”",
+      "name:sr-Latn": "OŠ „Miđeni”",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 683131963,
+    "center": {
+      "lat": 42.5382431,
+      "lon": 21.6788968
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 683145071,
+    "center": {
+      "lat": 42.3076524,
+      "lon": 21.3463239
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 683922020,
+    "center": {
+      "lat": 42.4107345,
+      "lon": 21.5716823
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 684326955,
+    "center": {
+      "lat": 42.5744778,
+      "lon": 21.5816496
+    },
+    "tags": {
+      "addr:city": "Kamenicë",
+      "addr:street": "Dardania",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia e madhe",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 684385747,
+    "center": {
+      "lat": 42.5584226,
+      "lon": 21.7244554
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 684909673,
+    "center": {
+      "lat": 42.5278701,
+      "lon": 21.6277025
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 685865629,
+    "center": {
+      "lat": 42.4025317,
+      "lon": 21.374483
+    },
+    "tags": {
+      "addr:city": "Zhiti",
+      "addr:street": "Deli Pajaziti",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 723860898,
+    "center": {
+      "lat": 42.5132032,
+      "lon": 21.5187656
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 723912728,
+    "center": {
+      "lat": 42.1515434,
+      "lon": 21.333624
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 724419015,
+    "center": {
+      "lat": 42.3038452,
+      "lon": 21.3558851
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 724424495,
+    "center": {
+      "lat": 42.3773059,
+      "lon": 21.4026994
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 724424497,
+    "center": {
+      "lat": 42.3795807,
+      "lon": 21.4065401
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 724746848,
+    "center": {
+      "lat": 42.4656719,
+      "lon": 21.4645625
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 725918063,
+    "center": {
+      "lat": 42.3314863,
+      "lon": 21.4673803
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia e Godenit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 727021081,
+    "center": {
+      "lat": 42.427157,
+      "lon": 21.4818413
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 727206895,
+    "center": {
+      "lat": 42.3428567,
+      "lon": 21.5057923
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 728863984,
+    "center": {
+      "lat": 42.6159827,
+      "lon": 21.4190451
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "name": "Xhamia Osman Effendi",
+      "name:en": "Osman Effendi Mosque"
+    }
+  },
+  {
+    "type": "way",
+    "id": 728863988,
+    "center": {
+      "lat": 42.6161947,
+      "lon": 21.4183187
+    },
+    "tags": {
+      "landuse": "religious",
+      "name": "Tyrbe",
+      "religion": "muslim",
+      "tomb": "yes"
+    }
+  },
+  {
+    "type": "way",
+    "id": 729516120,
+    "center": {
+      "lat": 42.5849111,
+      "lon": 21.5741611
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamia Haxhi Syla",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 729516121,
+    "center": {
+      "lat": 42.5849044,
+      "lon": 21.5742165
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 731081240,
+    "center": {
+      "lat": 42.3637892,
+      "lon": 21.3386901
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia e Pozheranit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 731081242,
+    "center": {
+      "lat": 42.3638729,
+      "lon": 21.3386629
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 731826819,
+    "center": {
+      "lat": 42.576144,
+      "lon": 21.3520375
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 731826820,
+    "center": {
+      "lat": 42.5762235,
+      "lon": 21.3519343
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 732594966,
+    "center": {
+      "lat": 42.4609933,
+      "lon": 21.4565975
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "Fadil Jakupi",
+      "building": "mosque",
+      "building:levels": "2"
+    }
+  },
+  {
+    "type": "way",
+    "id": 733816541,
+    "center": {
+      "lat": 42.4599063,
+      "lon": 21.5229263
+    },
+    "tags": {
+      "addr:city": "Malishevë e Epërme - Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "28 Marsi",
+      "denomination": "sunni",
+      "landuse": "religious",
+      "name": "Xhamia e Malishevës së epërme",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 733819206,
+    "center": {
+      "lat": 42.4537534,
+      "lon": 21.5144435
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e Fshatit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 734786134,
+    "center": {
+      "lat": 42.5762228,
+      "lon": 21.6568758
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "name": "Xhamia e Shipashnicës së poshtme",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 734792890,
+    "center": {
+      "lat": 42.5168673,
+      "lon": 21.3771572
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 745674269,
+    "center": {
+      "lat": 42.4297864,
+      "lon": 21.4513114
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "name": "Xhamia Livocit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 760507632,
+    "center": {
+      "lat": 42.3472312,
+      "lon": 21.3035917
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 760507634,
+    "center": {
+      "lat": 42.354389,
+      "lon": 21.3059377
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhmia Fshatit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 830831159,
+    "center": {
+      "lat": 42.4108904,
+      "lon": 21.3661975
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 834714781,
+    "center": {
+      "lat": 42.1750393,
+      "lon": 21.6269012
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Halit Efendi Mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 835999282,
+    "center": {
+      "lat": 42.4446654,
+      "lon": 21.4813831
+    },
+    "tags": {
+      "addr:street": "Mustafë Kokaj",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 838571866,
+    "center": {
+      "lat": 42.335842,
+      "lon": 21.5670351
+    },
+    "tags": {
+      "addr:housenumber": "39",
+      "addr:street": "Церевајка",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6148062",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 860062310,
+    "center": {
+      "lat": 42.4774411,
+      "lon": 21.5790639
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "The village cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 860062311,
+    "center": {
+      "lat": 42.4768654,
+      "lon": 21.5792671
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "The village cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 860065458,
+    "center": {
+      "lat": 42.42976,
+      "lon": 21.5814775
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "Ramiz Shabani",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "building:levels": "2",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 860066519,
+    "center": {
+      "lat": 42.437578,
+      "lon": 21.5891768
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:postcode": "60000",
+      "addr:street": "UÇPMB",
+      "barrier": "wall",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 871637002,
+    "center": {
+      "lat": 42.6809166,
+      "lon": 21.4066375
+    },
+    "tags": {
+      "landuse": "religious",
+      "name": "xhami fshati",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 880150411,
+    "center": {
+      "lat": 42.7658121,
+      "lon": 21.6203345
+    },
+    "tags": {
+      "addr:housenumber": "70",
+      "addr:street": "Вука Караџића",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "ref:RS:kucni_broj": "5933414",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 880150418,
+    "center": {
+      "lat": 42.6045999,
+      "lon": 21.7928657
+    },
+    "tags": {
+      "addr:housenumber": "6",
+      "addr:street": "Зарбинце",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6098794",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 909767442,
+    "center": {
+      "lat": 42.4568663,
+      "lon": 21.7531932
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 914215450,
+    "center": {
+      "lat": 42.3319757,
+      "lon": 21.4622233
+    },
+    "tags": {
+      "addr:city": "Viti",
+      "addr:state": "Kosov",
+      "amenity": "grave_yard",
+      "name": "Varrezat e Godenit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 934785342,
+    "center": {
+      "lat": 42.3103016,
+      "lon": 21.6471735
+    },
+    "tags": {
+      "addr:housenumber": "27",
+      "addr:street": "Маршал Тито",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "fixme": "Ime",
+      "ref:RS:kucni_broj": "6145300",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 934785351,
+    "center": {
+      "lat": 42.3113612,
+      "lon": 21.6505511
+    },
+    "tags": {
+      "addr:housenumber": "42",
+      "addr:street": "Рамиз Садику",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6146070",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 934785366,
+    "center": {
+      "lat": 42.3021058,
+      "lon": 21.6522443
+    },
+    "tags": {
+      "addr:housenumber": "36",
+      "addr:street": "Салвадор Аљенде",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6147047",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 939064262,
+    "center": {
+      "lat": 42.3092796,
+      "lon": 21.6550318
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 939064263,
+    "center": {
+      "lat": 42.3079056,
+      "lon": 21.6544315
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 939064268,
+    "center": {
+      "lat": 42.3009757,
+      "lon": 21.6521333
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 940808454,
+    "center": {
+      "lat": 42.463659,
+      "lon": 21.7619512
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 940808457,
+    "center": {
+      "lat": 42.4603642,
+      "lon": 21.7620625
+    },
+    "tags": {
+      "addr:housenumber": "1",
+      "addr:street": "Јаћима Ђошића",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "ref:RS:kucni_broj": "6104599",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 941954200,
+    "center": {
+      "lat": 42.2974733,
+      "lon": 21.6834745
+    },
+    "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Трећа нова",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "ref:RS:kucni_broj": "6146663",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 942696868,
+    "center": {
+      "lat": 42.4815734,
+      "lon": 21.7377722
+    },
+    "tags": {
+      "addr:housenumber": "12",
+      "addr:street": "Велики Трновац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6103349",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 943021618,
+    "center": {
+      "lat": 42.290589,
+      "lon": 21.7252001
+    },
+    "tags": {
+      "addr:housenumber": "9",
+      "addr:street": "Алиђерце",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6145527",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 943021620,
+    "center": {
+      "lat": 42.3005566,
+      "lon": 21.7364543
+    },
+    "tags": {
+      "addr:housenumber": "32",
+      "addr:street": "Големи дол",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6148783",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 943021623,
+    "center": {
+      "lat": 42.3110278,
+      "lon": 21.7342243
+    },
+    "tags": {
+      "addr:housenumber": "92",
+      "addr:street": "Рељан",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6150396",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 943021624,
+    "center": {
+      "lat": 42.3299841,
+      "lon": 21.7549099
+    },
+    "tags": {
+      "addr:housenumber": "134",
+      "addr:street": "Буштрање",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "6147816",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 943021625,
+    "center": {
+      "lat": 42.3294557,
+      "lon": 21.7509803
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 945543155,
+    "center": {
+      "lat": 42.8401139,
+      "lon": 21.6239545
+    },
+    "tags": {
+      "addr:housenumber": "1",
+      "addr:street": "Заселак Велико брдо",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "ref:RS:kucni_broj": "5936162",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1012799861,
+    "center": {
+      "lat": 42.4966452,
+      "lon": 21.4047187
+    },
+    "tags": {
+      "addr:city": "Gjilan",
+      "addr:housenumber": "12",
+      "addr:postcode": "60510",
+      "addr:street": "Vëllezërit Ademi",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "muslim",
+      "name": "Xhamia e Bresalcit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063778889,
+    "center": {
+      "lat": 42.1570691,
+      "lon": 21.5852808
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063778890,
+    "center": {
+      "lat": 42.1532405,
+      "lon": 21.5899083
+    },
+    "tags": {
+      "amenity": "school",
+      "grades": "1-7",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063778892,
+    "center": {
+      "lat": 42.1510368,
+      "lon": 21.5919885
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063998503,
+    "center": {
+      "lat": 42.1617138,
+      "lon": 21.6194153
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063998504,
+    "center": {
+      "lat": 42.1720083,
+      "lon": 21.6323636
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063998505,
+    "center": {
+      "lat": 42.1588399,
+      "lon": 21.6573115
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063998506,
+    "center": {
+      "lat": 42.1627044,
+      "lon": 21.6557838
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1063998523,
+    "center": {
+      "lat": 42.1576267,
+      "lon": 21.5842363
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081681164,
+    "center": {
+      "lat": 42.3753946,
+      "lon": 21.5524627
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081681166,
+    "center": {
+      "lat": 42.3753859,
+      "lon": 21.5524822
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081709866,
+    "center": {
+      "lat": 42.3137631,
+      "lon": 21.5265517
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081709867,
+    "center": {
+      "lat": 42.3137794,
+      "lon": 21.5265391
+    },
+    "tags": {
+      "barrier": "wall",
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081794436,
+    "center": {
+      "lat": 42.3850664,
+      "lon": 21.593809
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081805735,
+    "center": {
+      "lat": 42.4463411,
+      "lon": 21.7049859
+    },
+    "tags": {
+      "addr:city": "Лучане",
+      "addr:housenumber": "83",
+      "addr:postcode": "17520",
+      "addr:street": "Лучане",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "int_name": "Dzamija Lucane",
+      "name": "Џамија Лучане",
+      "name:sq": "Xhamija e Llucanit",
+      "name:sr": "Џамија Лучане",
+      "name:sr-Latn": "Džamija Lučane",
+      "ref:RS:kucni_broj": "6099902",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1081805746,
+    "center": {
+      "lat": 42.4491122,
+      "lon": 21.6355391
+    },
+    "tags": {
+      "addr:housenumber": "31",
+      "addr:street": "Добросин",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name:sq": "Xhamija e Dobrosinit",
+      "ref:RS:kucni_broj": "6100122",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1082339940,
+    "center": {
+      "lat": 42.5764872,
+      "lon": 21.7313232
+    },
+    "tags": {
+      "addr:housenumber": "4",
+      "addr:street": "Diturisë",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1083285363,
+    "center": {
+      "lat": 42.8088123,
+      "lon": 21.3959827
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1083814070,
+    "center": {
+      "lat": 42.657645,
+      "lon": 21.7304377
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1085998829,
+    "center": {
+      "lat": 42.5597477,
+      "lon": 21.6404747
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1087424684,
+    "center": {
+      "lat": 42.4298792,
+      "lon": 21.5813957
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1087955116,
+    "center": {
+      "lat": 42.5388605,
+      "lon": 21.6156743
+    },
+    "tags": {
+      "barrier": "fence",
+      "denomination": "sunni",
+      "landuse": "religious",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1087955117,
+    "center": {
+      "lat": 42.5388614,
+      "lon": 21.6156952
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1088129264,
+    "center": {
+      "lat": 42.4865169,
+      "lon": 21.58135
+    },
+    "tags": {
+      "addr:housenumber": "77",
+      "addr:street": "Xhelal Sopi",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1091186334,
+    "center": {
+      "lat": 42.6340801,
+      "lon": 21.3051966
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1097646418,
+    "center": {
+      "lat": 42.2325019,
+      "lon": 21.6642012
+    },
+    "tags": {
+      "landuse": "religious",
+      "name": "Xhamia e fshatit Lojan",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1138479025,
+    "center": {
+      "lat": 42.4682535,
+      "lon": 21.7723606
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1138487127,
+    "center": {
+      "lat": 42.435412,
+      "lon": 21.7253288
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "fixme": "ime",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1138487135,
+    "center": {
+      "lat": 42.4188608,
+      "lon": 21.7081444
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1139714148,
+    "center": {
+      "lat": 42.458259,
+      "lon": 21.7205862
+    },
+    "tags": {
+      "addr:housenumber": "55",
+      "addr:street": "Турија",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name": "Xhamija e Re",
+      "ref:RS:kucni_broj": "6101931",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1139714153,
+    "center": {
+      "lat": 42.4566131,
+      "lon": 21.7209765
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1140259264,
+    "center": {
+      "lat": 42.4825738,
+      "lon": 21.7461087
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1147315774,
+    "center": {
+      "lat": 42.3706279,
+      "lon": 21.7532284
+    },
+    "tags": {
+      "addr:housenumber": "25",
+      "addr:street": "Неговац",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "ref:RS:kucni_broj": "6101473",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1147316580,
+    "center": {
+      "lat": 42.3797194,
+      "lon": 21.6951074
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1147711708,
+    "center": {
+      "lat": 42.4487436,
+      "lon": 21.6295144
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1149222505,
+    "center": {
+      "lat": 42.3255412,
+      "lon": 21.6592115
+    },
+    "tags": {
+      "addr:housenumber": "2",
+      "addr:street": "Ораовица",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "fixme": "ime",
+      "int_name": "Dzamija",
+      "name": "Џамија",
+      "name:sq": "Xhamija e Raohvices",
+      "ref:RS:kucni_broj": "6149841",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1201793061,
+    "center": {
+      "lat": 42.386969,
+      "lon": 21.4738907
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1218073236,
+    "center": {
+      "lat": 42.5575353,
+      "lon": 21.5947306
+    },
+    "tags": {
+      "addr:city": "Kamenice",
+      "addr:postcode": "62000",
+      "addr:street": "Epiri",
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhamia e Vogel e Koretinit",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1224811153,
+    "center": {
+      "lat": 42.399839,
+      "lon": 21.3449198
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1224811154,
+    "center": {
+      "lat": 42.3988056,
+      "lon": 21.3450084
+    },
+    "tags": {
+      "amenity": "grave_yard",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1224811157,
+    "center": {
+      "lat": 42.3981252,
+      "lon": 21.3451565
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhamia e Terpezës",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1260602979,
+    "center": {
+      "lat": 42.2427676,
+      "lon": 21.3922117
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1273517270,
+    "center": {
+      "lat": 42.424275,
+      "lon": 21.4186782
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e lagjes Smakaj",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1275284926,
+    "center": {
+      "lat": 42.4633745,
+      "lon": 21.5232471
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e Malisheves se eperme",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1285926819,
+    "center": {
+      "lat": 42.5653997,
+      "lon": 21.5835466
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "denomination": "sunni",
+      "name": "Xhamia Berivojcë",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586023,
+    "center": {
+      "lat": 42.21476,
+      "lon": 21.5173716
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586046,
+    "center": {
+      "lat": 42.2248737,
+      "lon": 21.472487
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586209,
+    "center": {
+      "lat": 42.3628977,
+      "lon": 21.3381892
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586259,
+    "center": {
+      "lat": 42.3192299,
+      "lon": 21.4089628
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586263,
+    "center": {
+      "lat": 42.3583996,
+      "lon": 21.4414055
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586264,
+    "center": {
+      "lat": 42.3825069,
+      "lon": 21.4482793
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341586289,
+    "center": {
+      "lat": 42.34424,
+      "lon": 21.4274953
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1341828569,
+    "center": {
+      "lat": 42.48279,
+      "lon": 21.3778354
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1342205913,
+    "center": {
+      "lat": 42.4724467,
+      "lon": 21.4257151
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1342206132,
+    "center": {
+      "lat": 42.4611301,
+      "lon": 21.3085392
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1348269010,
+    "center": {
+      "lat": 42.590075,
+      "lon": 21.5777571
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1351627105,
+    "center": {
+      "lat": 42.6593852,
+      "lon": 21.4946497
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1351858883,
+    "center": {
+      "lat": 42.7408839,
+      "lon": 21.3355477
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1356468501,
+    "center": {
+      "lat": 42.1913175,
+      "lon": 21.7102946
+    },
+    "tags": {
+      "building": "mosque"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1373608755,
+    "center": {
+      "lat": 42.4702867,
+      "lon": 21.4428297
+    },
+    "tags": {
+      "building": "mosque"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1409676982,
+    "center": {
+      "lat": 42.3188366,
+      "lon": 21.3158952
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Gërmova Mosque",
+      "religion": "muslim",
+      "wikidata": "Q27868597",
+      "wikipedia": "en:Gërmova Mosque"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415214949,
+    "center": {
+      "lat": 42.3513162,
+      "lon": 21.5952462
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415215106,
+    "center": {
+      "lat": 42.4741348,
+      "lon": 21.5493881
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415215303,
+    "center": {
+      "lat": 42.3643315,
+      "lon": 21.6035849
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415215503,
+    "center": {
+      "lat": 42.2904062,
+      "lon": 21.3644537
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415215553,
+    "center": {
+      "lat": 42.292005,
+      "lon": 21.409743
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415692916,
+    "center": {
+      "lat": 42.2508366,
+      "lon": 21.5447998
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415693001,
+    "center": {
+      "lat": 42.2010809,
+      "lon": 21.5067492
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1415693063,
+    "center": {
+      "lat": 42.1828849,
+      "lon": 21.54381
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416349375,
+    "center": {
+      "lat": 42.4441314,
+      "lon": 21.324724
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416349448,
+    "center": {
+      "lat": 42.4160577,
+      "lon": 21.408872
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416349467,
+    "center": {
+      "lat": 42.3981122,
+      "lon": 21.4018706
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416349482,
+    "center": {
+      "lat": 42.3387875,
+      "lon": 21.3934218
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416349595,
+    "center": {
+      "lat": 42.3183703,
+      "lon": 21.3871587
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416559331,
+    "center": {
+      "lat": 42.539029,
+      "lon": 21.7160748
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416559343,
+    "center": {
+      "lat": 42.5448232,
+      "lon": 21.6953753
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416559480,
+    "center": {
+      "lat": 42.5679215,
+      "lon": 21.5252185
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1416559503,
+    "center": {
+      "lat": 42.5652442,
+      "lon": 21.5832636
+    },
+    "tags": {
+      "addr:housenumber": "9",
+      "addr:street": "Guri Hoxhës",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1443051328,
+    "center": {
+      "lat": 42.3575863,
+      "lon": 21.7005114
+    },
+    "tags": {
+      "addr:housenumber": "150",
+      "addr:street": "Црнотинце",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "int_name": "Crnotince",
+      "name": "Црнотинце",
+      "ref:RS:kucni_broj": "6148550",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1443051494,
+    "center": {
+      "lat": 42.2910326,
+      "lon": 21.7339416
+    },
+    "tags": {
+      "addr:housenumber": "57",
+      "addr:street": "Алиђерце",
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "denomination": "sunni",
+      "name:sq": "Xhamia e Vjeter",
+      "ref:RS:kucni_broj": "6145574",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1457862072,
+    "center": {
+      "lat": 42.1791094,
+      "lon": 21.6203674
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1464550443,
+    "center": {
+      "lat": 42.2733305,
+      "lon": 21.734401
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1474799429,
+    "center": {
+      "lat": 42.3481232,
+      "lon": 21.6898684
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1474799655,
+    "center": {
+      "lat": 42.2279106,
+      "lon": 21.716446
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1474799696,
+    "center": {
+      "lat": 42.2235624,
+      "lon": 21.7003565
+    },
+    "tags": {
+      "access": "yes",
+      "addr:city": "Табановце",
+      "building": "ruins",
+      "denomination": "sunni",
+      "historic": "ruins",
+      "historic:civilization": "ottoman",
+      "name": "Коџа Мехмет Бег",
+      "name:en": "Kodza Mehmet Beg",
+      "name:sq": "Koxha Mehmet Bej",
+      "religion": "muslim",
+      "ruins": "yes",
+      "wikidata": "Q19895635",
+      "wikipedia": "mk:Џамија Коџа Мехмед Бег (Табановце)"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1474799745,
+    "center": {
+      "lat": 42.2702235,
+      "lon": 21.6584553
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1474799828,
+    "center": {
+      "lat": 42.3159109,
+      "lon": 21.7014031
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1476625854,
+    "center": {
+      "lat": 42.3220716,
+      "lon": 21.6604084
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1476625871,
+    "center": {
+      "lat": 42.3294381,
+      "lon": 21.6668423
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "mosque",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1476626098,
+    "center": {
+      "lat": 42.3689232,
+      "lon": 21.4847651
+    },
+    "tags": {
+      "amenity": "place_of_worship",
+      "building": "yes",
+      "name": "Xhamia Zheger",
+      "religion": "muslim",
+      "wheelchair": "no"
+    }
+  },
+  {
+    "type": "way",
+    "id": 1530418723,
+    "center": {
+      "lat": 42.3267714,
+      "lon": 21.6694017
+    },
+    "tags": {
+      "landuse": "cemetery",
+      "religion": "muslim"
+    }
+  },
+  {
+    "type": "relation",
+    "id": 9083726,
+    "center": {
+      "lat": 42.5036431,
+      "lon": 21.524858
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e Përlepnicës",
+      "religion": "muslim",
+      "type": "multipolygon"
+    }
+  },
+  {
+    "type": "relation",
+    "id": 16378088,
+    "center": {
+      "lat": 42.4531648,
+      "lon": 21.4673226
+    },
+    "tags": {
+      "denomination": "sunni",
+      "landuse": "cemetery",
+      "name": "Varrezat e Qytetit",
+      "religion": "muslim",
+      "type": "multipolygon"
+    }
+  }
+]
