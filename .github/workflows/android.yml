@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "diagnostic/git-35-robolectric-stacktrace" ]
   pull_request:
     branches: [ "main", "integrate-android" ]
 
