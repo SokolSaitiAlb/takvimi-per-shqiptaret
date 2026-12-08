@@ -1,0 +1,15 @@
+# Default owner for all repository files.
+* @SokolSaitiAlb
+
+# Android application, build, and CI configuration.
+/app/ @SokolSaitiAlb
+/build.gradle.kts @SokolSaitiAlb
+/app/build.gradle.kts @SokolSaitiAlb
+/gradle/ @SokolSaitiAlb
+/.github/workflows/ @SokolSaitiAlb
+
+# Firebase Functions and Firestore rules.
+/functions/ @SokolSaitiAlb
+/firestore-tests/ @SokolSaitiAlb
+/firestore.rules @SokolSaitiAlb
+/firebase.json @SokolSaitiAlb

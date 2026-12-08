@@ -2,14 +2,22 @@ name: Android CI
 
 on:
   push:
-    branches: [ "main", "integrate-android", "agent/**" ]
+    branches: [ "main", "integrate-android", "agent/**", "governance/**" ]
   pull_request:
     branches: [ "main", "integrate-android" ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     name: Build & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
     - name: Checkout Code
@@ -73,11 +81,9 @@ jobs:
         fi
 
     - name: Build Debug APK
-      if: always()
       run: ./gradlew assembleDebug
 
     - name: Build Release Bundle
-      if: always()
       env:
         KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
         STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
