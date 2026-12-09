@@ -23,15 +23,24 @@ android {
 
   signingConfigs {
     create("release") {
-      val envKeystore = System.getenv("KEYSTORE_PATH")
-      val uploadKeyFile = file(envKeystore ?: "${rootDir}/my-upload-key.jks")
-      if (uploadKeyFile.exists()) {
-        storeFile = uploadKeyFile
-        storePassword = System.getenv("STORE_PASSWORD")
-        keyAlias = System.getenv("KEY_ALIAS") ?: "upload"
-        keyPassword = System.getenv("KEY_PASSWORD")
+      // Release signing is mandatory. Never fall back to debug signing or an implicit local key.
+      val keystorePath = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+        ?: throw GradleException("Release signing requires a non-empty KEYSTORE_PATH.")
+      val uploadKeyFile = file(keystorePath)
+      if (!uploadKeyFile.isFile) {
+        throw GradleException("Release signing keystore does not exist at KEYSTORE_PATH.")
       }
-      // Production release MUST fail closed: never fall back to debug.keystore or androiddebugkey.
+
+      val releaseStorePassword = System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: throw GradleException("Release signing requires STORE_PASSWORD.")
+      val releaseKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: throw GradleException("Release signing requires KEY_PASSWORD.")
+      val releaseKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "upload"
+
+      storeFile = uploadKeyFile
+      storePassword = releaseStorePassword
+      keyAlias = releaseKeyAlias
+      keyPassword = releaseKeyPassword
     }
   }
 
