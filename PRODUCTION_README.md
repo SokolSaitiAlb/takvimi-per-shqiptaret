@@ -23,7 +23,7 @@ The app targets SDK 36:
   - Client cannot forge active supporter privileges or entitlements.
   - Rate-limited, range-validated leaderboard submissions (capped scores, authenticated UID matching).
   - Public read with admin-controlled global milestones.
-- **Google Play Billing:** Lifecycle-aware, deterministic subscription offer selection with preview fallbacks and graceful handling of missing Play Store services.
+- **Pricing:** The app is free to use; no in-app purchases, subscriptions, or paid feature gates.
 
 ## 4. Location & Privacy
 - **Dual Location Support:**
