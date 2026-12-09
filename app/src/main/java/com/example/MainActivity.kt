@@ -153,7 +153,6 @@ fun MainNavigationContainer(
             "TakvimiRoute" -> navController.navigate(TakvimiRoute)
             "BusullaRoute" -> navController.navigate(BusullaRoute)
             "CommunityHomeRoute" -> navController.navigate(CommunityHomeRoute)
-            "SupporterOnboardingRoute" -> navController.navigate(SupporterOnboardingRoute)
             else -> {
                 if (link.destination.startsWith("QuranReaderRoute.Surah")) {
                     val surahNumber = link.extras["surahNumber"]?.toIntOrNull() ?: 1
@@ -812,11 +811,6 @@ fun MainNavigationContainer(
                 )
             }
 
-            composable<SupporterOnboardingRoute> {
-                com.example.ui.screens.supporter.SupporterOnboardingScreen(
-                    onContinueClicked = { navController.popBackStack() }
-                )
-            }
         }
     }
 }
