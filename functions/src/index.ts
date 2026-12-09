@@ -4,11 +4,90 @@ import { GooglePlayDeveloperService } from "./googlePlayService";
 import { EntitlementAuthorityService } from "./entitlementAuthority";
 import { VerificationRequest, VerificationResponse } from "./types";
 import { safeLog, classifySafeError } from "./safeLogging";
+import { CommunityCounterService } from "./communityCounters";
 
 admin.initializeApp();
 const db = admin.firestore();
 const googlePlayService = new GooglePlayDeveloperService();
 const entitlementAuthority = new EntitlementAuthorityService(db, googlePlayService);
+const communityCounterService = new CommunityCounterService(db);
+
+/** Server-owned engagement counters; Firestore retries are deduplicated by event ID. */
+export const onCommunityLikeCreated = functions.firestore
+  .document("communityPosts/{postId}/likes/{userId}")
+  .onCreate(async (_snapshot, context) => {
+    await communityCounterService.applyStateEvent(
+      `like-created-${context.eventId}`,
+      `communityPosts/${context.params.postId}/likes/${context.params.userId}`,
+      context.params.postId,
+      "likeCount",
+      true,
+      context.timestamp
+    );
+  });
+
+export const onCommunityLikeDeleted = functions.firestore
+  .document("communityPosts/{postId}/likes/{userId}")
+  .onDelete(async (_snapshot, context) => {
+    await communityCounterService.applyStateEvent(
+      `like-deleted-${context.eventId}`,
+      `communityPosts/${context.params.postId}/likes/${context.params.userId}`,
+      context.params.postId,
+      "likeCount",
+      false,
+      context.timestamp
+    );
+  });
+
+export const onCommunityCommentCreated = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onCreate(async (snapshot, context) => {
+    // Pending comments are not visible in the community feed and must not inflate public counts.
+    if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
+    await communityCounterService.applyStateEvent(
+      `comment-created-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
+      context.params.postId,
+      "commentCount",
+      true,
+      context.timestamp
+    );
+  });
+
+export const onCommunityCommentDeleted = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onDelete(async (snapshot, context) => {
+    // Only previously published comments contributed to the public aggregate.
+    if (snapshot.get("moderationStatus") !== "PUBLISHED") return;
+    await communityCounterService.applyStateEvent(
+      `comment-deleted-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
+      context.params.postId,
+      "commentCount",
+      false,
+      context.timestamp
+    );
+  });
+
+
+/** Keep public comment counts in sync when moderation publishes or unpublishes a comment. */
+export const onCommunityCommentModerationChanged = functions.firestore
+  .document("communityPosts/{postId}/comments/{commentId}")
+  .onUpdate(async (change, context) => {
+    const wasPublished = change.before.get("moderationStatus") === "PUBLISHED";
+    const isPublished = change.after.get("moderationStatus") === "PUBLISHED";
+    if (wasPublished === isPublished) return;
+
+    await communityCounterService.applyStateEvent(
+      `comment-moderation-${context.eventId}`,
+      `communityPosts/${context.params.postId}/comments/${context.params.commentId}`,
+      context.params.postId,
+      "commentCount",
+      isPublished,
+      context.timestamp
+    );
+  });
+
 
 /**
  * Callable Cloud Function: verifySupporterPurchase
