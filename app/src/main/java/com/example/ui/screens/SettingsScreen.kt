@@ -48,7 +48,6 @@ fun SettingsScreen(
     onOpenCosmetics: (() -> Unit)? = null,
     onOpenAchievements: (() -> Unit)? = null,
     onOpenOfflineCitySelection: (() -> Unit)? = null,
-    onOpenSupporter: (() -> Unit)? = null,
     activeAvatarFrameId: String? = null,
     activeProfileBackgroundId: String? = null,
     cosmeticViewModel: CosmeticCollectionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
