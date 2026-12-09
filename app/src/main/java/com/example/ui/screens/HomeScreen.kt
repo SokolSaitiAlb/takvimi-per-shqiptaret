@@ -45,7 +45,6 @@ import com.example.data.models.PrayerType
 import com.example.engine.MoonPhaseEngine
 import com.example.ui.components.PersonalTrackerCard
 import com.example.ui.components.PrayerStatusDialog
-import com.example.ui.components.SupportBottomSheet
 import com.example.ui.components.places.SmartPrayerIntegrationCard
 import com.example.ui.theme.AntiqueGold
 import com.example.ui.theme.TakvimiTheme
@@ -56,7 +55,6 @@ import androidx.compose.ui.semantics.semantics
 import com.example.ui.viewmodels.AppViewModel
 import com.example.ui.viewmodels.MosqueViewModel
 import com.example.ui.viewmodels.PrayerTrackerViewModel
-import com.example.ui.viewmodels.SupportViewModel
 import com.example.ui.viewmodels.TrackingViewModel
 import com.example.util.MISSING_PRAYER_TIME
 import com.example.util.displayPrayerTime
@@ -158,7 +156,6 @@ fun HomeScreen(
     onNavigateToSearch: () -> Unit = { onNavigateToTab("quran") },
     modifier: Modifier = Modifier
 ) {
-    val currentContext = LocalContext.current
     val activeZoneId = viewModel.prayerEngine.getEffectiveZoneId()
 
     // Canonical City Selection
@@ -204,9 +201,6 @@ fun HomeScreen(
 
     val personalTrackerViewModel: PrayerTrackerViewModel = viewModel()
     val personalTrackerUiState by personalTrackerViewModel.uiState.collectAsStateWithLifecycle()
-
-    val supportViewModel: SupportViewModel = viewModel()
-    val billingUiState by supportViewModel.uiState.collectAsStateWithLifecycle()
 
     val prayerPrefs by viewModel.prayerPreferencesManager.preferencesFlow.collectAsStateWithLifecycle(
         initialValue = com.example.data.preferences.PrayerCalculationSettings(
@@ -392,21 +386,7 @@ fun HomeScreen(
         dailyAyahAlbanian = dailyAyahPair?.second?.albanian
     )
 
-    var showSupportSheet by remember { mutableStateOf(false) }
     var showInfoDialog by remember { mutableStateOf(false) }
-
-    if (showSupportSheet) {
-        SupportBottomSheet(
-            uiState = billingUiState,
-            onDismiss = { showSupportSheet = false },
-            onPurchaseClicked = { activity, productInfo ->
-                supportViewModel.launchPurchaseFlow(activity, productInfo)
-            },
-            onManageSubscriptionClicked = {
-                supportViewModel.openSubscriptionManagement(currentContext)
-            }
-        )
-    }
 
     if (showInfoDialog) {
         val isKosovo = remember(cityDataset, countryNameUpper, regionName) {
@@ -450,7 +430,6 @@ fun HomeScreen(
         onNextDayClick = { dayOffset++ },
         onResetTodayClick = { dayOffset = 0 },
         onQuickActionClick = onNavigateToTab,
-        onSupportClick = { showSupportSheet = true },
         onDateClick = onNavigateToHijriCalendar,
         onEventClick = { category, routeId -> onNavigateToArticle(category, routeId) },
         onRamadanKnowledgeClick = onNavigateToRamadanKnowledge,
@@ -494,7 +473,6 @@ fun HomeScreenContent(
     onNextDayClick: () -> Unit = {},
     onResetTodayClick: () -> Unit = {},
     onQuickActionClick: (String) -> Unit = {},
-    onSupportClick: () -> Unit = {},
     onDateClick: () -> Unit = {},
     onEventClick: (String, String) -> Unit = { _, _ -> },
     onRamadanKnowledgeClick: () -> Unit = {},
@@ -588,15 +566,6 @@ fun HomeScreenContent(
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
-
-                // ==========================================
-                // 4. SUPPORT ENTRY CARD (💸 Mbështet Takvimi)
-                // ==========================================
-                SupportEntryCard(
-                    onSupportClick = onSupportClick
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
 
                 // ==========================================
                 // 5. QUICK ACTIONS ROW (Kurani, Kibla, Dhikër, Dua)
@@ -1404,73 +1373,6 @@ fun OfficialPrayerTimesSection(
                     }
                 }
             }
-        }
-    }
-}
-
-/**
- * Support Entry Card (💸 Mbështet Takvimi për Shqiptarët)
- */
-@Composable
-fun SupportEntryCard(
-    onSupportClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val entryTitle = stringResource(R.string.supporter_entry_title)
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onSupportClick)
-            .semantics { contentDescription = entryTitle }
-            .testTag("support_entry_card"),
-        colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF121622)
-        ),
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, AntiqueGold.copy(alpha = 0.4f))
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(horizontal = 16.dp, vertical = 14.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(AntiqueGold.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "💸", fontSize = 20.sp)
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.supporter_entry_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = stringResource(R.string.supporter_entry_description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.6f)
-                    )
-                }
-            }
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = null,
-                tint = AntiqueGold,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }
