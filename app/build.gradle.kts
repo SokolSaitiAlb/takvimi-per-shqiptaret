@@ -23,24 +23,23 @@ android {
 
   signingConfigs {
     create("release") {
-      // Release signing is mandatory. Never fall back to debug signing or an implicit local key.
+      // Configure Release signing only when the complete signing input is available.
+      // Debug tasks remain usable without production signing secrets.
       val keystorePath = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-        ?: throw GradleException("Release signing requires a non-empty KEYSTORE_PATH.")
-      val uploadKeyFile = file(keystorePath)
-      if (!uploadKeyFile.isFile) {
-        throw GradleException("Release signing keystore does not exist at KEYSTORE_PATH.")
-      }
-
+      val uploadKeyFile = keystorePath?.let { file(it) }
       val releaseStorePassword = System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
-        ?: throw GradleException("Release signing requires STORE_PASSWORD.")
       val releaseKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
-        ?: throw GradleException("Release signing requires KEY_PASSWORD.")
       val releaseKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "upload"
 
-      storeFile = uploadKeyFile
-      storePassword = releaseStorePassword
-      keyAlias = releaseKeyAlias
-      keyPassword = releaseKeyPassword
+      if (uploadKeyFile?.isFile == true &&
+        releaseStorePassword != null &&
+        releaseKeyPassword != null
+      ) {
+        storeFile = uploadKeyFile
+        storePassword = releaseStorePassword
+        keyAlias = releaseKeyAlias
+        keyPassword = releaseKeyPassword
+      }
     }
   }
 
@@ -90,6 +89,26 @@ android {
     buildConfig = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
+}
+
+// Release tasks must never proceed without the configured upload keystore and credentials.
+// This task-graph guard runs before any task executes, while leaving Debug builds unaffected.
+gradle.taskGraph.whenReady {
+  val releaseBuildRequested = allTasks.any {
+    it.name == "bundleRelease" || it.name == "assembleRelease"
+  }
+  if (releaseBuildRequested) {
+    val keystorePath = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+      ?: throw GradleException("Release signing requires a non-empty KEYSTORE_PATH.")
+    val keystoreFile = file(keystorePath)
+    if (!keystoreFile.isFile) {
+      throw GradleException("Release signing keystore does not exist at KEYSTORE_PATH.")
+    }
+    System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+      ?: throw GradleException("Release signing requires STORE_PASSWORD.")
+    System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+      ?: throw GradleException("Release signing requires KEY_PASSWORD.")
+  }
 }
 
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
