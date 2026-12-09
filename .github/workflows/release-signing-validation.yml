@@ -26,6 +26,9 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
       - name: Validate signing secrets and keystore
         env:
           KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
