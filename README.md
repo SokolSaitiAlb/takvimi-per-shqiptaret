@@ -1,3 +1,11 @@
+# Nijeti i projektit
+
+**Takvimi për Shqiptarët nuk ndërtohet për të fituar prej njerëzve, por për t'u shërbyer njerëzve, me shpresën që kjo vepër të jetë shkak për shpërblim tek Allahu.**
+
+Ky nijet është themeli i projektit. Pranimin e veprës dhe shpërblimin ia lëmë Allahut të Madhërishëm.
+
+---
+
 # Takvimi për Shqiptarët
 
 <p align="center">
