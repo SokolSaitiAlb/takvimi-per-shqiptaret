@@ -71,6 +71,3 @@ import kotlinx.serialization.Serializable
 @Serializable object OfflineCitySelectionRoute
 @Serializable object OfflinePrayerRoute
 
-// Supporter & Billing Routes
-@Serializable object SupporterOnboardingRoute
-
