@@ -38,34 +38,6 @@ service cloud.firestore {
         allow read, write: if isOwner(userId);
       }
 
-      // Supporter Entitlements subcollection (Server-authoritative zero-trust boundary)
-      match /entitlements/{entitlementId} {
-        // Owner can read their own verified entitlement status
-        allow read: if isOwner(userId);
-
-        // Strict Server Authority:
-        // Client can ONLY write unverified/pending requests or acknowledge clear/failed status.
-        // Client is STRICTLY FORBIDDEN from setting:
-        // 1. isVerified == true
-        // 2. source == 'GOOGLE_PLAY_VERIFIED'
-        // 3. status == 'ACTIVE_SUPPORTER' or 'CANCELLED_BUT_ACTIVE'
-        // 4. expiryTimeMillis, purchaseTokenHash, or orderId forging
-        allow create, update: if isOwner(userId) &&
-                                 request.resource.data.isVerified == false &&
-                                 request.resource.data.source in ['NONE', 'PENDING'] &&
-                                 request.resource.data.status in ['PURCHASE_PENDING', 'VERIFICATION_PENDING', 'NOT_SUPPORTER', 'VERIFICATION_FAILED'];
-
-        // Deletion is forbidden to preserve entitlement audit trails
-        allow delete: if false;
-      }
-
-      // Legacy subscription status doc
-      match /subscription/{subId} {
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId) && request.resource.data.isSupporter == false;
-        allow delete: if false;
-      }
-
       // Cosmetics & Collections subcollection (Private inventory)
       match /cosmetics/{cosmeticId} {
         // Only the owner can read their private cosmetic inventory
@@ -77,7 +49,7 @@ service cloud.firestore {
                          request.resource.data.cosmeticId == cosmeticId &&
                          (
                            (request.resource.data.source == 'DEFAULT' &&
-                            request.resource.data.cosmeticId in ['frame_default_none', 'bg_default_classic', 'theme_dark_coral', 'badge_founding_believer']) ||
+                            request.resource.data.cosmeticId in ['frame_default_none', 'bg_default_classic', 'theme_dark_coral', 'badge_founding_believer', 'theme_emerald_gold']) ||
                            (request.resource.data.source == 'ACHIEVEMENT' &&
                             request.resource.data.cosmeticId in ['frame_crescent_gold', 'bg_mosque_silhouette', 'frame_emerald_crescent', 'badge_dhikr_bronze', 'bg_dhikr_serenity', 'frame_dhikr_silver', 'badge_community_pioneer', 'frame_community_participant'])
                          );
@@ -91,16 +63,6 @@ service cloud.firestore {
         // Deletion is prohibited to preserve ownership records
         allow delete: if false;
       }
-    }
-
-    // Purchase token registry for cross-account theft prevention (Server/Admin access only)
-    match /purchaseTokenRegistry/{tokenHash} {
-      allow read, write: if false; // Accessible only by Cloud Functions / Trusted Backend via Firebase Admin SDK
-    }
-
-    // Server-side billing audit events
-    match /billingEvents/{eventId} {
-      allow read, write: if false; // Accessible only by Cloud Functions / Trusted Backend
     }
 
     // Official Islamic Events - Read only for community, controlled by admins/system
