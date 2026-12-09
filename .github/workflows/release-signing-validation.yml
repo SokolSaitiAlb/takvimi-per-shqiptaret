@@ -1,0 +1,68 @@
+name: Release Signing Validation
+
+on:
+  push:
+    branches: [ "fix/release-signing-fail-closed" ]
+
+permissions:
+  contents: read
+
+jobs:
+  release-signing:
+    name: Validate Release signing and bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Install Android SDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Validate signing secrets and keystore
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_PATH" || { echo "::error::KEYSTORE_PATH secret is missing or empty."; exit 1; }
+          test -f "$KEYSTORE_PATH" || { echo "::error::KEYSTORE_PATH does not point to an existing keystore file."; exit 1; }
+          test -n "$STORE_PASSWORD" || { echo "::error::STORE_PASSWORD secret is missing or empty."; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "::error::KEY_PASSWORD secret is missing or empty."; exit 1; }
+          alias="${KEY_ALIAS:-upload}"
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$alias" >/dev/null
+          echo "Signing inputs are present; keystore file and alias are valid."
+
+      - name: Build signed Release Bundle
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew bundleRelease
+
+      - name: Verify AAB signature matches configured keystore alias
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          aab="app/build/outputs/bundle/release/app-release.aab"
+          test -s "$aab"
+          jarsigner -verify "$aab"
+          alias="${KEY_ALIAS:-upload}"
+          expected="$(keytool -exportcert -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$alias" | openssl x509 -inform DER -noout -fingerprint -sha256 | sed 's/.*=//' | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          actual="$(keytool -printcert -jarfile "$aab" | awk '/SHA256:/{gsub(":", "", $2); print toupper($2); exit}')"
+          test -n "$expected" && test -n "$actual"
+          test "$expected" = "$actual" || { echo "::error::AAB signer fingerprint does not match configured keystore alias."; exit 1; }
+          echo "AAB signature verified; signer fingerprint matches configured keystore alias."
