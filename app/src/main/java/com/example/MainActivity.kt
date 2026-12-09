@@ -592,8 +592,7 @@ fun MainNavigationContainer(
                     onOpenUserProfile = { navController.navigate(UserProfileRoute) },
                     onOpenCosmetics = { navController.navigate(CosmeticCatalogRoute) },
                     onOpenAchievements = { navController.navigate(AchievementsRoute) },
-                    onOpenOfflineCitySelection = { navController.navigate(OfflineCitySelectionRoute) },
-                    onOpenSupporter = { navController.navigate(SupporterOnboardingRoute) }
+                    onOpenOfflineCitySelection = { navController.navigate(OfflineCitySelectionRoute) }
                 )
             }
 
