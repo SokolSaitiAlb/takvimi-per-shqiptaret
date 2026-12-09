@@ -43,9 +43,51 @@ jobs:
     - name: Build Debug APK
       run: ./gradlew assembleDebug
 
+    - name: Prepare Release signing keystore
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      run: |
+        set -euo pipefail
+        test -n "$KEYSTORE_BASE64" || { echo "::error::KEYSTORE_BASE64 secret is missing or empty."; exit 1; }
+        test -n "$STORE_PASSWORD" || { echo "::error::STORE_PASSWORD secret is missing or empty."; exit 1; }
+        test -n "$KEY_PASSWORD" || { echo "::error::KEY_PASSWORD secret is missing or empty."; exit 1; }
+        keystore_path="$RUNNER_TEMP/release-upload-key.jks"
+        printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+        chmod 600 "$keystore_path"
+        test -s "$keystore_path" || { echo "::error::Decoded Release keystore is empty."; exit 1; }
+        echo "KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
+
+    - name: Validate Release signing alias
+      env:
+        STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      run: |
+        set -euo pipefail
+        alias="${KEY_ALIAS:-upload}"
+        keytool -list -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$alias" >/dev/null
+        echo "Release keystore and configured alias are valid."
+
     - name: Build Release Bundle
       run: ./gradlew bundleRelease
       env:
-        KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
         STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+    - name: Verify Release Bundle signer
+      env:
+        STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      run: |
+        set -euo pipefail
+        aab="app/build/outputs/bundle/release/app-release.aab"
+        test -s "$aab"
+        jarsigner -verify "$aab"
+        alias="${KEY_ALIAS:-upload}"
+        expected="$(keytool -exportcert -keystore "$KEYSTORE_PATH" -storepass "$STORE_PASSWORD" -alias "$alias" | openssl x509 -inform DER -noout -fingerprint -sha256 | sed 's/.*=//' | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+        actual="$(keytool -printcert -jarfile "$aab" | awk '/SHA256:/{gsub(":", "", $2); print toupper($2); exit}')"
+        test -n "$expected" && test -n "$actual"
+        test "$expected" = "$actual" || { echo "::error::Release bundle signer does not match configured keystore alias."; exit 1; }
+        echo "Release bundle signature matches the configured upload keystore alias."
