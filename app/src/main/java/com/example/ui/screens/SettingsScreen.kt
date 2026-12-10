@@ -32,7 +32,7 @@ import com.example.ui.components.cosmetics.TakvimiProfileBackground
 import com.example.ui.screens.setup.theme.BottomNavStyleBottomSheet
 import com.example.ui.screens.setup.theme.NavigationStyle
 import com.example.ui.viewmodels.AppViewModel
-import com.example.ui.viewmodels.CosmeticCollectionViewModel
+
 import com.example.ui.viewmodels.OnboardingViewModel
 import kotlinx.coroutines.launch
 
@@ -45,12 +45,10 @@ fun SettingsScreen(
     onOpenThemeCustomization: (() -> Unit)? = null,
     onOpenNavigationStyle: (() -> Unit)? = null,
     onOpenUserProfile: (() -> Unit)? = null,
-    onOpenCosmetics: (() -> Unit)? = null,
     onOpenAchievements: (() -> Unit)? = null,
     onOpenOfflineCitySelection: (() -> Unit)? = null,
     activeAvatarFrameId: String? = null,
-    activeProfileBackgroundId: String? = null,
-    cosmeticViewModel: CosmeticCollectionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    activeProfileBackgroundId: String? = null
 ) {
     val locationSettings by viewModel.locationState.collectAsState(
         initial = com.example.data.preferences.LocationSettings("MANUAL", "xk", "prishtine", 42.6629, 21.1655)
@@ -76,9 +74,8 @@ fun SettingsScreen(
 
     val onboardingViewModel: OnboardingViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
     val onboardingUiState by onboardingViewModel.uiState.collectAsState()
-    val cosmeticUiState by cosmeticViewModel.uiState.collectAsState()
-    val resolvedFrameId = activeAvatarFrameId ?: cosmeticUiState.equipped.activeAvatarFrameId
-    val resolvedBackgroundId = activeProfileBackgroundId ?: cosmeticUiState.equipped.activeProfileBackgroundId
+    val resolvedFrameId = activeAvatarFrameId
+    val resolvedBackgroundId = activeProfileBackgroundId
     
     LaunchedEffect(Unit) {
         availableCities = viewModel.locationRepository.getAvailableCities()
@@ -303,53 +300,6 @@ fun SettingsScreen(
                 }
             }
 
-            // 4a. Profile Personalization (Cosmetics Catalog)
-            if (onOpenCosmetics != null) {
-                Card(
-                    onClick = { onOpenCosmetics.invoke() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("profile_cosmetics_management_card"),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                Icons.Default.Palette,
-                                contentDescription = null,
-                                tint = Color(0xFFE2C068),
-                                modifier = Modifier.size(28.dp)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    "Personalizimi i Profilit",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    "Zgjidh kornizat e avatarit dhe sfondet dekorative.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Hap"
-                        )
-                    }
-                }
-            }
 
             // 4b. Achievements & Rewards Center
             if (onOpenAchievements != null) {
@@ -399,125 +349,8 @@ fun SettingsScreen(
                 }
             }
 
-            // Supporter / Sponsor App Card
-            Card(
-                onClick = { onOpenSupporter?.invoke() },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("settings_supporter_card"),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Default.Favorite,
-                            contentDescription = null,
-                            tint = Color(0xFFE2C068),
-                            modifier = Modifier.size(28.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                "Mbështet Misionin",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                "Ndihmo që Takvimi të mbetet falas për të gjithë myslimanët.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Hap"
-                    )
-                }
-            }
 
-            // 4c. Community Privacy & Leaderboard Settings
-            val context = androidx.compose.ui.platform.LocalContext.current
-            val userPrefsRepo = remember { com.example.data.repository.UserPreferencesRepository(context) }
-            val optInLeaderboard by userPrefsRepo.optInCommunityLeaderboardFlow.collectAsState(initial = false)
-            val showCosmeticsInLeaderboard by userPrefsRepo.showCosmeticsInLeaderboardFlow.collectAsState(initial = true)
-            val showBadgesInLeaderboard by userPrefsRepo.showBadgesInLeaderboardFlow.collectAsState(initial = true)
-            var showCommunityPrivacyDialog by remember { mutableStateOf(false) }
 
-            Card(
-                onClick = { showCommunityPrivacyDialog = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("settings_community_privacy_card"),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Outlined.Shield,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(28.dp)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text(
-                                "Privatësia në Komunitet & Renditje",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                if (optInLeaderboard) "Pjesëmarrja në renditje: Aktive" else "Pjesëmarrja në renditje: Private",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Hap"
-                    )
-                }
-            }
-
-            if (showCommunityPrivacyDialog) {
-                com.example.ui.screens.community.CommunityPrivacyDialog(
-                    settings = com.example.data.models.community.CommunityPrivacySettings(
-                        optInLeaderboard = optInLeaderboard,
-                        showCosmeticsInLeaderboard = showCosmeticsInLeaderboard,
-                        showBadgesInLeaderboard = showBadgesInLeaderboard
-                    ),
-                    onDismiss = { showCommunityPrivacyDialog = false },
-                    onSave = { updated ->
-                        scope.launch {
-                            userPrefsRepo.saveCommunityPrivacySettings(
-                                optInLeaderboard = updated.optInLeaderboard,
-                                showCosmetics = updated.showCosmeticsInLeaderboard,
-                                showBadges = updated.showBadgesInLeaderboard
-                            )
-                        }
-                        showCommunityPrivacyDialog = false
-                    }
-                )
-            }
 
             // 4b. Offline Datasets (NamazVakti Dynamic Discovery)
             if (onOpenOfflineCitySelection != null) {

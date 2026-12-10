@@ -220,9 +220,7 @@ object AchievementCatalog {
         FASTING_7,
         FASTING_RAMADAN,
         FIRST_QUIZ,
-        PERFECT_QUIZ,
-        COMMUNITY_FIRST_POST,
-        COMMUNITY_FIRST_CHALLENGE
+        PERFECT_QUIZ
     )
 
     private val achievementMap: Map<String, AchievementDefinition> = ALL_ACHIEVEMENTS.associateBy { it.id }

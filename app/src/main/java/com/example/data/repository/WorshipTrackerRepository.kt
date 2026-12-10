@@ -3,16 +3,13 @@ package com.example.data.repository
 import android.content.Context
 import com.example.data.database.AchievementEntity
 import com.example.data.database.AppDatabase
-import com.example.data.database.DhikrParticipantLocalEntity
 import com.example.data.database.FastingLogEntity
 import com.example.data.models.achievements.AchievementCatalog
 import com.example.data.models.achievements.AchievementDefinition
 import com.example.data.models.achievements.AchievementMetrics
-import com.example.data.models.achievements.AchievementRewardResolver
-import com.example.data.models.cosmetics.UnlockSource
+
 import com.example.data.repository.achievements.AchievementEvaluator
-import com.example.data.repository.community.CommunityRepository
-import com.example.data.repository.cosmetics.CosmeticRepository
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
@@ -22,9 +19,7 @@ import java.util.Date
 import java.util.Locale
 
 class WorshipTrackerRepository(
-    private val db: AppDatabase,
-    private val cosmeticRepository: CosmeticRepository? = null,
-    private val communityRepository: CommunityRepository? = null
+    private val db: AppDatabase
 ) {
     private val dao = db.appDao()
 
@@ -36,9 +31,7 @@ class WorshipTrackerRepository(
     val dhikrHistory = dao.getAllDhikrHistory()
     val allDhikrSessions = dao.getAllDhikrSessions()
     val triviaStats = dao.getTriviaStatsFlow()
-    val allChallenges = dao.getAllDhikrChallengesLocal()
 
-    suspend fun getParticipantByUid(uid: String): DhikrParticipantLocalEntity? = dao.getParticipantByUid(uid)
 
     suspend fun logFasting(date: String, type: String, isCompleted: Boolean, note: String = "") {
         dao.insertFastingLog(FastingLogEntity(date = date, type = type, isCompleted = isCompleted, note = note))
@@ -52,11 +45,7 @@ class WorshipTrackerRepository(
         if (!dao.isAchievementUnlocked(badgeId)) {
             dao.insertAchievement(AchievementEntity(badgeId = badgeId, title = title, description = description, category = category))
 
-            // Resolve cosmetic reward if any
-            val cosmetic = AchievementRewardResolver.resolveReward(badgeId)
-            if (cosmetic != null && cosmeticRepository != null) {
-                cosmeticRepository.unlockCosmetic(uid, cosmetic.id, UnlockSource.ACHIEVEMENT)
-            }
+            // Cosmetic rewards are no longer unlocked online.
         }
     }
 
@@ -66,8 +55,8 @@ class WorshipTrackerRepository(
         val totalDhikrCount = dhikrSessions.sumOf { it.count }
         val triviaStats = dao.getTriviaStats()
         val fastingLogs = dao.getAllFastingLogsFlow().firstOrNull() ?: emptyList()
-        val hasChallengeParticipation = dao.getParticipantByUid(uid) != null
-        val authoredPosts = communityRepository?.getAuthoredPostsCount(uid) ?: 0
+        val hasChallengeParticipation = false
+        val authoredPosts = 0
         val existingAchievements = dao.getAllAchievementsFlow().firstOrNull() ?: emptyList()
         val unlockedIds = existingAchievements.map { it.badgeId }.toSet()
         val readingSessionsList = dao.getAllReadingSessions().firstOrNull() ?: emptyList()
@@ -109,11 +98,7 @@ class WorshipTrackerRepository(
                 )
             )
 
-            // Unlock cosmetic reward if defined
-            val cosmeticReward = AchievementRewardResolver.resolveReward(achievement.id)
-            if (cosmeticReward != null && cosmeticRepository != null) {
-                cosmeticRepository.unlockCosmetic(uid, cosmeticReward.id, UnlockSource.ACHIEVEMENT)
-            }
+            // Cosmetic rewards are no longer unlocked online.
         }
 
         newlyCompleted

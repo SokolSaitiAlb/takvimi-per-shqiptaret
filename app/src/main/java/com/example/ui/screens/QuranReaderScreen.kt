@@ -36,13 +36,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.models.AyahItem
-import com.example.data.models.community.CommunityPostType
 import com.example.ui.components.MosqueHeader
 import com.example.ui.components.ParchmentBackground
-import com.example.ui.screens.community.ShareQuranVerseToCommunityDialog
 import com.example.ui.theme.Shapes
 import com.example.ui.viewmodels.AppViewModel
-import com.example.ui.viewmodels.CommunityViewModel
 import com.example.ui.viewmodels.QuranReaderViewModel
 import kotlinx.coroutines.launch
 
@@ -56,8 +53,7 @@ fun QuranReaderScreen(
     onNavigateToStudyMode: (Int, Int) -> Unit = { _, _ -> },
     onNavigateToWordLearning: (Int, Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
-    readerViewModel: QuranReaderViewModel = viewModel(),
-    communityViewModel: CommunityViewModel = viewModel()
+    readerViewModel: QuranReaderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -611,23 +607,6 @@ fun QuranReaderScreen(
                         }
                     }
 
-                    Button(
-                        onClick = {
-                            showShareToCommunityAyah = ayah
-                            selectedActionAyah = null
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("share_ayah_community_button"),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B5E20)),
-                        shape = Shapes.medium
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Groups, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Shpërndaj me Komunitetin", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
                 }
             },
             confirmButton = {
@@ -638,41 +617,6 @@ fun QuranReaderScreen(
         )
     }
 
-    // ==========================================
-    // SHARE TO COMMUNITY DIALOG (CANONICAL)
-    // ==========================================
-    showShareToCommunityAyah?.let { ayah ->
-        ShareQuranVerseToCommunityDialog(
-            surahNumber = surahNumber,
-            surahName = uiState.surahMeta?.albanianName ?: "Sureja $surahNumber",
-            verseNumber = ayah.verseNumber,
-            arabicText = ayah.arabic,
-            translationText = ayah.translationSq,
-            isPublishing = isPublishingToCommunity,
-            onDismiss = { showShareToCommunityAyah = null },
-            onPublish = { reflectionText ->
-                isPublishingToCommunity = true
-                val canonicalRef = "$surahNumber:${ayah.verseNumber}"
-                val surahTitle = uiState.surahMeta?.albanianName ?: "Sureja $surahNumber"
-                communityViewModel.createPost(
-                    postType = CommunityPostType.QURAN_VERSE,
-                    canonicalReferenceId = canonicalRef,
-                    canonicalTitle = "Sureja $surahTitle $canonicalRef",
-                    canonicalSnippet = ayah.translationSq,
-                    userReflection = reflectionText,
-                    onSuccess = {
-                        isPublishingToCommunity = false
-                        showShareToCommunityAyah = null
-                        Toast.makeText(context, "Ajeti dhe reflektimi u publikuan me sukses në Komunitet!", Toast.LENGTH_LONG).show()
-                    },
-                    onError = { err ->
-                        isPublishingToCommunity = false
-                        Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
-                    }
-                )
-            }
-        )
-    }
 
     // ==========================================
     // PERSONAL NOTE EDITOR DIALOG

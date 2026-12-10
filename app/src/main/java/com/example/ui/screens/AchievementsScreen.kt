@@ -56,7 +56,6 @@ import com.example.data.models.cosmetics.CosmeticRarity
 import com.example.data.models.cosmetics.CosmeticType
 import com.example.ui.components.cosmetics.TakvimiAvatar
 import com.example.ui.components.cosmetics.TakvimiProfileBackground
-import com.example.ui.viewmodels.CosmeticCollectionViewModel
 import com.example.ui.viewmodels.WorshipTrackerViewModel
 
 /**
@@ -125,11 +124,10 @@ fun RarityChip(
 fun AchievementsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToCosmetics: (() -> Unit)? = null,
-    worshipViewModel: WorshipTrackerViewModel = viewModel(),
-    cosmeticViewModel: CosmeticCollectionViewModel = viewModel()
+    worshipViewModel: WorshipTrackerViewModel = viewModel()
 ) {
     val evaluatedList by worshipViewModel.evaluatedAchievements.collectAsState()
-    val cosmeticState by cosmeticViewModel.uiState.collectAsState()
+    val cosmeticState = remember { com.example.data.models.cosmetics.EquippedCosmetics() }
     val newlyUnlockedAlert by worshipViewModel.newlyUnlockedAlert.collectAsState()
 
     var selectedFilter by remember { mutableStateOf(AchievementFilterCategory.ALL) }
@@ -410,10 +408,10 @@ fun AchievementsScreen(
                 ) { item ->
                     val rewardCosmeticId = item.definition.rewardCosmeticId
                     val isEquipped = rewardCosmeticId != null && (
-                        cosmeticState.equipped.activeAvatarFrameId == rewardCosmeticId ||
-                        cosmeticState.equipped.activeProfileBackgroundId == rewardCosmeticId ||
-                        cosmeticState.equipped.activeThemeId == rewardCosmeticId ||
-                        cosmeticState.equipped.activeBadgeId == rewardCosmeticId
+                        cosmeticState.activeAvatarFrameId == rewardCosmeticId ||
+                        cosmeticState.activeProfileBackgroundId == rewardCosmeticId ||
+                        cosmeticState.activeThemeId == rewardCosmeticId ||
+                        cosmeticState.activeBadgeId == rewardCosmeticId
                     )
 
                     AchievementItemCard(
@@ -424,7 +422,7 @@ fun AchievementsScreen(
                         },
                         onQuickEquip = {
                             if (rewardCosmeticId != null && item.isUnlocked) {
-                                cosmeticViewModel.equipCosmetic(rewardCosmeticId)
+                                // Cosmetic ownership is no longer supported.
                             }
                         }
                     )
@@ -439,12 +437,12 @@ fun AchievementsScreen(
             progressItem = progressItem,
             cosmeticState = cosmeticState,
             onDismiss = { selectedRewardAchievement = null },
-            onEquip = { cosmeticId ->
-                cosmeticViewModel.equipCosmetic(cosmeticId)
-            },
-            onUnequip = { cosmeticId ->
-                cosmeticViewModel.unequipCosmetic(cosmeticId)
-            },
+                    onEquip = { _ ->
+                    },
+                    onUnequip = { _ ->
+                    },
+
+
             onNavigateToCosmetics = onNavigateToCosmetics
         )
     }
@@ -455,7 +453,7 @@ fun AchievementsScreen(
             achievement = achievement,
             onDismiss = { worshipViewModel.dismissAchievementAlert() },
             onEquipReward = { rewardId ->
-                cosmeticViewModel.equipCosmetic(rewardId)
+                // Cosmetic ownership is no longer supported.
                 worshipViewModel.dismissAchievementAlert()
             },
             onNavigateToCosmetics = onNavigateToCosmetics
@@ -469,7 +467,7 @@ fun AchievementsScreen(
 @Composable
 fun AchievementDetailDialog(
     progressItem: UserAchievementProgress,
-    cosmeticState: com.example.ui.viewmodels.CosmeticCollectionUiState,
+    cosmeticState: com.example.data.models.cosmetics.EquippedCosmetics,
     onDismiss: () -> Unit,
     onEquip: (String) -> Unit,
     onUnequip: (String) -> Unit,
@@ -479,10 +477,10 @@ fun AchievementDetailDialog(
     val rewardCosmetic = progressItem.rewardCosmetic ?: progressItem.definition.rewardCosmeticId?.let { CosmeticCatalog.getItemById(it) }
     val rewardId = rewardCosmetic?.id
     val isRewardEquipped = rewardId != null && (
-        cosmeticState.equipped.activeAvatarFrameId == rewardId ||
-        cosmeticState.equipped.activeProfileBackgroundId == rewardId ||
-        cosmeticState.equipped.activeThemeId == rewardId ||
-        cosmeticState.equipped.activeBadgeId == rewardId
+        cosmeticState.activeAvatarFrameId == rewardId ||
+        cosmeticState.activeProfileBackgroundId == rewardId ||
+        cosmeticState.activeThemeId == rewardId ||
+        cosmeticState.activeBadgeId == rewardId
     )
 
     AlertDialog(

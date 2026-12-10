@@ -34,7 +34,7 @@ import kotlinx.serialization.Serializable
 @Serializable object ThemeCustomizationRoute
 @Serializable object NavigationStyleRoute
 @Serializable object UserProfileRoute
-@Serializable object CosmeticCatalogRoute
+// CosmeticCatalogRoute removed: online cosmetic ownership is no longer supported.
 @Serializable object RamadanKnowledgeRoute
 @Serializable object LibraryRoute
 @Serializable data class LibraryCategoryRoute(val categoryId: String)

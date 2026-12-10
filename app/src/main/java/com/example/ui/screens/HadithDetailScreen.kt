@@ -28,10 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.models.HadithItem
-import com.example.data.models.community.CommunityPostType
 import com.example.ui.components.ParchmentBackground
-import com.example.ui.screens.community.ShareHadithToCommunityDialog
-import com.example.ui.viewmodels.CommunityViewModel
 import com.example.ui.viewmodels.HadithViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +36,6 @@ import com.example.ui.viewmodels.HadithViewModel
 fun HadithDetailScreen(
     hadithId: String,
     viewModel: HadithViewModel,
-    communityViewModel: CommunityViewModel = viewModel(),
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -448,23 +444,6 @@ fun HadithDetailScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Button(
-                        onClick = {
-                            showShareChoiceDialog = false
-                            showCommunityShareDialog = true
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("hadith_share_community_option"),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8D6E00)),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Groups, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Shpërndaj me Komunitetin", color = Color.White, fontWeight = FontWeight.Bold)
-                        }
-                    }
 
                     OutlinedButton(
                         onClick = {
@@ -494,34 +473,6 @@ fun HadithDetailScreen(
     }
 
     // ==========================================
-    // CANONICAL HADITH COMMUNITY SHARE DIALOG
-    // ==========================================
-    if (showCommunityShareDialog) {
-        ShareHadithToCommunityDialog(
-            hadith = hadith,
-            isPublishing = isPublishingToCommunity,
-            onDismiss = { showCommunityShareDialog = false },
-            onPublish = { reflectionText ->
-                isPublishingToCommunity = true
-                communityViewModel.createPost(
-                    postType = CommunityPostType.HADITH,
-                    canonicalReferenceId = hadith.id,
-                    canonicalTitle = "${hadith.collection} - ${hadith.title}",
-                    canonicalSnippet = hadith.translation,
-                    userReflection = reflectionText,
-                    onSuccess = {
-                        isPublishingToCommunity = false
-                        showCommunityShareDialog = false
-                        Toast.makeText(context, "Hadithi dhe reflektimi u publikuan me sukses në Komunitet!", Toast.LENGTH_LONG).show()
-                    },
-                    onError = { err ->
-                        isPublishingToCommunity = false
-                        Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
-                    }
-                )
-            }
-        )
-    }
 }
 }
 
