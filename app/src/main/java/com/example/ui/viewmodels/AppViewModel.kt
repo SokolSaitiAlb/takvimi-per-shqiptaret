@@ -90,9 +90,15 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         mediaControllerFuture.addListener({
-            mediaController = mediaControllerFuture.get()
+            try {
+                mediaController = mediaControllerFuture.get()
+                android.util.Log.d("QuranAudio", "MediaController connected")
+            } catch (e: Exception) {
+                android.util.Log.e("QuranAudio", "MediaController connection failed", e)
+            }
             mediaController?.addListener(object : androidx.media3.common.Player.Listener {
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    android.util.Log.d("QuranAudio", "isPlaying=$isPlaying")
                     _isPlayingAudio.value = isPlaying
                 }
                 override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
@@ -104,9 +110,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 override fun onPlaybackStateChanged(playbackState: Int) {
+                    android.util.Log.d("QuranAudio", "playbackState=$playbackState")
                     if (playbackState == androidx.media3.common.Player.STATE_ENDED) {
                         _isPlayingAudio.value = false
                     }
+                }
+                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                    android.util.Log.e("QuranAudio", "Player error: ${error.message}", error)
+                    _isPlayingAudio.value = false
                 }
             })
         }, androidx.core.content.ContextCompat.getMainExecutor(application))
@@ -323,7 +334,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         Reciter("qul_sudais", "Abdur-Rahman as-Sudais (QUL)", "Recitim QUL")
     )
 
-    private val _selectedReciter = MutableStateFlow(recitersList[0])
+    private val _selectedReciter = MutableStateFlow(recitersList.firstOrNull { it.id == "qul_mishari" } ?: recitersList[0])
     val selectedReciter: StateFlow<Reciter> = _selectedReciter.asStateFlow()
 
     fun selectReciter(reciter: Reciter) {
@@ -367,10 +378,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val surahObj = assetRepository.getSurahs().find { it.number == surah } ?: return
         val items = (verse..surahObj.verses).mapNotNull { v ->
             val url = if (reciterId.startsWith("qul_")) {
-                qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, v)
+                val u = qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, v)
+                android.util.Log.d("QuranAudio", "QUL url for $reciterId $surah:$v = $u")
+                u
             } else {
                 val globalVerseNum = getGlobalVerseNumber(surah, v)
-                "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+                val u = "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+                android.util.Log.d("QuranAudio", "Legacy url for $reciterId $surah:$v = $u")
+                u
             }
             if (url.isNullOrBlank()) null else androidx.media3.common.MediaItem.Builder()
                 .setUri(url)
