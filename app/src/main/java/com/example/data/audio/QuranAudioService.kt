@@ -7,7 +7,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaLibraryService
-import androidx.media3.session.MediaLibraryService.LibraryResult
+import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaSession
 import com.example.data.repository.QulContentRepository
 import com.google.common.collect.ImmutableList
