@@ -8,7 +8,7 @@
 ## 1. Device Verification
 
 - Device model: Google Pixel 8a
-- Android version: (not captured)
+- Android version: 17 (API 37)
 - APK: app-debug.apk
 - Installation: Success
 - Launch: Success
