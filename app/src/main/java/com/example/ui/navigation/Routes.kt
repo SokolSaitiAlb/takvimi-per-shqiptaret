@@ -15,6 +15,7 @@ import kotlinx.serialization.Serializable
 }
 
 @Serializable data class QuranStudyRoute(val surahNumber: Int, val verseNumber: Int = 1)
+@Serializable object MushafRoute
 @Serializable data class WordLearningRoute(val surahNumber: Int, val verseNumber: Int = 1)
 @Serializable object QuranAnalyticsRoute
 @Serializable object HifdhRoute
