@@ -387,7 +387,8 @@ fun MainNavigationContainer(
             composable<MushafRoute> {
                 com.example.ui.screens.MushafScreen(
                     repository = com.example.data.repository.MushafRepository(LocalContext.current),
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onAyahSelected = { s, v -> navController.navigate(QuranReaderRoute.Surah(surahNumber = s, startingVerse = v)) }
                 )
             }
             composable<QuranStudyRoute> { backStackEntry ->

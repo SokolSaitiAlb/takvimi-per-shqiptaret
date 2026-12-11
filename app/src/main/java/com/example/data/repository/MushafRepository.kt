@@ -73,4 +73,44 @@ class MushafRepository(private val context: Context) {
             getWordsText(range.first, range.second)
         }
     }
+
+    fun getSurahStartPage(surahNumber: Int): Int? {
+        var page: Int? = null
+        layoutDb.rawQuery("SELECT MIN(page_number) FROM pages WHERE surah_number=?", arrayOf(surahNumber.toString())).use { c ->
+            if (c.moveToFirst() && !c.isNull(0)) page = c.getInt(0)
+        }
+        return page
+    }
+
+    fun getWordAyah(wordId: Int): Pair<Int, Int>? {
+        var result: Pair<Int, Int>? = null
+        uthmaniDb.rawQuery("SELECT surah, ayah FROM words WHERE id=?", arrayOf(wordId.toString())).use { c ->
+            if (c.moveToFirst()) result = Pair(c.getInt(0), c.getInt(1))
+        }
+        return result
+    }
+
+    fun getJuzStartPage(juzNumber: Int): Int? {
+        val assetPath = "qul/quran-metadata/juz/quran-metadata-juz.json"
+        val json = try { context.assets.open(assetPath).bufferedReader().use { it.readText() } } catch (e: Exception) { return null }
+        val obj = org.json.JSONObject(json)
+        val juzObj = obj.optJSONObject(juzNumber.toString()) ?: return null
+        val firstKey = juzObj.optString("first_verse_key", "")
+        val parts = firstKey.split(":")
+        if (parts.size != 2) return null
+        val surah = parts[0].toIntOrNull() ?: return null
+        val ayah = parts[1].toIntOrNull() ?: return null
+        // find first word id for that ayah
+        var firstWordId: Int? = null
+        uthmaniDb.rawQuery("SELECT MIN(id) FROM words WHERE surah=? AND ayah=?", arrayOf(surah.toString(), ayah.toString())).use { c ->
+            if (c.moveToFirst() && !c.isNull(0)) firstWordId = c.getInt(0)
+        }
+        val id = firstWordId ?: return null
+        // find page containing this word id
+        var page: Int? = null
+        layoutDb.rawQuery("SELECT page_number FROM pages WHERE first_word_id<=? AND last_word_id>=? LIMIT 1", arrayOf(id.toString(), id.toString())).use { c ->
+            if (c.moveToFirst()) page = c.getInt(0)
+        }
+        return page
+    }
 }
