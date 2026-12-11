@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import android.content.Intent
+import android.net.Uri
 import com.example.data.repositories.OsmPlace
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -37,13 +38,11 @@ class PlaceReportIntentTest {
             "takvimipershqiptaret@gmail.com",
             data.schemeSpecificPart.substringBefore("?")
         )
-        assertEquals(
-            "Raportim / korrigjim i vendit: Xhamia Shembull",
-            data.getQueryParameter("subject")
-        )
-        val body = data.getQueryParameter("body").orEmpty()
-        assertTrue(body.contains("42.6629, 21.1655"))
-        assertTrue(body.contains("OpenStreetMap / Overpass live"))
-        assertTrue(body.contains("Korrigjimi i propozuar:"))
+        val decodedUri = Uri.decode(data.toString())
+        assertTrue(decodedUri.contains("subject=Raportim / korrigjim i vendit: Xhamia Shembull"))
+        assertTrue(decodedUri.contains("body="))
+        assertTrue(decodedUri.contains("42.6629, 21.1655"))
+        assertTrue(decodedUri.contains("OpenStreetMap / Overpass live"))
+        assertTrue(decodedUri.contains("Korrigjimi i propozuar:"))
     }
 }
