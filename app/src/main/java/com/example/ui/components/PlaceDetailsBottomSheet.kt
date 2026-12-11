@@ -1,6 +1,8 @@
 package com.example.ui.components
 
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.widget.Toast
 import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -137,6 +139,46 @@ fun PlaceDetailsBottomSheet(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            OutlinedButton(
+                onClick = {
+                    val subject = "Raportim / korrigjim i vendit: ${place.name}"
+                    val body = buildString {
+                        appendLine("Përshëndetje,")
+                        appendLine()
+                        appendLine("Dëshiroj të raportoj ose korrigjoj të dhënat e këtij vendi:")
+                        appendLine("Emri: ${place.name}")
+                        appendLine("Kategoria: ${place.category}")
+                        appendLine("Adresa: ${place.address}, ${place.city}, ${place.municipality}")
+                        appendLine("Koordinatat: ${place.latitude}, ${place.longitude}")
+                        appendLine("Burimi në aplikacion: ${if (place.isOffline) "Dataset offline" else "OpenStreetMap / Overpass live"}")
+                        appendLine()
+                        appendLine("Korrigjimi i propozuar:")
+                    }
+                    val reportUri = Uri.parse(
+                        "mailto:takvimipershqiptaret@gmail.com?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}"
+                    )
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_SENDTO, reportUri))
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(context, "Nuk u gjet aplikacion për dërgimin e email-it.", Toast.LENGTH_LONG).show()
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("btn_report_place")
+            ) {
+                Icon(Icons.Default.Flag, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Raporto / korrigjo të dhënat")
+            }
+            Text(
+                "Hapet një email i paraplotësuar. Asgjë nuk dërgohet pa konfirmimin tënd.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             Spacer(modifier = Modifier.height(20.dp))
             HorizontalDivider()
