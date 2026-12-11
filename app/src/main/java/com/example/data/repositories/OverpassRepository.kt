@@ -41,7 +41,8 @@ class OverpassRepositoryImpl : OverpassRepository {
         fetchPlacesInternal(
             query = buildBboxQuery(bbox, categoryFilter),
             userLat = 41.3275,
-            userLng = 19.8187
+            userLng = 19.8187,
+            categoryFilter = categoryFilter
         )
     }
 
@@ -54,7 +55,8 @@ class OverpassRepositoryImpl : OverpassRepository {
         fetchPlacesInternal(
             query = buildRadiusQuery(userLat, userLng, radiusMeters, categoryFilter),
             userLat = userLat,
-            userLng = userLng
+            userLng = userLng,
+            categoryFilter = categoryFilter
         )
     }
 
@@ -64,36 +66,58 @@ class OverpassRepositoryImpl : OverpassRepository {
         val minLon = s.getOrNull(1)?.trim() ?: "19.70"
         val maxLat = s.getOrNull(2)?.trim() ?: "41.40"
         val maxLon = s.getOrNull(3)?.trim() ?: "19.90"
-        val bboxStr = "$minLat,$minLon,$maxLat,$maxLon"
-
-        return """
-            [out:json][timeout:15];
-            (
-              node["amenity"="place_of_worship"]["religion"="muslim"]($bboxStr);
-              way["amenity"="place_of_worship"]["religion"="muslim"]($bboxStr);
-              relation["amenity"="place_of_worship"]["religion"="muslim"]($bboxStr);
-              node["building"="mosque"]($bboxStr);
-              way["building"="mosque"]($bboxStr);
-            );
-            out body center;
-        """.trimIndent()
+        val area = "($minLat,$minLon,$maxLat,$maxLon)"
+        return buildCategoryQuery(area, category)
     }
 
     private fun buildRadiusQuery(lat: Double, lng: Double, radius: Int, category: String): String {
+        require(lat.isFinite() && lat in -90.0..90.0)
+        require(lng.isFinite() && lng in -180.0..180.0)
+        require(radius in 100..100000)
+        val area = "(around:$radius,$lat,$lng)"
+        return buildCategoryQuery(area, category)
+    }
+
+    private fun buildCategoryQuery(area: String, category: String): String {
+        val mosqueQueries = """
+            node["amenity"="place_of_worship"]["religion"="muslim"]$area;
+            way["amenity"="place_of_worship"]["religion"="muslim"]$area;
+            relation["amenity"="place_of_worship"]["religion"="muslim"]$area;
+            node["building"="mosque"]$area;
+            way["building"="mosque"]$area;
+            relation["building"="mosque"]$area;
+        """.trimIndent()
+        val halalQueries = """
+            node["diet:halal"~"yes|only",i]$area;
+            way["diet:halal"~"yes|only",i]$area;
+            relation["diet:halal"~"yes|only",i]$area;
+            node["halal"="yes"]$area;
+            way["halal"="yes"]$area;
+            relation["halal"="yes"]$area;
+            node["cuisine"~"halal",i]$area;
+            way["cuisine"~"halal",i]$area;
+            relation["cuisine"~"halal",i]$area;
+        """.trimIndent()
+        val selectors = when (category.uppercase()) {
+            "MOSQUE" -> mosqueQueries
+            "HALAL" -> halalQueries
+            else -> "$mosqueQueries\n$halalQueries"
+        }
         return """
-            [out:json][timeout:15];
+            [out:json][timeout:20];
             (
-              node["amenity"="place_of_worship"]["religion"="muslim"](around:$radius,$lat,$lng);
-              way["amenity"="place_of_worship"]["religion"="muslim"](around:$radius,$lat,$lng);
-              relation["amenity"="place_of_worship"]["religion"="muslim"](around:$radius,$lat,$lng);
-              node["building"="mosque"](around:$radius,$lat,$lng);
-              way["building"="mosque"](around:$radius,$lat,$lng);
+            $selectors
             );
             out body center;
         """.trimIndent()
     }
 
-    private fun fetchPlacesInternal(query: String, userLat: Double, userLng: Double): List<OsmPlace> {
+    private fun fetchPlacesInternal(
+        query: String,
+        userLat: Double,
+        userLng: Double,
+        categoryFilter: String
+    ): List<OsmPlace> {
         val rawList = mutableListOf<Triple<String, String, OsmPlace>>()
 
         for (endpoint in overpassEndpoints) {
@@ -166,7 +190,7 @@ class OverpassRepositoryImpl : OverpassRepository {
                             latitude = lat,
                             longitude = lon,
                             address = if (address.isBlank()) "$lat, $lon" else address,
-                            category = "Mosque",
+                            category = classifyPlaceCategory(tags, categoryFilter),
                             phone = tags.optString("phone", tags.optString("contact:phone", null)),
                             website = tags.optString("website", tags.optString("contact:website", null)),
                             email = tags.optString("email", null),
@@ -207,6 +231,26 @@ class OverpassRepositoryImpl : OverpassRepository {
                 }!!.third
             }
             .sortedBy { it.distanceMeters }
+    }
+
+    internal fun classifyPlaceCategory(tags: JSONObject, categoryFilter: String): String {
+        val halalTagged =
+            tags.optString("diet:halal").equals("yes", ignoreCase = true) ||
+            tags.optString("diet:halal").equals("only", ignoreCase = true) ||
+            tags.optString("halal").equals("yes", ignoreCase = true) ||
+            tags.optString("cuisine").contains("halal", ignoreCase = true)
+
+        if (categoryFilter.equals("HALAL", ignoreCase = true) || halalTagged) {
+            val shop = tags.optString("shop").lowercase()
+            val amenity = tags.optString("amenity").lowercase()
+            return when {
+                shop == "butcher" -> "Halal Butcher"
+                shop in setOf("supermarket", "convenience", "greengrocer") -> "Halal Market"
+                amenity in setOf("restaurant", "fast_food", "cafe") -> "Halal Restaurant"
+                else -> "Halal Place"
+            }
+        }
+        return "Mosque"
     }
 
     private fun calculateDistanceMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Int {
