@@ -198,12 +198,12 @@ object CosmeticCatalog {
         CosmeticItem(
             id = "badge_supporter_gold",
             type = CosmeticType.BADGE,
-            name = "Mbështetës Bamirës",
-            description = "Shenjë nderi për mbështetësit e zhvillimit të aplikacionit.",
+            name = "Mirënjohje",
+            description = "Shenjë dekorative e disponueshme falas për të gjithë.",
             assetKey = "badge_supporter",
-            collectionId = "supporter_collection",
+            collectionId = "starter_collection",
             rarity = CosmeticRarity.EPIC,
-            unlockSource = UnlockSource.SUPPORTER,
+            unlockSource = UnlockSource.DEFAULT,
             enabled = true,
             schemaVersion = CURRENT_SCHEMA_VERSION,
             catalogVersion = CURRENT_CATALOG_VERSION
