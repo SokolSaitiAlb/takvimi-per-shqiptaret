@@ -91,7 +91,14 @@ fun MosqueMapScreen(
             TopAppBar(
                 title = {
                     Column {
-                        val titleText = when (uiState.selectedCountry) {
+                        val titleText = if (uiState.selectedCategory == "HALAL") {
+                        when (uiState.selectedCountry) {
+                            "Maqedoni e Veriut", "North Macedonia", "Maqedoni" -> "Vende hallall në Maqedoni të Veriut"
+                            "Shqipëri", "Albania" -> "Vende hallall në Shqipëri"
+                            "Kosovë", "Kosovo" -> "Vende hallall në Kosovë"
+                            else -> "Vende hallall në Afërsi"
+                        }
+                    } else when (uiState.selectedCountry) {
                             "Maqedoni e Veriut", "North Macedonia", "Maqedoni" -> "Xhamitë në Maqedoni të Veriut"
                             "Shqipëri", "Albania" -> "Xhamitë në Shqipëri"
                             "Kosovë", "Kosovo" -> "Xhamitë në Kosovë"
@@ -166,7 +173,9 @@ fun MosqueMapScreen(
                     searchQuery = uiState.searchQuery,
                     selectedRadiusKm = uiState.selectedRadiusKm,
                     selectedCountry = uiState.selectedCountry,
+                    selectedCategory = uiState.selectedCategory,
                     onSearchQueryChanged = { viewModel.onSearchQueryChanged(it) },
+                    onCategorySelected = { viewModel.onCategorySelected(it) },
                     onRadiusSelected = { viewModel.onRadiusSelected(it) },
                     onCountrySelected = { viewModel.onCountrySelected(it) },
                     onPlaceClick = { place ->
@@ -187,6 +196,8 @@ fun MosqueMapScreen(
                     searchQuery = uiState.searchQuery,
                     selectedRadiusKm = uiState.selectedRadiusKm,
                     selectedCountry = uiState.selectedCountry,
+                    selectedCategory = uiState.selectedCategory,
+                    onCategorySelected = { viewModel.onCategorySelected(it) },
                     onMapLoaded = { map -> mapLibreMap = map },
                     onMosqueSelected = { place -> viewModel.selectMosque(place) },
                     onMapClick = { viewModel.selectMosque(null) },
@@ -241,6 +252,8 @@ fun MosqueMapWithClustering(
     searchQuery: String,
     selectedRadiusKm: Double?,
     selectedCountry: String,
+    selectedCategory: String,
+    onCategorySelected: (String) -> Unit,
     onMapLoaded: (MapLibreMap) -> Unit,
     onMosqueSelected: (OsmPlace) -> Unit,
     onMapClick: () -> Unit,
@@ -500,6 +513,12 @@ fun MosqueMapWithClustering(
 
             Spacer(modifier = Modifier.height(6.dp))
 
+            PlaceCategoryFilterRow(
+                selectedCategory = selectedCategory,
+                onCategorySelected = onCategorySelected,
+                modifier = Modifier.padding(bottom = 6.dp)
+            )
+
             // Radius & Filter Chips Scrollable Row
             Row(
                 modifier = Modifier
@@ -714,13 +733,42 @@ private fun setupClusteredMosqueLayers(
 }
 
 @Composable
+@Composable
+private fun PlaceCategoryFilterRow(
+    selectedCategory: String,
+    onCategorySelected: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        listOf(
+            "ALL" to "Të gjitha",
+            "MOSQUE" to "Xhami",
+            "HALAL" to "Vende hallall"
+        ).forEach { (category, label) ->
+            FilterChip(
+                selected = selectedCategory == category,
+                onClick = { onCategorySelected(category) },
+                label = { Text(label, fontSize = 12.sp) },
+                modifier = Modifier.testTag("place_category_chip_$category")
+            )
+        }
+    }
+}
+
 fun MosqueListView(
     places: List<OsmPlace>,
     isLoading: Boolean,
     searchQuery: String,
     selectedRadiusKm: Double?,
     selectedCountry: String,
+    selectedCategory: String,
     onSearchQueryChanged: (String) -> Unit,
+    onCategorySelected: (String) -> Unit,
     onRadiusSelected: (Double?) -> Unit,
     onCountrySelected: (String) -> Unit,
     onPlaceClick: (OsmPlace) -> Unit,
@@ -736,7 +784,7 @@ fun MosqueListView(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = onSearchQueryChanged,
-            placeholder = { Text("Kërko xhami sipas emrit ose qytetit...") },
+            placeholder = { Text("Kërko vend sipas emrit ose qytetit...") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Kërko") },
             trailingIcon = if (searchQuery.isNotEmpty()) {
                 {
@@ -785,6 +833,12 @@ fun MosqueListView(
         }
 
         Spacer(modifier = Modifier.height(6.dp))
+
+        PlaceCategoryFilterRow(
+            selectedCategory = selectedCategory,
+            onCategorySelected = onCategorySelected,
+            modifier = Modifier.padding(bottom = 6.dp)
+        )
 
         // Radius Chips
         Row(
@@ -840,7 +894,7 @@ fun MosqueListView(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Nuk u gjet asnjë xhami me këto filtra.",
+                        text = "Nuk u gjet asnjë vend me këto filtra.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp
                     )
