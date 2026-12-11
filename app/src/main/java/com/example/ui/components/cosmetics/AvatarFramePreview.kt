@@ -360,7 +360,7 @@ fun AvatarFrameCard(
                     UnlockSource.ACHIEVEMENT -> "Arritje"
                     UnlockSource.SEASONAL -> "Sezonale"
                     UnlockSource.COMMUNITY -> "Komuniteti"
-                    UnlockSource.SUPPORTER -> "Mbështetës"
+                    UnlockSource.SUPPORTER -> "Falas"
                     UnlockSource.ADMIN -> "Speciale"
                 }
                 Text(
@@ -444,8 +444,6 @@ fun AvatarFrameCard(
                 isLocked -> {
                     val lockedReason = if (item.unlockSource == UnlockSource.ACHIEVEMENT) {
                         com.example.data.models.achievements.AchievementRewardResolver.getAchievementForCosmetic(item.id)?.title?.let { "Arritje: $it" } ?: "Zhbllokohet me arritje"
-                    } else if (item.unlockSource == UnlockSource.SUPPORTER) {
-                        "Për mbështetësit"
                     } else {
                         "Zhbllokohet më vonë"
                     }
