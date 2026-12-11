@@ -20,6 +20,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.repositories.OsmPlace
 
+internal fun createPlaceReportIntent(place: OsmPlace): Intent {
+    val subject = "Raportim / korrigjim i vendit: ${place.name}"
+    val body = buildString {
+        appendLine("Përshëndetje,")
+        appendLine()
+        appendLine("Dëshiroj të raportoj ose korrigjoj të dhënat e këtij vendi:")
+        appendLine("Emri: ${place.name}")
+        appendLine("Kategoria: ${place.category}")
+        appendLine("Adresa: ${place.address}, ${place.city}, ${place.municipality}")
+        appendLine("Koordinatat: ${place.latitude}, ${place.longitude}")
+        appendLine("Burimi në aplikacion: ${if (place.isOffline) "Dataset offline" else "OpenStreetMap / Overpass live"}")
+        appendLine()
+        appendLine("Korrigjimi i propozuar:")
+    }
+    val reportUri = Uri.parse(
+        "mailto:takvimipershqiptaret@gmail.com?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}"
+    )
+    return Intent(Intent.ACTION_SENDTO, reportUri)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaceDetailsBottomSheet(
@@ -144,24 +164,8 @@ fun PlaceDetailsBottomSheet(
 
             OutlinedButton(
                 onClick = {
-                    val subject = "Raportim / korrigjim i vendit: ${place.name}"
-                    val body = buildString {
-                        appendLine("Përshëndetje,")
-                        appendLine()
-                        appendLine("Dëshiroj të raportoj ose korrigjoj të dhënat e këtij vendi:")
-                        appendLine("Emri: ${place.name}")
-                        appendLine("Kategoria: ${place.category}")
-                        appendLine("Adresa: ${place.address}, ${place.city}, ${place.municipality}")
-                        appendLine("Koordinatat: ${place.latitude}, ${place.longitude}")
-                        appendLine("Burimi në aplikacion: ${if (place.isOffline) "Dataset offline" else "OpenStreetMap / Overpass live"}")
-                        appendLine()
-                        appendLine("Korrigjimi i propozuar:")
-                    }
-                    val reportUri = Uri.parse(
-                        "mailto:takvimipershqiptaret@gmail.com?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}"
-                    )
                     try {
-                        context.startActivity(Intent(Intent.ACTION_SENDTO, reportUri))
+                        context.startActivity(createPlaceReportIntent(place))
                     } catch (_: ActivityNotFoundException) {
                         Toast.makeText(context, "Nuk u gjet aplikacion për dërgimin e email-it.", Toast.LENGTH_LONG).show()
                     }
