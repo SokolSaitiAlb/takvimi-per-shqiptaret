@@ -77,22 +77,4 @@ jobs:
       run: ./gradlew assembleDebug
 
     - name: Build Release Bundle
-      env:
-        KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
-        STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-      run: |
-        if [ -z "$KEYSTORE_PATH" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-          echo "::notice::Production release signing secrets are not configured; using an ephemeral CI-only signing key. The resulting AAB is CI-only signed and is NOT production-signed. It must not be published to Google Play."
-          if [ ! -f ci-release.keystore ]; then
-            keytool -genkeypair -v -keystore ci-release.keystore -storepass cirelease -alias ci-release -keypass cirelease -keyalg RSA -keysize 2048 -validity 10 -dname "CN=CI Release,O=Takvimi,C=AL"
-          fi
-          export KEYSTORE_PATH="$PWD/ci-release.keystore"
-          export STORE_PASSWORD="cirelease"
-          export KEY_ALIAS="ci-release"
-          export KEY_PASSWORD="cirelease"
-        else
-          echo "::notice::Using configured production release signing credentials."
-        fi
-        ./gradlew bundleRelease
+      run: ./gradlew bundleRelease
