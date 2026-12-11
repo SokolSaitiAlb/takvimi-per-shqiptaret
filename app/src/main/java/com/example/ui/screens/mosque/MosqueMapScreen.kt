@@ -733,7 +733,6 @@ private fun setupClusteredMosqueLayers(
 }
 
 @Composable
-@Composable
 private fun PlaceCategoryFilterRow(
     selectedCategory: String,
     onCategorySelected: (String) -> Unit,
@@ -760,6 +759,7 @@ private fun PlaceCategoryFilterRow(
     }
 }
 
+@Composable
 fun MosqueListView(
     places: List<OsmPlace>,
     isLoading: Boolean,
