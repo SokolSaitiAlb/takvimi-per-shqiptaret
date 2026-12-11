@@ -19,6 +19,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -104,7 +109,12 @@ fun DynamicBottomNavigation(
                                     indication = ripple(bounded = true, color = goldColor),
                                     onClick = tab.onClick
                                 )
-                                .testTag("nav_item_${tab.label}"),
+                                .testTag("nav_item_${tab.label}")
+                                .semantics {
+                                    contentDescription = tab.label
+                                    role = Role.Tab
+                                    selected = tab.isSelected
+                                },
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
