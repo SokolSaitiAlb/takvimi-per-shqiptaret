@@ -52,6 +52,7 @@ fun QuranReaderScreen(
     onNavigateBack: () -> Unit,
     onNavigateToStudyMode: (Int, Int) -> Unit = { _, _ -> },
     onNavigateToWordLearning: (Int, Int) -> Unit = { _, _ -> },
+    onNavigateToMushaf: () -> Unit = {},
     modifier: Modifier = Modifier,
     readerViewModel: QuranReaderViewModel = viewModel()
 ) {
@@ -406,6 +407,9 @@ fun QuranReaderScreen(
                         fontSize = 10.sp,
                         modifier = Modifier.weight(1f)
                     )
+                    TextButton(onClick = onNavigateToMushaf) {
+                        Text("Mushaf", fontSize = 10.sp)
+                    }
                 }
                 LazyColumn(
                     state = scrollState,

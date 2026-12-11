@@ -94,6 +94,9 @@ secrets {
 // This makes it easy to add them back in the future if needed.
 dependencies {
   implementation(libs.adhan.java)
+  implementation(libs.media3.exoplayer)
+  implementation(libs.media3.session)
+  implementation(libs.media3.common)
   implementation(libs.maplibre.android.sdk)
   // implementation(libs.maptiler.sdk.kotlin)
   

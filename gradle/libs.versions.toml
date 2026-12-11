@@ -39,6 +39,7 @@ datastorePreferences = "1.2.1"
 workRuntime = "2.9.1"
 robolectric = "4.16.1"
 roborazzi = "1.59.0"
+media3 = "1.5.0"
 secretsGradlePlugin = "2.0.1"
 playServicesAuth = "21.2.0"
 maplibreSdk = "13.3.1"
@@ -46,6 +47,9 @@ maptilerSdk = "1.3.0"
 
 [libraries]
 adhan-java = { group = "com.batoulapps.adhan", name = "adhan", version.ref = "adhan" }
+media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3" }
+media3-session = { group = "androidx.media3", name = "media3-session", version.ref = "media3" }
+media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

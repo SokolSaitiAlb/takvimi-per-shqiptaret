@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -108,6 +110,15 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/prayer_widget_4x1_transparent_info" />
         </receiver>
+
+    <service
+        android:name="com.example.data.audio.QuranAudioService"
+        android:foregroundServiceType="mediaPlayback"
+        android:exported="false">
+        <intent-filter>
+            <action android:name="androidx.media3.session.MediaSessionService" />
+        </intent-filter>
+    </service>
 
     </application>
 
