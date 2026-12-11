@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.*
+import java.util.concurrent.ConcurrentHashMap
 
 enum class PlaceSortOption {
     DISTANCE,
@@ -51,6 +52,7 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
     val uiState: StateFlow<MosqueUiState> = _uiState.asStateFlow()
 
     private var allLoadedPlaces: List<OsmPlace> = emptyList()
+    private val liveCategoriesLoaded = ConcurrentHashMap.newKeySet<String>()
 
     init {
         loadUserLocationAndPlaces()
@@ -106,15 +108,16 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
                         radiusMeters = 20000,
                         categoryFilter = "MOSQUE"
                     )
-                    if (livePlaces.isNotEmpty()) {
-                        withContext(Dispatchers.Default) {
+                    withContext(Dispatchers.Default) {
+                        liveCategoriesLoaded.add("MOSQUE")
+                        if (livePlaces.isNotEmpty()) {
                             val currentIds = allLoadedPlaces.map { it.id }.toSet()
                             val newPlaces = livePlaces.filter { it.id !in currentIds }
                             if (newPlaces.isNotEmpty()) {
                                 allLoadedPlaces = (allLoadedPlaces + newPlaces).sortedBy { it.distanceMeters }
-                                applyFiltersAndSort()
                             }
                         }
+                        applyFiltersAndSort()
                     }
                 } catch (e: Exception) {
                     // Graceful offline fallback
@@ -177,8 +180,37 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun onCategorySelected(category: String) {
-        _uiState.value = _uiState.value.copy(selectedCategory = category)
+        val normalized = category.uppercase()
+        _uiState.value = _uiState.value.copy(selectedCategory = normalized)
         applyFiltersAndSort()
+
+        if (normalized !in setOf("ALL", "HALAL") || liveCategoriesLoaded.contains(normalized)) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val livePlaces = repository.fetchOverpassPlaces(
+                    userLat = _uiState.value.userLat,
+                    userLng = _uiState.value.userLng,
+                    radiusMeters = 20000,
+                    categoryFilter = normalized
+                )
+                withContext(Dispatchers.Default) {
+                    liveCategoriesLoaded.add(normalized)
+                    if (normalized == "ALL") {
+                        liveCategoriesLoaded.add("HALAL")
+                        liveCategoriesLoaded.add("MOSQUE")
+                    }
+                    if (livePlaces.isNotEmpty()) {
+                        val currentIds = allLoadedPlaces.map { it.id }.toSet()
+                        allLoadedPlaces = (allLoadedPlaces + livePlaces.filter { it.id !in currentIds })
+                            .sortedBy { it.distanceMeters }
+                    }
+                    applyFiltersAndSort()
+                }
+            } catch (_: Exception) {
+                // Keep offline results available when Overpass is unavailable.
+            }
+        }
     }
 
     fun onSortOptionSelected(sortOption: PlaceSortOption) {
