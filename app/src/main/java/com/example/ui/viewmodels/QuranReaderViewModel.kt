@@ -10,6 +10,7 @@ import com.example.data.models.SurahMeta
 import com.example.data.repository.AssetRepository
 import com.example.data.repository.LocationRepository
 import com.example.data.repository.QuranReaderRepositoryImpl
+import com.example.data.repository.QuranStudyPlansRepository
 import com.example.data.repository.QuranRepositoryImpl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,6 +55,7 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
 
     val quranRepository = QuranRepositoryImpl(appDao, assetRepo, application)
     val readerRepository = QuranReaderRepositoryImpl(application, appDao)
+    private val studyPlansRepository = QuranStudyPlansRepository(appDao)
     val qulRepository = com.example.data.repository.QulContentRepository(application)
     private val readerPrefs = application.getSharedPreferences("qul_reader_prefs", android.content.Context.MODE_PRIVATE)
 
@@ -63,6 +65,22 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     val uiState: StateFlow<QuranReaderUiState> = _uiState.asStateFlow()
 
     private var sessionStartTime: Long = System.currentTimeMillis()
+
+    private val surahVerseOffsets: Map<Int, Int> by lazy {
+        val offsets = mutableMapOf<Int, Int>()
+        var completedBeforeSurah = 0
+        quranRepository.getSurahMetaList().sortedBy { it.number }.forEach { meta ->
+            offsets[meta.number] = completedBeforeSurah
+            completedBeforeSurah += meta.verses
+        }
+        offsets
+    }
+
+    private suspend fun updateActiveStudyPlanProgress(surahNumber: Int, verseNumber: Int) {
+        val offset = surahVerseOffsets[surahNumber] ?: return
+        val globalVerseNumber = (offset + verseNumber).coerceIn(1, 6236)
+        studyPlansRepository.updatePlanProgress(surahNumber, verseNumber, globalVerseNumber)
+    }
 
     fun loadSurah(surahNumber: Int, startVerse: Int = 1) {
         sessionStartTime = System.currentTimeMillis()
@@ -86,6 +104,7 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
 
             loadAyahUserStates(surahNumber, ayahs)
             readerRepository.saveReadingProgress(surahNumber, startVerse)
+            updateActiveStudyPlanProgress(surahNumber, startVerse)
         }
     }
 
@@ -118,7 +137,9 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
         if (_uiState.value.currentVerseNumber != verseNumber) {
             _uiState.value = _uiState.value.copy(currentVerseNumber = verseNumber)
             viewModelScope.launch(Dispatchers.IO) {
-                readerRepository.saveReadingProgress(_uiState.value.surahNumber, verseNumber, scrollPos)
+                val surahNumber = _uiState.value.surahNumber
+                readerRepository.saveReadingProgress(surahNumber, verseNumber, scrollPos)
+                updateActiveStudyPlanProgress(surahNumber, verseNumber)
             }
         }
     }
