@@ -72,7 +72,7 @@ fun PlaceDetailsBottomSheet(
                 ) {
                     Icon(
                         imageVector = if (place.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "E preferuar",
+                        contentDescription = if (place.isFavorite) "Hiqe nga të preferuarat" else "Shto te të preferuarat",
                         tint = if (place.isFavorite) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -114,7 +114,7 @@ fun PlaceDetailsBottomSheet(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Phone,
-                            contentDescription = null,
+                            contentDescription = "Telefono vendin",
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -131,7 +131,7 @@ fun PlaceDetailsBottomSheet(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Language,
-                            contentDescription = null,
+                            contentDescription = "Hap faqen e internetit",
                             modifier = Modifier.size(18.dp)
                         )
                     }
