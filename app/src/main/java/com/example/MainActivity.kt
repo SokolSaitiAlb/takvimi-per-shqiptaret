@@ -70,6 +70,7 @@ class MainActivity : ComponentActivity() {
 
         viewModel = ViewModelProvider(this)[AppViewModel::class.java]
         intent?.let { handleIntent(it, viewModel) }
+        com.example.shortcuts.AppShortcutManager.install(this)
 
         enableEdgeToEdge()
         setContent {
