@@ -431,14 +431,14 @@ fun MosqueMapWithClustering(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Search,
-                        contentDescription = "Kërko xhami",
+                        contentDescription = if (selectedCategory == "HALAL") "Kërko vende hallall" else "Kërko xhami",
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     TextField(
                         value = searchQuery,
                         onValueChange = onSearchQueryChanged,
-                        placeholder = { Text("Kërko xhami, qytet ose fshat...", fontSize = 14.sp) },
+                        placeholder = { Text(if (selectedCategory == "HALAL") "Kërko vende hallall, qytet ose fshat..." else "Kërko xhami, qytet ose fshat...", fontSize = 14.sp) },
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Color.Transparent,
                             unfocusedContainerColor = Color.Transparent,
