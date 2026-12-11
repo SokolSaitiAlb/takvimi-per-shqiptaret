@@ -19,7 +19,7 @@ The App stores feature data locally in its Room database and device preferences.
 - Saved places and favorites
 - App preferences and notification settings
 
-These records are intended to remain on your device. The current Android app does not provide account-based cloud synchronization or automatic cloud backup. The backup/export feature creates files that you choose to export or share; exporting a file does not itself upload it to the developer.
+These records are intended to remain on your device. The current Android app does not provide account-based cloud synchronization or automatic cloud backup. Android Auto Backup is disabled for the app (`android:allowBackup=false`); the explicit JSON export is the supported way to transfer the supported records. The backup/export feature creates files that you choose to export or share; exporting a file does not itself upload it to the developer.
 
 Local records remain on the device until you delete them through the App (where supported), clear the App's storage, or uninstall the App. Exported files may remain wherever you save or share them.
 
