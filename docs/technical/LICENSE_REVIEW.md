@@ -44,8 +44,6 @@ This document establishes the official license audit for the "Takvimi për Shqip
 | `com.squareup.okhttp3:*` (4.10.0) | Apache 2.0 | Allowed | Allowed | Yes | **VERIFIED - APPROVED** |
 | `com.squareup.moshi:*` (1.15.2) | Apache 2.0 | Allowed | Allowed | Yes | **VERIFIED - APPROVED** |
 | `com.google.android.gms:play-services-location:21.3.0` | Google Play SDK Terms | Allowed (store) | Restricted | Yes | **VERIFIED - APPROVED** |
-| `com.android.billingclient:billing-ktx:9.1.0` | Google Play SDK Terms | Allowed (store) | Restricted | Yes | **VERIFIED - APPROVED** |
-| `com.google.firebase:*` (BOM 34.17.0) | Apache 2.0 / Google Terms | Allowed | Restricted | Yes | **VERIFIED - APPROVED** |
 
 ---
 
