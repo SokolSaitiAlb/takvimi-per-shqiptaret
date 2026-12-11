@@ -268,6 +268,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _isPlayingAudio = MutableStateFlow(false)
     val isPlayingAudio: StateFlow<Boolean> = _isPlayingAudio.asStateFlow()
 
+    private val _repeatAyah = MutableStateFlow(false)
+    val repeatAyah: StateFlow<Boolean> = _repeatAyah.asStateFlow()
+
+    fun toggleRepeatAyah() { _repeatAyah.value = !_repeatAyah.value }
+
     private val _currentlyPlayingSurah = MutableStateFlow<Int?>(null)
     val currentlyPlayingSurah: StateFlow<Int?> = _currentlyPlayingSurah.asStateFlow()
 
@@ -295,6 +300,23 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val verse = _currentlyPlayingVerse.value
         if (_isPlayingAudio.value && surah != null && verse != null) {
             playQuranVerseAudio(surah, verse)
+        }
+    }
+
+    fun playNextAyah() {
+        val s = _currentlyPlayingSurah.value ?: return
+        val v = _currentlyPlayingVerse.value ?: return
+        val surahObj = assetRepository.getSurahs().find { it.number == s }
+        if (surahObj != null && v < surahObj.verses) {
+            playQuranVerseAudio(s, v + 1)
+        }
+    }
+
+    fun playPreviousAyah() {
+        val s = _currentlyPlayingSurah.value ?: return
+        val v = _currentlyPlayingVerse.value ?: return
+        if (v > 1) {
+            playQuranVerseAudio(s, v - 1)
         }
     }
 
@@ -722,15 +744,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         it.start()
                     }
                     setOnCompletionListener {
-                        // Done playing, auto-advance to next verse!
-                        val nextVerse = verse + 1
-                        val surahObj = assetRepository.getSurahs().find { it.number == surah }
-                        if (surahObj != null && nextVerse <= surahObj.verses) {
-                            playQuranVerseAudio(surah, nextVerse)
+                        if (_repeatAyah.value) {
+                            playQuranVerseAudio(surah, verse)
                         } else {
-                            _isPlayingAudio.value = false
-                            _currentlyPlayingSurah.value = null
-                            _currentlyPlayingVerse.value = null
+                            val nextVerse = verse + 1
+                            val surahObj = assetRepository.getSurahs().find { it.number == surah }
+                            if (surahObj != null && nextVerse <= surahObj.verses) {
+                                playQuranVerseAudio(surah, nextVerse)
+                            } else {
+                                _isPlayingAudio.value = false
+                                _currentlyPlayingSurah.value = null
+                                _currentlyPlayingVerse.value = null
+                            }
                         }
                     }
                     setOnErrorListener { _, _, _ ->

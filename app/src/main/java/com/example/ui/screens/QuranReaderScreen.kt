@@ -43,7 +43,7 @@ import com.example.ui.viewmodels.AppViewModel
 import com.example.ui.viewmodels.QuranReaderViewModel
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun QuranReaderScreen(
     surahNumber: Int,
@@ -380,6 +380,33 @@ fun QuranReaderScreen(
                     CircularProgressIndicator()
                 }
             } else {
+                // Audio controls (QUL)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val isPlaying by appViewModel.isPlayingAudio.collectAsState()
+                    IconButton(onClick = { appViewModel.toggleQuranAudio() }) {
+                        Icon(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, contentDescription = "Play/Pause")
+                    }
+                    IconButton(onClick = { appViewModel.playPreviousAyah() }) {
+                        Icon(Icons.Default.SkipPrevious, contentDescription = "Previous")
+                    }
+                    IconButton(onClick = { appViewModel.playNextAyah() }) {
+                        Icon(Icons.Default.SkipNext, contentDescription = "Next")
+                    }
+                    FilterChip(
+                        selected = appViewModel.repeatAyah.collectAsState().value,
+                        onClick = { appViewModel.toggleRepeatAyah() },
+                        label = { Text("Përsërit", fontSize = 10.sp) }
+                    )
+                    Text(
+                        text = appViewModel.selectedReciter.value.name,
+                        fontSize = 10.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
                 LazyColumn(
                     state = scrollState,
                     contentPadding = PaddingValues(bottom = 32.dp),
@@ -489,13 +516,22 @@ fun QuranReaderScreen(
                                     val words = uiState.wordByWord[ayah.verseNumber]
                                     if (uiState.wordByWordEnabled && !words.isNullOrEmpty()) {
                                         Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            text = (words?.joinToString(" ") { it.text } ?: ""),
-                                            fontSize = ((arSize - 4).coerceAtLeast(12f)).sp,
-                                            color = onSurfaceColor.copy(alpha = 0.7f),
-                                            textAlign = TextAlign.End,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
+                                        androidx.compose.foundation.layout.FlowRow(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.End,
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            words.forEach { w ->
+                                                Text(
+                                                    text = w.text,
+                                                    fontSize = ((arSize - 4).coerceAtLeast(12f)).sp,
+                                                    color = onSurfaceColor.copy(alpha = 0.8f),
+                                                    modifier = Modifier
+                                                        .padding(horizontal = 4.dp, vertical = 2.dp)
+                                                        .clickable { readerViewModel.selectWord(w) }
+                                                )
+                                            }
+                                        }
                                     }
                                 }
 
@@ -775,6 +811,18 @@ fun QuranReaderScreen(
                 TextButton(onClick = { readerViewModel.clearTafsir() }) {
                     Text("Mbyll")
                 }
+            }
+        )
+    }
+
+    // Word selection dialog (QUL)
+    if (uiState.selectedWord != null) {
+        AlertDialog(
+            onDismissRequest = { readerViewModel.selectWord(null) },
+            title = { Text(uiState.selectedWord?.text ?: "") },
+            text = { Text("Fjala arabe: ${uiState.selectedWord?.text ?: ""}\nSurah ${uiState.selectedWord?.surah ?: ""}, Ayah ${uiState.selectedWord?.ayah ?: ""}, Word ${uiState.selectedWord?.word ?: ""}") },
+            confirmButton = {
+                TextButton(onClick = { readerViewModel.selectWord(null) }) { Text("Mbyll") }
             }
         )
     }

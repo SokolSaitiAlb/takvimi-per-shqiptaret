@@ -40,6 +40,7 @@ data class QuranReaderUiState(
     val selectedTranslationId: String = "hasan_efendi",
     val wordByWordEnabled: Boolean = false,
     val wordByWord: Map<Int, List<com.example.data.models.QulWord>> = emptyMap(),
+    val selectedWord: com.example.data.models.QulWord? = null,
     val tafsirAyah: Int? = null,
     val tafsirText: String? = null
 )
@@ -54,8 +55,11 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     val quranRepository = QuranRepositoryImpl(appDao, assetRepo, application)
     val readerRepository = QuranReaderRepositoryImpl(application, appDao)
     val qulRepository = com.example.data.repository.QulContentRepository(application)
+    private val readerPrefs = application.getSharedPreferences("qul_reader_prefs", android.content.Context.MODE_PRIVATE)
 
-    private val _uiState = MutableStateFlow(QuranReaderUiState())
+    private val _uiState = MutableStateFlow(
+        QuranReaderUiState(selectedTranslationId = readerPrefs.getString("selected_translation", "hasan_efendi") ?: "hasan_efendi")
+    )
     val uiState: StateFlow<QuranReaderUiState> = _uiState.asStateFlow()
 
     private var sessionStartTime: Long = System.currentTimeMillis()
@@ -287,6 +291,7 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
 
     fun setTranslation(translationId: String) {
         val surah = _uiState.value.surahNumber
+        readerPrefs.edit().putString("selected_translation", translationId).apply()
         _uiState.value = _uiState.value.copy(selectedTranslationId = translationId)
         viewModelScope.launch(Dispatchers.IO) {
             val meta = quranRepository.getSurahMeta(surah)
@@ -308,6 +313,10 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    fun selectWord(word: com.example.data.models.QulWord?) {
+        _uiState.value = _uiState.value.copy(selectedWord = word)
+    }
+
     fun clearTafsir() {
         _uiState.value = _uiState.value.copy(tafsirAyah = null, tafsirText = null)
     }
@@ -315,7 +324,8 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     fun loadTafsir(ayahNumber: Int) {
         val surah = _uiState.value.surahNumber
         viewModelScope.launch(Dispatchers.IO) {
-            val text = qulRepository.getTafsirText(surah, ayahNumber)
+            val raw = qulRepository.getTafsirText(surah, ayahNumber)
+            val text = if (raw.isNullOrBlank()) "Tafsir As-Saadi nuk është i disponueshëm për këtë ajet." else raw.replace(Regex("<[^>]*>"), "")
             _uiState.value = _uiState.value.copy(tafsirAyah = ayahNumber, tafsirText = text)
         }
     }
