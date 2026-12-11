@@ -33,7 +33,7 @@ class CommunityHomeScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("community_whatsapp_join_button").assertExists().performClick()
+        composeRule.onNodeWithTag("community_whatsapp_join_button").performClick()
         composeRule.runOnIdle {
             assertEquals(
                 "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy",
@@ -52,7 +52,7 @@ class CommunityHomeScreenTest {
 
         listOf("Facebook Group", "Facebook Fanpage", "Instagram", "TikTok", "YouTube").forEach { channel ->
             composeRule.onNodeWithTag("community_hub_list").performScrollToNode(hasText(channel))
-            composeRule.onNodeWithText(channel).assertExists()
+            composeRule.onNodeWithText(channel).fetchSemanticsNode()
         }
     }
 
