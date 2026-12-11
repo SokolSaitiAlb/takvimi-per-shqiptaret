@@ -20,7 +20,7 @@ The app targets SDK 36:
 ## 3. Security & Backend Audit
 - **Data Protection:** `AppDatabase` (Room) schema version 18 with schema export enabled and destructive migrations disabled.
 - **Firestore Security Rules:** Zero-trust security boundary:
-  - Client cannot forge active supporter privileges or entitlements.
+  - No billing, subscription, purchase-token, or premium-entitlement system is included.
   - Rate-limited, range-validated leaderboard submissions (capped scores, authenticated UID matching).
   - Public read with admin-controlled global milestones.
 - **Pricing:** The app is free to use; no in-app purchases, subscriptions, or paid feature gates.
@@ -38,6 +38,6 @@ The app targets SDK 36:
 
 ## 6. Build & Release Configuration
 - **Version:** 8.1 (versionCode: 81)
-- **R8 / Minification:** Hardened ProGuard rules preserving Room schemas, Serialization, Moshi, and Billing client contracts.
+- **R8 / Minification:** Hardened ProGuard rules preserving Room schemas, Serialization, and Moshi.
 - **Release Signing:** Fail-closed release signing configuration requiring production keystore credentials.
 

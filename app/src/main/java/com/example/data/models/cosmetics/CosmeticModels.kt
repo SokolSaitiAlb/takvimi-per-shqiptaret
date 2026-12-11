@@ -26,7 +26,7 @@ enum class CosmeticRarity {
 
 /**
  * Origin source determining how a cosmetic item is unlocked.
- * Server authority / trusted rules govern achievement, seasonal, and supporter grants.
+ * Unlock sources describe provenance; legacy SUPPORTER values remain readable for compatibility.
  */
 @Serializable
 enum class UnlockSource {
