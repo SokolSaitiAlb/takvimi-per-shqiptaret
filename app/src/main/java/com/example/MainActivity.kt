@@ -438,10 +438,15 @@ fun MainNavigationContainer(
                     onNavigateToProphetTree = { navController.navigate(ProphetFamilyTreeRoute) },
                     onNavigateToBackupRestore = { navController.navigate(BackupRestoreRoute) },
                     onNavigateToAchievements = { navController.navigate(AchievementsRoute) },
-                    onNavigateToLibrary = { navController.navigate(LibraryRoute) }
+                    onNavigateToLibrary = { navController.navigate(LibraryRoute) },
+                    onNavigateToCommunity = { navController.navigate(CommunityHomeRoute) }
                 ) 
             }
 
+
+            composable<CommunityHomeRoute> {
+                CommunityHomeScreen(onBack = { navController.popBackStack() })
+            }
 
             composable<WorshipTrackingDashboardRoute> {
                 com.example.ui.screens.WorshipTrackingDashboardScreen(
