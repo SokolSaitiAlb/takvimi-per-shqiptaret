@@ -36,6 +36,16 @@ class OverpassHalalQueryTest {
     }
 
     @Test
+    fun invalidCoordinatesAndRadiusAreRejectedBeforeBuildingQuery() {
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            repository.buildRadiusQuery(91.0, 21.0, 20000, "HALAL")
+        }
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            repository.buildRadiusQuery(42.0, 21.0, 50, "HALAL")
+        }
+    }
+
+    @Test
     fun halalButcherTagsProduceSpecificCategory() {
         val tags = JSONObject()
             .put("diet:halal", "yes")
