@@ -283,6 +283,33 @@ fun QuranReaderScreen(
                             }
                         }
 
+                        // Translation selector (QUL)
+                        Text("Përkthimi:", style = MaterialTheme.typography.labelSmall, color = onSurfaceColor)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            uiState.availableTranslations.forEach { (id, name) ->
+                                FilterChip(
+                                    selected = uiState.selectedTranslationId == id,
+                                    onClick = { readerViewModel.setTranslation(id) },
+                                    label = { Text(name, fontSize = 10.sp) }
+                                )
+                            }
+                        }
+
+                        // Word-by-word toggle
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("Fjalë-për-fjalë (QUL)", style = MaterialTheme.typography.labelSmall, color = onSurfaceColor, modifier = Modifier.weight(1f))
+                            Switch(
+                                checked = uiState.wordByWordEnabled,
+                                onCheckedChange = { readerViewModel.toggleWordByWord() }
+                            )
+                        }
+
                         // Sliders
                         Column {
                             Text("Madhësia e tekstit Arab: ${uiState.arabicFontSize.toInt()}sp", style = MaterialTheme.typography.labelSmall, color = onSurfaceColor)
@@ -458,6 +485,18 @@ fun QuranReaderScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         lineHeight = (arSize * 1.5).sp
                                     )
+                                    // Word-by-word (QUL)
+                                    val words = uiState.wordByWord[ayah.verseNumber]
+                                    if (uiState.wordByWordEnabled && !words.isNullOrEmpty()) {
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Text(
+                                            text = (words?.joinToString(" ") { it.text } ?: ""),
+                                            fontSize = ((arSize - 4).coerceAtLeast(12f)).sp,
+                                            color = onSurfaceColor.copy(alpha = 0.7f),
+                                            textAlign = TextAlign.End,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
                                 }
 
                                 // Albanian translation
@@ -474,6 +513,10 @@ fun QuranReaderScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         lineHeight = (uiState.albanianFontSize * 1.5).sp
                                     )
+                                    // Tafsir access (QUL As-Saadi)
+                                    TextButton(onClick = { readerViewModel.loadTafsir(ayah.verseNumber) }) {
+                                        Text("Tafsir (As-Saadi)", fontSize = 11.sp)
+                                    }
                                 }
 
                                 // User note preview
@@ -722,6 +765,20 @@ fun QuranReaderScreen(
             }
         )
     }
+    // Tafsir dialog (QUL As-Saadi)
+    if (!uiState.tafsirText.isNullOrBlank()) {
+        AlertDialog(
+            onDismissRequest = { readerViewModel.clearTafsir() },
+            title = { Text("Tafsir As-Saadi – Ajeti ${uiState.tafsirAyah ?: ""}") },
+            text = { Text(uiState.tafsirText ?: "") },
+            confirmButton = {
+                TextButton(onClick = { readerViewModel.clearTafsir() }) {
+                    Text("Mbyll")
+                }
+            }
+        )
+    }
+
     } // Close ParchmentBackground
 }
 

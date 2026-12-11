@@ -44,6 +44,7 @@ class QuranRepositoryImpl(
 ) : QuranRepository {
 
     private val metadataLoader: QuranMetadataLoader? = context?.let { QuranMetadataLoader(it) }
+    private val qulRepository: QulContentRepository? = context?.let { QulContentRepository(it) }
 
     override fun getSurahs(): List<Surah> {
         return assetRepository.getSurahs()
@@ -78,11 +79,12 @@ class QuranRepositoryImpl(
     override fun getAyahItems(surahNumber: Int): List<AyahItem> {
         val verses = getSurahVerses(surahNumber)
         val meta = getSurahMeta(surahNumber)
+        val qulTexts = qulRepository?.getUthmaniAyahText(surahNumber) ?: emptyMap()
         return verses.map { v ->
             AyahItem(
                 surahNumber = surahNumber,
                 verseNumber = v.verse,
-                arabic = v.arabic,
+                arabic = qulTexts[v.verse] ?: v.arabic,
                 translationSq = v.albanian,
                 page = 1,
                 juz = meta?.juzStart ?: 1,

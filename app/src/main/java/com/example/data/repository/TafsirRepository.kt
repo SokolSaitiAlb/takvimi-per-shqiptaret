@@ -26,6 +26,7 @@ class TafsirRepositoryImpl(
 
     private val moshi = Moshi.Builder().build()
     private val adapter = moshi.adapter(AyahTafsirDetail::class.java)
+    private val qulRepository = com.example.data.repository.QulContentRepository(context)
 
     // Memory cache for parsed tafsirs
     private val tafsirCache = mutableMapOf<Pair<Int, Int>, AyahTafsirDetail>()
@@ -55,7 +56,19 @@ class TafsirRepositoryImpl(
             } catch (_: Exception) { }
         }
 
-        val result = detailFromAsset ?: generateFallbackTafsir(surah, ayah)
+        val qulText = if (detailFromAsset == null) qulRepository.getTafsirText(surah, ayah) else null
+        val result = detailFromAsset ?: if (qulText != null) {
+            AyahTafsirDetail(
+                surah = surah,
+                ayah = ayah,
+                summary = "Tafsir As-Saadi (Shqip)",
+                tafsirShort = qulText.take(240),
+                tafsirDetailed = qulText,
+                references = listOf("Tafsir As-Saadi (Albanian) – QUL")
+            )
+        } else {
+            generateFallbackTafsir(surah, ayah)
+        }
         tafsirCache[key] = result
         result
     }

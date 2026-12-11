@@ -78,6 +78,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val readingProgressRepository = ReadingProgressRepository(application)
     val eventsRepository = com.example.data.repository.EventsRepository(application)
     private val assetRepository = com.example.data.repository.AssetRepository(application, locationRepository)
+    private val qulRepository = com.example.data.repository.QulContentRepository(application)
     val canonicalPrayerRepository = com.takvimi.shqiptaret.data.PrayerRepository(application)
     val citySelectionRepository: com.takvimi.shqiptaret.data.CitySelectionRepository = com.takvimi.shqiptaret.data.CitySelectionRepositoryImpl(application, canonicalPrayerRepository)
     val prayerRepository = canonicalPrayerRepository
@@ -279,7 +280,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         Reciter("ar.maheralmuaiqly", "Maher Al-Muaiqly", "Ish-imam i Mekës"),
         Reciter("ar.saadghamidi", "Saad Al-Ghamdi", "Ritmik dhe rrjedhshëm"),
         Reciter("ar.shahtri", "Abu Bakr Al-Shatri", "Zë i ngrohtë dhe emocionues"),
-        Reciter("ar.hudhaify", "Ali Al-Huthaify", "Përpikëri në Texhvid")
+        Reciter("ar.hudhaify", "Ali Al-Huthaify", "Përpikëri në Texhvid"),
+        Reciter("qul_mishari", "Mishari Rashid al-Afasy (QUL)", "Recitim QUL"),
+        Reciter("qul_husary", "Mahmoud Khalil Al-Husary (QUL)", "Recitim QUL"),
+        Reciter("qul_sudais", "Abdur-Rahman as-Sudais (QUL)", "Recitim QUL")
     )
 
     private val _selectedReciter = MutableStateFlow(recitersList[0])
@@ -691,8 +695,19 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             _isPlayingAudio.value = true
 
             val reciterId = _selectedReciter.value.id
-            val globalVerseNum = getGlobalVerseNumber(surah, verse)
-            val audioUrl = "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+            val audioUrl = if (reciterId.startsWith("qul_")) {
+                qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, verse)
+            } else {
+                val globalVerseNum = getGlobalVerseNumber(surah, verse)
+                "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+            }
+
+            if (audioUrl.isNullOrBlank()) {
+                _isPlayingAudio.value = false
+                _currentlyPlayingSurah.value = null
+                _currentlyPlayingVerse.value = null
+                return@launch
+            }
 
             try {
                 mediaPlayer = MediaPlayer().apply {
