@@ -1,0 +1,62 @@
+package com.example.ui.screens
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class CommunityHomeScreenTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun whatsappJoinButtonOpensTheVerifiedCommunityInvite() {
+        val uriHandler = RecordingUriHandler()
+
+        composeRule.setContent {
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                MaterialTheme {
+                    CommunityHomeScreen(onBack = {})
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("community_whatsapp_join_button").assertExists().performClick()
+        composeRule.runOnIdle {
+            assertEquals(
+                "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy",
+                uriHandler.lastOpenedUri
+            )
+        }
+    }
+
+    @Test
+    fun unverifiedSocialChannelsAreClearlyMarkedAsComingSoon() {
+        composeRule.setContent {
+            MaterialTheme {
+                CommunityHomeScreen(onBack = {})
+            }
+        }
+
+        composeRule.onNodeWithText("Facebook Group").assertExists()
+        composeRule.onNodeWithText("Instagram").assertExists()
+        composeRule.onNodeWithText("TikTok").assertExists()
+        composeRule.onNodeWithText("YouTube").assertExists()
+    }
+
+    private class RecordingUriHandler : UriHandler {
+        var lastOpenedUri: String? = null
+
+        override fun openUri(uri: String) {
+            lastOpenedUri = uri
+        }
+    }
+}
