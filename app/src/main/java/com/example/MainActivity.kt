@@ -11,6 +11,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.weight
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.material.icons.Icons
@@ -30,6 +32,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -50,6 +53,8 @@ import com.example.ui.viewmodels.AppViewModel
 import com.example.ui.viewmodels.MainViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.components.DynamicBottomNavigation
+import com.example.ui.components.DynamicNavigationRail
+import com.example.ui.components.shouldUseNavigationRail
 import com.example.ui.components.NavTabItem
 
 import android.content.Intent
@@ -167,6 +172,7 @@ fun MainNavigationContainer(
 
     val mainViewModel: MainViewModel = viewModel()
     val activeNavigationStyle by mainViewModel.navigationStyle.collectAsStateWithLifecycle()
+    val useNavigationRail = shouldUseNavigationRail(LocalConfiguration.current.screenWidthDp)
 
     // Local Helper to avoid tuples
     class TabItem(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val route: Any)
@@ -179,39 +185,48 @@ fun MainNavigationContainer(
         TabItem("Të Tjera", Icons.Default.Menu, MoreRoute)
     )
 
+    val navigationTabs = tabs.map { tab ->
+        NavTabItem(
+            label = tab.label,
+            icon = tab.icon,
+            route = tab.route,
+            isSelected = currentDestination?.hierarchy?.any {
+                it.hasRoute(tab.route::class)
+            } == true,
+            onClick = {
+                navController.navigate(tab.route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }
+        )
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
-            DynamicBottomNavigation(
-                style = activeNavigationStyle,
-                tabs = tabs.map { tab ->
-                    NavTabItem(
-                        label = tab.label,
-                        icon = tab.icon,
-                        route = tab.route,
-                        isSelected = currentDestination?.hierarchy?.any { 
-                            it.hasRoute(tab.route::class)
-                        } == true,
-                        onClick = {
-                            navController.navigate(tab.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
-                    )
-                }
-            )
+            if (!useNavigationRail) {
+                DynamicBottomNavigation(style = activeNavigationStyle, tabs = navigationTabs)
+            }
         }
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = HomeRoute,
+        Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+        ) {
+            if (useNavigationRail) {
+                DynamicNavigationRail(tabs = navigationTabs)
+            }
+            NavHost(
+                navController = navController,
+                startDestination = HomeRoute,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxSize(),
             enterTransition = {
                 slideInHorizontally(
                     initialOffsetX = { it },
@@ -715,6 +730,7 @@ fun MainNavigationContainer(
                 )
             }
 
+            }
         }
     }
 }
