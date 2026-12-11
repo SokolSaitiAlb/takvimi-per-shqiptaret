@@ -40,7 +40,7 @@ The App requires internet access for selected features. Depending on what you us
 - **OpenStreetMap data and Overpass API:** used to retrieve map/place information, including live nearby-place results when requested.
 - **MapLibre:** used as the map-rendering library. Map styles or tile providers configured by the application may receive tile requests and standard network metadata.
 - **Quran audio provider:** when you stream a recitation, the configured audio host receives the request and may process standard connection information, such as your IP address and the requested audio resource.
-- **Google Play Billing:** Google processes purchases and payment details under Google's terms. The developer does not receive your full payment-card credentials through the App.
+- **In-app purchases:** the current Android build does not include Google Play Billing integration and does not currently offer in-app purchases. If this changes in a future release, this policy will be updated before that release; Google would process payments under its own terms.
 
 External providers have their own privacy policies. Their handling of network requests is not controlled by the developer.
 
