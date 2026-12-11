@@ -109,10 +109,14 @@ fun MosqueMapScreen(
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp
                         )
-                        val countText = if (uiState.allMosquesCount > 0) {
-                            "${uiState.places.size} nga ${uiState.allMosquesCount} xhami"
-                        } else {
-                            "${uiState.places.size} xhami"
+                        val countText = when (uiState.selectedCategory) {
+                            "HALAL" -> "${uiState.places.size} vende hallall"
+                            "MOSQUE" -> if (uiState.allMosquesCount > 0) {
+                                "${uiState.places.size} nga ${uiState.allMosquesCount} xhami"
+                            } else {
+                                "${uiState.places.size} xhami"
+                            }
+                            else -> "${uiState.places.size} vende"
                         }
                         Text(
                             text = countText,
