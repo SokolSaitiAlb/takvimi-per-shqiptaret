@@ -23,7 +23,7 @@ android {
 
   signingConfigs {
     create("release") {
-      val envKeystore = System.getenv("KEYSTORE_PATH")
+      val envKeystore = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
       val uploadKeyFile = file(envKeystore ?: "${rootDir}/my-upload-key.jks")
       if (uploadKeyFile.exists()) {
         storeFile = uploadKeyFile
@@ -41,7 +41,7 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
+      signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
     }
     create("beta") {
       initWith(getByName("release"))
