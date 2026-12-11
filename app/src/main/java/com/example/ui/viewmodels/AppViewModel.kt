@@ -774,92 +774,21 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     // Audio Player controls
     fun playQuranVerseAudio(surah: Int, verse: Int) {
         val controller = mediaController
-        if (controller != null) {
-            viewModelScope.launch(Dispatchers.Main) { playWithMedia3(controller, surah, verse) }
+        if (controller == null) {
+            // Controller not connected yet; retry shortly
+            viewModelScope.launch(Dispatchers.Main) {
+                kotlinx.coroutines.delay(300)
+                playQuranVerseAudio(surah, verse)
+            }
             return
         }
-        viewModelScope.launch(Dispatchers.IO) {
-            // Stop existing media playback
-            try {
-                mediaPlayer?.stop()
-                mediaPlayer?.release()
-                mediaPlayer = null
-            } catch (ex: Exception) {
-                // Ignore failure to stop
-            }
-
-            _currentlyPlayingSurah.value = surah
-            _currentlyPlayingVerse.value = verse
-            _isPlayingAudio.value = true
-
-            val reciterId = _selectedReciter.value.id
-            val audioUrl = if (reciterId.startsWith("qul_")) {
-                qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, verse)
-            } else {
-                val globalVerseNum = getGlobalVerseNumber(surah, verse)
-                "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
-            }
-
-            if (audioUrl.isNullOrBlank()) {
-                _isPlayingAudio.value = false
-                _currentlyPlayingSurah.value = null
-                _currentlyPlayingVerse.value = null
-                return@launch
-            }
-
-            try {
-                mediaPlayer = MediaPlayer().apply {
-                    setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .build()
-                    )
-                    setDataSource(audioUrl)
-                    setOnPreparedListener {
-                        it.start()
-                    }
-                    setOnCompletionListener {
-                        if (_repeatAyah.value) {
-                            playQuranVerseAudio(surah, verse)
-                        } else {
-                            val nextVerse = verse + 1
-                            val surahObj = assetRepository.getSurahs().find { it.number == surah }
-                            if (surahObj != null && nextVerse <= surahObj.verses) {
-                                playQuranVerseAudio(surah, nextVerse)
-                            } else {
-                                _isPlayingAudio.value = false
-                                _currentlyPlayingSurah.value = null
-                                _currentlyPlayingVerse.value = null
-                            }
-                        }
-                    }
-                    setOnErrorListener { _, _, _ ->
-                        _isPlayingAudio.value = false
-                        _currentlyPlayingSurah.value = null
-                        _currentlyPlayingVerse.value = null
-                        true
-                    }
-                    prepareAsync()
-                }
-            } catch (ex: Exception) {
-                ex.printStackTrace()
-                _isPlayingAudio.value = false
-                _currentlyPlayingSurah.value = null
-                _currentlyPlayingVerse.value = null
-            }
-        }
+        viewModelScope.launch(Dispatchers.Main) { playWithMedia3(controller, surah, verse) }
     }
 
     fun stopQuranAudio() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                mediaPlayer?.stop()
-                mediaPlayer?.release()
-                mediaPlayer = null
-            } catch (ex: Exception) {
-                ex.printStackTrace()
-            }
+        viewModelScope.launch(Dispatchers.Main) {
+            mediaController?.stop()
+            mediaController?.clearMediaItems()
             _isPlayingAudio.value = false
             _currentlyPlayingSurah.value = null
             _currentlyPlayingVerse.value = null
