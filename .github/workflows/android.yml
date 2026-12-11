@@ -45,25 +45,6 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-m2-robolectric-
 
-    - name: Pre-populate Robolectric Android SDK jars
-      run: |
-        set -e
-        M2="$HOME/.m2/repository"
-        # Robolectric 4.16.1 runtime-downloads these android-all-instrumented jars.
-        # Pre-populating them avoids MavenArtifactFetcher network fetches during tests.
-        declare -A builds=( [13]=9030017 [14]=10818077 [16]=13921718 )
-        for api in 13 14 16; do
-          build="${builds[$api]}"
-          ver="${api}-robolectric-${build}-i7"
-          dir="$M2/org/robolectric/android-all-instrumented/$ver"
-          jar="android-all-instrumented-${ver}.jar"
-          url="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$ver/$jar"
-          mkdir -p "$dir"
-          if [ ! -s "$dir/$jar" ]; then
-            curl -fsSL -o "$dir/$jar" "$url"
-          fi
-        done
-
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest
 
