@@ -23,7 +23,7 @@ android {
 
   signingConfigs {
     create("release") {
-      val envKeystore = System.getenv("KEYSTORE_PATH")
+      val envKeystore = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
       val uploadKeyFile = file(envKeystore ?: "${rootDir}/my-upload-key.jks")
       if (uploadKeyFile.exists()) {
         storeFile = uploadKeyFile
