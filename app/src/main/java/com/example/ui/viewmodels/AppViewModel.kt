@@ -33,6 +33,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
+    private val app: Application = application
     val prayerPreferencesManager = com.example.data.preferences.PrayerPreferencesManager(application)
     // Phase 3.21: regional-profile proposal + explicit confirmation (additive store).
     val regionalProfileConfirmationManager =
@@ -79,6 +80,37 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val eventsRepository = com.example.data.repository.EventsRepository(application)
     private val assetRepository = com.example.data.repository.AssetRepository(application, locationRepository)
     private val qulRepository = com.example.data.repository.QulContentRepository(application)
+
+    private val mediaSessionToken = androidx.media3.session.SessionToken(
+        application,
+        android.content.ComponentName(application, com.example.data.audio.QuranAudioService::class.java)
+    )
+    private val mediaControllerFuture = androidx.media3.session.MediaController.Builder(application, mediaSessionToken).buildAsync()
+    private var mediaController: androidx.media3.common.Player? = null
+
+    init {
+        mediaControllerFuture.addListener({
+            mediaController = mediaControllerFuture.get()
+            mediaController?.addListener(object : androidx.media3.common.Player.Listener {
+                override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    _isPlayingAudio.value = isPlaying
+                }
+                override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
+                    val title = mediaItem?.mediaMetadata?.title?.toString() ?: return
+                    val parts = title.split(":")
+                    if (parts.size == 2) {
+                        _currentlyPlayingSurah.value = parts[0].toIntOrNull()
+                        _currentlyPlayingVerse.value = parts[1].toIntOrNull()
+                    }
+                }
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (playbackState == androidx.media3.common.Player.STATE_ENDED) {
+                        _isPlayingAudio.value = false
+                    }
+                }
+            })
+        }, androidx.core.content.ContextCompat.getMainExecutor(application))
+    }
     val canonicalPrayerRepository = com.takvimi.shqiptaret.data.PrayerRepository(application)
     val citySelectionRepository: com.takvimi.shqiptaret.data.CitySelectionRepository = com.takvimi.shqiptaret.data.CitySelectionRepositoryImpl(application, canonicalPrayerRepository)
     val prayerRepository = canonicalPrayerRepository
@@ -318,6 +350,45 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         if (v > 1) {
             playQuranVerseAudio(s, v - 1)
         }
+    }
+
+    private fun playWithMedia3(controller: androidx.media3.common.Player, surah: Int, verse: Int) {
+        try {
+            val serviceIntent = android.content.Intent(app, com.example.data.audio.QuranAudioService::class.java)
+            androidx.core.content.ContextCompat.startForegroundService(app, serviceIntent)
+        } catch (e: Exception) {
+            // ignore
+        }
+        _currentlyPlayingSurah.value = surah
+        _currentlyPlayingVerse.value = verse
+        _isPlayingAudio.value = true
+
+        val reciterId = _selectedReciter.value.id
+        val surahObj = assetRepository.getSurahs().find { it.number == surah } ?: return
+        val items = (verse..surahObj.verses).mapNotNull { v ->
+            val url = if (reciterId.startsWith("qul_")) {
+                qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, v)
+            } else {
+                val globalVerseNum = getGlobalVerseNumber(surah, v)
+                "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+            }
+            if (url.isNullOrBlank()) null else androidx.media3.common.MediaItem.Builder()
+                .setUri(url)
+                .setMediaMetadata(
+                    androidx.media3.common.MediaMetadata.Builder()
+                        .setTitle("$surah:$v")
+                        .build()
+                )
+                .build()
+        }
+        if (items.isEmpty()) {
+            _isPlayingAudio.value = false
+            return
+        }
+        controller.setMediaItems(items, 0, 0)
+        controller.repeatMode = if (_repeatAyah.value) androidx.media3.common.Player.REPEAT_MODE_ONE else androidx.media3.common.Player.REPEAT_MODE_OFF
+        controller.prepare()
+        controller.play()
     }
 
     fun toggleQuranAudio() {
@@ -702,6 +773,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     // Audio Player controls
     fun playQuranVerseAudio(surah: Int, verse: Int) {
+        val controller = mediaController
+        if (controller != null) {
+            viewModelScope.launch(Dispatchers.Main) { playWithMedia3(controller, surah, verse) }
+            return
+        }
         viewModelScope.launch(Dispatchers.IO) {
             // Stop existing media playback
             try {
