@@ -3,6 +3,8 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -17,7 +19,10 @@ fun MushafScreen(
 ) {
     var page by remember { mutableStateOf(initialPage) }
     val (totalPages, _) = remember { repository.getPageInfo() }
-    val lines = remember(page) { repository.getPageLines(page) }
+    var content by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+    LaunchedEffect(page) {
+        content = withContext(Dispatchers.IO) { repository.getPageContent(page) }
+    }
 
     Column(modifier = Modifier.fillMaxSize().padding(8.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -29,9 +34,7 @@ fun MushafScreen(
             }
         }
         Spacer(Modifier.height(8.dp))
-        lines.forEach { (lineNo, _, range) ->
-            val (firstId, lastId) = range
-            val words = (firstId..lastId).mapNotNull { repository.getWordText(it) }
+        content.forEach { words ->
             Text(
                 text = words.joinToString(" "),
                 fontSize = 20.sp,
