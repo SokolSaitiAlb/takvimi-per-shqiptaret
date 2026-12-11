@@ -51,10 +51,4 @@
 -keep class kotlinx.serialization.** { *; }
 -dontwarn kotlinx.serialization.**
 
-# Google Play Billing Library
--keep class com.android.billingclient.api.** { *; }
--dontwarn com.android.billingclient.api.**
--keep class com.example.data.billing.** { *; }
-
-
 

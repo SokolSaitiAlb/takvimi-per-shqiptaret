@@ -51,8 +51,6 @@ object AchievementEvaluator {
             "fasting_7" -> metrics.fastingDaysCount.coerceAtLeast(0)
             "first_quiz" -> metrics.totalQuizzes.coerceAtLeast(0)
             "perfect_quiz" -> if (metrics.hasPerfectScore) 1 else 0
-            "community_first_post" -> metrics.communityPostsCount.coerceAtLeast(0)
-            "community_first_challenge" -> if (metrics.hasJoinedChallenge) 1 else 0
             else -> 0
         }
     }

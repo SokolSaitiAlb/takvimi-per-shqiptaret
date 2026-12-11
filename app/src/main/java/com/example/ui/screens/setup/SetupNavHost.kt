@@ -98,13 +98,8 @@ fun SetupNavHost(
                 )
                 5 -> UserProfileSetupScreen(
                     onboardingViewModel = onboardingViewModel,
-                    onCompleteSetup = {
-                        setupViewModel.setStep(6)
-                    },
+                    onCompleteSetup = finishSetup,
                     onSkipClicked = finishSetup
-                )
-                6 -> com.example.ui.screens.supporter.SupporterOnboardingScreen(
-                    onContinueClicked = finishSetup
                 )
             }
         }

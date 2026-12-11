@@ -34,7 +34,7 @@ import kotlinx.serialization.Serializable
 @Serializable object ThemeCustomizationRoute
 @Serializable object NavigationStyleRoute
 @Serializable object UserProfileRoute
-@Serializable object CosmeticCatalogRoute
+// CosmeticCatalogRoute removed: online cosmetic ownership is no longer supported.
 @Serializable object RamadanKnowledgeRoute
 @Serializable object LibraryRoute
 @Serializable data class LibraryCategoryRoute(val categoryId: String)
@@ -70,7 +70,4 @@ import kotlinx.serialization.Serializable
 // Offline Dataset Routes (Dynamic discovery from index.json)
 @Serializable object OfflineCitySelectionRoute
 @Serializable object OfflinePrayerRoute
-
-// Supporter & Billing Routes
-@Serializable object SupporterOnboardingRoute
 

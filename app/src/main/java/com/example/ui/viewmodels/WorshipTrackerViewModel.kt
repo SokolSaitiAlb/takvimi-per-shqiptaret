@@ -10,12 +10,6 @@ import com.example.data.models.achievements.AchievementDefinition
 import com.example.data.models.achievements.AchievementMetrics
 import com.example.data.models.achievements.UserAchievementProgress
 import com.example.data.repository.WorshipTrackerRepository
-import com.example.data.repository.community.AuthRepository
-import com.example.data.repository.community.CommunityRepository
-import com.example.data.repository.community.FirebaseAuthRepositoryImpl
-import com.example.data.repository.community.FirebaseCommunityRepositoryImpl
-import com.example.data.repository.cosmetics.CosmeticRepository
-import com.example.data.repository.cosmetics.FirebaseCosmeticRepositoryImpl
 import com.example.data.repository.achievements.AchievementEvaluator
 import com.example.engine.EngineLocator
 import com.example.engine.PrayerEngine
@@ -31,16 +25,11 @@ import java.time.format.DateTimeFormatter
 
 class WorshipTrackerViewModel @JvmOverloads constructor(
     application: Application,
-    private val cosmeticRepository: CosmeticRepository = FirebaseCosmeticRepositoryImpl(application),
-    private val authRepository: AuthRepository = FirebaseAuthRepositoryImpl(application),
-    private val communityRepository: CommunityRepository = FirebaseCommunityRepositoryImpl(application, authRepository),
     private val prayerEngine: PrayerEngine = EngineLocator.getPrayerEngine(application)
 ) : AndroidViewModel(application) {
 
     private val repository = WorshipTrackerRepository(
-        db = AppDatabase.getDatabase(application),
-        cosmeticRepository = cosmeticRepository,
-        communityRepository = communityRepository
+        db = AppDatabase.getDatabase(application)
     )
 
     val prayerProgress = repository.allPrayerProgress.stateIn(
@@ -72,15 +61,12 @@ class WorshipTrackerViewModel @JvmOverloads constructor(
             Triple(stats, fasting, dhikr)
         },
         repository.triviaStats,
-        repository.readingSessions,
-        authRepository.currentUser
-    ) { (stats, fasting, dhikrSessions), trivia, readingSessionsList, user ->
+        repository.readingSessions
+    ) { (stats, fasting, dhikrSessions), trivia, readingSessionsList ->
         val totalDhikrCount = dhikrSessions.sumOf { it.count }
         val fastingCount = fasting.count { it.isCompleted }
-        val uid = user?.uid ?: "local_user"
-        val participant = repository.getParticipantByUid(uid)
-        val hasChallenge = participant != null
-        val authoredPosts = communityRepository.getAuthoredPostsCount(uid)
+        val hasChallenge = false
+        val authoredPosts = 0
         val totalQuizzes = trivia?.totalQuizzes ?: 0
         val hasPerfectScore = (trivia?.perfectScores ?: 0) > 0
         val streak = stats?.currentStreak ?: 0
@@ -138,8 +124,7 @@ class WorshipTrackerViewModel @JvmOverloads constructor(
 
     fun checkAndEvaluateAchievements() {
         viewModelScope.launch {
-            val user = authRepository.currentUser.value
-            val uid = user?.uid ?: "local_user"
+            val uid = "local_user"
             val newlyUnlocked = repository.checkAndUnlockAchievements(uid)
             if (newlyUnlocked.isNotEmpty()) {
                 val unalerted = newlyUnlocked.firstOrNull { !dismissedAlertIds.contains(it.id) }

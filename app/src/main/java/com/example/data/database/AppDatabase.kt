@@ -43,16 +43,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         FastingLogEntity::class,
         TriviaStatsEntity::class,
         AchievementEntity::class,
-        DhikrChallengeLocalEntity::class,
-        DhikrParticipantLocalEntity::class,
-        DhikrDailyProgressLocalEntity::class,
-        CommunityLeaderboardCacheEntity::class,
-        CommunityMilestoneCacheEntity::class,
+
         SchedulerJournalEntry::class,
         SchedulerDedupeKeyEntry::class,
         SchedulerRetryStateEntry::class
     ],
-    version = 19,
+    version = 20,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -107,6 +103,16 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS dhikr_daily_progress_local")
+                db.execSQL("DROP TABLE IF EXISTS dhikr_participant_local")
+                db.execSQL("DROP TABLE IF EXISTS dhikr_challenge_local")
+                db.execSQL("DROP TABLE IF EXISTS community_leaderboard_cache")
+                db.execSQL("DROP TABLE IF EXISTS community_milestones_cache")
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -125,7 +131,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "takvimi_app_database"
                 )
-                .addMigrations(MIGRATION_18_19)
+                .addMigrations(MIGRATION_18_19, MIGRATION_19_20)
                 .fallbackToDestructiveMigrationOnDowngrade()
                 .build()
                 INSTANCE = instance

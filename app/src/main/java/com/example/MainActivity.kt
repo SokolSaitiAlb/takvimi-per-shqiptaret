@@ -152,25 +152,14 @@ fun MainNavigationContainer(
             "SettingsRoute" -> navController.navigate(SettingsRoute)
             "TakvimiRoute" -> navController.navigate(TakvimiRoute)
             "BusullaRoute" -> navController.navigate(BusullaRoute)
-            "CommunityHomeRoute" -> navController.navigate(CommunityHomeRoute)
-            "SupporterOnboardingRoute" -> navController.navigate(SupporterOnboardingRoute)
             else -> {
                 if (link.destination.startsWith("QuranReaderRoute.Surah")) {
                     val surahNumber = link.extras["surahNumber"]?.toIntOrNull() ?: 1
                     val startingVerse = link.extras["startingVerse"]?.toIntOrNull() ?: 1
                     navController.navigate(QuranReaderRoute.Surah(surahNumber = surahNumber, startingVerse = startingVerse))
-                } else if (link.destination == "CommunityPostDetailRoute" || link.destination == "community_post") {
-                    val postId = link.extras["postId"] ?: ""
-                    if (postId.isNotBlank()) {
-                        navController.navigate(CommunityPostDetailRoute(postId = postId))
-                    }
-                } else if (link.destination == "CommunityChallengeDetailRoute" || link.destination == "community_challenge") {
-                    val challengeId = link.extras["challengeId"] ?: ""
-                    if (challengeId.isNotBlank()) {
-                        navController.navigate(CommunityChallengeDetailRoute(challengeId = challengeId))
-                    }
-                }
+
             }
+        }
         }
         viewModel.clearPendingDeepLink()
     }
@@ -323,8 +312,7 @@ fun MainNavigationContainer(
             composable<TakvimiRoute> { 
                 TakvimiScreen(
                     viewModel = viewModel,
-                    onNavigateToMore = { navController.navigate(MoreRoute) },
-                    onNavigateToCommunityEvent = { eventId -> navController.navigate(CommunityEventDiscussionRoute(eventId)) }
+                    onNavigateToMore = { navController.navigate(MoreRoute) }
                 ) 
             }
             composable<QuranRoute> { 
@@ -435,7 +423,7 @@ fun MainNavigationContainer(
                     },
                     onNavigateToSettings = { navController.navigate(SettingsRoute) },
                     onNavigateToMasjids = { navController.navigate(NearbyMasjidsRoute) },
-                    onNavigateToCommunity = { navController.navigate(CommunityHomeRoute) },
+
                     onNavigateToWorshipTracking = { navController.navigate(WorshipTrackingDashboardRoute) },
                     onNavigateToTrivia = { navController.navigate(TriviaQuizRoute) },
                     onNavigateToProphetTree = { navController.navigate(ProphetFamilyTreeRoute) },
@@ -445,87 +433,6 @@ fun MainNavigationContainer(
                 ) 
             }
 
-            composable<CommunityHomeRoute> {
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CommunityHomeScreen(
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() },
-                    onNavigateToQuran = { 
-                        navController.navigate(QuranRoute) {
-                            popUpTo(navController.graph.startDestinationId) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onNavigateToHadith = { navController.navigate(HadithRoute) },
-                    onNavigateToPostDetail = { postId -> navController.navigate(CommunityPostDetailRoute(postId)) },
-                    onNavigateToChallengeDetail = { challengeId -> navController.navigate(CommunityChallengeDetailRoute(challengeId)) },
-                    onNavigateToCreateChallenge = { navController.navigate(CreateDhikrChallengeRoute) },
-                    onNavigateToEventDiscussion = { eventId -> navController.navigate(CommunityEventDiscussionRoute(eventId)) }
-                )
-            }
-
-            composable<CommunityPostDetailRoute> { backStackEntry ->
-                val route = backStackEntry.toRoute<CommunityPostDetailRoute>()
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CommunityPostDetailScreen(
-                    postId = route.postId,
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() },
-                    onNavigateToQuranReader = { surah, verse ->
-                        navController.navigate(QuranReaderRoute.Surah(surahNumber = surah, startingVerse = verse))
-                    },
-                    onNavigateToHadithDetail = { hadithId ->
-                        navController.navigate(HadithDetailRoute(hadithId))
-                    }
-                )
-            }
-
-            composable<CommunityChallengeDetailRoute> { backStackEntry ->
-                val route = backStackEntry.toRoute<CommunityChallengeDetailRoute>()
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CommunityChallengeDetailScreen(
-                    challengeId = route.challengeId,
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() },
-                    onNavigateToCounter = { challengeId ->
-                        navController.navigate(DhikrCounterRoute(challengeId))
-                    }
-                )
-            }
-
-            composable<CreateDhikrChallengeRoute> {
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CreateDhikrChallengeScreen(
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() }
-                )
-            }
-
-            composable<DhikrCounterRoute> { backStackEntry ->
-                val route = backStackEntry.toRoute<DhikrCounterRoute>()
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CommunityDhikrCounterScreen(
-                    challengeId = route.challengeId,
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() }
-                )
-            }
-
-            composable<CommunityEventDiscussionRoute> { backStackEntry ->
-                val route = backStackEntry.toRoute<CommunityEventDiscussionRoute>()
-                val communityViewModel: com.example.ui.viewmodels.CommunityViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.community.CommunityEventDiscussionScreen(
-                    eventId = route.eventId,
-                    viewModel = communityViewModel,
-                    onNavigateBack = { navController.popBackStack() },
-                    onNavigateToPostDetail = { postId ->
-                        navController.navigate(CommunityPostDetailRoute(postId))
-                    }
-                )
-            }
 
             composable<WorshipTrackingDashboardRoute> {
                 com.example.ui.screens.WorshipTrackingDashboardScreen(
@@ -554,8 +461,7 @@ fun MainNavigationContainer(
 
             composable<AchievementsRoute> {
                 com.example.ui.screens.AchievementsScreen(
-                    onNavigateBack = { navController.popBackStack() },
-                    onNavigateToCosmetics = { navController.navigate(CosmeticCatalogRoute) }
+                    onNavigateBack = { navController.popBackStack() }
                 )
             }
 
@@ -591,10 +497,8 @@ fun MainNavigationContainer(
                     onOpenThemeCustomization = { navController.navigate(ThemeCustomizationRoute) },
                     onOpenNavigationStyle = { navController.navigate(NavigationStyleRoute) },
                     onOpenUserProfile = { navController.navigate(UserProfileRoute) },
-                    onOpenCosmetics = { navController.navigate(CosmeticCatalogRoute) },
                     onOpenAchievements = { navController.navigate(AchievementsRoute) },
-                    onOpenOfflineCitySelection = { navController.navigate(OfflineCitySelectionRoute) },
-                    onOpenSupporter = { navController.navigate(SupporterOnboardingRoute) }
+                    onOpenOfflineCitySelection = { navController.navigate(OfflineCitySelectionRoute) }
                 )
             }
 
@@ -618,28 +522,18 @@ fun MainNavigationContainer(
 
             composable<UserProfileRoute> {
                 val onboardingViewModel: com.example.ui.viewmodels.OnboardingViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                val cosmeticViewModel: com.example.ui.viewmodels.CosmeticCollectionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                val cosmeticState by cosmeticViewModel.uiState.collectAsState()
                 com.example.ui.screens.setup.theme.UserProfileSetupScreen(
                     onboardingViewModel = onboardingViewModel,
                     onCompleteSetup = { navController.popBackStack() },
                     isOnboarding = false,
                     onBack = { navController.popBackStack() },
-                    onNavigateToCosmetics = { navController.navigate(CosmeticCatalogRoute) },
-                    equippedFrameId = cosmeticState.equipped.activeAvatarFrameId,
-                    equippedBackgroundId = cosmeticState.equipped.activeProfileBackgroundId
+                    onNavigateToCosmetics = null,
+                    equippedFrameId = null,
+                    equippedBackgroundId = null
                 )
             }
 
-            composable<CosmeticCatalogRoute> {
-                val cosmeticViewModel: com.example.ui.viewmodels.CosmeticCollectionViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                val onboardingViewModel: com.example.ui.viewmodels.OnboardingViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
-                com.example.ui.screens.cosmetics.CosmeticCatalogScreen(
-                    cosmeticViewModel = cosmeticViewModel,
-                    onboardingViewModel = onboardingViewModel,
-                    onBack = { navController.popBackStack() }
-                )
-            }
+            // Cosmetic catalog route removed; online cosmetic ownership is no longer supported.
             // Other top-level destinations mapped for More screen links
             composable<DhikrRoute> { 
                 DhikrScreen(
@@ -812,11 +706,6 @@ fun MainNavigationContainer(
                 )
             }
 
-            composable<SupporterOnboardingRoute> {
-                com.example.ui.screens.supporter.SupporterOnboardingScreen(
-                    onContinueClicked = { navController.popBackStack() }
-                )
-            }
         }
     }
 }

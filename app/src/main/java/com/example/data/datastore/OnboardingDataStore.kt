@@ -31,16 +31,10 @@ class OnboardingDataStore(private val context: Context) {
         val USER_GENDER = stringPreferencesKey("user_gender")
         val USER_AGE_RANGE = stringPreferencesKey("user_age_range")
 
-        // Supporter Onboarding State Key
-        val SUPPORTER_ONBOARDING_SEEN = booleanPreferencesKey("supporter_onboarding_seen")
     }
 
     val isFirstLaunchFlow: Flow<Boolean> = context.onboardingDataStore.data.map { prefs ->
         prefs[IS_FIRST_LAUNCH] ?: true
-    }
-
-    val supporterOnboardingSeenFlow: Flow<Boolean> = context.onboardingDataStore.data.map { prefs ->
-        prefs[SUPPORTER_ONBOARDING_SEEN] ?: false
     }
 
     val selectedLanguageFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
@@ -126,9 +120,4 @@ class OnboardingDataStore(private val context: Context) {
         }
     }
 
-    suspend fun setSupporterOnboardingSeen(seen: Boolean = true) {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[SUPPORTER_ONBOARDING_SEEN] = seen
-        }
-    }
 }

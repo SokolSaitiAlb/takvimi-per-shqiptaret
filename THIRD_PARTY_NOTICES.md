@@ -115,7 +115,6 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 * **Google Play Services Location**: `com.google.android.gms:play-services-location:21.3.0`
 * **Google Play Services Auth**: `com.google.android.gms:play-services-auth:21.2.0`
 * **Firebase SDKs**: Firebase BOM 34.17.0 (`firebase-auth`, `firebase-firestore`, `firebase-messaging`)
-* **Google Play In-App Billing**: `com.android.billingclient:billing-ktx:9.1.0`
 * **Terms & Licenses**: Google Play Services Terms of Service / Apache 2.0 Android client libraries.
 
 ---
