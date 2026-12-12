@@ -40,7 +40,8 @@ BLOCKED — device not connected during this run. APK built; install/launch not 
 
 ## Git branch and commit hash
 - Branch: feat/about-us-contact
-- Commit: e470cbe
+- Commit: see git log
+- PR: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/pull/33
 
 ## Remaining limitations
 - Physical device verification pending.
