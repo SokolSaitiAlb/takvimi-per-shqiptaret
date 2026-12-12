@@ -48,8 +48,8 @@ BLOCKED — device not connected during this run (adb devices empty). APK built 
 
 ## Commit SHA, branch and PR URL
 - Branch: feat/activate-whatsapp-community
-- Commit: b3216ea
-- PR URL: pending (to be created)
+- Commit: 86db0ac
+- PR URL: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/pull/32
 
 ## Remaining blockers
 - Pixel 8a physical validation pending (device unavailable).
