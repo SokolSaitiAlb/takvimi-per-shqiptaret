@@ -1,5 +1,9 @@
 package com.example.ui.components
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Groups
@@ -45,6 +50,78 @@ data class CommunityChannel(
     val status: String = ""
 )
 
+fun defaultCommunityChannels(
+    whatsappTitle: String,
+    whatsappDescription: String,
+    facebookGroupTitle: String,
+    facebookGroupDescription: String,
+    facebookPageTitle: String,
+    facebookPageDescription: String,
+    instagramTitle: String,
+    instagramDescription: String,
+    tiktokTitle: String,
+    tiktokDescription: String,
+    youtubeTitle: String,
+    youtubeDescription: String,
+    comingSoon: String,
+    active: String
+): List<CommunityChannel> = listOf(
+    CommunityChannel(
+        id = "whatsapp",
+        title = whatsappTitle,
+        description = whatsappDescription,
+        icon = Icons.Default.Chat,
+        url = "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy",
+        enabled = true,
+        status = active
+    ),
+    CommunityChannel(
+        id = "facebook_group",
+        title = facebookGroupTitle,
+        description = facebookGroupDescription,
+        icon = Icons.Default.Groups,
+        url = null,
+        enabled = false,
+        status = comingSoon
+    ),
+    CommunityChannel(
+        id = "facebook_page",
+        title = facebookPageTitle,
+        description = facebookPageDescription,
+        icon = Icons.Default.Tag,
+        url = null,
+        enabled = false,
+        status = comingSoon
+    ),
+    CommunityChannel(
+        id = "instagram",
+        title = instagramTitle,
+        description = instagramDescription,
+        icon = Icons.Default.SmartDisplay,
+        url = null,
+        enabled = false,
+        status = comingSoon
+    ),
+    CommunityChannel(
+        id = "tiktok",
+        title = tiktokTitle,
+        description = tiktokDescription,
+        icon = Icons.Default.VideoLibrary,
+        url = null,
+        enabled = false,
+        status = comingSoon
+    ),
+    CommunityChannel(
+        id = "youtube",
+        title = youtubeTitle,
+        description = youtubeDescription,
+        icon = Icons.Default.PlayCircle,
+        url = null,
+        enabled = false,
+        status = comingSoon
+    )
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommunityHub(
@@ -52,61 +129,21 @@ fun CommunityHub(
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 ) {
-    val channels = listOf(
-        CommunityChannel(
-            id = "whatsapp",
-            title = stringResource(R.string.community_channel_whatsapp_title),
-            description = stringResource(R.string.community_channel_whatsapp_description),
-            icon = Icons.Default.Chat,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        ),
-        CommunityChannel(
-            id = "facebook_group",
-            title = stringResource(R.string.community_channel_facebook_group_title),
-            description = stringResource(R.string.community_channel_facebook_group_description),
-            icon = Icons.Default.Groups,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        ),
-        CommunityChannel(
-            id = "facebook_page",
-            title = stringResource(R.string.community_channel_facebook_page_title),
-            description = stringResource(R.string.community_channel_facebook_page_description),
-            icon = Icons.Default.Tag,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        ),
-        CommunityChannel(
-            id = "instagram",
-            title = stringResource(R.string.community_channel_instagram_title),
-            description = stringResource(R.string.community_channel_instagram_description),
-            icon = Icons.Default.SmartDisplay,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        ),
-        CommunityChannel(
-            id = "tiktok",
-            title = stringResource(R.string.community_channel_tiktok_title),
-            description = stringResource(R.string.community_channel_tiktok_description),
-            icon = Icons.Default.VideoLibrary,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        ),
-        CommunityChannel(
-            id = "youtube",
-            title = stringResource(R.string.community_channel_youtube_title),
-            description = stringResource(R.string.community_channel_youtube_description),
-            icon = Icons.Default.PlayCircle,
-            url = null,
-            enabled = false,
-            status = stringResource(R.string.community_channel_coming_soon)
-        )
+    val channels = defaultCommunityChannels(
+        whatsappTitle = stringResource(R.string.community_channel_whatsapp_title),
+        whatsappDescription = stringResource(R.string.community_channel_whatsapp_description),
+        facebookGroupTitle = stringResource(R.string.community_channel_facebook_group_title),
+        facebookGroupDescription = stringResource(R.string.community_channel_facebook_group_description),
+        facebookPageTitle = stringResource(R.string.community_channel_facebook_page_title),
+        facebookPageDescription = stringResource(R.string.community_channel_facebook_page_description),
+        instagramTitle = stringResource(R.string.community_channel_instagram_title),
+        instagramDescription = stringResource(R.string.community_channel_instagram_description),
+        tiktokTitle = stringResource(R.string.community_channel_tiktok_title),
+        tiktokDescription = stringResource(R.string.community_channel_tiktok_description),
+        youtubeTitle = stringResource(R.string.community_channel_youtube_title),
+        youtubeDescription = stringResource(R.string.community_channel_youtube_description),
+        comingSoon = stringResource(R.string.community_channel_coming_soon),
+        active = stringResource(R.string.community_channel_active)
     )
 
     ModalBottomSheet(
@@ -131,12 +168,21 @@ fun CommunityHub(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
+            val context = LocalContext.current
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.verticalScroll(rememberScrollState())
             ) {
                 channels.forEach { channel ->
-                    CommunityChannelRow(channel = channel)
+                    CommunityChannelRow(
+                        channel = channel,
+                        onClick = {
+                            val url = channel.url
+                            if (channel.enabled && url != null) {
+                                openCommunityUrl(context, url)
+                            }
+                        }
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -151,11 +197,12 @@ fun CommunityHub(
 }
 
 @Composable
-private fun CommunityChannelRow(channel: CommunityChannel) {
+private fun CommunityChannelRow(channel: CommunityChannel, onClick: () -> Unit) {
     val rowDescription = "${channel.title}: ${channel.description}. ${channel.status}"
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (channel.enabled) Modifier.clickable { onClick() } else Modifier)
             .semantics { contentDescription = rowDescription },
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -183,5 +230,25 @@ private fun CommunityChannelRow(channel: CommunityChannel) {
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary
         )
+    }
+}fun openCommunityUrl(context: android.content.Context, url: String) {
+    val parsedUri = Uri.parse(url)
+    val whatsappIntent = Intent(Intent.ACTION_VIEW, parsedUri).apply {
+        setPackage("com.whatsapp")
+    }
+    try {
+        context.startActivity(whatsappIntent)
+    } catch (e: ActivityNotFoundException) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
+        } catch (ignored: Exception) {
+            // No compatible handler; ignore safely.
+        }
+    } catch (e: Exception) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
+        } catch (ignored: Exception) {
+            // No compatible handler; ignore safely.
+        }
     }
 }
