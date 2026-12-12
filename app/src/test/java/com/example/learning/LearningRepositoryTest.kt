@@ -7,6 +7,7 @@ import com.example.learning.domain.LessonStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -35,5 +36,51 @@ class LearningRepositoryTest {
         val items = repo.lessons.first()
         assertEquals(LessonStatus.COMPLETED, items.first().progress.status)
         repo.resetLesson("lesson_1")
+    }
+
+    @Test
+    fun invalidLessonIdRejected() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = LearningRepositoryImpl(context)
+        try {
+            repo.setLessonStatus("lesson_999", LessonStatus.COMPLETED)
+            fail("Expected IllegalArgumentException for unknown lesson id")
+        } catch (e: IllegalArgumentException) {
+            // expected
+        }
+    }
+
+    @Test
+    fun scoreOutOfRangeRejected() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = LearningRepositoryImpl(context)
+        try {
+            repo.updateProgress("lesson_1", emptySet(), 150)
+            fail("Expected IllegalArgumentException for out-of-range score")
+        } catch (e: IllegalArgumentException) {
+            // expected
+        }
+    }
+
+    @Test
+    fun unknownSectionIdRejected() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = LearningRepositoryImpl(context)
+        try {
+            repo.updateProgress("lesson_1", setOf("nonexistent_section"), 50)
+            fail("Expected IllegalArgumentException for unknown section id")
+        } catch (e: IllegalArgumentException) {
+            // expected
+        }
+    }
+
+    @Test
+    fun resetClearsProgress() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = LearningRepositoryImpl(context)
+        repo.setLessonStatus("lesson_2", LessonStatus.COMPLETED)
+        repo.resetLesson("lesson_2")
+        val items = repo.lessons.first()
+        assertEquals(LessonStatus.NOT_STARTED, items.first { it.lesson.id == "lesson_2" }.progress.status)
     }
 }

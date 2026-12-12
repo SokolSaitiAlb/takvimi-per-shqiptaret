@@ -65,10 +65,18 @@ class LearningRepositoryImpl(private val context: Context) : LearningRepository 
         }
 
     override suspend fun setLessonStatus(lessonId: String, status: LessonStatus) {
+        require(allLessons.any { it.id == lessonId }) { "Unknown lesson id: $lessonId" }
         updateProgressInternal(lessonId) { it.copy(status = status, lastAccessedEpochMillis = System.currentTimeMillis()) }
     }
 
     override suspend fun updateProgress(lessonId: String, completedSectionIds: Set<String>, score: Int?) {
+        val lesson = allLessons.firstOrNull { it.id == lessonId }
+        require(lesson != null) { "Unknown lesson id: $lessonId" }
+        if (score != null) {
+            require(score in 0..100) { "Score out of range: $score" }
+        }
+        val validSectionIds = lesson.sections.map { it.id }.toSet()
+        require(completedSectionIds.all { it in validSectionIds }) { "Unknown section id for lesson $lessonId" }
         updateProgressInternal(lessonId) { prev ->
             prev.copy(
                 completedSectionIds = completedSectionIds,
