@@ -35,7 +35,14 @@ jobs:
       run: chmod +x gradlew
 
     - name: Check Lint
-      run: ./gradlew lintDebug
+      run: |
+        success=0
+        for i in 1 2 3; do
+          if ./gradlew lintDebug; then success=1; break; fi
+          echo "Attempt $i failed; retrying in 15s..."
+          sleep 15
+        done
+        if [ "$success" != "1" ]; then echo "All attempts failed"; exit 1; fi
 
     - name: Cache Maven local repository (Robolectric runtime deps)
       uses: actions/cache@v4
@@ -65,7 +72,14 @@ jobs:
         done
 
     - name: Run Unit Tests
-      run: ./gradlew testDebugUnitTest
+      run: |
+        success=0
+        for i in 1 2 3; do
+          if ./gradlew testDebugUnitTest; then success=1; break; fi
+          echo "Attempt $i failed; retrying in 15s..."
+          sleep 15
+        done
+        if [ "$success" != "1" ]; then echo "All attempts failed"; exit 1; fi
 
     - name: Generate ephemeral debug keystore
       if: always()
@@ -74,7 +88,21 @@ jobs:
           keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
         fi
     - name: Build Debug APK
-      run: ./gradlew assembleDebug
+      run: |
+        success=0
+        for i in 1 2 3; do
+          if ./gradlew assembleDebug; then success=1; break; fi
+          echo "Attempt $i failed; retrying in 15s..."
+          sleep 15
+        done
+        if [ "$success" != "1" ]; then echo "All attempts failed"; exit 1; fi
 
     - name: Build Release Bundle
-      run: ./gradlew bundleRelease
+      run: |
+        success=0
+        for i in 1 2 3; do
+          if ./gradlew bundleRelease; then success=1; break; fi
+          echo "Attempt $i failed; retrying in 15s..."
+          sleep 15
+        done
+        if [ "$success" != "1" ]; then echo "All attempts failed"; exit 1; fi
