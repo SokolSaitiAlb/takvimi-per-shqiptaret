@@ -313,7 +313,8 @@ fun MainNavigationContainer(
             composable<TakvimiRoute> { 
                 TakvimiScreen(
                     viewModel = viewModel,
-                    onNavigateToMore = { navController.navigate(MoreRoute) }
+                    onNavigateToMore = { navController.navigate(MoreRoute) },
+                    onNavigateToCommunity = { navController.navigate(CommunityHomeRoute) }
                 ) 
             }
             composable<QuranRoute> { 
@@ -438,10 +439,20 @@ fun MainNavigationContainer(
                     onNavigateToProphetTree = { navController.navigate(ProphetFamilyTreeRoute) },
                     onNavigateToBackupRestore = { navController.navigate(BackupRestoreRoute) },
                     onNavigateToAchievements = { navController.navigate(AchievementsRoute) },
-                    onNavigateToLibrary = { navController.navigate(LibraryRoute) }
+                    onNavigateToLibrary = { navController.navigate(LibraryRoute) },
+                    onNavigateToCommunity = { navController.navigate(CommunityHomeRoute) }
                 ) 
             }
 
+
+            composable<CommunityHomeRoute> {
+                com.example.ui.screens.CommunityHomeScreen(
+                    onBack = { navController.popBackStack() },
+                    onNavigateToQuran = { navController.navigate(QuranRoute) },
+                    onNavigateToHadith = { navController.navigate(HadithRoute) },
+                    onNavigateToChallenges = { navController.navigate(DhikrRoute) }
+                )
+            }
 
             composable<WorshipTrackingDashboardRoute> {
                 com.example.ui.screens.WorshipTrackingDashboardScreen(
