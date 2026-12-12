@@ -67,6 +67,67 @@ jobs:
     - name: Run Unit Tests
       run: ./gradlew testDebugUnitTest
 
+    - name: Report Unit Test Failures
+      if: always()
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import glob
+        import os
+        import xml.etree.ElementTree as ET
+
+        reports = sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml"))
+        if not reports:
+            print("No Gradle JUnit XML reports found at app/build/test-results/testDebugUnitTest/*.xml")
+            raise SystemExit(0)
+
+        total = failures = errors = skipped = 0
+        for report in reports:
+            try:
+                root = ET.parse(report).getroot()
+            except ET.ParseError as exc:
+                print(f"Could not parse {report}: {exc}")
+                continue
+
+            cases = list(root.iter("testcase"))
+            total += len(cases)
+            print(f"\nJUnit report: {report}")
+            for case in cases:
+                for failure in list(case.findall("failure")) + list(case.findall("error")):
+                    is_error = failure.tag == "error"
+                    if is_error:
+                        errors += 1
+                    else:
+                        failures += 1
+                    classname = case.attrib.get("classname", "unknown class")
+                    name = case.attrib.get("name", "unknown test")
+                    message = failure.attrib.get("message", "(no failure message)")
+                    detail = (failure.text or "").strip()
+                    print(f"::error title={classname}.{name}::{message}")
+                    print(f"FAILED TEST: {classname}.{name}")
+                    print(f"FAILURE MESSAGE: {message}")
+                    if detail:
+                        print("FAILURE TRACE / ASSERTION DETAILS:")
+                        print(detail)
+                if case.find("skipped") is not None:
+                    skipped += 1
+
+        print("\nJUnit summary: "
+              f"{total} tests, {failures} failures, {errors} errors, {skipped} skipped")
+        if failures or errors:
+            print("Expected/actual values are included above whenever Gradle/JUnit records them "
+                  "in the failure message or stack trace.")
+        PY
+
+    - name: Upload Unit Test XML Reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: unit-test-junit-xml
+        path: app/build/test-results/testDebugUnitTest/*.xml
+        if-no-files-found: ignore
+        retention-days: 14
+
     - name: Generate ephemeral debug keystore
       if: always()
       run: |
