@@ -31,6 +31,10 @@ Modified:
 ## Pixel 8a
 BLOCKED — device not connected.
 
+## Phase 2 (completed in this branch)
+- LessonScreen with sections (Arabic text, explanation), exercise block (multiple choice, scoring), mark complete.
+- Progress persistence via repository.
+
 ## Remaining
-- Phases 2-4 not implemented (interactive lessons, audio, advanced).
+- Phases 3-4 not implemented (advanced lessons 7-18 content, audio, recording).
 - Lesson content is DRAFT placeholder; needs reviewed content.
