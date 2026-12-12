@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -25,11 +26,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.components.TakvimiLargeTopAppBar
 import com.example.ui.components.MosqueHeader
+import com.example.ui.screens.hijri.holidayEventsForMonth
 import com.example.ui.theme.LocalSpacing
 import com.example.ui.theme.Shapes
 import com.example.ui.viewmodels.AppViewModel
 import com.example.data.models.DayPrayerTimes
 import com.example.data.models.HolidayEvent
+import com.example.R
 import com.example.util.displayPrayerTime
 import java.time.LocalDate
 import java.time.YearMonth
@@ -45,11 +48,15 @@ fun TakvimiScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedTab by remember { mutableStateOf(1) } // Default 1 = Monthly/Mujor Grid, matching Calendar mockup!
+    var showCommunityHub by remember { mutableStateOf(false) }
     val selectedYearMonth by viewModel.selectedYearMonth.collectAsState()
     val monthPrayers by viewModel.monthPrayers.collectAsState()
     val monthTakvimiDays by viewModel.monthTakvimiDays.collectAsState()
     val events by viewModel.holidayYearEvents.collectAsState()
     val eventDefs = viewModel.eventDefinitions
+    if (showCommunityHub) {
+        com.example.ui.components.CommunityHub(onDismiss = { showCommunityHub = false })
+    }
 
     val monthNames = listOf(
         "Janar", "Shkurt", "Mars", "Prill", "Maj", "Qershor",
@@ -272,7 +279,7 @@ fun TakvimiScreen(
                             }
                         }
                     }
-                    2 -> HolidaysListView(events, eventDefs, onNavigateToCommunityEvent)
+                    2 -> HolidaysListView(holidayEventsForMonth(events, selectedYearMonth), eventDefs, onNavigateToCommunityEvent, onOpenCommunityHub = { showCommunityHub = true })
                 }
             }
         }
@@ -588,7 +595,8 @@ fun CalendarMonthlyGrid(
 fun HolidaysListView(
     events: List<HolidayEvent>,
     eventDefs: Map<String, com.example.data.models.EventDefinition>,
-    onNavigateToCommunityEvent: (String) -> Unit = {}
+    onNavigateToCommunityEvent: (String) -> Unit = {},
+    onOpenCommunityHub: () -> Unit = {}
 ) {
     if (events.isEmpty()) {
         Box(
@@ -676,13 +684,13 @@ fun HolidaysListView(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     TextButton(
-                        onClick = { onNavigateToCommunityEvent(ev.eventId) },
+                        onClick = { onOpenCommunityHub() },
                         modifier = Modifier
                             .align(Alignment.End)
                             .testTag("discuss_event_button_${ev.eventId}")
                     ) {
                         Text(
-                            text = "💬 Diskuto me komunitetin",
+                            text = stringResource(R.string.community_discuss_button),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary

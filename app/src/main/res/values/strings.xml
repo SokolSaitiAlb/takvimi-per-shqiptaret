@@ -138,4 +138,25 @@
     <string name="methodology_source_timezone">Zona kohore nga zgjidhësi i koordinatave (offline) ose dataseti i qytetit.</string>
     <string name="methodology_profile_astronomical">Astronomike (Adhan)</string>
 
+    <string name="community_entry_title">Komuniteti</string>
+    <string name="community_entry_description">Komuniteti dhe diskutimet – Për ty, Kurani, Hadithet dhe sfidat.</string>
+    <string name="community_entry_action_title">Diskutime</string>
+    <string name="community_entry_action_description">Bashkohu në diskutime me komunitetin.</string>
+    <string name="community_hub_title">Komuniteti ynë</string>
+    <string name="community_hub_subtitle">Bashkohu me komunitetin Takvimi për Shqiptarët.</string>
+    <string name="community_channel_whatsapp_title">WhatsApp</string>
+    <string name="community_channel_whatsapp_description">Grupi ynë i komunitetit</string>
+    <string name="community_channel_facebook_group_title">Grupi në Facebook</string>
+    <string name="community_channel_facebook_group_description">Diskutime dhe bashkëbisedime</string>
+    <string name="community_channel_facebook_page_title">Faqja jonë në Facebook</string>
+    <string name="community_channel_facebook_page_description">Lajme dhe njoftime</string>
+    <string name="community_channel_instagram_title">Instagram</string>
+    <string name="community_channel_instagram_description">Përmbajtje dhe njoftime</string>
+    <string name="community_channel_tiktok_title">TikTok</string>
+    <string name="community_channel_tiktok_description">Video dhe përmbajtje të shkurtra</string>
+    <string name="community_channel_youtube_title">YouTube</string>
+    <string name="community_channel_youtube_description">Video, udhëzime dhe përmbajtje edukative</string>
+    <string name="community_channel_coming_soon">Së shpejti</string>
+    <string name="community_hub_footer">Lidhjet do të aktivizohen kur kanalet zyrtare të krijohen dhe të verifikohen.</string>
+    <string name="community_discuss_button">Diskuto me komunitetin</string>
 </resources>

@@ -174,6 +174,8 @@ fun MainMenuListView(
     onNavigateToAchievements: () -> Unit = {},
     onNavigateToLibrary: () -> Unit = {}
 ) {
+    var showCommunityHub by remember { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
             MoreScreenHeader(title = "Të Tjera")
@@ -214,7 +216,7 @@ fun MainMenuListView(
             )
 
             val categoryKomuniteti = listOf(
-                MenuItemData("Komuniteti & Diskutime", "Për ty, Kurani, Hadithe dhe Sfida", "COMMUNITY", Icons.Default.Groups),
+                MenuItemData("Komuniteti", "Komuniteti dhe diskutimet – Për ty, Kurani, Hadithet dhe sfidat.", "COMMUNITY_HUB", Icons.Default.Groups),
                 MenuItemData("Xhami & Vende Afër", "Xhami dhe vende hallall pranë jush", "NEARBY_PLACES", Icons.Default.Place)
             )
 
@@ -252,7 +254,7 @@ fun MainMenuListView(
                                     .fillMaxWidth()
                                     .clickable {
                                         when (item.key) {
-                                            "COMMUNITY" -> onNavigateToCommunity()
+                                            "COMMUNITY_HUB" -> showCommunityHub = true
                                             "LIBRARY" -> onNavigateToLibrary()
                                             "WORSHIP_TRACKING" -> onNavigateToWorshipTracking()
                                             "TRIVIA" -> onNavigateToTrivia()
@@ -317,6 +319,9 @@ fun MainMenuListView(
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
+    }
+    if (showCommunityHub) {
+        com.example.ui.components.CommunityHub(onDismiss = { showCommunityHub = false })
     }
 }
 
