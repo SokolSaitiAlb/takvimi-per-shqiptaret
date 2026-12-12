@@ -174,8 +174,6 @@ fun MainMenuListView(
     onNavigateToAchievements: () -> Unit = {},
     onNavigateToLibrary: () -> Unit = {}
 ) {
-    var showCommunityHub by remember { mutableStateOf(false) }
-
     Scaffold(
         topBar = {
             MoreScreenHeader(title = "Të Tjera")
@@ -254,7 +252,7 @@ fun MainMenuListView(
                                     .fillMaxWidth()
                                     .clickable {
                                         when (item.key) {
-                                            "COMMUNITY_HUB" -> showCommunityHub = true
+                                            "COMMUNITY_HUB" -> onNavigateToCommunity()
                                             "LIBRARY" -> onNavigateToLibrary()
                                             "WORSHIP_TRACKING" -> onNavigateToWorshipTracking()
                                             "TRIVIA" -> onNavigateToTrivia()
@@ -319,9 +317,6 @@ fun MainMenuListView(
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
-    }
-    if (showCommunityHub) {
-        com.example.ui.components.CommunityHub(onDismiss = { showCommunityHub = false })
     }
 }
 
