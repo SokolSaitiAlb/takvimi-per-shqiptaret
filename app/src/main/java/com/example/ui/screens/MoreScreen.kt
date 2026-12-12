@@ -31,6 +31,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.viewmodels.AppViewModel
+import com.example.learning.data.LearningRepositoryImpl
+import com.example.learning.ui.LearningHomeScreen
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.BorderStroke
 import com.example.data.models.Dua
@@ -39,7 +41,7 @@ import com.example.ui.components.MosqueHeader
 import kotlinx.coroutines.launch
 
 enum class MoreSubPage {
-    MAIN_MENU, DUAT, HADITHE, NJOFTIMET, CILESIMET, STATISTIKA
+    MAIN_MENU, DUAT, HADITHE, NJOFTIMET, CILESIMET, STATISTIKA, QURAN_LEARNING
 }
 
 @Composable
@@ -143,6 +145,15 @@ fun MoreScreen(
                 viewModel = viewModel,
                 onBack = { currentPage = MoreSubPage.MAIN_MENU }
             )
+            MoreSubPage.QURAN_LEARNING -> {
+                val learningContext = LocalContext.current
+                val learningRepository = remember(learningContext) { LearningRepositoryImpl(learningContext) }
+                LearningHomeScreen(
+                    repository = learningRepository,
+                    onBack = { currentPage = MoreSubPage.MAIN_MENU },
+                    onLessonClick = { /* placeholder for lesson detail */ }
+                )
+            }
             MoreSubPage.NJOFTIMET -> NjoftimeHistoryView(
                 viewModel = viewModel,
                 onBack = { currentPage = MoreSubPage.MAIN_MENU }
@@ -203,6 +214,7 @@ fun MainMenuListView(
             val categoryDituria = listOf(
                 MenuItemData("Biblioteka Islame", "Libra, artikuj dhe kurse të thelluara", "LIBRARY", Icons.Default.LibraryBooks),
                 MenuItemData("Hadithe të Zgjedhura", "Këshilla të vyera profesionale dhe burime", MoreSubPage.HADITHE, Icons.Default.Info),
+                MenuItemData("Mëso Kuranin", "Alfabeti, leximi dhe rregullat bazë të texhvidit", MoreSubPage.QURAN_LEARNING, Icons.Default.MenuBook),
                 MenuItemData("Pema e Pejgamberëve", "Gjenealogjia me histori të detajuara", "PROPHET_TREE", Icons.Default.AccountTree),
                 MenuItemData("Kuizi Islam & Trivia", "Testoni njohuritë në Kur'an, Hadith e Histori", "TRIVIA", Icons.Default.Quiz)
             )
