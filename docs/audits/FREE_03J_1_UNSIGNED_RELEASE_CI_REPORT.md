@@ -37,7 +37,7 @@ Commit: pending
 ## Branch, commit SHA and PR URL
 - Branch: fix/free-03j-1-unsigned-release-ci
 - Commit: a18873b
-- PR URL: pending
+- PR URL: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/pull/34
 
 ## Remaining warnings or blockers
 - None. No secrets added to repo; no Firebase/cloud changes.
