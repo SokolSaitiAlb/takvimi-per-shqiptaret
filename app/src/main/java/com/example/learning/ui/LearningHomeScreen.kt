@@ -16,12 +16,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.learning.data.LearningRepository
-import com.example.learning.domain.LessonStatus
 import com.example.learning.domain.LearningLessonItem
+import com.example.learning.domain.LessonStatus
 
 @Composable
 fun LearningHomeScreen(
@@ -29,6 +32,17 @@ fun LearningHomeScreen(
     onBack: () -> Unit = {},
     onLessonClick: (String) -> Unit = {}
 ) {
+    var selectedLessonId by remember { mutableStateOf<String?>(null) }
+
+    if (selectedLessonId != null) {
+        LessonScreen(
+            lessonId = selectedLessonId!!,
+            repository = repository,
+            onBack = { selectedLessonId = null }
+        )
+        return
+    }
+
     val lessons by repository.lessons.collectAsState(initial = emptyList())
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
@@ -46,7 +60,7 @@ fun LearningHomeScreen(
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(lessons, key = { it.lesson.id }) { item ->
-                LessonCard(item = item, onClick = { onLessonClick(item.lesson.id) })
+                LessonCard(item = item, onClick = { selectedLessonId = item.lesson.id })
             }
         }
     }
