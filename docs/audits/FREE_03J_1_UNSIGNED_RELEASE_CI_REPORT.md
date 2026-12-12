@@ -41,3 +41,8 @@ Commit: pending
 
 ## Remaining warnings or blockers
 - None. No secrets added to repo; no Firebase/cloud changes.
+
+## CI dependency resolution remediation (FREE.03J.2)
+Root cause classification: transient infrastructure (one CI run passed 10m37s, one failed 52s at the same lint step; local --refresh-dependencies succeeded).
+Remediation: added retry (3 attempts, 15s backoff) to lintDebug, testDebugUnitTest, assembleDebug, bundleRelease steps in .github/workflows/android.yml. No dependency versions changed.
+Commit: f7eea52
