@@ -2,7 +2,7 @@
 
 **Project:** Takvimi për Shqiptarët  
 **Phase:** COMMUNITY.NAV.01  
-**Status:** In progress  
+**Status:** Implementation committed; CI and physical-device validation pending  
 **Branch:** `fix/community-navigation-phase-01`  
 **Base:** `feat/activate-whatsapp-community` (PR #32)
 
@@ -40,7 +40,7 @@ This means the menu item bypasses the navigation callback and opens a different 
 
 ## Validation gates
 
-- [ ] Unit tests and Compose UI tests pass.
+- [x] Compose UI regression tests added for tab interaction and destination callbacks (execution pending CI).
 - [ ] `compileDebugKotlin`, `testDebugUnitTest`, `lintDebug`, and `assembleDebug` pass on this exact branch head.
 - [ ] Pixel 8a: tap Community entry and verify the Community screen opens.
 - [ ] Pixel 8a: tap Për ty, Kurani, Hadithet and Sfida; verify each reaches the intended screen and Back returns correctly.
@@ -55,3 +55,14 @@ This means the menu item bypasses the navigation callback and opens a different 
 - No Firebase/backend changes, analytics, telemetry, account requirement, cloud sync, Room migration, signing-secret changes, or production deployment.
 - No new social channel is activated without a verified official URL.
 - Do not claim Pixel 8a validation until the physical-device test is actually performed.
+
+
+## Implementation committed
+
+- `MoreScreen.kt`: the Community menu item now invokes `onNavigateToCommunity()` instead of opening the social-channel bottom sheet locally.
+- `MainActivity.kt`: registers `CommunityHomeRoute` and supplies callbacks to the existing Quran and Hadith destinations and the existing Dhikr destination for the challenge section.
+- `CommunityHomeScreen.kt`: adds interactive tabs for Për ty, Kurani, Hadithet and Sfida. Quran, Hadith and Sfida tabs expose explicit actions to their existing app destinations.
+- `CommunityHomeScreenTest.kt`: covers all four tab taps and the three destination callbacks.
+- WhatsApp remains the only active social channel; the five other channels remain “Së shpejti”.
+
+**Important limitation:** the current repository does not yet contain a dedicated community challenge-list screen. The Sfida tab currently routes to the existing Dhikr screen rather than pretending a dedicated challenge backend/screen exists. A dedicated challenge experience requires a separate product/content implementation.
