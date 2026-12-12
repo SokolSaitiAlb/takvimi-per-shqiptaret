@@ -6,9 +6,11 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.learning.domain.LearningExercise
 import com.example.learning.domain.LearningLesson
 import com.example.learning.domain.LearningLessonItem
 import com.example.learning.domain.LearningProgress
+import com.example.learning.domain.LessonSection
 import com.example.learning.domain.LessonStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -26,26 +28,26 @@ interface LearningRepository {
 
 class LearningRepositoryImpl(private val context: Context) : LearningRepository {
 
-    private val allLessons: List<LearningLesson> = (1..18).map { n ->
-        LearningLesson(
-            id = "lesson_$n",
-            number = n,
-            titleSq = "Mësimi $n",
-            descriptionSq = "Përmbajtja e mësimit $n është në përgatitje.",
-            objectives = listOf("Objektivi i mësimit $n"),
-            sections = listOf(
-                com.example.learning.domain.LessonSection(
-                    id = "lesson_${n}_section_1",
-                    titleSq = "Seksioni 1",
-                    explanationSq = "Shpjegimi bazë i mësimit $n."
-                )
-            ),
-            exercises = emptyList(),
-            isPublished = true,
-            contentStatus = "DRAFT"
-        )
-    }
-
+    private val allLessons: List<LearningLesson> = listOf(
+        lesson(1, "Alfabeti arab", "28 shkronjat, emrat, pikat, shqiptimi dhe dallimet", listOf("Identifikim", "Dëgjim", "Përputhje")),
+        lesson(2, "Shkronjat e bashkuara I", "Lidhja e shkronjave dhe format e tyre", listOf("Gjej shkronjat", "Lidhje")),
+        lesson(3, "Shkronjat e bashkuara II", "Kombinime dhe forma të tjera sipas pozicionit", listOf("Lexim", "Renditje")),
+        lesson(4, "Shkronjat e ndara (Muqatta'at)", "Hyrje në shkronjat hapëse të disa sureve", listOf("Identifikim", "Dëgjim")),
+        lesson(5, "Harakat", "Fetha, Kesra, Damma", listOf("Dallo shenjën", "Lexo rrokjen")),
+        lesson(6, "Tanween", "Fethatejn, Kesratejn, Damme-tejn; hyrje në zbatimin e saktë", listOf("Identifikim", "Zgjedhje")),
+        lesson(7, "Harakat dhe Tanween", "Lidhja e shkronjave me shenjat", listOf("Plotësim", "Lexim")),
+        lesson(8, "Shenjat e zgjatjes", "Format e vogla të zgjatjes dhe marrëdhënia me shkronjat përkatese", listOf("Dallo", "Dëgjo", "Lexo")),
+        lesson(9, "Madd dhe Leen", "Shkronjat e Madd-it dhe Leen-it", listOf("Klasifikim", "Lexim")),
+        lesson(10, "Ushtrime të Madd-it", "Madd Mutassil, Munfasil, Lazim dhe Arid", listOf("Dëgjim", "Klasifikim")),
+        lesson(11, "Sukoon dhe Jazm", "Shkronja pa zanore dhe shqiptimi në kombinime", listOf("Identifikim", "Lexim")),
+        lesson(12, "Ushtrime të Sukoon-it", "Zbatim i Sukoon-it dhe rregulla të zgjedhura", listOf("Lexim", "Pyetje")),
+        lesson(13, "Tashdeed", "Shaddah dhe struktura e shqiptimit të shkronjës së dyfishuar", listOf("Identifikim", "Lexim")),
+        lesson(14, "Ushtrime të Tashdeed-it", "Zbatim, përfshirë Ghunna aty ku kërkohet", listOf("Dëgjim", "Lexim")),
+        lesson(15, "Tashdeed me Sukoon", "Kombinime të Sukoon-it dhe Shaddah-s", listOf("Lexim i drejtuar")),
+        lesson(16, "Tashdeed me Tashdeed", "Leximi i kombinimeve me dy shenja Shaddah", listOf("Segmentim", "Lexim")),
+        lesson(17, "Tashdeed me shkronjat e Madd-it", "Ushtrime të kombinuara", listOf("Dëgjim", "Lexim")),
+        lesson(18, "Përmbledhje dhe rregulla përmbyllëse", "Rregulla të Noon Sakin/Tanween, Meem Sakin dhe ushtrime përmbyllëse", listOf("Test final"))
+    )
     override val lessons: Flow<List<LearningLessonItem>> =
         context.learningDataStore.data.map { prefs ->
             allLessons.map { lesson ->
@@ -95,3 +97,29 @@ class LearningRepositoryImpl(private val context: Context) : LearningRepository 
         }
     }
 }
+
+private fun lesson(
+    number: Int,
+    title: String,
+    desc: String,
+    objs: List<String>
+): LearningLesson = com.example.learning.domain.LearningLesson(
+    id = "lesson_$number",
+    number = number,
+    titleSq = title,
+    descriptionSq = desc,
+    objectives = objs,
+    sections = listOf(
+        com.example.learning.domain.LessonSection(
+            id = "lesson_${number}_section_1",
+            titleSq = "Seksioni 1",
+            explanationSq = "Shpjegimi bazë i mësimit $number. (DRAFT — në pritje të recensimit.)",
+            arabicText = null,
+            audioAssetId = null,
+            sourceReference = null
+        )
+    ),
+    exercises = emptyList(),
+    isPublished = true,
+    contentStatus = "DRAFT"
+)
