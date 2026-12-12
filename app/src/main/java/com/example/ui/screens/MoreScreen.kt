@@ -174,6 +174,7 @@ fun MainMenuListView(
     onNavigateToAchievements: () -> Unit = {},
     onNavigateToLibrary: () -> Unit = {}
 ) {
+    var showAboutUs by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             MoreScreenHeader(title = "Të Tjera")
@@ -220,7 +221,8 @@ fun MainMenuListView(
 
             val categoryAplikacioni = listOf(
                 MenuItemData("Cilësimet e Aplikacionit", "Konfigurimet e alarmit, qytetit dhe takvimit", MoreSubPage.CILESIMET, Icons.Default.Settings),
-                MenuItemData("Kopja Rezervë & Backup", "Eksportoni dhe riktheni të dhënat në JSON/MD/CSV", "BACKUP_RESTORE", Icons.Default.CloudSync)
+                MenuItemData("Kopja Rezervë & Backup", "Eksportoni dhe riktheni të dhënat në JSON/MD/CSV", "BACKUP_RESTORE", Icons.Default.CloudSync),
+                MenuItemData("Rreth nesh", "Informacion dhe kontakt për Takvimi për Shqiptarët.", "ABOUT_US", Icons.Default.Info),
             )
 
             val sections = listOf(
@@ -259,6 +261,7 @@ fun MainMenuListView(
                                             "PROPHET_TREE" -> onNavigateToProphetTree()
                                             "ACHIEVEMENTS" -> onNavigateToAchievements()
                                             "BACKUP_RESTORE" -> onNavigateToBackupRestore()
+                                            "ABOUT_US" -> showAboutUs = true
                                             "DHIKR" -> onNavigateToDhikr()
                                             "NEARBY_PLACES" -> onNavigateToMasjids()
                                             is MoreSubPage -> onSelectPage(item.key as MoreSubPage)
@@ -317,6 +320,9 @@ fun MainMenuListView(
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
+    }
+    if (showAboutUs) {
+        AboutUsScreen(onBack = { showAboutUs = false })
     }
 }
 
