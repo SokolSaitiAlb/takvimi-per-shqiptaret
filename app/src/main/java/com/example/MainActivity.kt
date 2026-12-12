@@ -313,7 +313,8 @@ fun MainNavigationContainer(
             composable<TakvimiRoute> { 
                 TakvimiScreen(
                     viewModel = viewModel,
-                    onNavigateToMore = { navController.navigate(MoreRoute) }
+                    onNavigateToMore = { navController.navigate(MoreRoute) },
+                    onNavigateToCommunity = { navController.navigate(CommunityHomeRoute) }
                 ) 
             }
             composable<QuranRoute> { 

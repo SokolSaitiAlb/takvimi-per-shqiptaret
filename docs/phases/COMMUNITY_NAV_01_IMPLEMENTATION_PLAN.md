@@ -66,3 +66,29 @@ This means the menu item bypasses the navigation callback and opens a different 
 - WhatsApp remains the only active social channel; the five other channels remain “Së shpejti”.
 
 **Important limitation:** the current repository does not yet contain a dedicated community challenge-list screen. The Sfida tab currently routes to the existing Dhikr screen rather than pretending a dedicated challenge backend/screen exists. A dedicated challenge experience requires a separate product/content implementation.
+
+## Validation results (2026-12-12)
+
+### Automated
+- compileDebugKotlin: BUILD SUCCESSFUL
+- testDebugUnitTest: BUILD SUCCESSFUL (CommunityHomeScreenTest included)
+- lintDebug: BUILD SUCCESSFUL
+- assembleDebug: BUILD SUCCESSFUL
+
+### Physical Pixel 8a (Android 17, API 37)
+- TEST 01 Community entry: PASS (Komuniteti opens Community screen)
+- TEST 02 Për ty: PASS (WhatsApp button present, "Së shpejti" for 5 channels)
+- TEST 03 Kurani: PASS (Quran screen opens, Back returns to Community)
+- TEST 04 Hadithet: PASS (Hadith screen opens, Back returns)
+- TEST 05 Sfida: PASS (Dhikr screen opens, Back returns)
+- TEST 06 Social channels: PASS (WhatsApp opens AcceptInviteLinkActivityDeepLink; 5 disabled)
+- TEST 07 Stability: PASS (no FATAL/AndroidRuntime exception)
+- WhatsApp intent verified opening WhatsApp deep link.
+
+### Changes in this phase
+- CommunityHomeScreen: replaced uriHandler.openUri with Android ACTION_VIEW intent (WhatsApp-first + browser fallback).
+- TakvimiScreen: "Diskuto me komunitetin" now navigates to CommunityHomeRoute instead of bottom sheet.
+- MainActivity: pass onNavigateToCommunity to TakvimiScreen.
+- CommunityHomeScreenTest: added Robolectric runner annotations.
+
+Commit: 1960c1c

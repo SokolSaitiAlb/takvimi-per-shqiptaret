@@ -45,19 +45,15 @@ fun TakvimiScreen(
     viewModel: AppViewModel,
     onNavigateToMore: () -> Unit = {},
     onNavigateToCommunityEvent: (String) -> Unit = {},
+    onNavigateToCommunity: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var selectedTab by remember { mutableStateOf(1) } // Default 1 = Monthly/Mujor Grid, matching Calendar mockup!
-    var showCommunityHub by remember { mutableStateOf(false) }
     val selectedYearMonth by viewModel.selectedYearMonth.collectAsState()
     val monthPrayers by viewModel.monthPrayers.collectAsState()
     val monthTakvimiDays by viewModel.monthTakvimiDays.collectAsState()
     val events by viewModel.holidayYearEvents.collectAsState()
     val eventDefs = viewModel.eventDefinitions
-    if (showCommunityHub) {
-        com.example.ui.components.CommunityHub(onDismiss = { showCommunityHub = false })
-    }
-
     val monthNames = listOf(
         "Janar", "Shkurt", "Mars", "Prill", "Maj", "Qershor",
         "Korrik", "Gusht", "Shtator", "Tetor", "Nëntor", "Dhjetor"
@@ -279,7 +275,7 @@ fun TakvimiScreen(
                             }
                         }
                     }
-                    2 -> HolidaysListView(holidayEventsForMonth(events, selectedYearMonth), eventDefs, onNavigateToCommunityEvent, onOpenCommunityHub = { showCommunityHub = true })
+                    2 -> HolidaysListView(holidayEventsForMonth(events, selectedYearMonth), eventDefs, onNavigateToCommunityEvent, onOpenCommunityHub = { onNavigateToCommunity() })
                 }
             }
         }

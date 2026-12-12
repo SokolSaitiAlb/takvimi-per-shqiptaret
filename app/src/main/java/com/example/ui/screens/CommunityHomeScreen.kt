@@ -34,7 +34,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,7 +53,7 @@ fun CommunityHomeScreen(
     onNavigateToChallenges: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     val tabs = remember { listOf("Për ty", "Kurani", "Hadithet", "Sfida") }
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -108,7 +111,24 @@ fun CommunityHomeScreen(
                                 0 -> {
                                     Text("Mirë se erdhe në komunitet. Zgjidh një seksion për të lexuar, mësuar dhe marrë pjesë në aktivitete.")
                                     Button(
-                                        onClick = { uriHandler.openUri(WHATSAPP_COMMUNITY_URL) },
+                                        onClick = {
+                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)).apply {
+                                                setPackage("com.whatsapp")
+                                            }
+                                            try {
+                                                context.startActivity(intent)
+                                            } catch (e: ActivityNotFoundException) {
+                                                try {
+                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)))
+                                                } catch (ignored: Exception) {
+                                                }
+                                            } catch (e: Exception) {
+                                                try {
+                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)))
+                                                } catch (ignored: Exception) {
+                                                }
+                                            }
+                                        },
                                         modifier = Modifier.fillMaxWidth().testTag("community_whatsapp_join")
                                     ) {
                                         Icon(Icons.Default.Chat, contentDescription = null)
