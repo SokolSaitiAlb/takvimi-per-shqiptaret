@@ -123,6 +123,13 @@ fun MosqueMapScreen(
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (uiState.selectedCategory == "HALAL") {
+                            Text(
+                                text = "Shënim: të dhënat nga OpenStreetMap nuk janë certifikim zyrtar hallall.",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 },
                 navigationIcon = {
