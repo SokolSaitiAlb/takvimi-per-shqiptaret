@@ -43,13 +43,12 @@ service cloud.firestore {
         // Only the owner can read their private cosmetic inventory
         allow read: if isOwner(userId);
 
-        // Client-side creation is strictly restricted to default starter items and verified achievement items.
-        // Supporter-exclusive items (e.g., 'theme_emerald_gold', 'badge_supporter_gold') CANNOT be created by the client.
+        // Client-side creation is restricted to free starter items and verified achievement items.
         allow create: if isOwner(userId) &&
                          request.resource.data.cosmeticId == cosmeticId &&
                          (
                            (request.resource.data.source == 'DEFAULT' &&
-                            request.resource.data.cosmeticId in ['frame_default_none', 'bg_default_classic', 'theme_dark_coral', 'badge_founding_believer', 'theme_emerald_gold']) ||
+                            request.resource.data.cosmeticId in ['frame_default_none', 'bg_default_classic', 'theme_dark_coral', 'badge_founding_believer', 'theme_emerald_gold', 'badge_supporter_gold']) ||
                            (request.resource.data.source == 'ACHIEVEMENT' &&
                             request.resource.data.cosmeticId in ['frame_crescent_gold', 'bg_mosque_silhouette', 'frame_emerald_crescent', 'badge_dhikr_bronze', 'bg_dhikr_serenity', 'frame_dhikr_silver', 'badge_community_pioneer', 'frame_community_participant'])
                          );

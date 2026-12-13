@@ -2,6 +2,7 @@ package com.example.ui.screens.hijri
 
 import com.example.data.hijri.HijriConverter
 import com.example.data.models.DayPrayerTimes
+import com.example.data.models.HolidayEvent
 import com.example.util.displayPrayerTime
 import java.time.Clock
 import java.time.Instant
@@ -102,6 +103,16 @@ fun eventDatesForMonth(events: List<IslamicEvent>, month: YearMonth): Set<LocalD
     }
 
     return dates
+}
+
+/**
+ * Filters civil/holiday events to those whose ISO date falls inside [month].
+ * Uses java.time types so month and year boundaries are handled correctly.
+ */
+fun holidayEventsForMonth(events: List<HolidayEvent>, month: YearMonth): List<HolidayEvent> {
+    return events.filter { event ->
+        runCatching { YearMonth.from(LocalDate.parse(event.date)) == month }.getOrDefault(false)
+    }
 }
 
 /**
