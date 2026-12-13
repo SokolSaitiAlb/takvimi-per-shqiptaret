@@ -64,10 +64,15 @@ fun AboutUsScreen(
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:$OFFICIAL_EMAIL")
         }
+        val hasHandler = intent.resolveActivity(context.packageManager) != null ||
+            context.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
+        if (!hasHandler) {
+            copyEmail(context) { copied = true }
+            return
+        }
         try {
             context.startActivity(Intent.createChooser(intent, "Zgjidh aplikacionin e email-it"))
         } catch (e: ActivityNotFoundException) {
-            // Fallback: copy address.
             copyEmail(context) { copied = true }
         } catch (e: Exception) {
             copyEmail(context) { copied = true }
