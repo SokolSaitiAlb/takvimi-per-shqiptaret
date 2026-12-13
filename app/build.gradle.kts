@@ -23,13 +23,34 @@ android {
 
   signingConfigs {
     create("release") {
+      // Signing credentials are optional for local/CI unsigned release builds.
+      // When KEYSTORE_PATH is provided, signing is explicitly requested and the
+      // build must fail closed if any credential is missing or invalid.
       val envKeystore = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-      val uploadKeyFile = file(envKeystore ?: "${rootDir}/my-upload-key.jks")
-      if (uploadKeyFile.exists()) {
+      val envStorePassword = System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+      val envKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
+      val envKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+
+      val signingRequested = envKeystore != null
+
+      val uploadKeyFile = if (envKeystore != null) file(envKeystore) else file("${rootDir}/my-upload-key.jks")
+
+      if (signingRequested) {
+        require(uploadKeyFile.exists()) { "Release keystore not found: $uploadKeyFile" }
+        require(envStorePassword != null) { "STORE_PASSWORD is required when KEYSTORE_PATH is set" }
+        require(envKeyPassword != null) { "KEY_PASSWORD is required when KEYSTORE_PATH is set" }
         storeFile = uploadKeyFile
-        storePassword = System.getenv("STORE_PASSWORD")
-        keyAlias = System.getenv("KEY_ALIAS") ?: "upload"
-        keyPassword = System.getenv("KEY_PASSWORD")
+        storePassword = envStorePassword
+        keyAlias = envKeyAlias ?: "upload"
+        keyPassword = envKeyPassword
+      } else if (uploadKeyFile.exists()) {
+        // Local unsigned-friendly build: use a present keystore only if complete creds exist.
+        if (envStorePassword != null && envKeyPassword != null) {
+          storeFile = uploadKeyFile
+          storePassword = envStorePassword
+          keyAlias = envKeyAlias ?: "upload"
+          keyPassword = envKeyPassword
+        }
       }
       // Production release MUST fail closed: never fall back to debug.keystore or androiddebugkey.
     }
