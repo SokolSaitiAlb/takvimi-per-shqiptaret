@@ -2,6 +2,7 @@ package com.example.ui.screens.hijri
 
 import com.example.data.hijri.HijriConverter
 import com.example.data.models.DayPrayerTimes
+import com.example.data.models.HolidayEvent
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -172,6 +173,25 @@ class CalendarPrayerDataTest {
             eventDatesForMonth(listOf(databaseEvent), YearMonth.of(2026, 8))
         )
         assertTrue(eventDatesForMonth(listOf(databaseEvent), YearMonth.of(2026, 9)).isEmpty())
+    }
+
+    @Test
+    fun holidayEventsAreFilteredByDisplayedMonthAndYear() {
+        val events = listOf(
+            HolidayEvent(date = "2026-01-01", eventId = "new_year_gregorian", label = "Viti i Ri 2026"),
+            HolidayEvent(date = "2026-12-25", eventId = "christmas", label = "Krishtlindjet")
+        )
+
+        assertEquals(
+            listOf("Viti i Ri 2026"),
+            holidayEventsForMonth(events, YearMonth.of(2026, 1)).map { it.label }
+        )
+        assertTrue(holidayEventsForMonth(events, YearMonth.of(2026, 12)).none { it.label == "Viti i Ri 2026" })
+        assertEquals(
+            listOf("Krishtlindjet"),
+            holidayEventsForMonth(events, YearMonth.of(2026, 12)).map { it.label }
+        )
+        assertTrue(holidayEventsForMonth(events, YearMonth.of(2025, 12)).isEmpty())
     }
 
     @Test
