@@ -1,8 +1,8 @@
-# Nijeti i projektit
+# The Intention Behind the Project
 
-**Takvimi për Shqiptarët nuk ndërtohet për të fituar prej njerëzve, por për t'u shërbyer njerëzve, me shpresën që kjo vepër të jetë shkak për shpërblim tek Allahu.**
+**Takvimi për Shqiptarët is not built to profit from people, but to serve them, in the hope that this work may become a means of earning reward from Allah.**
 
-Ky nijet është themeli i projektit. Pranimin e veprës dhe shpërblimin ia lëmë Allahut të Madhërishëm.
+This intention is the foundation of the project. We leave the acceptance of this deed and its reward to Allah, the Most Exalted.
 
 ---
 
