@@ -150,7 +150,7 @@ fun MoreScreen(
             MoreSubPage.QURAN_LEARNING -> {
                 val learningContext = LocalContext.current
                 val learningRepository = remember(learningContext) { LearningRepositoryImpl(learningContext) }
-                val hifzRepository = remember(learningContext) { HifzRepositoryImpl(learningContext) }
+                val hifzRepository = remember(learningContext) { HifzRepositoryImpl(learningContext, viewModel.quranRepository) }
                 LearningHomeScreen(
                     repository = learningRepository,
                     hifzRepository = hifzRepository,
