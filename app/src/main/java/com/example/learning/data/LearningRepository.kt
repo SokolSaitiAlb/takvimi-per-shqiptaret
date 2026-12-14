@@ -1,11 +1,13 @@
 package com.example.learning.data
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.data.repository.QuranRepository
 import com.example.learning.domain.LearningExercise
 import com.example.learning.domain.LearningLesson
 import com.example.learning.domain.LearningLessonItem
@@ -29,25 +31,46 @@ interface LearningRepository {
 class LearningRepositoryImpl(private val context: Context) : LearningRepository {
 
     private val allLessons: List<LearningLesson> = listOf(
-        lesson(1, "Alfabeti arab", "28 shkronjat, emrat, pikat, shqiptimi dhe dallimet", listOf("Identifikim", "Dëgjim", "Përputhje")),
-        lesson(2, "Shkronjat e bashkuara I", "Lidhja e shkronjave dhe format e tyre", listOf("Gjej shkronjat", "Lidhje")),
-        lesson(3, "Shkronjat e bashkuara II", "Kombinime dhe forma të tjera sipas pozicionit", listOf("Lexim", "Renditje")),
-        lesson(4, "Shkronjat e ndara (Muqatta'at)", "Hyrje në shkronjat hapëse të disa sureve", listOf("Identifikim", "Dëgjim")),
-        lesson(5, "Harakat", "Fetha, Kesra, Damma", listOf("Dallo shenjën", "Lexo rrokjen")),
-        lesson(6, "Tanween", "Fethatejn, Kesratejn, Damme-tejn; hyrje në zbatimin e saktë", listOf("Identifikim", "Zgjedhje")),
-        lesson(7, "Harakat dhe Tanween", "Lidhja e shkronjave me shenjat", listOf("Plotësim", "Lexim")),
-        lesson(8, "Shenjat e zgjatjes", "Format e vogla të zgjatjes dhe marrëdhënia me shkronjat përkatese", listOf("Dallo", "Dëgjo", "Lexo")),
-        lesson(9, "Madd dhe Leen", "Shkronjat e Madd-it dhe Leen-it", listOf("Klasifikim", "Lexim")),
-        lesson(10, "Ushtrime të Madd-it", "Madd Mutassil, Munfasil, Lazim dhe Arid", listOf("Dëgjim", "Klasifikim")),
-        lesson(11, "Sukoon dhe Jazm", "Shkronja pa zanore dhe shqiptimi në kombinime", listOf("Identifikim", "Lexim")),
-        lesson(12, "Ushtrime të Sukoon-it", "Zbatim i Sukoon-it dhe rregulla të zgjedhura", listOf("Lexim", "Pyetje")),
-        lesson(13, "Tashdeed", "Shaddah dhe struktura e shqiptimit të shkronjës së dyfishuar", listOf("Identifikim", "Lexim")),
-        lesson(14, "Ushtrime të Tashdeed-it", "Zbatim, përfshirë Ghunna aty ku kërkohet", listOf("Dëgjim", "Lexim")),
-        lesson(15, "Tashdeed me Sukoon", "Kombinime të Sukoon-it dhe Shaddah-s", listOf("Lexim i drejtuar")),
-        lesson(16, "Tashdeed me Tashdeed", "Leximi i kombinimeve me dy shenja Shaddah", listOf("Segmentim", "Lexim")),
-        lesson(17, "Tashdeed me shkronjat e Madd-it", "Ushtrime të kombinuara", listOf("Dëgjim", "Lexim")),
-        lesson(18, "Përmbledhje dhe rregulla përmbyllëse", "Rregulla të Noon Sakin/Tanween, Meem Sakin dhe ushtrime përmbyllëse", listOf("Test final"))
+        lesson(1, "Shkronjat arabe", "Njohja e shkronjave arabe, emrat, pikat dhe dallimet vizuale.", listOf("Njohja e shkronjave", "Dëgjim", "Përputhje"), "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي", "Këto janë 28 shkronjat e alfabetit arab. Secila ka emrin dhe formën e vet. (DRAFT — në pritje të recensimit.)", listOf(
+            LearningExercise(
+                id = "lesson_1_q1",
+                type = com.example.learning.domain.ExerciseType.LETTER_IDENTIFICATION,
+                questionSq = "Cila është shkronja 'Alif'?",
+                arabicContent = listOf("أ", "ب", "ت"),
+                options = listOf("Alif", "Ba", "Ta"),
+                correctAnswerId = "Alif",
+                explanationSq = "Alif është shkronja e parë."
+            )
+        )),
+        lesson(2, "Shkronjat e ngjashme", "Dallimi i shkronjave sipas pikave dhe formës.", listOf("Dallimi sipas pikave", "Identifikim"), "ب ت ث   ج ح خ   د ذ   ر ز   س ش   ص ض   ط ظ   ع غ   ف ق", "Shkronjat e ngjashme dallohen nga numri dhe pozicioni i pikave. (DRAFT.)"),
+        lesson(3, "Shkronjat e lidhura", "Format fillestare, të mesme dhe përfundimtare të shkronjave.", listOf("Format sipas pozicionit", "Lidhje"), "بـ ـبـ ـب   تـ ـتـ ـت   ثـ ـثـ ـث", "Shkronjat ndryshojnë formën sipas pozicionit në fjalë. (DRAFT.)"),
+        lesson(4, "Harakat: Fetha, Kesra, Damma", "Leximi i rrokjeve të shkurtra me zanore.", listOf("Dallo shenjën", "Lexo rrokjen"), "بَ بِ بُ   تَ تِ تُ   ثَ ثِ ثُ", "Fetha (َ) = a, Kesra (ِ) = i, Damma (ُ) = u. (DRAFT.)"),
+        lesson(5, "Ushtrime me harakat", "Kombinime shkronjash dhe zanoresh.", listOf("Kombinime", "Lexim"), "مَ مِ مُ   نَ نِ نُ   هَ هِ هُ", "Ushtrime për njohjen e zanoresh në kombinim me shkronja. (DRAFT.)"),
+        lesson(6, "Tanwin", "Njohja dhe leximi i tanwinit (Fethatejn, Kesratejn, Damme-tejn).", listOf("Identifikim", "Zgjedhje"), "بًا بٍ بٌ   تًا تٍ تٌ", "Tanwini shënon n-në në fund të fjalës. (DRAFT — hyrje, zbatimi i saktë kërkon recensim.)"),
+        lesson(7, "Ushtrime me tanwin", "Lexim sekuencash të përzierja me tanwin.", listOf("Plotësim", "Lexim"), "كِتَابًا   قَلَمٍ   مَسْجِدٌ", "Sekuenca të përziera për praktikë. (DRAFT.)"),
+        lesson(8, "Sukoon / Jazm", "Leximi i shkronjave pa zanore.", listOf("Identifikim", "Lexim"), "بْ تْ ثْ   مْ نْ هْ", "Sukoon (ْ) tregon mungesën e zanores. (DRAFT.)"),
+        lesson(9, "Ushtrime me sukoon", "Bashkim rrokjesh/fjalësh të shkurtra.", listOf("Lexim", "Pyetje"), "مِنْ   عَنْ   قَدْ", "Ushtrime për sukoon në kombinime. (DRAFT.)"),
+        lesson(10, "Tashdeed / Shaddah", "Kuptimi i dyfishimit të shkronjës.", listOf("Identifikim", "Lexim"), "بّ تّ ثّ   مّ نّ", "Shaddah (ّ) tregon dyfishim të shkronjës. (DRAFT.)"),
+        lesson(11, "Tashdeed me harakat", "Leximi i kombinimeve me shaddah dhe zanore.", listOf("Lexim", "Klasifikim"), "رَبّ   شَدّ   قَدّ", "Kombinime me shaddah dhe harakat. (DRAFT.)"),
+        lesson(12, "Madd bazë", "Njohja e zgjatjes (Madd).", listOf("Klasifikim", "Lexim"), "آ   إ   أ   وٰ", "Madd shënon zgjatjen e zanores. (DRAFT.)"),
+        lesson(13, "Ushtrime Madd", "Praktikimi i zgjatjes.", listOf("Dëgjim", "Klasifikim"), "مَآ   بِي   نُو", "Ushtrime për Madd. (DRAFT.)"),
+        lesson(14, "Leen", "Njohja e formave të leen-it.", listOf("Klasifikim", "Lexim"), "وٌ   يٌ", "Leen shënon zanore të buta në fund. (DRAFT.)"),
+        lesson(15, "Kombinime rregullash", "Zbatimi i disa rregullave së bashku.", listOf("Zbatim", "Lexim"), "مَنْ   عَنْ   قَدْ   رَبّ", "Kombinime të disa rregullave. (DRAFT.)"),
+        lesson(16, "Fjalë/fragmente kuranore", "Leximi i fragmenteve të kontrolluara.", listOf("Lexim i drejtuar"), "بِسْمِ اللَّهِ", "Fragmente të kontrolluara për praktikë. (DRAFT — në pritje të recensimit.)"),
+        lesson(17, "Përsëritje e përgjithshme", "Konsolidimi i njohurive.", listOf("Konsolidim", "Lexim"), "أ ب ت   مَ نَ هَ", "Përsëritje e njohurive të mësuara. (DRAFT.)"),
+        lesson(18, "Vlerësim final", "Ushtrime përmbledhëse.", listOf("Test final"), "أ ب ت ث", "Test final përmbledhës. (DRAFT — në pritje të recensimit.)", listOf(
+            LearningExercise(
+                id = "lesson_18_final",
+                type = com.example.learning.domain.ExerciseType.QUIZ,
+                questionSq = "Cila është shkronja e parë e alfabetit arab?",
+                arabicContent = listOf("أ"),
+                options = listOf("Alif", "Ba", "Ta"),
+                correctAnswerId = "Alif",
+                explanationSq = "Alif është shkronja e parë."
+            )
+        ))
     )
+
     override val lessons: Flow<List<LearningLessonItem>> =
         context.learningDataStore.data.map { prefs ->
             allLessons.map { lesson ->
@@ -110,7 +133,10 @@ private fun lesson(
     number: Int,
     title: String,
     desc: String,
-    objs: List<String>
+    objs: List<String>,
+    arabic: String,
+    explain: String,
+    exercises: List<LearningExercise> = emptyList()
 ): LearningLesson = com.example.learning.domain.LearningLesson(
     id = "lesson_$number",
     number = number,
@@ -121,13 +147,13 @@ private fun lesson(
         com.example.learning.domain.LessonSection(
             id = "lesson_${number}_section_1",
             titleSq = "Seksioni 1",
-            explanationSq = "Shpjegimi bazë i mësimit $number. (DRAFT — në pritje të recensimit.)",
-            arabicText = null,
+            explanationSq = explain,
+            arabicText = arabic,
             audioAssetId = null,
             sourceReference = null
         )
     ),
-    exercises = emptyList(),
+    exercises = exercises,
     isPublished = true,
     contentStatus = "DRAFT"
 )
