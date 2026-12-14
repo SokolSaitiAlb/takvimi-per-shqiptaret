@@ -47,9 +47,14 @@ fun LearningHomeScreen(
 ) {
     var selectedLessonId by remember { mutableStateOf<String?>(null) }
     var showHifz by remember { mutableStateOf(false) }
+    var showVideo by remember { mutableStateOf(false) }
 
     if (showHifz && hifzRepository != null && quranRepository != null) {
         HifzScreen(hifzRepository = hifzRepository, quranRepository = quranRepository, onBack = { showHifz = false })
+        return
+    }
+    if (showVideo) {
+        VideoLearningScreen(onBack = { showVideo = false })
         return
     }
 
@@ -107,6 +112,10 @@ fun LearningHomeScreen(
                 androidx.compose.material3.OutlinedButton(onClick = { showHifz = true }, modifier = Modifier.fillMaxWidth()) {
                     Text("Memorizimi (Hifz)")
                 }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            androidx.compose.material3.OutlinedButton(onClick = { showVideo = true }, modifier = Modifier.fillMaxWidth()) {
+                Text("Video Learning")
             }
         }
     }
