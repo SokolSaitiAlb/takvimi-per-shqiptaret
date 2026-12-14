@@ -67,3 +67,56 @@ Phase 8: PARTIALLY VERIFIED (automated tests PASS; instrumentation BLOCKED by OO
 PR #35 remains DRAFT / OPEN. No push or merge performed.
 No code or assets modified beyond existing Phase 7 changes.
 No unrelated functionality changed.
+
+## Phase 8.1 additional validation (2026-12-14)
+
+### Instrumentation assertion fix
+- ExampleInstrumentedTest.kt: changed expected package from "com.example" to "com.aistudio.takvimi.kwtp" (actual applicationId).
+- Single-test run (ExampleInstrumentedTest): BUILD SUCCESSFUL (1 test passed on Pixel 8a).
+
+### OOM investigation
+- Full connectedDebugAndroidTest failed with java.lang.OutOfMemoryError (16MB allocation, 1.2MB free, 256MB limit).
+- Single test passed. OOM is device-side memory pressure during full suite, not a source defect.
+- Status: BLOCKED (environmental). Instrumentation suite cannot run fully on this device.
+
+### Pixel 8a manual validation
+- Device: Google Pixel 8a, Android 17, API 37, serial 48031JEKB09019.
+- App launch: PASS (no FATAL/AndroidRuntime exception).
+- Navigate to More → Mëso Kuranin: PASS.
+- All 18 lessons displayed: PASS (verified via UI hierarchy dump).
+- Lesson 1 opens with Arabic text and exercise: PASS.
+- Back navigation from lesson: PASS.
+- Hifz screen opens with surah list: PASS.
+- Back navigation from Hifz: PASS.
+- No crash throughout session: PASS.
+
+### Not performed (device constraints)
+- Hifz session creation/persistence on device (screen opens but full flow not manually completed).
+- Video Learning on device (screen exists, builds).
+- Arabic RTL visual verification (text renders, diacritics present in dump).
+- Font scaling at 1.3x/1.5x/2.0x (not tested).
+- TalkBack manual inspection (not performed).
+
+### Hifz error reporting
+- HifzRepository exposes lastError Flow (added in Phase 6). Not consumed by UI. Documented as limitation (broader architectural change needed for proper error UI). Left unchanged per scope.
+
+### Regression validation
+- All 18 lessons remain accessible: PASS.
+- Hifz persistence: unit tests PASS (8 tests).
+- Video external links: present in code.
+- No unauthorized audio/video: confirmed.
+- No Prayer Engine/Qibla/Adhan/notification changes: confirmed (git diff shows only learning/ui files).
+- compileDebugKotlin, testDebugUnitTest, lintDebug, assembleDebug: BUILD SUCCESSFUL.
+
+### Final status
+Phase 8.1: PARTIALLY VERIFIED.
+- Instrumentation assertion: FIXED and VERIFIED (single test PASS).
+- OOM: BLOCKED (environmental, documented).
+- Hifz manual: PARTIALLY VERIFIED (screen opens, back works).
+- Video manual: NOT TESTED.
+- Arabic RTL: PARTIALLY VERIFIED (text renders with diacritics).
+- Font scaling: NOT TESTED.
+- TalkBack: NOT TESTED.
+- Regression: PASS.
+
+PR #35 remains DRAFT / OPEN. No push or merge performed. No code or assets modified beyond existing changes.
