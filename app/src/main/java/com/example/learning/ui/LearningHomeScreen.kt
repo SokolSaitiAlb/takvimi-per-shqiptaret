@@ -30,6 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.repository.QuranRepository
+import com.example.learning.data.HifzRepository
 import com.example.learning.data.LearningRepository
 import com.example.learning.domain.LearningLessonItem
 import com.example.learning.domain.LessonStatus
@@ -38,10 +40,18 @@ import com.example.learning.domain.LessonStatus
 @Composable
 fun LearningHomeScreen(
     repository: LearningRepository,
+    hifzRepository: HifzRepository? = null,
+    quranRepository: QuranRepository? = null,
     onBack: () -> Unit = {},
     onLessonClick: (String) -> Unit = {}
 ) {
     var selectedLessonId by remember { mutableStateOf<String?>(null) }
+    var showHifz by remember { mutableStateOf(false) }
+
+    if (showHifz && hifzRepository != null && quranRepository != null) {
+        HifzScreen(hifzRepository = hifzRepository, quranRepository = quranRepository, onBack = { showHifz = false })
+        return
+    }
 
     BackHandler {
         if (selectedLessonId != null) {
@@ -90,6 +100,12 @@ fun LearningHomeScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(lessons, key = { it.lesson.id }) { item ->
                     LessonCard(item = item, onClick = { selectedLessonId = item.lesson.id })
+                }
+            }
+            if (hifzRepository != null && quranRepository != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                androidx.compose.material3.OutlinedButton(onClick = { showHifz = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Memorizimi (Hifz)")
                 }
             }
         }

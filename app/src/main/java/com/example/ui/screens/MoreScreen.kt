@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.viewmodels.AppViewModel
+import com.example.learning.data.HifzRepositoryImpl
 import com.example.learning.data.LearningRepositoryImpl
 import com.example.learning.ui.LearningHomeScreen
 import androidx.compose.foundation.lazy.LazyRow
@@ -149,8 +150,11 @@ fun MoreScreen(
             MoreSubPage.QURAN_LEARNING -> {
                 val learningContext = LocalContext.current
                 val learningRepository = remember(learningContext) { LearningRepositoryImpl(learningContext) }
+                val hifzRepository = remember(learningContext) { HifzRepositoryImpl(learningContext) }
                 LearningHomeScreen(
                     repository = learningRepository,
+                    hifzRepository = hifzRepository,
+                    quranRepository = viewModel.quranRepository,
                     onBack = { currentPage = MoreSubPage.MAIN_MENU },
                     onLessonClick = { /* placeholder for lesson detail */ }
                 )
