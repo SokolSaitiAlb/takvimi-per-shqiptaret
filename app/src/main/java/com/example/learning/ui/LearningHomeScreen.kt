@@ -102,9 +102,13 @@ fun LearningHomeScreen(
             )
             Spacer(modifier = Modifier.height(12.dp))
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(lessons, key = { it.lesson.id }) { item ->
-                    LessonCard(item = item, onClick = { selectedLessonId = item.lesson.id })
+            if (lessons.isEmpty()) {
+                Text(text = "Asnjë mësim i disponueshëm.", style = MaterialTheme.typography.bodyMedium)
+            } else {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(lessons, key = { it.lesson.id }) { item ->
+                        LessonCard(item = item, onClick = { selectedLessonId = item.lesson.id })
+                    }
                 }
             }
             if (hifzRepository != null && quranRepository != null) {

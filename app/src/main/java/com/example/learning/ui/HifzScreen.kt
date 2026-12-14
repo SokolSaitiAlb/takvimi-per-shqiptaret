@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -91,10 +92,10 @@ fun HifzScreen(
                         Text("Sure ${s.surahNumber}: ${s.startAyah}-${s.endAyah}", fontWeight = FontWeight.SemiBold)
                         Text("Status: ${s.status}", style = MaterialTheme.typography.bodySmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.LEARNING, "E vështirë") } }) { Text("E vështirë") }
-                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.LEARNING, "Me ndihmë") } }) { Text("Me ndihmë") }
-                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.MEMORIZED, "E qëndrueshme") } }) { Text("Memorizuar") }
-                            OutlinedButton(onClick = { scope.launch { hifzRepository.deleteSession(s.id) } }) { Text("Fshi") }
+                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.LEARNING, "E vështirë") } }, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("E vështirë") }
+                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.LEARNING, "Me ndihmë") } }, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("Me ndihmë") }
+                            OutlinedButton(onClick = { scope.launch { hifzRepository.updateStatus(s.id, HifzStatus.MEMORIZED, "E qëndrueshme") } }, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("Memorizuar") }
+                            OutlinedButton(onClick = { scope.launch { hifzRepository.deleteSession(s.id) } }, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) { Text("Fshi") }
                         }
                     }
                 }
