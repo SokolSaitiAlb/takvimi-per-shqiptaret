@@ -18,5 +18,10 @@ data class HifzSession(
     val status: HifzStatus = HifzStatus.NOT_STARTED,
     val selfAssessment: String? = null,
     val nextReviewEpochMillis: Long? = null,
-    val createdAtEpochMillis: Long = System.currentTimeMillis()
-)
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+    val schemaVersion: Int = CURRENT_HIFZ_SCHEMA_VERSION
+) {
+    companion object {
+        const val CURRENT_HIFZ_SCHEMA_VERSION = 1
+    }
+}
