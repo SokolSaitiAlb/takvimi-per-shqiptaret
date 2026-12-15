@@ -2,163 +2,116 @@
 
 Audit date: 2026-12-15
 Repository: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret
-Audited main SHA: 9986e973ab7193c0bfc92664101af291d3360d4b
 
-## Phase A — Repository protection and fresh inventory
+## Scope and evidence
 
-### Repository baseline
-- Default branch: main
-- Main HEAD: 9986e973ab7193c0bfc92664101af291d3360d4b (2026-12-15 19:07:35 +0100)
-- Remote branches: 41 (including origin/HEAD)
-- Open PRs: 23
-- Closed/merged PRs: 13+ (merged list)
+This report records the GitHub PR inventory and the state of PR #41 at the time of this audit. PR states were read from the GitHub Pull Requests API with `state=all`; CI status was read from the workflow runs associated with the exact head SHA. The inventory is a point-in-time snapshot and may change after this date.
 
-### Branch protection
-- Branch protection status: not verified via API in this audit (requires admin). Assume standard GitHub protection on main.
+The report intentionally does not assign branch deletion, archive, keep, rebase, or consolidation classifications. Such decisions require branch-level content comparison and owner approval; the previous report contained classifications and behind-count claims that were not adequately substantiated.
 
-### Branch inventory (selected)
-See GIT.01 audit (validation/git/GIT_BRANCH_AUDIT_2026-12.md) for full inventory. Summary:
+## Repository baseline
 
-ACTIVE/READY:
-- feat/quran-learning-foundation (PR #35, DRAFT→READY, CI passed)
-- feat/about-us-contact (PR #33, MERGED)
-- fix/community-navigation-phase-01 (PR #36, MERGED)
-- fix/free-03j-1-unsigned-release-ci (PR #34, MERGED)
-- ci/test-failure-diagnostics (PR #31, MERGED)
+- Default branch: `main`.
+- Audited `main` HEAD: `9986e973ab7193c0bfc92664101af291d3360d4b`.
+- Pull requests returned by the all-states API: 41.
+- Open PRs: 24.
+- Closed PRs: 17, of which 15 are merged and 2 are closed without merge.
+- Branch protection: NOT VERIFIED. No assumption about protection settings is made.
 
-NEEDS_REBASE_OR_SYNC (open, draft):
-- #19, #20, #21, #22, #24, #25, #26, #27, #28, #29, #35, #37
-- All 10-14 commits behind main.
+## Pull request inventory (snapshot 2026-12-15)
 
-OBSOLETE_CANDIDATES:
-- docs/qul-transparency-01 (merged into main via PR #39)
-- feat/about-us-contact (merged via PR #33)
-- feat/permanently-free-open-source (merged via PR #15)
-- feat/quran-background-audio (merged via PR #17/#18)
-- fix/community-navigation-phase-01 (merged via PR #36)
-- fix/free-03j-1-unsigned-release-ci (merged via PR #34)
-- feat/activate-whatsapp-community (merged via PR #32)
-- fix/release-signing-fail-closed (superseded by #34)
-- feat/community-hub-whatsapp (older alternative to PR #32)
+### Open — Draft
 
-KEEP (unique work, not merged):
-- feat/quran-learning-foundation (PR #35)
-- feat/quran-study-plan-progress (#22)
-- feat/qibla-distance-to-kaaba (#21)
-- fix/backup-restore-json-roundtrip (#20)
-- fix/privacy-policy-local-first-alignment (#37)
-- feat/android-auto-quran-media-library (#29)
-- feat/halal-overpass-discovery (#28)
-- feat/accessibility-adaptive-tablet (#27)
-- feat/android-app-shortcuts (#26)
-- feat/prayer-quick-settings-tile (#25)
-- feat/place-data-reporting (#24)
+| PR | Branch |
+|---:|---|
+| #2 | `agent/git-07-verification` |
+| #3 | `agent/git-10-firestore-counters` |
+| #4 | `agent/git-11-dependency-security` |
+| #5 | `agent/git-12-firestore-rules-emulator` |
+| #6 | `agent/git-12-community-counter-backfill` |
+| #7 | `agent/git-13-leaderboard-authority` |
+| #8 | `agent/git-15-activity-event-architecture` |
+| #9 | `agent/git-17b-backend` |
+| #12 | `diagnostic/git-35-robolectric-stacktrace` |
+| #13 | `fix/release-signing-fail-closed` |
+| #19 | `fix/privacy-policy-local-first-dec-2026` |
+| #20 | `fix/backup-restore-json-roundtrip` |
+| #21 | `feat/qibla-distance-to-kaaba` |
+| #22 | `feat/quran-study-plan-progress` |
+| #24 | `feat/place-data-reporting` |
+| #25 | `feat/prayer-quick-settings-tile` |
+| #26 | `feat/android-app-shortcuts` |
+| #27 | `feat/accessibility-adaptive-tablet` |
+| #28 | `feat/halal-overpass-discovery` |
+| #29 | `feat/android-auto-quran-media-library` |
+| #35 | `feat/quran-learning-foundation` |
 
-## Phase B — Production documentation alignment
+### Open — Ready for review (not draft)
 
-PRODUCTION_README.md updated with verified values from actual main:
-- applicationId: com.aistudio.takvimi.kwtp
-- namespace: com.example
-- versionName: 1.0, versionCode: 1
-- minSdk: 26, targetSdk: 36
-- Room DB version: 20
-- allowBackup: true (template backup rules)
-- CI run 49623324187 SUCCESS
-- Unsigned AAB verified; signed AAB not verified
-- Licensing: UNCONFIRMED, release blocked
+| PR | Branch |
+|---:|---|
+| #11 | `governance/github-hardening` |
+| #37 | `fix/privacy-policy-local-first-alignment` |
+| #41 | `docs/production-readiness-main-alignment` |
 
-## Phase C — Privacy and backup consolidation plan
+### Closed
 
-- Preferred documentation baseline: PR #37 (4 commits behind main).
-- Review #19 for unique technical work: allowBackup=false, backup_rules.xml, data_extraction_rules.xml, FIX-03 audit, THIRD_PARTY_NOTICES.md.
-- Compare both privacy policy versions against current code.
-- Keep #20 as separate backup/restore implementation branch.
-- Safe consolidation sequence: review #19 unique files → merge into #37 → test → PR → owner approval.
-- Do not blindly copy entire #19 branch.
+- Merged: #1, #10, #14, #15, #16, #17, #18, #30, #31, #33, #34, #36, #38, #39, #40.
+- Closed without merge: #23, #32.
 
-## Phase D — Release signing review
+These states are a snapshot, not a recommendation to merge, close, delete, or otherwise modify any PR or branch.
 
-- #13 (fix/release-signing-fail-closed) is ~101 commits behind main.
-- Useful fail-closed logic already integrated into #34 (fix/free-03j-1-unsigned-release-ci) and merged.
-- Do not rebase #13 blindly. Its useful logic is already in main via #34.
-- Distinction preserved: CI unsigned AAB, local developer build, production signed AAB (requires owner-authorized signing process).
+## PR #41 — verified state before this correction
 
-## Phase E — Branch disposition
+- URL: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/pull/41
+- State: OPEN.
+- Draft: false (ready for review).
+- Merged: false.
+- Base branch: `main`.
+- Head branch: `docs/production-readiness-main-alignment`.
+- Head SHA before this correction: `b0cccb6d84747726c1b40f12dc066ef6e8111ebf`.
+- Base SHA: `9986e973ab7193c0bfc92664101af291d3360d4b`.
+- Compare result before this correction: 1 commit ahead, 0 behind; 2 files in the PR diff (`PRODUCTION_README.md`, this report).
+- Android CI for the pre-correction head: run #254, run ID `49657699724`, completed with conclusion `success`.
+- CI run URL: https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/actions/runs/49657699724.
 
-### Keep (unique work, not merged)
-- feat/quran-learning-foundation, feat/quran-study-plan-progress, feat/qibla-distance-to-kaaba, fix/backup-restore-json-roundtrip, fix/privacy-policy-local-first-alignment, feat/android-auto-quran-media-library, feat/halal-overpass-discovery, feat/accessibility-adaptive-tablet, feat/android-app-shortcuts, feat/prayer-quick-settings-tile, feat/place-data-reporting
+The earlier `aa4cdbe` short SHA and “CI: not run” statement were incorrect for the current PR head and have been removed.
 
-### Keep temporarily (salvage needed)
-- Old Firebase branches (agent/*, governance/*) — contain security/governance/documentation work.
-- docs/app-health-screenshots, docs/storyboard-integration, ci/test-failure-diagnostics, fix/ci-robolectric-repair, feat/community-github-pages, fix/community-navigation-phase-01, fix/free-03j-1-unsigned-release-ci, remove-google-play-billing, feat/activate-whatsapp-community, feat/community-hub-whatsapp
+## Production documentation alignment
 
-### Deletion candidates (only after confirming no unique work)
-- docs/qul-transparency-01 (merged via PR #39)
-- feat/about-us-contact (merged via PR #33)
-- feat/permanently-free-open-source (merged via PR #15)
-- feat/quran-background-audio (merged via PR #17/#18)
-- qa/full-pixel8a-screening
+`PRODUCTION_README.md` was updated on this branch to describe the observed `main` state. Its values must be interpreted against the audited main SHA recorded in that file, not as a claim that this documentation branch is itself production-ready.
 
-### Keep until PRs #12, #13 and dependent old PR chain no longer reference it
-- integrate-android
+Verified values recorded there include:
+- Gradle application ID: `com.aistudio.takvimi.kwtp`.
+- Namespace: `com.example`.
+- Version name/code: `1.0` / `1`.
+- minSdk / targetSdk: `26` / `36`.
+- Room schema version: `20`.
+- Manifest `allowBackup`: `true`; backup XML files were described as templates with concrete exclusions commented out.
+- QUL licensing: UNCONFIRMED — NOT CLEARED FOR REDISTRIBUTION.
+- Signed production AAB: NOT verified.
 
-## Phase F — Validation
+The intended Play package ID discrepancy remains documented and unchanged. No application source, Quran asset, signing secret, Firebase resource, or production configuration is changed by this documentation correction.
 
-Documentation-only changes:
-- Full diff inspected.
-- All values verified against checked-out main.
-- No application source files changed.
-- Lightweight documentation checks: markdown structure verified, links checked.
+## Prior claims withdrawn
 
-No branch rebase performed in this phase (read-only audit + doc update).
+The following statements from the previous report are withdrawn because they were incorrect, stale, or not sufficiently verified:
+- PR #35 described as “DRAFT→READY”; current verified state is OPEN/DRAFT.
+- A blanket “10–14 commits behind main” claim for a set of PRs.
+- The `13+` closed/merged PR count.
+- Branch keep/delete/obsolete classifications and rebase/consolidation sequencing presented as verified conclusions.
+- The short commit SHA `aa4cdbe` as the current PR head.
+- “CI: not run” for the previous PR head.
 
-## Deliverables
+No branch-level disposition is made in this corrected report.
 
-1. docs/audits/GIT_40_REPOSITORY_CONSOLIDATION_REPORT.md (this file)
-2. Updated PRODUCTION_README.md on docs/production-readiness-main-alignment branch
-3. Branch keep/archive/delete-candidate matrix (above)
-4. PR consolidation and rebase sequence (Phase C, D)
-5. Preserved unique commits list (Phase E)
-6. Validation report and CI status (Phase F)
-7. No merges or branch deletions performed
+## Validation and governance
 
-## What changed
-- PRODUCTION_README.md aligned with actual main (version, Room schema, application ID, CI status, licensing, backup, etc.).
-- GIT_40_REPOSITORY_CONSOLIDATION_REPORT.md created.
-
-## What did not change
-- No application source code.
-- No Quran assets.
-- No branches deleted or merged.
-- No PRs merged or closed.
-- No signing secrets modified.
-- No Firebase resources modified.
-
-## Branches safe for deletion (after confirming no unique work)
-- docs/qul-transparency-01, feat/about-us-contact, feat/permanently-free-open-source, feat/quran-background-audio, qa/full-pixel8a-screening.
-
-## Branches still needing salvage
-- Old Firebase branches (agent/*, governance/*) — security/governance/documentation work.
-- docs/app-health-screenshots, docs/storyboard-integration — documentation.
-
-## PRs needing consolidation
-- PR #19/#37 — privacy policy (prefer #37 as baseline, salvage #19 unique files).
-- PR #13 — superseded by #34 (signing). Salvage fail-closed logic already integrated.
-- PR #23 — older alternative to #32 (community hub). Should not be combined.
-
-## Release blockers
-- QUL licensing (written permissions).
-- Privacy Policy / Backup policy decision.
-- Google Play Data Safety.
-- Release signing (signed AAB).
-- Android Auto (licensing + host).
-
-## Commit SHA and CI result
-- Doc branch commit: aa4cdbe
-- CI: not run (documentation-only change; lightweight validation only).
-
-## Governance
-No merges, no branch deletions, no force-push, no destructive operations.
-PR #35 remains DRAFT/OPEN and was not modified.
-No GitHub Release created.
-No production deployment.
+- This is a documentation-only correction.
+- No application source code or Quran assets are changed.
+- No branch is deleted, rebased, force-pushed, or merged.
+- No PR is merged or closed.
+- PR #35 remains OPEN/DRAFT and is not modified.
+- PR #41 must remain OPEN; merge requires separate explicit owner authorization.
+- No GitHub Release or production deployment is created.
+- The CI result for the corrected commit must be recorded only after the workflow completes. The pre-correction CI result above is not a substitute for that run.
