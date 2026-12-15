@@ -110,14 +110,13 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## 4. Google Play Services & Firebase
+## 4. Google Play Services and Server-Side Integrations
 
-* **Google Play Services Location**: `com.google.android.gms:play-services-location:21.3.0`
-* **Google Play Services Auth**: `com.google.android.gms:play-services-auth:21.2.0`
-* **Firebase SDKs**: Firebase BOM 34.17.0 (`firebase-auth`, `firebase-firestore`, `firebase-messaging`)
-* **Terms & Licenses**: Google Play Services Terms of Service / Apache 2.0 Android client libraries.
-
----
+* **Google Play Services Location**: `com.google.android.gms:play-services-location:21.3.0` — included in the Android application module for location-related functionality.
+* **Firebase Admin SDK**: `firebase-admin ^12.0.0` — used only by the separate Node.js server-side Functions source under `functions/`; it is not an Android application dependency.
+* **Firebase Cloud Functions SDK**: `firebase-functions ^5.0.0` — used only by the separate Node.js server-side Functions source under `functions/`; it is not an Android application dependency.
+* **Google APIs client**: `googleapis ^140.0.0` — used by the server-side Functions source for Google Play Developer API integration.
+* **Deployment note**: the presence of server-side source and dependencies in this repository does not establish that a Firebase project is configured or that those functions are deployed. The current Android app module does not include Firebase Android SDK dependencies.
 
 ## 5. Audit Compliance Statement
 
