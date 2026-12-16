@@ -510,20 +510,12 @@ class LocationRepository(
         prefs.edit().putString("selected_region_name", dsInfo.title).apply()
     }
 
-    fun saveGPSLocation(latitude: Double, longitude: Double) {
-        prefs.edit()
-            .putFloat("gps_lat", latitude.toFloat())
-            .putFloat("gps_lng", longitude.toFloat())
-            .apply()
+    suspend fun saveGPSLocation(latitude: Double, longitude: Double) {
+        preferencesManager.saveGPSCoordinates(latitude, longitude)
     }
 
-    fun getGPSLocation(): Pair<Double, Double>? {
-        if (!prefs.contains("gps_lat") || !prefs.contains("gps_lng")) return null
-        return Pair(
-            prefs.getFloat("gps_lat", 0f).toDouble(),
-            prefs.getFloat("gps_lng", 0f).toDouble()
-        )
-    }
+    suspend fun getGPSLocation(): Pair<Double, Double>? =
+        preferencesManager.getGPSCoordinates()
 
     fun resolveCurrentDatasetPath(): String {
         val settings = _locationSettings.value
