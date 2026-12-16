@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.data.repository.LocationRepository
 import com.example.di.AppDependencies
 import com.example.engine.EngineLocator
@@ -40,6 +41,7 @@ class P36EOneShotOperationsTest {
         context = application
         runBlocking {
             context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
             EngineLocator.resetForTests()
             AppDependencies.resetForTests()
             awaitCollectorCount(0)
