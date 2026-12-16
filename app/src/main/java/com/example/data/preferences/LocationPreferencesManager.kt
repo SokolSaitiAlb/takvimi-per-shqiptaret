@@ -186,6 +186,8 @@ class LocationPreferencesManager(private val context: Context) {
      */
     private suspend fun migrateLegacyLocationStores() = locationLegacyMigrationMutex.withLock {
         val legacy = context.legacyLocationDataStore.data.first()
+        val regionalBefore = context.dataStore.data.first()
+        val coordinatesBefore = context.locationCoordinatesDataStore.data.first()
         val regionalStringKeys = listOf(
             LOCATION_MODE, COUNTRY, CITY, TIMEZONE, MUNICIPALITY,
             LOCALITY, SELECTED_PROFILE_ID, TIMEZONE_SOURCE
