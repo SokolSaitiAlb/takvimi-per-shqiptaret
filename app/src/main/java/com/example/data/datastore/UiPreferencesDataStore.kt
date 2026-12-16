@@ -47,6 +47,10 @@ class UiPreferencesDataStore(private val context: Context) {
         context.uiPreferencesDataStore.edit { it[SELECTED_LANGUAGE] = language }
     }
 
+    suspend fun saveNavigationStyle(navigationStyleId: String) {
+        context.uiPreferencesDataStore.edit { it[NAVIGATION_STYLE_ID] = navigationStyleId }
+    }
+
     suspend fun saveThemeSettings(
         primaryColorHex: String,
         secondaryColorHex: String,
