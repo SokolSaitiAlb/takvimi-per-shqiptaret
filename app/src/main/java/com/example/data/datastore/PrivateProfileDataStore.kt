@@ -100,10 +100,10 @@ internal class PrivateProfileDataMigration(
             PrivateProfileDataStore.USER_AGE_RANGE
         ).forEach { key -> currentData[key]?.let { migrated[key] = it } }
 
-        // user_app_preferences is authoritative because saveUserProfile writes there first.
+        // onboarding_prefs is authoritative: onboarding saves there directly, while settings saves mirror there.
         legacyKeys.forEach { key ->
             if (!migrated.contains(key)) {
-                val value = userPreferences[key] ?: onboardingPreferences[key]
+                val value = onboardingPreferences[key] ?: userPreferences[key]
                 if (value != null) migrated[key] = value
             }
         }
