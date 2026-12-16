@@ -11,26 +11,24 @@ import com.example.data.preferences.LocationPreferencesManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.onboardingDataStore: DataStore<Preferences> by preferencesDataStore(name = "onboarding_prefs")
+internal val Context.onboardingDataStore: DataStore<Preferences> by preferencesDataStore(name = "onboarding_prefs")
 
 class OnboardingDataStore(private val context: Context) {
+    private val privateProfile = PrivateProfileDataStore(context)
+
     companion object {
         val IS_FIRST_LAUNCH = booleanPreferencesKey("is_first_launch")
         val SELECTED_LANGUAGE = stringPreferencesKey("selected_language")
 
-        // Theme Preferences Keys
+        // Legacy mixed-store keys are intentionally not declared here.
+        // Private profile fields now live only in PrivateProfileDataStore.
+
         val PRIMARY_COLOR = stringPreferencesKey("primary_color")
         val SECONDARY_COLOR = stringPreferencesKey("secondary_color")
         val PRIMARY_FONT = stringPreferencesKey("primary_font")
         val IS_24_HOUR_FORMAT = booleanPreferencesKey("is_24_hour_format")
         val NAVIGATION_STYLE_ID = stringPreferencesKey("navigation_style_id")
         val SELECTED_WALLPAPER = stringPreferencesKey("selected_wallpaper")
-
-        // User Profile Keys
-        val USER_NAME = stringPreferencesKey("user_name")
-        val USER_GENDER = stringPreferencesKey("user_gender")
-        val USER_AGE_RANGE = stringPreferencesKey("user_age_range")
-
     }
 
     val isFirstLaunchFlow: Flow<Boolean> = context.onboardingDataStore.data.map { prefs ->
@@ -65,17 +63,9 @@ class OnboardingDataStore(private val context: Context) {
         prefs[SELECTED_WALLPAPER] ?: "Default Teal"
     }
 
-    val userNameFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_NAME] ?: "Sokol"
-    }
-
-    val userGenderFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_GENDER] ?: "Male"
-    }
-
-    val userAgeRangeFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_AGE_RANGE] ?: "25–34"
-    }
+    val userNameFlow: Flow<String> = privateProfile.userNameFlow
+    val userGenderFlow: Flow<String> = privateProfile.userGenderFlow
+    val userAgeRangeFlow: Flow<String> = privateProfile.userAgeRangeFlow
 
     suspend fun setFirstLaunchCompleted() {
         context.onboardingDataStore.edit { prefs ->
@@ -108,16 +98,7 @@ class OnboardingDataStore(private val context: Context) {
         }
     }
 
-    suspend fun saveUserProfile(
-        name: String,
-        gender: String,
-        ageRange: String
-    ) {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[USER_NAME] = name
-            prefs[USER_GENDER] = gender
-            prefs[USER_AGE_RANGE] = ageRange
-        }
+    suspend fun saveUserProfile(name: String, gender: String, ageRange: String) {
+        privateProfile.saveUserProfile(name, gender, ageRange)
     }
-
 }
