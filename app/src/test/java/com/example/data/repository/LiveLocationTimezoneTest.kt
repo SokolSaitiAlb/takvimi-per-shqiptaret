@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.data.preferences.defaultTimezoneFor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -43,6 +44,7 @@ class LiveLocationTimezoneTest {
         // Each test starts from a clean persisted state; otherwise the timezone source
         // from a previous test (manual vs automatic) would leak into the next one.
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         preferencesManager = LocationPreferencesManager(context)
         datasetScanner = FakeDatasetScanner(context)
         locationRepository = LocationRepository(context, preferencesManager, DatasetResolver(context, datasetScanner))
