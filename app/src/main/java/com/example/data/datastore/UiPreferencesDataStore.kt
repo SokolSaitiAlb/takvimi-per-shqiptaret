@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.repository.userPreferencesDataStore
 import kotlinx.coroutines.flow.first
@@ -88,9 +89,13 @@ internal class UiPreferencesDataMigration(
     }
 
     override suspend fun migrate(currentData: Preferences): Preferences {
-        val migrated = currentData.toMutablePreferences()
+        val migrated = mutablePreferencesOf()
         val user = legacyUserPreferences.data.first()
         val onboarding = legacyOnboardingPreferences.data.first()
+
+        // Preserve values already committed by an earlier attempt before retrying cleanup.
+        stringKeys.forEach { key -> currentData[key]?.let { migrated[key] = it } }
+        booleanKeys.forEach { key -> currentData[key]?.let { migrated[key] = it } }
 
         stringKeys.forEach { key -> copyIfAbsent(migrated, key, user, onboarding) }
         booleanKeys.forEach { key -> copyIfAbsent(migrated, key, user, onboarding) }
