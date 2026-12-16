@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Regional, non-coordinate location preferences. The legacy extension name is retained
@@ -213,7 +215,9 @@ class LocationPreferencesManager(private val context: Context) {
             (!validLegacy && !validExisting)
         check(destinationVerified) { "Legacy GPS coordinate migration could not be verified" }
 
-        val committed = legacy.edit().remove("gps_lat").remove("gps_lng").commit()
+        val committed = withContext(Dispatchers.IO) {
+            legacy.edit().remove("gps_lat").remove("gps_lng").commit()
+        }
         check(committed) { "Unable to remove legacy GPS coordinates from SharedPreferences" }
     }
 
