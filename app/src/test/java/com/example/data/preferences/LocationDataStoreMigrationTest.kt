@@ -94,4 +94,26 @@ class LocationDataStoreMigrationTest {
         assertEquals(41.3275, context.locationCoordinatesDataStore.data.first()[LocationPreferencesManager.LATITUDE]!!, 0.000001)
         assertTrue(context.legacyLocationDataStore.data.first().asMap().isEmpty())
     }
+    @Test
+    fun `legacy SharedPreferences GPS coordinates migrate and are removed without deleting regional metadata`() = runBlocking {
+        context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
+        context.legacyLocationDataStore.edit { it.clear() }
+        val legacyPrefs = context.getSharedPreferences("location_prefs", Context.MODE_PRIVATE)
+        assertTrue(
+            legacyPrefs.edit()
+                .putString("selected_region_name", "Prishtina")
+                .putFloat("gps_lat", 42.6629f)
+                .putFloat("gps_lng", 21.1655f)
+                .commit()
+        )
+
+        val migrated = LocationPreferencesManager(context).getGPSCoordinates()
+        assertEquals(42.6629, migrated!!.first, 0.000001)
+        assertEquals(21.1655, migrated.second, 0.000001)
+        assertFalse(legacyPrefs.contains("gps_lat"))
+        assertFalse(legacyPrefs.contains("gps_lng"))
+        assertEquals("Prishtina", legacyPrefs.getString("selected_region_name", null))
+    }
+
 }
