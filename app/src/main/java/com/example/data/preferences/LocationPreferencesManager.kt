@@ -188,7 +188,7 @@ class LocationPreferencesManager(private val context: Context) {
             LOCALITY, SELECTED_PROFILE_ID, TIMEZONE_SOURCE, IS_FIRST_LAUNCH
         )
         val coordinateKeys = listOf(LATITUDE, LONGITUDE)
-        val hasLegacyRegional = regionalKeys.any(legacy::contains)
+        val hasLegacyRegional = regionalKeys.any(legacy::hasPreferenceKey)
         val legacyLatitude = legacy[LATITUDE]
         val legacyLongitude = legacy[LONGITUDE]
         val validLegacyCoordinates = validCoordinatePair(legacyLatitude, legacyLongitude)
@@ -228,7 +228,7 @@ class LocationPreferencesManager(private val context: Context) {
 
         val regionalAfter = context.dataStore.data.first()
         val regionalVerified = regionalKeys.all { key ->
-            !legacy.contains(key) || regionalAfter.contains(key)
+            !legacy.hasPreferenceKey(key) || regionalAfter.hasPreferenceKey(key)
         }
         val coordinatesAfter = context.locationCoordinatesDataStore.data.first()
         val coordinatesVerified = when {
@@ -292,6 +292,9 @@ class LocationPreferencesManager(private val context: Context) {
         }
     }
 }
+
+private fun Preferences.hasPreferenceKey(key: Preferences.Key<*>): Boolean =
+    asMap().keys.any { it.name == key.name }
 
 private fun validCoordinatePair(latitude: Double?, longitude: Double?): Boolean =
     latitude != null && longitude != null &&
