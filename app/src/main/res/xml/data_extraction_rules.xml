@@ -12,6 +12,7 @@
         <exclude domain="file" path="datastore/onboarding_prefs.preferences_pb" />
         <exclude domain="file" path="datastore/location_settings.preferences_pb" />
         <exclude domain="file" path="datastore/location_coordinates.preferences_pb" />
+        <exclude domain="sharedpref" path="location_prefs.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="__git43a_backup_allowlist_not_enabled__" />
