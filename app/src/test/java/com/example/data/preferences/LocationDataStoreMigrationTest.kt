@@ -19,8 +19,6 @@ class LocationDataStoreMigrationTest {
 
     @Test
     fun `legacy regional values and coordinates migrate into separate stores`() = runBlocking {
-        context.dataStore.edit { it.clear() }
-        context.locationCoordinatesDataStore.edit { it.clear() }
         context.legacyLocationDataStore.edit {
             it.clear()
             it[LocationPreferencesManager.LOCATION_MODE] = "AUTO"
@@ -78,8 +76,6 @@ class LocationDataStoreMigrationTest {
 
     @Test
     fun `repeated migration access preserves migrated values and remains idempotent`() = runBlocking {
-        context.dataStore.edit { it.clear() }
-        context.locationCoordinatesDataStore.edit { it.clear() }
         context.legacyLocationDataStore.edit {
             it.clear()
             it[LocationPreferencesManager.COUNTRY] = "al"
