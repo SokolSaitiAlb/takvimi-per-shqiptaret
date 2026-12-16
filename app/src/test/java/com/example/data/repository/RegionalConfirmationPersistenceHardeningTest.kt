@@ -8,6 +8,7 @@ import com.example.data.preferences.PrayerPreferencesManager
 import com.example.data.preferences.RegionalProfileConfirmationManager
 import com.example.data.preferences.RegionalProfileDecision
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.data.preferences.prayerDataStore
 import com.example.data.preferences.regionalProfileConfirmationDataStore
 import com.example.engine.profiles.RegionalPrayerProfile
@@ -46,6 +47,7 @@ class RegionalConfirmationPersistenceHardeningTest {
     fun setUp() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         context.prayerDataStore.edit { it.clear() }
         context.regionalProfileConfirmationDataStore.edit { it.clear() }
         locationPreferences = LocationPreferencesManager(context)
