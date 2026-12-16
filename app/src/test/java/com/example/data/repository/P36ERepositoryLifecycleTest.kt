@@ -13,6 +13,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.LocationSettings
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.di.AppDependencies
 import com.example.engine.EngineLocator
 import com.example.engine.PrayerEngine
@@ -69,6 +70,7 @@ class P36ERepositoryLifecycleTest {
         context = application
         runBlocking {
             context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
             EngineLocator.resetForTests()
             AppDependencies.resetForTests()
             awaitCollectorCount(0)

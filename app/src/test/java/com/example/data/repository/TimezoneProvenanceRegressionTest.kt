@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.TimezoneSource
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.data.preferences.defaultTimezoneFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +42,7 @@ class TimezoneProvenanceRegressionTest {
     fun setUp() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         preferencesManager = LocationPreferencesManager(context)
     }
 

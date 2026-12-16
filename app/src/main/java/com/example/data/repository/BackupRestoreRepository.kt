@@ -49,7 +49,7 @@ class BackupRestoreRepository(private val db: AppDatabase, private val context: 
             notesCount = notes.size,
             dhikrSessionsCount = dhikrs.size,
             totalPrayersLogged = prayerProgress.size,
-            rawJsonPayload = jsonFormatter.encodeToString(mapData)
+            rawJsonPayload = JsonBackupPrivacyPolicy.sanitizePayload(jsonFormatter.encodeToString(mapData))
         )
 
         return jsonFormatter.encodeToString(fullBackup)
@@ -89,7 +89,10 @@ class BackupRestoreRepository(private val db: AppDatabase, private val context: 
     suspend fun restoreFromJson(backupJson: String): Boolean {
         return try {
             val fullBackup = jsonFormatter.decodeFromString<FullBackupData>(backupJson)
-            // Parsing successful
+            // Legacy payloads may contain location fields. Strip them before any restore
+            // consumer can inspect the payload; current importer remains parse-only.
+            val sanitizedPayload = JsonBackupPrivacyPolicy.sanitizePayload(fullBackup.rawJsonPayload)
+            jsonFormatter.parseToJsonElement(sanitizedPayload)
             true
         } catch (e: Exception) {
             e.printStackTrace()

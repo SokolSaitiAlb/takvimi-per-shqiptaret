@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.sensors.LocationLoadingState
 import com.example.sensors.LocationProvider
 import kotlinx.coroutines.flow.first
@@ -43,6 +44,7 @@ class LocationInitializationRecoveryTest {
     fun setUp() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         preferencesManager = LocationPreferencesManager(context)
         datasetResolver = DatasetResolver(context, FakeDatasetScanner(context))
     }

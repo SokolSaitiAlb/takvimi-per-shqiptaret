@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -42,6 +43,7 @@ class P36DDiasporaPolicyTest {
     fun setup() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         preferencesManager = LocationPreferencesManager(context)
         resolver = DatasetResolver(context)
         repository = LocationRepository(context, preferencesManager, resolver)

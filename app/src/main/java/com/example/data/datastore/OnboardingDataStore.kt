@@ -5,89 +5,72 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.preferences.LocationPreferencesManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.onboardingDataStore: DataStore<Preferences> by preferencesDataStore(name = "onboarding_prefs")
+// Legacy file: permanently excluded from Android backup because it historically held profile data.
+internal val Context.onboardingDataStore: DataStore<Preferences> by preferencesDataStore(name = "onboarding_prefs")
 
 class OnboardingDataStore(private val context: Context) {
+    private val privateProfile = PrivateProfileDataStore(context)
+    private val uiPreferences = UiPreferencesDataStore(context)
+
     companion object {
         val IS_FIRST_LAUNCH = booleanPreferencesKey("is_first_launch")
-        val SELECTED_LANGUAGE = stringPreferencesKey("selected_language")
-
-        // Theme Preferences Keys
-        val PRIMARY_COLOR = stringPreferencesKey("primary_color")
-        val SECONDARY_COLOR = stringPreferencesKey("secondary_color")
-        val PRIMARY_FONT = stringPreferencesKey("primary_font")
-        val IS_24_HOUR_FORMAT = booleanPreferencesKey("is_24_hour_format")
-        val NAVIGATION_STYLE_ID = stringPreferencesKey("navigation_style_id")
-        val SELECTED_WALLPAPER = stringPreferencesKey("selected_wallpaper")
-
-        // User Profile Keys
-        val USER_NAME = stringPreferencesKey("user_name")
-        val USER_GENDER = stringPreferencesKey("user_gender")
-        val USER_AGE_RANGE = stringPreferencesKey("user_age_range")
-
+        val SELECTED_LANGUAGE = UiPreferencesDataStore.SELECTED_LANGUAGE
+        val PRIMARY_COLOR = UiPreferencesDataStore.PRIMARY_COLOR
+        val SECONDARY_COLOR = UiPreferencesDataStore.SECONDARY_COLOR
+        val PRIMARY_FONT = UiPreferencesDataStore.PRIMARY_FONT
+        val IS_24_HOUR_FORMAT = UiPreferencesDataStore.IS_24_HOUR_FORMAT
+        val NAVIGATION_STYLE_ID = UiPreferencesDataStore.NAVIGATION_STYLE_ID
+        val SELECTED_WALLPAPER = UiPreferencesDataStore.SELECTED_WALLPAPER
     }
 
     val isFirstLaunchFlow: Flow<Boolean> = context.onboardingDataStore.data.map { prefs ->
         prefs[IS_FIRST_LAUNCH] ?: true
     }
 
-    val selectedLanguageFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val selectedLanguageFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[SELECTED_LANGUAGE] ?: "Shqip (Primary)"
     }
 
-    val primaryColorFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val primaryColorFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[PRIMARY_COLOR] ?: "#E2C068"
     }
 
-    val secondaryColorFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val secondaryColorFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[SECONDARY_COLOR] ?: "#072E34"
     }
 
-    val primaryFontFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val primaryFontFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[PRIMARY_FONT] ?: "Montserrat"
     }
 
-    val is24HourFormatFlow: Flow<Boolean> = context.onboardingDataStore.data.map { prefs ->
+    val is24HourFormatFlow: Flow<Boolean> = uiPreferences.data.map { prefs ->
         prefs[IS_24_HOUR_FORMAT] ?: true
     }
 
-    val navigationStyleIdFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val navigationStyleIdFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[NAVIGATION_STYLE_ID] ?: "mini_circular_floated"
     }
 
-    val selectedWallpaperFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
+    val selectedWallpaperFlow: Flow<String> = uiPreferences.data.map { prefs ->
         prefs[SELECTED_WALLPAPER] ?: "Default Teal"
     }
 
-    val userNameFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_NAME] ?: "Sokol"
-    }
-
-    val userGenderFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_GENDER] ?: "Male"
-    }
-
-    val userAgeRangeFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[USER_AGE_RANGE] ?: "25–34"
-    }
+    val userNameFlow: Flow<String> = privateProfile.userNameFlow
+    val userGenderFlow: Flow<String> = privateProfile.userGenderFlow
+    val userAgeRangeFlow: Flow<String> = privateProfile.userAgeRangeFlow
 
     suspend fun setFirstLaunchCompleted() {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[IS_FIRST_LAUNCH] = false
-        }
+        context.onboardingDataStore.edit { prefs -> prefs[IS_FIRST_LAUNCH] = false }
         LocationPreferencesManager(context).completeFirstLaunch()
     }
 
     suspend fun saveSelectedLanguage(language: String) {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[SELECTED_LANGUAGE] = language
-        }
+        uiPreferences.saveSelectedLanguage(language)
     }
 
     suspend fun saveThemeSettings(
@@ -98,26 +81,13 @@ class OnboardingDataStore(private val context: Context) {
         navigationStyleId: String,
         selectedWallpaper: String
     ) {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[PRIMARY_COLOR] = primaryColorHex
-            prefs[SECONDARY_COLOR] = secondaryColorHex
-            prefs[PRIMARY_FONT] = primaryFont
-            prefs[IS_24_HOUR_FORMAT] = is24HourFormat
-            prefs[NAVIGATION_STYLE_ID] = navigationStyleId
-            prefs[SELECTED_WALLPAPER] = selectedWallpaper
-        }
+        uiPreferences.saveThemeSettings(
+            primaryColorHex, secondaryColorHex, primaryFont,
+            is24HourFormat, navigationStyleId, selectedWallpaper
+        )
     }
 
-    suspend fun saveUserProfile(
-        name: String,
-        gender: String,
-        ageRange: String
-    ) {
-        context.onboardingDataStore.edit { prefs ->
-            prefs[USER_NAME] = name
-            prefs[USER_GENDER] = gender
-            prefs[USER_AGE_RANGE] = ageRange
-        }
+    suspend fun saveUserProfile(name: String, gender: String, ageRange: String) {
+        privateProfile.saveUserProfile(name, gender, ageRange)
     }
-
 }

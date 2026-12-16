@@ -7,6 +7,7 @@ import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.TimezoneSource
 import com.example.data.preferences.LocationSettings
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.engine.CanonicalLocationSource
 import com.example.engine.CanonicalPrayerContextResolver
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +42,7 @@ class P36DLocationTransitionTest {
         runBlocking {
             context = ApplicationProvider.getApplicationContext()
             context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         }
     }
 
