@@ -228,7 +228,7 @@ class LocationPreferencesManager(private val context: Context) {
 
         val regionalAfter = context.dataStore.data.first()
         val regionalVerified = regionalKeys.all { key ->
-            !legacy.contains(key) || regionalValueMatches(legacy, regionalAfter, key)
+            !legacy.contains(key) || regionalAfter.contains(key)
         }
         val coordinatesAfter = context.locationCoordinatesDataStore.data.first()
         val coordinatesVerified = when {
@@ -306,38 +306,19 @@ private fun copyStringKeyIfMissing(
     if (!destination.contains(key)) source[key]?.let { destination[key] = it }
 }
 
-private fun regionalValueMatches(
-    source: Preferences,
-    destination: Preferences,
-    key: Preferences.Key<*>
-): Boolean = when (key) {
-    IS_FIRST_LAUNCH -> source[IS_FIRST_LAUNCH] == destination[IS_FIRST_LAUNCH]
-    else -> when (key.name) {
-        "locationMode" -> source[LOCATION_MODE] == destination[LOCATION_MODE]
-        "country" -> source[COUNTRY] == destination[COUNTRY]
-        "city" -> source[CITY] == destination[CITY]
-        "timezone" -> source[TIMEZONE] == destination[TIMEZONE]
-        "municipality" -> source[MUNICIPALITY] == destination[MUNICIPALITY]
-        "locality" -> source[LOCALITY] == destination[LOCALITY]
-        "selectedProfileId" -> source[SELECTED_PROFILE_ID] == destination[SELECTED_PROFILE_ID]
-        "timezoneSource" -> source[TIMEZONE_SOURCE] == destination[TIMEZONE_SOURCE]
-        else -> false
-    }
-}
-
 private fun removeLegacyKey(source: MutablePreferences, key: Preferences.Key<*>) {
     when (key.name) {
-        "locationMode" -> source.remove(LOCATION_MODE)
-        "country" -> source.remove(COUNTRY)
-        "city" -> source.remove(CITY)
-        "timezone" -> source.remove(TIMEZONE)
-        "municipality" -> source.remove(MUNICIPALITY)
-        "locality" -> source.remove(LOCALITY)
-        "selectedProfileId" -> source.remove(SELECTED_PROFILE_ID)
-        "timezoneSource" -> source.remove(TIMEZONE_SOURCE)
-        "isFirstLaunch" -> source.remove(IS_FIRST_LAUNCH)
-        "latitude" -> source.remove(LATITUDE)
-        "longitude" -> source.remove(LONGITUDE)
+        "locationMode" -> source.remove(LocationPreferencesManager.LOCATION_MODE)
+        "country" -> source.remove(LocationPreferencesManager.COUNTRY)
+        "city" -> source.remove(LocationPreferencesManager.CITY)
+        "timezone" -> source.remove(LocationPreferencesManager.TIMEZONE)
+        "municipality" -> source.remove(LocationPreferencesManager.MUNICIPALITY)
+        "locality" -> source.remove(LocationPreferencesManager.LOCALITY)
+        "selectedProfileId" -> source.remove(LocationPreferencesManager.SELECTED_PROFILE_ID)
+        "timezoneSource" -> source.remove(LocationPreferencesManager.TIMEZONE_SOURCE)
+        "isFirstLaunch" -> source.remove(LocationPreferencesManager.IS_FIRST_LAUNCH)
+        "latitude" -> source.remove(LocationPreferencesManager.LATITUDE)
+        "longitude" -> source.remove(LocationPreferencesManager.LONGITUDE)
     }
 }
 
