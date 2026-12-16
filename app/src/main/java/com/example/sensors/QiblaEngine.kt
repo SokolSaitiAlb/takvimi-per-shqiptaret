@@ -18,7 +18,8 @@ data class QiblaState(
     val qiblaBearing: Float = 0f,
     val relativeAngle: Float = 0f,
     val alignmentState: AlignmentState = AlignmentState.NOT_ALIGNED,
-    val locationName: String = ""
+    val locationName: String = "",
+    val distanceToKaabaKm: Double = 0.0
 )
 
 class QiblaEngine(
@@ -66,7 +67,8 @@ class QiblaEngine(
             qiblaBearing = bearing,
             relativeAngle = relativeAngle,
             alignmentState = alignment,
-            locationName = locState.city.replaceFirstChar { char -> char.uppercase() }
+            locationName = locState.city.replaceFirstChar { char -> char.uppercase() },
+            distanceToKaabaKm = QiblaDistanceCalculator.calculateKm(locState.latitude, locState.longitude)
         )
     }
 }

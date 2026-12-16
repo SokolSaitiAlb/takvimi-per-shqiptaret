@@ -353,6 +353,16 @@ fun BusullaScreen(
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
             )
 
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Distanca në vijë të drejtë deri në Qabe: ${qiblaState.distanceToKaabaKm.toInt()} km",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.testTag("qibla_kaaba_distance")
+            )
+
             Spacer(modifier = Modifier.height(16.dp))
 
             // Calibration & Device physical status indicator
