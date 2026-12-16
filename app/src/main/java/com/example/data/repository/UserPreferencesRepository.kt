@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.datastore.OnboardingDataStore
+import com.example.data.datastore.PrivateProfileDataStore
 import com.example.ui.screens.setup.theme.NavigationStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -19,6 +20,7 @@ internal val Context.userPreferencesDataStore: DataStore<Preferences> by prefere
 
 class UserPreferencesRepository(private val context: Context) {
     private val onboardingDataStore = OnboardingDataStore(context)
+    private val privateProfile = PrivateProfileDataStore(context)
 
     companion object {
         val PRIMARY_COLOR = stringPreferencesKey("primary_color")
@@ -28,9 +30,7 @@ class UserPreferencesRepository(private val context: Context) {
         val NAVIGATION_STYLE_ID = stringPreferencesKey("navigation_style_id")
         val SELECTED_WALLPAPER = stringPreferencesKey("selected_wallpaper")
 
-        val USER_NAME = stringPreferencesKey("user_name")
-        val USER_GENDER = stringPreferencesKey("user_gender")
-        val USER_AGE_RANGE = stringPreferencesKey("user_age_range")
+        // Profile keys were removed from this mixed store. See PrivateProfileDataStore.
 
         val OPT_IN_COMMUNITY_LEADERBOARD = booleanPreferencesKey("opt_in_community_leaderboard")
         val SHOW_COSMETICS_IN_LEADERBOARD = booleanPreferencesKey("show_cosmetics_in_leaderboard")
@@ -71,25 +71,16 @@ class UserPreferencesRepository(private val context: Context) {
             .map { prefs -> prefs[NAVIGATION_STYLE_ID] },
         onboardingDataStore.navigationStyleIdFlow
     ) { userStyleId, onboardingStyleId ->
-        val styleId = userStyleId ?: onboardingStyleId
-        NavigationStyle.fromId(styleId)
+        NavigationStyle.fromId(userStyleId ?: onboardingStyleId)
     }
 
     val selectedWallpaperFlow: Flow<String> = context.userPreferencesDataStore.data
         .catch { emit(emptyPreferences()) }
         .map { prefs -> prefs[SELECTED_WALLPAPER] ?: "Default Teal" }
 
-    val userNameFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_NAME] ?: "Sokol" }
-
-    val userGenderFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_GENDER] ?: "Male" }
-
-    val userAgeRangeFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_AGE_RANGE] ?: "25–34" }
+    val userNameFlow: Flow<String> = privateProfile.userNameFlow
+    val userGenderFlow: Flow<String> = privateProfile.userGenderFlow
+    val userAgeRangeFlow: Flow<String> = privateProfile.userAgeRangeFlow
 
     suspend fun saveNavigationStyle(navigationStyleId: String) {
         context.userPreferencesDataStore.edit { prefs ->
@@ -131,17 +122,8 @@ class UserPreferencesRepository(private val context: Context) {
         )
     }
 
-    suspend fun saveUserProfile(
-        name: String,
-        gender: String,
-        ageRange: String
-    ) {
-        context.userPreferencesDataStore.edit { prefs ->
-            prefs[USER_NAME] = name
-            prefs[USER_GENDER] = gender
-            prefs[USER_AGE_RANGE] = ageRange
-        }
-        onboardingDataStore.saveUserProfile(name, gender, ageRange)
+    suspend fun saveUserProfile(name: String, gender: String, ageRange: String) {
+        privateProfile.saveUserProfile(name, gender, ageRange)
     }
 
     suspend fun saveCommunityPrivacySettings(
