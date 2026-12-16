@@ -43,17 +43,30 @@ class PrivateProfileBackupPolicyTest {
     fun cloudAndDeviceTransferRemainFailClosedUntilApprovedAllowlistExists() {
         val parser = context.resources.getXml(R.xml.data_extraction_rules)
         var cloudEncryptionGate = false
+        var activeChannel: String? = null
         val channels = mutableSetOf<String>()
         val sentinels = mutableSetOf<String>()
+        val excludedByChannel = mutableMapOf<String, MutableSet<String>>()
         while (parser.eventType != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-            if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG) {
-                when (parser.name) {
+            when (parser.eventType) {
+                org.xmlpull.v1.XmlPullParser.START_TAG -> when (parser.name) {
                     "cloud-backup" -> {
+                        activeChannel = "cloud-backup"
                         cloudEncryptionGate = parser.getAttributeBooleanValue(null, "disableIfNoEncryptionCapabilities", false)
-                        channels += "cloud-backup"
+                        channels += activeChannel!!
                     }
-                    "device-transfer" -> channels += "device-transfer"
+                    "device-transfer" -> {
+                        activeChannel = "device-transfer"
+                        channels += activeChannel!!
+                    }
                     "include" -> sentinels += parser.getAttributeValue(null, "path")
+                    "exclude" -> if (parser.getAttributeValue(null, "domain") == "file") {
+                        val path = parser.getAttributeValue(null, "path")
+                        excludedByChannel.getOrPut(activeChannel ?: "unknown") { mutableSetOf() }.add(path)
+                    }
+                }
+                org.xmlpull.v1.XmlPullParser.END_TAG -> if (parser.name == "cloud-backup" || parser.name == "device-transfer") {
+                    activeChannel = null
                 }
             }
             parser.next()
@@ -62,5 +75,7 @@ class PrivateProfileBackupPolicyTest {
         assertTrue("cloud backup must fail closed without encryption capability", cloudEncryptionGate)
         assertEquals(setOf("cloud-backup", "device-transfer"), channels)
         assertTrue("device and cloud channels must remain disabled until allowlist is approved", "__git43a_backup_allowlist_not_enabled__" in sentinels)
-    }
-}
+        val privateProfilePath = "datastore/private_profile.preferences_pb"
+        assertTrue("private profile must be excluded from cloud backup", privateProfilePath in excludedByChannel["cloud-backup"].orEmpty())
+        assertTrue("private profile must be excluded from device transfer", privateProfilePath in excludedByChannel["device-transfer"].orEmpty())
+    }}
