@@ -1,6 +1,7 @@
 package com.example.data.preferences
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
@@ -25,7 +26,12 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
 internal val Context.locationCoordinatesDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "location_coordinates",
     produceMigrations = { context ->
-        listOf(LocationCoordinatesMigration(context.legacyLocationDataStore))
+        listOf(
+            LocationCoordinatesMigration(
+                legacy = context.legacyLocationDataStore,
+                legacySharedPreferences = context.getSharedPreferences("location_prefs", Context.MODE_PRIVATE)
+            )
+        )
     }
 )
 
@@ -147,6 +153,25 @@ class LocationPreferencesManager(private val context: Context) {
         }
     }
 
+    suspend fun saveGPSCoordinates(latitude: Double, longitude: Double) {
+        require(latitude.isFinite() && latitude in -90.0..90.0) { "Invalid latitude" }
+        require(longitude.isFinite() && longitude in -180.0..180.0) { "Invalid longitude" }
+        context.locationCoordinatesDataStore.edit {
+            it[LATITUDE] = latitude
+            it[LONGITUDE] = longitude
+        }
+    }
+
+    suspend fun getGPSCoordinates(): Pair<Double, Double>? {
+        val coordinates = context.locationCoordinatesDataStore.data.first()
+        val latitude = coordinates[LATITUDE] ?: return null
+        val longitude = coordinates[LONGITUDE] ?: return null
+        if (!latitude.isFinite() || latitude !in -90.0..90.0 ||
+            !longitude.isFinite() || longitude !in -180.0..180.0
+        ) return null
+        return latitude to longitude
+    }
+
     suspend fun completeFirstLaunch() {
         context.dataStore.edit { preferences ->
             preferences[IS_FIRST_LAUNCH] = false
@@ -199,7 +224,8 @@ private class LocationRegionalPreferencesMigration(
 }
 
 private class LocationCoordinatesMigration(
-    private val legacy: DataStore<Preferences>
+    private val legacy: DataStore<Preferences>,
+    private val legacySharedPreferences: SharedPreferences
 ) : DataMigration<Preferences> {
     private val coordinateKeys = listOf(
         LocationPreferencesManager.LATITUDE,
@@ -209,7 +235,9 @@ private class LocationCoordinatesMigration(
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {
         val source = legacy.data.first()
         return currentData[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] != true ||
-            coordinateKeys.any(source::contains)
+            coordinateKeys.any(source::contains) ||
+            legacySharedPreferences.contains("gps_lat") ||
+            legacySharedPreferences.contains("gps_lng")
     }
 
     override suspend fun migrate(currentData: Preferences): Preferences {
@@ -219,12 +247,25 @@ private class LocationCoordinatesMigration(
             currentData[key]?.let { result[key] = it }
                 ?: source[key]?.let { result[key] = it }
         }
+        if (!result.contains(LocationPreferencesManager.LATITUDE) && legacySharedPreferences.contains("gps_lat")) {
+            result[LocationPreferencesManager.LATITUDE] =
+                legacySharedPreferences.getFloat("gps_lat", 0f).toDouble()
+        }
+        if (!result.contains(LocationPreferencesManager.LONGITUDE) && legacySharedPreferences.contains("gps_lng")) {
+            result[LocationPreferencesManager.LONGITUDE] =
+                legacySharedPreferences.getFloat("gps_lng", 0f).toDouble()
+        }
         result[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] = true
         return result
     }
 
     override suspend fun cleanUp() {
         legacy.edit { source -> coordinateKeys.forEach(source::remove) }
+        val committed = legacySharedPreferences.edit()
+            .remove("gps_lat")
+            .remove("gps_lng")
+            .commit()
+        check(committed) { "Unable to remove legacy GPS coordinates from SharedPreferences" }
     }
 }
 
