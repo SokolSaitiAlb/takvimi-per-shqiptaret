@@ -246,7 +246,7 @@ private class LocationRegionalPreferencesMigration(
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {
         val source = legacy.data.first()
         return currentData[LocationPreferencesManager.REGIONAL_MIGRATION_COMPLETE] != true ||
-            (stringKeys + booleanKeys).any(source::contains)
+            stringKeys.any { source.contains(it) } || booleanKeys.any { source.contains(it) }
     }
 
     override suspend fun migrate(currentData: Preferences): Preferences {
@@ -284,7 +284,7 @@ private class LocationCoordinatesMigration(
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {
         val source = legacy.data.first()
         return currentData[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] != true ||
-            coordinateKeys.any(source::contains) ||
+            coordinateKeys.any { source.contains(it) } ||
             legacySharedPreferences.contains("gps_lat") ||
             legacySharedPreferences.contains("gps_lng")
     }
