@@ -13,35 +13,28 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Regional, non-coordinate location preferences. The legacy extension name is retained
  * for existing tests/callers, but now points only at the safe regional store.
  */
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "location_preferences",
-    produceMigrations = { context ->
-        listOf(LocationRegionalPreferencesMigration(context.legacyLocationDataStore))
-    }
+    name = "location_preferences"
 )
 
 /** Precise coordinates are isolated in a permanently excluded DataStore file. */
 internal val Context.locationCoordinatesDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "location_coordinates",
-    produceMigrations = { context ->
-        listOf(
-            LocationCoordinatesMigration(
-                legacy = context.legacyLocationDataStore,
-                legacySharedPreferences = context.getSharedPreferences("location_prefs", Context.MODE_PRIVATE)
-            )
-        )
-    }
+    name = "location_coordinates"
 )
 
 /** Original mixed file: migration source only; it must remain excluded from backup forever. */
 internal val Context.legacyLocationDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "location_settings"
 )
+
+private val locationLegacyMigrationMutex = Mutex()
 
 class LocationPreferencesManager(private val context: Context) {
     companion object {
@@ -81,10 +74,12 @@ class LocationPreferencesManager(private val context: Context) {
             selectedProfileId = preferences[SELECTED_PROFILE_ID]
         )
     }.onStart {
+        migrateLegacyLocationStores()
         migrateLegacySharedPreferencesCoordinates()
     }
 
     suspend fun saveLocationSettings(mode: String, country: String, city: String) {
+        migrateLegacyLocationStores()
         context.dataStore.edit { preferences ->
             preferences[LOCATION_MODE] = mode
             preferences[COUNTRY] = country
@@ -104,6 +99,7 @@ class LocationPreferencesManager(private val context: Context) {
         locality: String? = null,
         selectedProfileId: String? = null
     ) {
+        migrateLegacyLocationStores()
         migrateLegacySharedPreferencesCoordinates()
         val previousPreferences = context.dataStore.data.first()
         val previousCoordinates = context.locationCoordinatesDataStore.data.first()
@@ -160,6 +156,7 @@ class LocationPreferencesManager(private val context: Context) {
     }
 
     suspend fun saveGPSCoordinates(latitude: Double, longitude: Double) {
+        migrateLegacyLocationStores()
         migrateLegacySharedPreferencesCoordinates()
         require(latitude.isFinite() && latitude in -90.0..90.0) { "Invalid latitude" }
         require(longitude.isFinite() && longitude in -180.0..180.0) { "Invalid longitude" }
@@ -170,6 +167,7 @@ class LocationPreferencesManager(private val context: Context) {
     }
 
     suspend fun getGPSCoordinates(): Pair<Double, Double>? {
+        migrateLegacyLocationStores()
         migrateLegacySharedPreferencesCoordinates()
         val coordinates = context.locationCoordinatesDataStore.data.first()
         val latitude = coordinates[LATITUDE] ?: return null
@@ -178,6 +176,78 @@ class LocationPreferencesManager(private val context: Context) {
             !longitude.isFinite() || longitude !in -180.0..180.0
         ) return null
         return latitude to longitude
+    }
+
+    /**
+     * Migrate the old mixed DataStore in one coordinated operation. Two independent
+     * DataStore DataMigration.cleanUp callbacks can race because they share one source
+     * file; copy both regional and coordinate values first, verify both destinations,
+     * then remove the legacy keys once. Destination values win on retries.
+     */
+    private suspend fun migrateLegacyLocationStores() = locationLegacyMigrationMutex.withLock {
+        val legacy = context.legacyLocationDataStore.data.first()
+        val regionalKeys = listOf(
+            LOCATION_MODE, COUNTRY, CITY, TIMEZONE, IS_FIRST_LAUNCH,
+            MUNICIPALITY, LOCALITY, SELECTED_PROFILE_ID, TIMEZONE_SOURCE
+        )
+        val hasLegacyRegional = regionalKeys.any(legacy::contains)
+        val legacyLatitude = legacy[LATITUDE]
+        val legacyLongitude = legacy[LONGITUDE]
+        val validLegacyCoordinates = legacyLatitude != null && legacyLongitude != null &&
+            legacyLatitude.isFinite() && legacyLatitude in -90.0..90.0 &&
+            legacyLongitude.isFinite() && legacyLongitude in -180.0..180.0
+
+        if (!hasLegacyRegional && !validLegacyCoordinates) return@withLock
+
+        if (hasLegacyRegional) {
+            context.dataStore.edit { destination ->
+                regionalKeys.forEach { key ->
+                    if (!destination.contains(key)) {
+                        when (key) {
+                            LOCATION_MODE, COUNTRY, CITY, TIMEZONE, MUNICIPALITY,
+                            LOCALITY, SELECTED_PROFILE_ID, TIMEZONE_SOURCE ->
+                                legacy[key]?.let { destination[key] = it }
+                            IS_FIRST_LAUNCH ->
+                                legacy[key]?.let { destination[key] = it }
+                        }
+                    }
+                }
+                destination[REGIONAL_MIGRATION_COMPLETE] = true
+            }
+        }
+
+        if (validLegacyCoordinates) {
+            context.locationCoordinatesDataStore.edit { destination ->
+                val currentLat = destination[LATITUDE]
+                val currentLng = destination[LONGITUDE]
+                val validCurrent = currentLat != null && currentLng != null &&
+                    currentLat.isFinite() && currentLat in -90.0..90.0 &&
+                    currentLng.isFinite() && currentLng in -180.0..180.0
+                if (!validCurrent) {
+                    destination[LATITUDE] = legacyLatitude!!
+                    destination[LONGITUDE] = legacyLongitude!!
+                }
+                destination[COORDINATES_MIGRATION_COMPLETE] = true
+            }
+        }
+
+        val regionalVerified = context.dataStore.data.first()
+        val coordinatesVerified = context.locationCoordinatesDataStore.data.first()
+        val regionalOk = !hasLegacyRegional || regionalKeys.all { key ->
+            !legacy.contains(key) || regionalVerified[key] == legacy[key]
+        }
+        val coordinatesOk = !validLegacyCoordinates ||
+            (coordinatesVerified[LATITUDE] == legacyLatitude &&
+                coordinatesVerified[LONGITUDE] == legacyLongitude)
+        check(regionalOk && coordinatesOk) {
+            "Legacy location migration destination verification failed"
+        }
+
+        context.legacyLocationDataStore.edit { source ->
+            regionalKeys.forEach(source::remove)
+            source.remove(LATITUDE)
+            source.remove(LONGITUDE)
+        }
     }
 
     /**
@@ -222,6 +292,7 @@ class LocationPreferencesManager(private val context: Context) {
     }
 
     suspend fun completeFirstLaunch() {
+        migrateLegacyLocationStores()
         context.dataStore.edit { preferences ->
             preferences[IS_FIRST_LAUNCH] = false
         }
