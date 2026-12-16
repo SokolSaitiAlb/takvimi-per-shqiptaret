@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.repository.userPreferencesDataStore
 import java.io.File
@@ -109,9 +110,12 @@ class PrivateProfileDataStoreMigrationTest {
         }
         val migration = PrivateProfileDataMigration(legacyUser, legacyOnboarding)
         val firstCopy = migration.migrate(androidx.datastore.preferences.core.emptyPreferences())
-        val updatedDestination = firstCopy.toMutablePreferences().apply {
-            this[PrivateProfileDataStore.USER_NAME] = "Updated User"
-        }
+        val updatedDestination = mutablePreferencesOf(
+            PrivateProfileDataStore.USER_NAME to "Updated User",
+            PrivateProfileDataStore.USER_GENDER to "Male",
+            PrivateProfileDataStore.USER_AGE_RANGE to "25–34",
+            PrivateProfileDataStore.MIGRATION_COMPLETE to true
+        )
         assertTrue(migration.shouldMigrate(updatedDestination))
         val retryCopy = migration.migrate(updatedDestination)
         assertEquals("Updated User", retryCopy[PrivateProfileDataStore.USER_NAME])
