@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 
 /**
  * Regional, non-coordinate location preferences. The legacy extension name is retained
@@ -77,6 +78,8 @@ class LocationPreferencesManager(private val context: Context) {
             locality = preferences[LOCALITY],
             selectedProfileId = preferences[SELECTED_PROFILE_ID]
         )
+    }.onStart {
+        migrateLegacySharedPreferencesCoordinates()
     }
 
     suspend fun saveLocationSettings(mode: String, country: String, city: String) {
@@ -99,6 +102,7 @@ class LocationPreferencesManager(private val context: Context) {
         locality: String? = null,
         selectedProfileId: String? = null
     ) {
+        migrateLegacySharedPreferencesCoordinates()
         val previousPreferences = context.dataStore.data.first()
         val previousCoordinates = context.locationCoordinatesDataStore.data.first()
         val previousCountry = previousPreferences[COUNTRY]
@@ -154,6 +158,7 @@ class LocationPreferencesManager(private val context: Context) {
     }
 
     suspend fun saveGPSCoordinates(latitude: Double, longitude: Double) {
+        migrateLegacySharedPreferencesCoordinates()
         require(latitude.isFinite() && latitude in -90.0..90.0) { "Invalid latitude" }
         require(longitude.isFinite() && longitude in -180.0..180.0) { "Invalid longitude" }
         context.locationCoordinatesDataStore.edit {
@@ -163,6 +168,7 @@ class LocationPreferencesManager(private val context: Context) {
     }
 
     suspend fun getGPSCoordinates(): Pair<Double, Double>? {
+        migrateLegacySharedPreferencesCoordinates()
         val coordinates = context.locationCoordinatesDataStore.data.first()
         val latitude = coordinates[LATITUDE] ?: return null
         val longitude = coordinates[LONGITUDE] ?: return null
@@ -170,6 +176,45 @@ class LocationPreferencesManager(private val context: Context) {
             !longitude.isFinite() || longitude !in -180.0..180.0
         ) return null
         return latitude to longitude
+    }
+
+    /**
+     * DataStore migrations run when a DataStore instance is first initialized. This
+     * idempotent guard also catches a legacy SharedPreferences value if another code path
+     * initialized the new store earlier in the process. Destination read-back is verified
+     * before the old GPS keys are synchronously removed.
+     */
+    private suspend fun migrateLegacySharedPreferencesCoordinates() {
+        val legacy = context.getSharedPreferences("location_prefs", Context.MODE_PRIVATE)
+        if (!legacy.contains("gps_lat") && !legacy.contains("gps_lng")) return
+
+        val current = context.locationCoordinatesDataStore.data.first()
+        val existingLatitude = current[LATITUDE]
+        val existingLongitude = current[LONGITUDE]
+        val legacyLatitude = if (legacy.contains("gps_lat")) legacy.getFloat("gps_lat", 0f).toDouble() else null
+        val legacyLongitude = if (legacy.contains("gps_lng")) legacy.getFloat("gps_lng", 0f).toDouble() else null
+        val validExisting = existingLatitude != null && existingLongitude != null &&
+            existingLatitude.isFinite() && existingLatitude in -90.0..90.0 &&
+            existingLongitude.isFinite() && existingLongitude in -180.0..180.0
+        val validLegacy = legacyLatitude != null && legacyLongitude != null &&
+            legacyLatitude.isFinite() && legacyLatitude in -90.0..90.0 &&
+            legacyLongitude.isFinite() && legacyLongitude in -180.0..180.0
+
+        if (!validExisting && validLegacy) {
+            context.locationCoordinatesDataStore.edit {
+                it[LATITUDE] = legacyLatitude!!
+                it[LONGITUDE] = legacyLongitude!!
+            }
+        }
+
+        val verified = context.locationCoordinatesDataStore.data.first()
+        val destinationVerified = validExisting ||
+            (validLegacy && verified[LATITUDE] == legacyLatitude && verified[LONGITUDE] == legacyLongitude) ||
+            (!validLegacy && !validExisting)
+        check(destinationVerified) { "Legacy GPS coordinate migration could not be verified" }
+
+        val committed = legacy.edit().remove("gps_lat").remove("gps_lng").commit()
+        check(committed) { "Unable to remove legacy GPS coordinates from SharedPreferences" }
     }
 
     suspend fun completeFirstLaunch() {
