@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.repository.userPreferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -88,9 +89,16 @@ internal class PrivateProfileDataMigration(
     }
 
     override suspend fun migrate(currentData: Preferences): Preferences {
-        val migrated = currentData.toMutablePreferences()
+        val migrated = mutablePreferencesOf()
         val userPreferences = legacyUserPreferences.data.first()
         val onboardingPreferences = legacyOnboardingPreferences.data.first()
+
+        // Preserve values already committed by an earlier attempt before retrying cleanup.
+        listOf(
+            PrivateProfileDataStore.USER_NAME,
+            PrivateProfileDataStore.USER_GENDER,
+            PrivateProfileDataStore.USER_AGE_RANGE
+        ).forEach { key -> currentData[key]?.let { migrated[key] = it } }
 
         // user_app_preferences is authoritative because saveUserProfile writes there first.
         legacyKeys.forEach { key ->
