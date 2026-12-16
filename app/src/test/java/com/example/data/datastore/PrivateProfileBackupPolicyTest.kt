@@ -44,6 +44,7 @@ class PrivateProfileBackupPolicyTest {
         assertTrue("legacy profile-bearing user preferences must remain excluded", "datastore/user_app_preferences.preferences_pb" in excluded)
         assertTrue("legacy profile-bearing onboarding preferences must remain excluded", "datastore/onboarding_prefs.preferences_pb" in excluded)
         assertTrue("legacy coordinate-bearing location settings must remain excluded", "datastore/location_settings.preferences_pb" in excluded)
+        assertTrue("isolated precise coordinates must never be backed up", "datastore/location_coordinates.preferences_pb" in excluded)
     }
 
     @Test
@@ -83,7 +84,10 @@ class PrivateProfileBackupPolicyTest {
         assertEquals(setOf("cloud-backup", "device-transfer"), channels)
         assertTrue("device and cloud channels must remain disabled until allowlist is approved", "__git43a_backup_allowlist_not_enabled__" in sentinels)
         val privateProfilePath = "datastore/private_profile.preferences_pb"
+        val coordinatePath = "datastore/location_coordinates.preferences_pb"
         assertTrue("private profile must be excluded from cloud backup", privateProfilePath in excludedByChannel["cloud-backup"].orEmpty())
         assertTrue("private profile must be excluded from device transfer", privateProfilePath in excludedByChannel["device-transfer"].orEmpty())
+        assertTrue("precise coordinates must be excluded from cloud backup", coordinatePath in excludedByChannel["cloud-backup"].orEmpty())
+        assertTrue("precise coordinates must be excluded from device transfer", coordinatePath in excludedByChannel["device-transfer"].orEmpty())
     }
 }
