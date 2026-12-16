@@ -26,7 +26,7 @@ class PrivateProfileBackupPolicyTest {
         var legacyEncryptedOnlyGate = false
         while (parser.eventType != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
             if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG) {
-                if (parser.name == "exclude" && parser.getAttributeValue(null, "domain") == "file") {
+                if (parser.name == "exclude") {
                     excluded += parser.getAttributeValue(null, "path")
                 }
                 if (parser.name == "include" &&
@@ -69,7 +69,7 @@ class PrivateProfileBackupPolicyTest {
                         channels += activeChannel!!
                     }
                     "include" -> sentinels += parser.getAttributeValue(null, "path")
-                    "exclude" -> if (parser.getAttributeValue(null, "domain") == "file") {
+                    "exclude" -> {
                         val path = parser.getAttributeValue(null, "path")
                         excludedByChannel.getOrPut(activeChannel ?: "unknown") { mutableSetOf() }.add(path)
                     }
