@@ -1,7 +1,6 @@
 package com.example.data.datastore
 
 import android.app.Application
-import android.util.Xml
 import androidx.test.core.app.ApplicationProvider
 import com.example.R
 import org.junit.Assert.assertEquals
@@ -78,4 +77,5 @@ class PrivateProfileBackupPolicyTest {
         val privateProfilePath = "datastore/private_profile.preferences_pb"
         assertTrue("private profile must be excluded from cloud backup", privateProfilePath in excludedByChannel["cloud-backup"].orEmpty())
         assertTrue("private profile must be excluded from device transfer", privateProfilePath in excludedByChannel["device-transfer"].orEmpty())
-    }}
+    }
+}
