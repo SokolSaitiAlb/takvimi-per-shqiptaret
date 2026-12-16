@@ -75,16 +75,16 @@ class PrivateProfileDataStoreMigrationTest {
             it[retainedTheme] = "#123456"
         }
         legacyOnboarding.edit {
-            it[legacyName] = "Older Duplicate"
+            it[legacyName] = "Onboarding Current"
             it[legacyGender] = "Male"
             it[legacyAge] = "25–34"
             it[retainedLanguage] = "Shqip"
         }
         val destination = migratedStore(legacyUser, legacyOnboarding)
         val migrated = destination.data.first()
-        assertEquals("Legacy User", migrated[PrivateProfileDataStore.USER_NAME])
-        assertEquals("Female", migrated[PrivateProfileDataStore.USER_GENDER])
-        assertEquals("35–44", migrated[PrivateProfileDataStore.USER_AGE_RANGE])
+        assertEquals("Onboarding Current", migrated[PrivateProfileDataStore.USER_NAME])
+        assertEquals("Male", migrated[PrivateProfileDataStore.USER_GENDER])
+        assertEquals("25–34", migrated[PrivateProfileDataStore.USER_AGE_RANGE])
         assertTrue(migrated[PrivateProfileDataStore.MIGRATION_COMPLETE] == true)
 
         val oldUserPrefs = legacyUser.data.first()
