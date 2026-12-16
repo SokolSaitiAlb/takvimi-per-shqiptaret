@@ -100,8 +100,14 @@ internal class UiPreferencesDataMigration(
     }
 
     override suspend fun cleanUp() {
-        legacyUserPreferences.edit { prefs -> allKeys.forEach(prefs::remove) }
-        legacyOnboardingPreferences.edit { prefs -> allKeys.forEach(prefs::remove) }
+        legacyUserPreferences.edit { prefs ->
+            stringKeys.forEach { prefs.remove(it) }
+            booleanKeys.forEach { prefs.remove(it) }
+        }
+        legacyOnboardingPreferences.edit { prefs ->
+            stringKeys.forEach { prefs.remove(it) }
+            booleanKeys.forEach { prefs.remove(it) }
+        }
     }
 
     private fun <T> copyIfAbsent(
