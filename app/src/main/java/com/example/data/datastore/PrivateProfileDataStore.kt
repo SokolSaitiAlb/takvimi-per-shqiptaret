@@ -84,7 +84,7 @@ internal class PrivateProfileDataMigration(
     override suspend fun shouldMigrate(currentData: Preferences): Boolean {
         val userPreferences = legacyUserPreferences.data.first()
         val onboardingPreferences = legacyOnboardingPreferences.data.first()
-        return currentData[MIGRATION_COMPLETE] != true ||
+        return currentData[PrivateProfileDataStore.MIGRATION_COMPLETE] != true ||
             legacyKeys.any { userPreferences.contains(it) || onboardingPreferences.contains(it) }
     }
 
@@ -100,7 +100,7 @@ internal class PrivateProfileDataMigration(
                 if (value != null) migrated[key] = value
             }
         }
-        migrated[MIGRATION_COMPLETE] = true
+        migrated[PrivateProfileDataStore.MIGRATION_COMPLETE] = true
         return migrated
     }
 
