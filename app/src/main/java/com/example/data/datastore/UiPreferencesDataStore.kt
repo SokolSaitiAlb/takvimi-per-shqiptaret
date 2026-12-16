@@ -101,8 +101,10 @@ internal class UiPreferencesDataMigration(
         stringKeys.forEach { key -> currentData[key]?.let { migrated[key] = it } }
         booleanKeys.forEach { key -> currentData[key]?.let { migrated[key] = it } }
 
-        stringKeys.forEach { key -> copyIfAbsent(migrated, key, user, onboarding) }
-        booleanKeys.forEach { key -> copyIfAbsent(migrated, key, user, onboarding) }
+        // onboarding_prefs is the freshest legacy source: onboarding writes there directly, and
+        // settings writes mirror there after updating user_app_preferences.
+        stringKeys.forEach { key -> copyIfAbsent(migrated, key, onboarding, user) }
+        booleanKeys.forEach { key -> copyIfAbsent(migrated, key, onboarding, user) }
         migrated[UiPreferencesDataStore.MIGRATION_COMPLETE] = true
         return migrated
     }
