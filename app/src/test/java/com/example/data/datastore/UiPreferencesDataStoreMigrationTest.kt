@@ -60,6 +60,7 @@ class UiPreferencesDataStoreMigrationTest {
         }
         legacyOnboarding.edit {
             it[language] = "Shqip"
+            it[primaryColor] = "#abcdef"
             it[privateName] = "Private Name"
         }
         val destinationFile = File(context.cacheDir, "ui-destination-${System.nanoTime()}.preferences_pb")
@@ -70,7 +71,7 @@ class UiPreferencesDataStoreMigrationTest {
         )
         val migrated = destination.data.first()
         assertEquals("Shqip", migrated[UiPreferencesDataStore.SELECTED_LANGUAGE])
-        assertEquals("#123456", migrated[UiPreferencesDataStore.PRIMARY_COLOR])
+        assertEquals("#abcdef", migrated[UiPreferencesDataStore.PRIMARY_COLOR])
         assertEquals("Montserrat", migrated[UiPreferencesDataStore.PRIMARY_FONT])
         assertTrue(migrated[UiPreferencesDataStore.MIGRATION_COMPLETE] == true)
 
