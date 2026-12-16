@@ -1,0 +1,97 @@
+package com.example.data.preferences
+
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class LocationDataStoreMigrationTest {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun `legacy regional values and coordinates migrate into separate stores`() = runBlocking {
+        context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
+        context.legacyLocationDataStore.edit {
+            it.clear()
+            it[LocationPreferencesManager.LOCATION_MODE] = "AUTO"
+            it[LocationPreferencesManager.COUNTRY] = "gb"
+            it[LocationPreferencesManager.CITY] = "london"
+            it[LocationPreferencesManager.LATITUDE] = 51.5074
+            it[LocationPreferencesManager.LONGITUDE] = -0.1278
+            it[LocationPreferencesManager.TIMEZONE] = "Europe/London"
+            it[LocationPreferencesManager.TIMEZONE_SOURCE] = TimezoneSource.AUTO
+            it[LocationPreferencesManager.IS_FIRST_LAUNCH] = false
+        }
+
+        val migrated = LocationPreferencesManager(context).preferencesFlow.first()
+        assertEquals("gb", migrated.country)
+        assertEquals("london", migrated.city)
+        assertEquals(51.5074, migrated.latitude, 0.000001)
+        assertEquals(-0.1278, migrated.longitude, 0.000001)
+        assertEquals("Europe/London", migrated.timezone)
+
+        val regional = context.dataStore.data.first()
+        val coordinates = context.locationCoordinatesDataStore.data.first()
+        val legacy = context.legacyLocationDataStore.data.first()
+        assertFalse(regional.contains(LocationPreferencesManager.LATITUDE))
+        assertFalse(regional.contains(LocationPreferencesManager.LONGITUDE))
+        assertEquals(51.5074, coordinates[LocationPreferencesManager.LATITUDE]!!, 0.000001)
+        assertEquals(-0.1278, coordinates[LocationPreferencesManager.LONGITUDE]!!, 0.000001)
+        assertFalse(legacy.contains(LocationPreferencesManager.COUNTRY))
+        assertFalse(legacy.contains(LocationPreferencesManager.LATITUDE))
+        assertFalse(legacy.contains(LocationPreferencesManager.LONGITUDE))
+    }
+
+    @Test
+    fun `saving location keeps coordinates out of regional preferences`() = runBlocking {
+        context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
+        val manager = LocationPreferencesManager(context)
+
+        manager.saveLocationSettings(
+            mode = "MANUAL",
+            country = "xk",
+            city = "prishtine",
+            lat = 42.6629,
+            lng = 21.1655,
+            timezone = "Europe/Belgrade",
+            timezoneSource = TimezoneSource.MANUAL
+        )
+
+        val regional = context.dataStore.data.first()
+        val coordinates = context.locationCoordinatesDataStore.data.first()
+        assertNull(regional[LocationPreferencesManager.LATITUDE])
+        assertNull(regional[LocationPreferencesManager.LONGITUDE])
+        assertEquals(42.6629, coordinates[LocationPreferencesManager.LATITUDE]!!, 0.000001)
+        assertEquals(21.1655, coordinates[LocationPreferencesManager.LONGITUDE]!!, 0.000001)
+    }
+
+    @Test
+    fun `repeated migration access preserves migrated values and remains idempotent`() = runBlocking {
+        context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
+        context.legacyLocationDataStore.edit {
+            it.clear()
+            it[LocationPreferencesManager.COUNTRY] = "al"
+            it[LocationPreferencesManager.CITY] = "tirane"
+            it[LocationPreferencesManager.LATITUDE] = 41.3275
+            it[LocationPreferencesManager.LONGITUDE] = 19.8187
+        }
+
+        val manager = LocationPreferencesManager(context)
+        repeat(3) { manager.preferencesFlow.first() }
+        assertEquals("al", context.dataStore.data.first()[LocationPreferencesManager.COUNTRY])
+        assertEquals(41.3275, context.locationCoordinatesDataStore.data.first()[LocationPreferencesManager.LATITUDE]!!, 0.000001)
+        assertTrue(context.legacyLocationDataStore.data.first().asMap().isEmpty())
+    }
+}
