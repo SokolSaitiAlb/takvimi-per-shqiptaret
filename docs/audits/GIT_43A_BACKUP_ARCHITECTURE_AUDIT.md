@@ -12,6 +12,7 @@
 - Device-to-device transfer uses its own explicit allowlist; do not claim it has the same encryption guarantees as cloud backup.
 - Preserve Room user data, prayer/Qibla settings, and interface/language preferences.
 - Exclude private profile fields (name, gender, age range) from cloud backup, device transfer, and JSON export.
+- Exclude all location data from JSON export/import: GPS coordinates, city, country, timezone, municipality/locality, and regional/profile identifiers. Legacy JSON location fields are ignored and never applied.
 - Exclude precise GPS coordinates, credentials/tokens/secrets, cache/temp/technical data, audio/temp files, and Quran assets.
 - Keep Firebase/Cloud Sync disabled.
 - JSON export and import must both be functional.
@@ -55,7 +56,7 @@ A Room XML rule operates on the database file, not individual tables. The split 
 
 `BackupRestoreRepository` currently exports six groups (bookmarks, favorites, Quran notes, dhikr sessions, prayer progress, fasting logs). `restoreFromJson` only parses the envelope and returns success; it does not restore records. The current format is therefore not a functional round-trip backup.
 
-The replacement must use a versioned envelope, explicit supported record groups, strict validation and a single Room transaction for import. Private profile fields and precise coordinates must never be serialized. Unsupported/unknown fields must not be applied. Import must preserve unrelated records and define deterministic conflict behavior.
+The replacement must use a versioned envelope, explicit supported record groups, strict validation and a single Room transaction for import. Private profile fields and all location data (GPS, city, country, timezone, municipality/locality and regional identifiers) must never be serialized. Legacy JSON location fields must be ignored and never applied. Prayer-calculation preferences may be backed up only when represented independently of location. Unsupported/unknown fields must not be applied. Import must preserve unrelated records and define deterministic conflict behavior.
 
 ## 3. Required implementation phases
 
@@ -114,3 +115,15 @@ The replacement must use a versioned envelope, explicit supported record groups,
 - [ ] Pixel 8a backup/restore validation.
 
 This report records the verified starting point and implementation gates. It does not claim that backup is safe or that the architecture refactor is complete.
+
+
+## 6.1 JSON location privacy policy — owner-approved
+
+- JSON export uses an explicit allowlist of user-owned record groups; location settings are not part of the export.
+- A recursive privacy filter removes location-bearing keys from legacy JSON payloads before any future restore consumer can inspect them.
+- GPS coordinates, city, country, timezone, municipality/locality, region names and selected regional profile identifiers are excluded.
+- Legacy JSON files containing these fields are accepted only after those fields are stripped; they are never restored.
+- Prayer calculation preferences remain eligible only as independent calculation settings, without city/country/timezone or coordinate values.
+- Re-selecting location after restore is an intentional user action.
+
+**Implementation note:** the current `restoreFromJson` implementation still validates/parses the envelope and does not restore database records. The privacy filter does not change that limitation or claim that JSON round-trip restore is complete.
