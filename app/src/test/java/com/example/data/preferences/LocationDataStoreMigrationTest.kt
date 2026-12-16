@@ -1,6 +1,9 @@
 package com.example.data.preferences
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
+import java.io.File
 import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
@@ -15,10 +18,22 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class LocationDataStoreMigrationTest {
-    private val context: Context = ApplicationProvider.getApplicationContext()
+    private fun isolatedContext(testName: String): Context {
+        val base: Context = ApplicationProvider.getApplicationContext()
+        val isolatedFilesDir = base.getDir("location-migration-$testName", Context.MODE_PRIVATE)
+        return object : ContextWrapper(base) {
+            override fun getApplicationContext(): Context = this
+
+            override fun getFilesDir(): File = isolatedFilesDir
+
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences =
+                base.getSharedPreferences("location-migration-$testName-$name", mode)
+        }
+    }
 
     @Test
     fun `legacy regional values and coordinates migrate into separate stores`() = runBlocking {
+        val context = isolatedContext("legacy-regional")
         context.legacyLocationDataStore.edit {
             it.clear()
             it[LocationPreferencesManager.LOCATION_MODE] = "AUTO"
@@ -52,6 +67,7 @@ class LocationDataStoreMigrationTest {
 
     @Test
     fun `saving location keeps coordinates out of regional preferences`() = runBlocking {
+        val context = isolatedContext("save-separation")
         context.dataStore.edit { it.clear() }
         context.locationCoordinatesDataStore.edit { it.clear() }
         val manager = LocationPreferencesManager(context)
@@ -76,6 +92,7 @@ class LocationDataStoreMigrationTest {
 
     @Test
     fun `repeated migration access preserves migrated values and remains idempotent`() = runBlocking {
+        val context = isolatedContext("idempotent-migration")
         context.legacyLocationDataStore.edit {
             it.clear()
             it[LocationPreferencesManager.COUNTRY] = "al"
@@ -92,6 +109,7 @@ class LocationDataStoreMigrationTest {
     }
     @Test
     fun `legacy SharedPreferences GPS coordinates migrate and are removed without deleting regional metadata`() = runBlocking {
+        val context = isolatedContext("legacy-shared-preferences")
         context.dataStore.edit { it.clear() }
         context.locationCoordinatesDataStore.edit { it.clear() }
         context.legacyLocationDataStore.edit { it.clear() }
