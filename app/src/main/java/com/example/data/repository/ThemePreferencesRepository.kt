@@ -3,8 +3,6 @@ package com.example.data.repository
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -32,7 +30,7 @@ class ThemePreferencesRepository(private val context: Context) {
             parseColor(hex, DEFAULT_PRIMARY_COLOR)
         }
 
-    val accentColorFlow: Flow<Color> = context.userPreferencesDataStore.data
+    val accentColorFlow: Flow<Color> = context.uiPreferencesDataStore.data
         .catch { emit(emptyPreferences()) }
         .map { prefs ->
             val hex = prefs[SECONDARY_COLOR] ?: DEFAULT_ACCENT_HEX
@@ -40,13 +38,13 @@ class ThemePreferencesRepository(private val context: Context) {
         }
 
     suspend fun updatePrimaryColor(colorHex: String) {
-        context.userPreferencesDataStore.edit { prefs ->
+        context.uiPreferencesDataStore.edit { prefs ->
             prefs[PRIMARY_COLOR] = colorHex
         }
     }
 
     suspend fun updateAccentColor(colorHex: String) {
-        context.userPreferencesDataStore.edit { prefs ->
+        context.uiPreferencesDataStore.edit { prefs ->
             prefs[SECONDARY_COLOR] = colorHex
         }
     }
