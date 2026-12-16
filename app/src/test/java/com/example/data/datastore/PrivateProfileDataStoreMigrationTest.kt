@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.toMutablePreferences
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.repository.userPreferencesDataStore
 import java.io.File
@@ -57,7 +58,7 @@ class PrivateProfileDataStoreMigrationTest {
     ): DataStore<Preferences> {
         val file = File(context.cacheDir, "profile-destination-${System.nanoTime()}.preferences_pb")
         return PreferenceDataStoreFactory.create(
-            migrations = { listOf(PrivateProfileDataMigration(legacyUser, legacyOnboarding)) },
+            migrations = listOf(PrivateProfileDataMigration(legacyUser, legacyOnboarding)),
             scope = scope,
             produceFile = { file }
         )
