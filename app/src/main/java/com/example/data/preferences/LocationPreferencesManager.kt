@@ -1,14 +1,38 @@
 package com.example.data.preferences
 
 import android.content.Context
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.time.ZoneId
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "location_settings")
+/**
+ * Regional, non-coordinate location preferences. The legacy extension name is retained
+ * for existing tests/callers, but now points only at the safe regional store.
+ */
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "location_preferences",
+    produceMigrations = { context ->
+        listOf(LocationRegionalPreferencesMigration(context.legacyLocationDataStore))
+    }
+)
+
+/** Precise coordinates are isolated in a permanently excluded DataStore file. */
+internal val Context.locationCoordinatesDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "location_coordinates",
+    produceMigrations = { context ->
+        listOf(LocationCoordinatesMigration(context.legacyLocationDataStore))
+    }
+)
+
+/** Original mixed file: migration source only; it must remain excluded from backup forever. */
+internal val Context.legacyLocationDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "location_settings"
+)
 
 class LocationPreferencesManager(private val context: Context) {
     companion object {
@@ -23,19 +47,24 @@ class LocationPreferencesManager(private val context: Context) {
         val LOCALITY = stringPreferencesKey("locality")
         val SELECTED_PROFILE_ID = stringPreferencesKey("selectedProfileId")
         val TIMEZONE_SOURCE = stringPreferencesKey("timezoneSource")
+
+        internal val REGIONAL_MIGRATION_COMPLETE = booleanPreferencesKey("regional_location_migration_complete")
+        internal val COORDINATES_MIGRATION_COMPLETE = booleanPreferencesKey("coordinates_migration_complete")
     }
 
-    val preferencesFlow: Flow<LocationSettings> = context.dataStore.data.map { preferences ->
+    val preferencesFlow: Flow<LocationSettings> = combine(
+        context.dataStore.data,
+        context.locationCoordinatesDataStore.data
+    ) { preferences, coordinates ->
         val country = preferences[COUNTRY] ?: "xk"
         val tzDefault = defaultTimezoneFor(country)
-        // An invalid persisted identifier must never survive into the canonical context.
         val persistedTimezone = preferences[TIMEZONE]?.takeIf { isValidTimezoneId(it) }
         LocationSettings(
             locationMode = preferences[LOCATION_MODE] ?: "MANUAL",
             country = country,
             city = preferences[CITY] ?: "prishtine",
-            latitude = preferences[LATITUDE] ?: 42.6629,
-            longitude = preferences[LONGITUDE] ?: 21.1655,
+            latitude = coordinates[LATITUDE] ?: 42.6629,
+            longitude = coordinates[LONGITUDE] ?: 21.1655,
             timezone = persistedTimezone ?: tzDefault,
             isFirstLaunch = preferences[IS_FIRST_LAUNCH] ?: true,
             municipality = preferences[MUNICIPALITY],
@@ -64,32 +93,30 @@ class LocationPreferencesManager(private val context: Context) {
         locality: String? = null,
         selectedProfileId: String? = null
     ) {
-        context.dataStore.edit { preferences ->
-            // Capture the previously persisted location BEFORE overwriting, so the
-            // provenance decision below compares against the location the last zone was
-            // resolved for rather than against the incoming (always-matching) values.
-            val previousCountry = preferences[COUNTRY]
-            val previousLat = preferences[LATITUDE]
-            val previousLng = preferences[LONGITUDE]
-            val previousSource = preferences[TIMEZONE_SOURCE]
+        val previousPreferences = context.dataStore.data.first()
+        val previousCoordinates = context.locationCoordinatesDataStore.data.first()
+        val previousCountry = previousPreferences[COUNTRY]
+        val previousLat = previousCoordinates[LATITUDE]
+        val previousLng = previousCoordinates[LONGITUDE]
+        val previousSource = previousPreferences[TIMEZONE_SOURCE]
+        val isLiveWrite = mode.equals("AUTO", ignoreCase = true) ||
+            mode.equals("AUTOMATIC", ignoreCase = true)
 
+        // Coordinates are committed only to the private coordinate store.
+        context.locationCoordinatesDataStore.edit { coordinates ->
+            coordinates[LATITUDE] = lat
+            coordinates[LONGITUDE] = lng
+        }
+
+        context.dataStore.edit { preferences ->
             preferences[LOCATION_MODE] = mode
             preferences[COUNTRY] = country
             preferences[CITY] = city
-            preferences[LATITUDE] = lat
-            preferences[LONGITUDE] = lng
-            val isLiveWrite = mode.equals("AUTO", ignoreCase = true) ||
-                mode.equals("AUTOMATIC", ignoreCase = true)
+
             if (timezone != null) {
-                // Only a valid IANA identifier may be persisted. An invalid value must
-                // never overwrite a previously valid, manually selected timezone.
                 if (isValidTimezoneId(timezone)) {
-                    val currentSource = previousSource
-                    val incomingSource = timezoneSource ?: currentSource ?: TimezoneSource.AUTO
-                    // A manually selected timezone keeps its precedence over non-live
-                    // writes. Enabling live location explicitly hands timezone control
-                    // back to the coordinate resolver, so a real GPS fix may replace it.
-                    val manualWins = currentSource == TimezoneSource.MANUAL &&
+                    val incomingSource = timezoneSource ?: previousSource ?: TimezoneSource.AUTO
+                    val manualWins = previousSource == TimezoneSource.MANUAL &&
                         incomingSource == TimezoneSource.AUTO &&
                         !isLiveWrite
                     if (!manualWins) {
@@ -98,12 +125,6 @@ class LocationPreferencesManager(private val context: Context) {
                     }
                 }
             } else if (isLiveWrite) {
-                // GPS timezone provenance: a live write without a resolved timezone must
-                // not retain a stale timezone that was resolved for DIFFERENT coordinates
-                // (that would describe a different place). When the coordinates and country
-                // are unchanged, however, a failed resolution keeps the last valid resolved
-                // zone and its provenance instead of dropping to a country guess. A manually
-                // selected timezone keeps its precedence (see manualWins above).
                 val sameLocation = previousCountry == country &&
                     previousLat == lat &&
                     previousLng == lng
@@ -112,23 +133,16 @@ class LocationPreferencesManager(private val context: Context) {
                     preferences.remove(TIMEZONE_SOURCE)
                 }
             }
-            if (municipality != null) {
-                preferences[MUNICIPALITY] = municipality
-            } else {
-                preferences.remove(MUNICIPALITY)
-            }
-            if (locality != null) {
-                preferences[LOCALITY] = locality
-            } else {
-                preferences.remove(LOCALITY)
-            }
-            if (!selectedProfileId.isNullOrBlank()) {
-                preferences[SELECTED_PROFILE_ID] = selectedProfileId.trim()
-            } else {
-                // A full location write without a profile must not retain a stale profile
-                // from a previously selected city.
-                preferences.remove(SELECTED_PROFILE_ID)
-            }
+
+            if (municipality != null) preferences[MUNICIPALITY] = municipality
+            else preferences.remove(MUNICIPALITY)
+
+            if (locality != null) preferences[LOCALITY] = locality
+            else preferences.remove(LOCALITY)
+
+            if (!selectedProfileId.isNullOrBlank()) preferences[SELECTED_PROFILE_ID] = selectedProfileId.trim()
+            else preferences.remove(SELECTED_PROFILE_ID)
+
             preferences[IS_FIRST_LAUNCH] = false
         }
     }
@@ -137,6 +151,80 @@ class LocationPreferencesManager(private val context: Context) {
         context.dataStore.edit { preferences ->
             preferences[IS_FIRST_LAUNCH] = false
         }
+    }
+}
+
+private class LocationRegionalPreferencesMigration(
+    private val legacy: DataStore<Preferences>
+) : DataMigration<Preferences> {
+    private val stringKeys = listOf(
+        LocationPreferencesManager.LOCATION_MODE,
+        LocationPreferencesManager.COUNTRY,
+        LocationPreferencesManager.CITY,
+        LocationPreferencesManager.TIMEZONE,
+        LocationPreferencesManager.MUNICIPALITY,
+        LocationPreferencesManager.LOCALITY,
+        LocationPreferencesManager.SELECTED_PROFILE_ID,
+        LocationPreferencesManager.TIMEZONE_SOURCE
+    )
+    private val booleanKeys = listOf(LocationPreferencesManager.IS_FIRST_LAUNCH)
+
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean {
+        val source = legacy.data.first()
+        return currentData[LocationPreferencesManager.REGIONAL_MIGRATION_COMPLETE] != true ||
+            (stringKeys + booleanKeys).any(source::contains)
+    }
+
+    override suspend fun migrate(currentData: Preferences): Preferences {
+        val source = legacy.data.first()
+        val result = mutablePreferencesOf()
+        stringKeys.forEach { key ->
+            currentData[key]?.let { result[key] = it }
+                ?: source[key]?.let { result[key] = it }
+        }
+        booleanKeys.forEach { key ->
+            currentData[key]?.let { result[key] = it }
+                ?: source[key]?.let { result[key] = it }
+        }
+        result[LocationPreferencesManager.REGIONAL_MIGRATION_COMPLETE] = true
+        return result
+    }
+
+    override suspend fun cleanUp() {
+        legacy.edit { source ->
+            stringKeys.forEach(source::remove)
+            booleanKeys.forEach(source::remove)
+        }
+    }
+}
+
+private class LocationCoordinatesMigration(
+    private val legacy: DataStore<Preferences>
+) : DataMigration<Preferences> {
+    private val coordinateKeys = listOf(
+        LocationPreferencesManager.LATITUDE,
+        LocationPreferencesManager.LONGITUDE
+    )
+
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean {
+        val source = legacy.data.first()
+        return currentData[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] != true ||
+            coordinateKeys.any(source::contains)
+    }
+
+    override suspend fun migrate(currentData: Preferences): Preferences {
+        val source = legacy.data.first()
+        val result = mutablePreferencesOf()
+        coordinateKeys.forEach { key ->
+            currentData[key]?.let { result[key] = it }
+                ?: source[key]?.let { result[key] = it }
+        }
+        result[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] = true
+        return result
+    }
+
+    override suspend fun cleanUp() {
+        legacy.edit { source -> coordinateKeys.forEach(source::remove) }
     }
 }
 
@@ -152,9 +240,6 @@ data class LocationSettings(
     val locality: String? = null,
     val selectedProfileId: String? = null
 ) {
-    /**
-     * Existing persisted modes use both "AUTO" and "AUTOMATIC". Both mean live location.
-     */
     val isLiveLocation: Boolean
         get() = locationMode.equals("AUTO", ignoreCase = true) ||
             locationMode.equals("AUTOMATIC", ignoreCase = true)
