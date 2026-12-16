@@ -85,14 +85,7 @@ class UserPreferencesRepository(private val context: Context) {
     val userAgeRangeFlow: Flow<String> = privateProfile.userAgeRangeFlow
 
     suspend fun saveNavigationStyle(navigationStyleId: String) {
-        uiPreferences.saveThemeSettings(
-            primaryColorHex = "#E2C068",
-            secondaryColorHex = "#072E34",
-            primaryFont = "Montserrat",
-            is24HourFormat = true,
-            navigationStyleId = navigationStyleId,
-            selectedWallpaper = "Default Teal"
-        )
+        uiPreferences.saveNavigationStyle(navigationStyleId)
     }
 
     suspend fun saveThemeSettings(
