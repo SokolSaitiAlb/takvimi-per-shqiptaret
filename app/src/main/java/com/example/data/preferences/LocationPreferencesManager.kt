@@ -243,17 +243,31 @@ private class LocationCoordinatesMigration(
     override suspend fun migrate(currentData: Preferences): Preferences {
         val source = legacy.data.first()
         val result = mutablePreferencesOf()
-        coordinateKeys.forEach { key ->
-            currentData[key]?.let { result[key] = it }
-                ?: source[key]?.let { result[key] = it }
+        val currentLatitude = currentData[LocationPreferencesManager.LATITUDE]
+        val currentLongitude = currentData[LocationPreferencesManager.LONGITUDE]
+        val legacyLatitude = source[LocationPreferencesManager.LATITUDE]
+        val legacyLongitude = source[LocationPreferencesManager.LONGITUDE]
+        val sharedLatitude = if (legacySharedPreferences.contains("gps_lat")) {
+            legacySharedPreferences.getFloat("gps_lat", 0f).toDouble()
+        } else null
+        val sharedLongitude = if (legacySharedPreferences.contains("gps_lng")) {
+            legacySharedPreferences.getFloat("gps_lng", 0f).toDouble()
+        } else null
+
+        fun validPair(latitude: Double?, longitude: Double?): Boolean =
+            latitude != null && longitude != null &&
+                latitude.isFinite() && latitude in -90.0..90.0 &&
+                longitude.isFinite() && longitude in -180.0..180.0
+
+        val pair = when {
+            validPair(currentLatitude, currentLongitude) -> currentLatitude!! to currentLongitude!!
+            validPair(legacyLatitude, legacyLongitude) -> legacyLatitude!! to legacyLongitude!!
+            validPair(sharedLatitude, sharedLongitude) -> sharedLatitude!! to sharedLongitude!!
+            else -> null
         }
-        if (!result.contains(LocationPreferencesManager.LATITUDE) && legacySharedPreferences.contains("gps_lat")) {
-            result[LocationPreferencesManager.LATITUDE] =
-                legacySharedPreferences.getFloat("gps_lat", 0f).toDouble()
-        }
-        if (!result.contains(LocationPreferencesManager.LONGITUDE) && legacySharedPreferences.contains("gps_lng")) {
-            result[LocationPreferencesManager.LONGITUDE] =
-                legacySharedPreferences.getFloat("gps_lng", 0f).toDouble()
+        if (pair != null) {
+            result[LocationPreferencesManager.LATITUDE] = pair.first
+            result[LocationPreferencesManager.LONGITUDE] = pair.second
         }
         result[LocationPreferencesManager.COORDINATES_MIGRATION_COMPLETE] = true
         return result
