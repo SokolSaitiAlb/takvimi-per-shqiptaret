@@ -1,6 +1,6 @@
 # GIT.43-A — Backup Architecture Refactor Audit
 
-**Status:** IN PROGRESS — architecture inventory completed; implementation and validation pending  
+**Status:** IN PROGRESS — DataStore profile/UI/location separation implemented; CI validation pending  
 **Base:** `main` at `f84792ab82dca324aa1b4c5a3285b9df7e6151d6`  
 **Working branch:** `feat/git-43a-backup-architecture`  
 **Release status:** no merge, no release, no production deployment authorized.
