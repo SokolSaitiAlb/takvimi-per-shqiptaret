@@ -23,15 +23,23 @@ class PrivateProfileBackupPolicyTest {
     fun privateAndLegacyMixedStoresAreExplicitlyExcludedFromLegacyBackupRules() {
         val parser = context.resources.getXml(R.xml.backup_rules)
         val excluded = mutableSetOf<String>()
+        var legacyEncryptedOnlyGate = false
         while (parser.eventType != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-            if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG && parser.name == "exclude") {
-                if (parser.getAttributeValue(null, "domain") == "file") {
+            if (parser.eventType == org.xmlpull.v1.XmlPullParser.START_TAG) {
+                if (parser.name == "exclude" && parser.getAttributeValue(null, "domain") == "file") {
                     excluded += parser.getAttributeValue(null, "path")
+                }
+                if (parser.name == "include" &&
+                    parser.getAttributeValue(null, "path") == "__git43a_backup_allowlist_not_enabled__" &&
+                    parser.getAttributeValue(null, "requireFlags") == "clientSideEncryption"
+                ) {
+                    legacyEncryptedOnlyGate = true
                 }
             }
             parser.next()
         }
         parser.close()
+        assertTrue("API 26-30 backup must remain disabled unless client-side encryption is supported", legacyEncryptedOnlyGate)
         assertTrue("private profile file must never be backed up", "datastore/private_profile.preferences_pb" in excluded)
         assertTrue("legacy profile-bearing user preferences must remain excluded", "datastore/user_app_preferences.preferences_pb" in excluded)
         assertTrue("legacy profile-bearing onboarding preferences must remain excluded", "datastore/onboarding_prefs.preferences_pb" in excluded)
