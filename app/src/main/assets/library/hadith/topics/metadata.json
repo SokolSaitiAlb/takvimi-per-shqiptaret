@@ -6,47 +6,47 @@
     {
       "id": "faith",
       "title": "Besimi (Imani)",
-      "count": 5
+      "count": 0
     },
     {
       "id": "prayer",
       "title": "Namazi",
-      "count": 6
+      "count": 0
     },
     {
       "id": "fasting",
       "title": "Agjërimi",
-      "count": 4
+      "count": 0
     },
     {
       "id": "zakat",
       "title": "Zekati & Sadakaja",
-      "count": 4
+      "count": 0
     },
     {
       "id": "parents",
       "title": "Prindërit & Familja",
-      "count": 4
+      "count": 1
     },
     {
       "id": "knowledge",
       "title": "Dija & Nxënia",
-      "count": 5
+      "count": 0
     },
     {
       "id": "character",
       "title": "Morali i Lartë",
-      "count": 5
+      "count": 0
     },
     {
       "id": "patience",
       "title": "Durimi & Qetësia",
-      "count": 4
+      "count": 0
     },
     {
       "id": "supplication",
       "title": "Duaja & Dhikri",
-      "count": 5
+      "count": 0
     }
   ]
 }
