@@ -5,8 +5,8 @@
     "text": "الإِيمَانُ أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ",
     "translation": "Imani është të besosh në Allahun, engjëjt e Tij, librat e Tij, të dërguarit e Tij, Ditën e Fundit dhe kaderin, me të mirën dhe të keqen e tij.",
     "narrator": "Omer ibn el-Hattab",
-    "source": "Muslimi",
-    "reference": "Hadithi i xhibrilit"
+    "source": "Sahih Muslim",
+    "reference": "Sahih Muslim 8a — pjesë nga Hadithi i Xhibrilit; transmetuesi në këtë rrugë: Omer ibn el-Hattab."
   },
   {
     "id": "hadith_prayer_1",
@@ -14,17 +14,17 @@
     "text": "عَهْدُ الَّذِي بَيْنَنَا وَبَيْنَهُمُ الصَّلَاةُ فَمَنْ تَرَكَهَا فَقَدْ كَفَرَ",
     "translation": "Dallimi ndërmjet nesh dhe atyre është namazi; kush e braktis atë, ka bërë kufër.",
     "narrator": "Burejde",
-    "source": "Tirmidhiu & Nesaiu",
-    "reference": "Hadith Sahih"
+    "source": "Jami` at-Tirmidhi",
+    "reference": "Jami` at-Tirmidhi 2621 — Tirmidhi: Hasan Sahih Gharib; Darussalam: Sahih."
   },
   {
     "id": "hadith_character_1",
     "category": "character",
-    "text": "إِنَّمَا بُعِثْتُ لأُتَمِّمَ مَكَارِمَ الأَخْلاقِ",
-    "translation": "Jam dërguar për t'i përsosur virtytet e larta të moralit.",
-    "narrator": "Ebu Hurejra",
-    "source": "El-Muvedda (Malik)",
-    "reference": "Hadith Sahih"
+    "text": "بُعِثْتُ لِأُتَمِّمَ حُسْنَ الْأَخْلَاقِ",
+    "translation": "Jam dërguar për t'i përsosur virtytet e bukura të moralit.",
+    "narrator": "Transmetim i përcjellë nga Imam Maliku (balagh)",
+    "source": "Muwatta Malik",
+    "reference": "Kitab Husn al-Khuluq, 8 — transmetim balagh; zinxhiri i plotë nuk paraqitet në këtë rrugë, prandaj nuk i caktohet gradim i pavarur këtu."
   },
   {
     "id": "hadith_knowledge_1",
@@ -32,8 +32,8 @@
     "text": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
     "translation": "Kërkimi i diturisë është detyrim për çdo musliman.",
     "narrator": "Enes ibn Malik",
-    "source": "Ibn Maxheh",
-    "reference": "Hadith Hasan"
+    "source": "Sunan Ibn Majah",
+    "reference": "Sunan Ibn Majah 224 — zinxhiri i këtij transmetimi: Da'if Jiddan (shumë i dobët, Darussalam). Vetëm fjalia e parë ka dëshmi mbështetëse autentike nga rrugë të tjera."
   },
   {
     "id": "hadith_family_1",
@@ -41,17 +41,17 @@
     "text": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
     "translation": "Më i miri ndër ju është ai që sillet më së miri me familjen e vet, dhe unë jam më i miri ndaj familjes sime.",
     "narrator": "Ajshe",
-    "source": "Tirmidhiu",
-    "reference": "Hadith Sahih"
+    "source": "Jami` at-Tirmidhi",
+    "reference": "Jami` at-Tirmidhi 3895 — Tirmidhi: Hasan Gharib Sahih; Darussalam: Sahih."
   },
   {
     "id": "hadith_charity_1",
     "category": "charity",
-    "text": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",
-    "translation": "Sadakaja nuk e pakëson pasurinë.",
+    "text": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللَّهُ",
+    "translation": "Sadakaja nuk e pakëson pasurinë. Allahu nuk ia shton askujt faljen veçse nderin, dhe askush nuk tregohet i përulur për hir të Allahut, veçse Allahu ia ngre pozitën.",
     "narrator": "Ebu Hurejra",
-    "source": "Muslimi",
-    "reference": "Hadithi 2588"
+    "source": "Sahih Muslim",
+    "reference": "Sahih Muslim 2588 — transmetuar nga Ebu Hurejra; hadithi i plotë, jo vetëm fjalia e parë."
   },
   {
     "id": "hadith_patience_1",
@@ -59,8 +59,8 @@
     "text": "إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى",
     "translation": "Durimi i vërtetë është ai që tregohet në çastin e parë të goditjes së fatkeqësisë.",
     "narrator": "Enes ibn Malik",
-    "source": "Buhariu",
-    "reference": "Hadithi 1283"
+    "source": "Sahih al-Bukhari",
+    "reference": "Sahih al-Bukhari 1283 — transmetuar nga Enes ibn Maliku."
   },
   {
     "id": "hadith_ramadan_1",
@@ -68,8 +68,8 @@
     "text": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
     "translation": "Kush e agjëron Ramazanin me besim dhe duke shpresuar shpërblimin e Allahut, do t'i falen mëkatet e tij të mëparshme.",
     "narrator": "Ebu Hurejra",
-    "source": "Buhariu & Muslimi",
-    "reference": "Muttefekun Alejh"
+    "source": "Sahih al-Bukhari & Sahih Muslim",
+    "reference": "Sahih al-Bukhari 38; Sahih Muslim 760a — Muttefekun alejhi."
   },
   {
     "id": "hadith_brotherhood_1",
@@ -77,16 +77,16 @@
     "text": "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
     "translation": "Askush prej jush nuk e plotëson besimin derisa të dëshirojë për vëllanë e vet atë që dëshiron për veten.",
     "narrator": "Enes ibn Malik",
-    "source": "Buhariu & Muslimi",
-    "reference": "Hadithi 13"
+    "source": "Sahih al-Bukhari & Sahih Muslim",
+    "reference": "Sahih al-Bukhari 13; Sahih Muslim 45a — Muttefekun alejhi."
   },
   {
     "id": "hadith_manners_1",
     "category": "manners",
-    "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
-    "translation": "Kush beson në Allahun dhe Ditën e Fundit, le të flasë mirë ose të heshtë.",
+    "text": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    "translation": "Kush beson në Allahun dhe Ditën e Fundit, të mos e dëmtojë fqinjin e vet; kush beson në Allahun dhe Ditën e Fundit, le ta nderojë mysafirin; dhe kush beson në Allahun dhe Ditën e Fundit, le të flasë mirë ose të heshtë.",
     "narrator": "Ebu Hurejra",
-    "source": "Buhariu & Muslimi",
-    "reference": "Hadithi 6018"
+    "source": "Sahih al-Bukhari",
+    "reference": "Sahih al-Bukhari 6018 — transmetuar nga Ebu Hurejra; është plotësuar i gjithë formulimi i hadithit."
   }
 ]
