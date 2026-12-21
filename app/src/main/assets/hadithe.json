@@ -1,14 +1,5 @@
 [
   {
-    "id": "hadith_faith_1",
-    "category": "faith",
-    "text": "الإِيمَانُ أَنْ تُؤْمِنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ",
-    "translation": "Imani është të besosh në Allahun, engjëjt e Tij, librat e Tij, të dërguarit e Tij, Ditën e Fundit dhe kaderin, me të mirën dhe të keqen e tij.",
-    "narrator": "Omer ibn el-Hattab",
-    "source": "Sahih Muslim",
-    "reference": "Sahih Muslim 8a — pjesë nga Hadithi i Xhibrilit; transmetuesi në këtë rrugë: Omer ibn el-Hattab."
-  },
-  {
     "id": "hadith_prayer_1",
     "category": "prayer",
     "text": "عَهْدُ الَّذِي بَيْنَنَا وَبَيْنَهُمُ الصَّلَاةُ فَمَنْ تَرَكَهَا فَقَدْ كَفَرَ",
