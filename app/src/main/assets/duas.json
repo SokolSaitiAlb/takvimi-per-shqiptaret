@@ -2,10 +2,10 @@
   {
     "id": "dua_morning_1",
     "category": "morning",
-    "title": "Dua e Mëngjesit për Strehim",
+    "title": "Dhikri i mëngjesit",
     "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
     "transliteration": "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūtu, wa ilaykan-nushūr",
-    "translation": "O Allah, me vullnetin Tënd e arritëm mëngjesin dhe me vullnetin Tënd e arrijmë mbrëmjen. Me emrin Tënd jetojmë dhe vdesim, dhe tek Ti është ringjallja.",
+    "translation": "O Allah, me Ty e arritëm mëngjesin dhe me Ty e arrijmë mbrëmjen; me Ty jetojmë dhe vdesim, dhe tek Ti është ringjallja.",
     "source": "Tirmidhiu"
   },
   {
@@ -14,7 +14,7 @@
     "title": "Dua e Mbrëmjes për Siguri",
     "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
     "transliteration": "Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūtu, wa ilaykal-maṣīr",
-    "translation": "O Allah, me emrin Tënd e arritëm mbrëmjen dhe me emrin Tënd e arrijmë mëngjesin. Me emrin Tënd jetojmë, vdesim dhe tek Ti është kthimi përfundimtar.",
+    "translation": "O Allah, me Ty e arritëm mbrëmjen dhe me Ty e arrijmë mëngjesin; me Ty jetojmë dhe vdesim, dhe tek Ti është kthimi.",
     "source": "Ebu Davudi"
   },
   {
@@ -50,7 +50,7 @@
     "title": "Kërkimi i mbrojtjes nga sprovat",
     "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ",
     "transliteration": "A'ūdhu bi-kalimātillāhit-tāmmāti min ghaḍabihi wa 'iqābihi wa sharri 'ibādih",
-    "translation": "Mbrohem me fjalët e plota të Allahut prej zemërimit të Tij, dënimit të Tij, të keqes së robërve të Tij si dhe prej ngacmimeve të shejtanëve.",
+    "translation": "Kërkoj mbrojtje me fjalët e përsosura të Allahut nga zemërimi dhe dënimi i Tij, si dhe nga e keqja e robërve të Tij.",
     "source": "Ebu Davudi"
   },
   {
@@ -68,7 +68,7 @@
     "title": "Lutja e Kuranit për bashkëshortët dhe pasardhësit",
     "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
     "transliteration": "Rabbanā hab lanā min azwājinā wa dhurriyyātinā qurrata a'yunin waj'alnā lil-muttaqīna imāmā",
-    "translation": "O Zoti ynë, na dhuro nga bashkëshortet tona dhe trashëgimtarët tanë gëzim për sytë tanë, dhe na bëj shembull për të devotshmit.",
+    "translation": "O Zoti ynë, na dhuro bashkëshorte dhe pasardhës që të jenë gëzim për sytë tanë, dhe na bëj prijës për të devotshmit.",
     "source": "Surja El-Furkan: 74"
   },
   {
@@ -79,15 +79,6 @@
     "transliteration": "Allāhumma innī nas'aluka 'ilman nāfi'an, wa rizqan ṭayyiban, wa 'amalan mutaqabbalā",
     "translation": "O Allah, të lutem më dhuro dituri të dobishme, furnizim të pastër e të mirë dhe vepra të pranuara tek Ti.",
     "source": "Ibn Maxheh"
-  },
-  {
-    "id": "dua_forgiveness_1",
-    "category": "forgiveness",
-    "title": "Zotëria i kërkimit të faljes (Sejidul Istigfar)",
-    "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ ، خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ",
-    "transliteration": "Allāhumma Anta Rabbī lā ilāha illā Anta, khalaqtanī wa ana 'abduka wa ana 'alā 'ahdika wa wa'dika mastata'tu...",
-    "translation": "O Allah, Ti je Zoti im, nuk ka zot tjetër përveç Teje. Ti më krijove dhe unë jam robi YT. Unë do t'i përmbahem besëlidhjes dhe premtimit Tënd sa të kem mundësi...",
-    "source": "Buhariu"
   },
   {
     "id": "dua_ramadan_1",
@@ -102,8 +93,8 @@
     "id": "dua_hajj_1",
     "category": "hajj_umrah",
     "title": "Talbija e Haxhit dhe Umres",
-    "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ",
-    "transliteration": "Labbayk Allāhumma labbayk, labbayka lā sharīka laka labbayk...",
+    "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+    "transliteration": "Labbayka Allāhumma labbayk, labbayka lā sharīka laka labbayk. Innal-ḥamda wan-ni'mata laka wal-mulk, lā sharīka lak.",
     "translation": "Të përgjigjem Ty o Allah, të përgjigjem Ty! Të përgjigjem Ty, Ti nuk ke ortak, të përgjigjem Ty! Vërtet falënderimi, mirësia dhe sundimi të takojnë vetëm Ty!",
     "source": "Buhariu & Muslimi"
   },

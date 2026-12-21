@@ -7,22 +7,22 @@
     {
       "id": "faith",
       "title": "Libri i Besimit",
-      "count": 4
+      "count": 0
     },
     {
       "id": "purification",
       "title": "Libri i Pastërtisë (Tahareti)",
-      "count": 3
+      "count": 1
     },
     {
       "id": "prayer",
       "title": "Libri i Namazit",
-      "count": 4
+      "count": 0
     },
     {
       "id": "fasting",
       "title": "Libri i Agjërimit",
-      "count": 3
+      "count": 0
     }
   ]
 }

@@ -94,7 +94,7 @@
       ],
       "difficulty": "E lehtë",
       "audio": "",
-      "notes": "Me plotësimin e të 100-tës: La ilaha illallahu wahdahu la sharika lah..."
+      "notes": "Pas tesbihut, dhikri vijues plotëson numrin njëqind."
     },
     {
       "id": "ap_3",
@@ -128,10 +128,10 @@
     {
       "id": "ap_4",
       "title": "Ayatul Kursi pas Namazit",
-      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
-      "transliteration": "Allahu la ilaha illa huwal-Hayyul-Qayyum...",
-      "translation": "Allahu! Nuk ka zot tjetër përveç Tij, të Gjallit, Vetëbestejshmit...",
-      "meaning": "Verseti më i lartë pas namazit.",
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      "transliteration": "Allāhu lā ilāha illā Huwa al-Ḥayyul-Qayyūm. Lā ta'khudhuhu sinatun wa-lā nawm. Lahū mā fis-samāwāti wa-mā fil-arḍ. Man dhalladhī yashfa'u 'indahū illā bi-idhnih. Ya'lamu mā bayna aydīhim wa-mā khalfahum. Wa-lā yuḥīṭūna bi-shay'im-min 'ilmihī illā bimā shā'. Wasi'a kursiyyuhus-samāwāti wal-arḍ. Wa-lā ya'ūduhū ḥifẓuhumā. Wa-Huwal-'Aliyyul-'Aẓīm.",
+      "translation": "Allahu! Nuk ka të adhuruar me të drejtë përveç Tij, të Gjallit, të Përjetshmit dhe Mbajtësit të gjithçkaje. Atë nuk e kap as dremitja, as gjumi. Atij i përket gjithçka që gjendet në qiej dhe në tokë. Kush mund të ndërmjetësojë tek Ai pa lejen e Tij? Ai e di çfarë është para tyre dhe çfarë është pas tyre. Ata nuk përfshijnë asgjë nga dija e Tij, përveç asaj që Ai dëshiron. Kursiju i Tij përfshin qiejt dhe tokën, dhe ruajtja e tyre nuk e lodh Atë. Ai është i Larti, Madhështori.",
+      "meaning": "Ajeti i Kursijut, ajeti 255 i sures El-Bekare.",
       "benefits": [
         "Nuk e pengon asgjë nga hyrja në Xhenet përveç vdekjes"
       ],

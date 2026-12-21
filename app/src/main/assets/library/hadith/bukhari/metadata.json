@@ -7,32 +7,32 @@
     {
       "id": "faith",
       "title": "Libri i Besimit (Imani)",
-      "count": 5
+      "count": 1
     },
     {
       "id": "prayer",
       "title": "Libri i Namazit",
-      "count": 5
+      "count": 0
     },
     {
       "id": "fasting",
       "title": "Libri i Agjërimit",
-      "count": 4
+      "count": 0
     },
     {
       "id": "zakat",
       "title": "Libri i Zekatit",
-      "count": 3
+      "count": 0
     },
     {
       "id": "hajj",
       "title": "Libri i Haxhit",
-      "count": 3
+      "count": 0
     },
     {
       "id": "manners",
       "title": "Libri i Moralit (Edebit)",
-      "count": 4
+      "count": 0
     }
   ]
 }
