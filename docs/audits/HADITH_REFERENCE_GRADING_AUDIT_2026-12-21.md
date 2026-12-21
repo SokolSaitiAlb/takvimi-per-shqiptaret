@@ -4,7 +4,7 @@
 **Repository:** `SokolSaitiAlb/takvimi-per-shqiptaret`  
 **Base:** `main` at `04342d4229cffb026fe11cafca4686e60e8bf312`  
 **Working branch:** `content/dua-hadith-quality-cleanup`  
-**Mode:** Content/data audit and corrections on the working branch only. No changes to `main`; no merge or release.
+**Mode:** Content/data audit and corrections. Owner subsequently authorized merge to `main` for internal Android build/device testing only; public release remains blocked pending specialist religious review.
 
 ## 1. Executive result
 
@@ -107,8 +107,11 @@ Primary collection pages consulted:
 - The metadata sum matches the 9 physical library records.
 - The Arabic matn and citation were checked against collection pages; this does not replace a specialist review of every letter, qira'ah/riwayah variant, narrator chain, or Albanian translation.
 - No Android build, unit tests, instrumentation tests, or on-device rendering checks were run.
+- In `dhikr.json`, the combined Ihlas/Felek/Nas entry currently has empty Arabic and transliteration fields; verify the UI behavior and restore complete text in a separately reviewed content change before treating that item as complete.
 - No Kotlin code, prayer calculations, Quran text, Qibla, Adhan, or protected religious modules were changed.
 
-## 7. Release recommendation
+## 7. Owner decision and release boundary
 
-**Do not merge or publish this content yet.** Keep it on the review branch until a qualified hadith reviewer checks the Arabic/transliteration/Albanian text and the grading qualifications, especially the Muwatta balagh and Ibn Majah 224 entry. This report is evidence of source matching and data hygiene, not a religious certification.
+The owner approved merging this content/data correction branch to `main` for internal Android build and Pixel 8a verification. This merge is not approval for public release, Play publication, or religious certification.
+
+Before public release, a qualified hadith reviewer must check the Arabic matn, variants, narrator chains, grading qualifications, transliteration and Albanian translation, especially the Muwatta Malik balagh and Ibn Majah 224 entries. The Ihlas/Felek/Nas combined dhikr entry also needs complete Arabic/transliteration content restored and verified. This report is evidence of source matching and data hygiene, not a religious certification.
