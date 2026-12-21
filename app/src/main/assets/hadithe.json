@@ -13,7 +13,7 @@
     "category": "character",
     "text": "بُعِثْتُ لِأُتَمِّمَ حُسْنَ الْأَخْلَاقِ",
     "translation": "Jam dërguar për t'i përsosur virtytet e bukura të moralit.",
-    "narrator": "Transmetim i përcjellë nga Imam Maliku (balagh)",
+    "narrator": "Imam Maliku e përcjell si balagh; zinxhiri i plotë nuk jepet në këtë version.",
     "source": "Muwatta Malik",
     "reference": "Kitab Husn al-Khuluq, 8 — transmetim balagh; zinxhiri i plotë nuk paraqitet në këtë rrugë, prandaj nuk i caktohet gradim i pavarur këtu."
   },
@@ -30,10 +30,10 @@
     "id": "hadith_family_1",
     "category": "family",
     "text": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
-    "translation": "Më i miri ndër ju është ai që sillet më së miri me familjen e vet, dhe unë jam më i miri ndaj familjes sime.",
+    "translation": "Më i miri ndër ju është ai që sillet më së miri me familjen e vet, dhe unë jam më i miri në sjelljen time ndaj familjes sime.",
     "narrator": "Ajshe",
     "source": "Jami` at-Tirmidhi",
-    "reference": "Jami` at-Tirmidhi 3895 — Tirmidhi: Hasan Gharib Sahih; Darussalam: Sahih."
+    "reference": "Jami` at-Tirmidhi 3895 — Tirmidhi: Hasan Gharib Sahih; Darussalam: Sahih. Në aplikacion është dhënë pjesa e parë e hadithit."
   },
   {
     "id": "hadith_charity_1",
