@@ -12,12 +12,32 @@
   {
     "id": "dhikr_morning_2",
     "category": "morning",
-    "title": "Syrja El-Ihlas, El-Felek & En-Nas",
-    "arabic": "",
-    "transliteration": "",
-    "translation": "Lexohen suret El-Ihlas, El-Felek dhe En-Nas, secila nga tri herë.",
+    "title": "Sureja El-Ihlas",
+    "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    "transliteration": "Qul huwa Allāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa-lam yūlad. Wa-lam yakul-lahū kufuwan aḥad.",
+    "translation": "Thuaj: “Ai, Allahu, është Një! Allahu është Ai të Cilit i drejtohet çdo krijesë për nevojat e veta. Ai as nuk lind, as nuk është i lindur, dhe askush nuk është i barabartë apo i krahasueshëm me Të.”",
     "count": 3,
-    "source": "Ebu Davudi & Tirmidhiu"
+    "source": "Kur'ani (El-Ihlas 112:1–4); Tirmidhiu 3575 për përsëritjen tri herë"
+  },
+  {
+    "id": "dhikr_morning_3",
+    "category": "morning",
+    "title": "Sureja El-Felek",
+    "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    "transliteration": "Qul aʿūdhu bi-rabbi l-falaq. Min sharri mā khalaq. Wa-min sharri ghāsiqin idhā waqab. Wa-min sharrin-naffāthāti fi l-ʿuqad. Wa-min sharri ḥāsidin idhā ḥasad.",
+    "translation": "Thuaj: “Kërkoj mbrojtje te Zoti i agimit të hershëm, prej ligësisë së gjithçkaje që Ai ka krijuar, prej ligësisë së natës kur pllakos errësira, prej ligësisë së atyre që fryjnë në nyja (magjistarëve), dhe prej ligësisë së ziliqarit kur ka zili.”",
+    "count": 3,
+    "source": "Kur'ani (El-Felek 113:1–5); Tirmidhiu 3575 për përsëritjen tri herë"
+  },
+  {
+    "id": "dhikr_morning_4",
+    "category": "morning",
+    "title": "Sureja En-Nas",
+    "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    "transliteration": "Qul aʿūdhu bi-rabbi n-nās. Maliki n-nās. Ilāhi n-nās. Min sharri l-waswāsi l-khannās. Alladhī yuwaswisu fī ṣudūri n-nās. Mina l-jinnati wa-n-nās.",
+    "translation": "Thuaj: “Kërkoj mbrojtje te Zoti i njerëzve, Sunduesi i njerëzve, Zoti i njerëzve, prej ligësisë së cytësit (shejtanit) që fshihet pas cytjes, i cili cyt në gjokset e njerëzve, qoftë ai cytës prej xhindëve apo prej njerëzve.”",
+    "count": 3,
+    "source": "Kur'ani (En-Nas 114:1–6); Tirmidhiu 3575 për përsëritjen tri herë"
   },
   {
     "id": "dhikr_evening_1",
@@ -32,12 +52,32 @@
   {
     "id": "dhikr_prayer_1",
     "category": "prayer",
-    "title": "Tesbihat pas namazit",
-    "arabic": "سُبْحَانَ اللَّهِ 33x • الْحَمْدُ لِلَّهِ 33x • اللَّهُ أَكْبَرُ 33x",
-    "transliteration": "SubḥānAllāh, Alḥamdulillāh, Allāhu Akbar",
-    "translation": "I pastër e pa të meta është Allahu (33 herë); Falënderimi i takon Allahut (33 herë); Allahu është më i madhi (33 herë).",
-    "count": 99,
-    "source": "Muslimi"
+    "title": "Tesbih – SubhanAllah",
+    "arabic": "سُبْحَانَ اللَّهِ",
+    "transliteration": "SubḥānAllāh.",
+    "translation": "I pastër e pa të meta është Allahu.",
+    "count": 33,
+    "source": "Sahih Muslim 597"
+  },
+  {
+    "id": "dhikr_prayer_2",
+    "category": "prayer",
+    "title": "Tahmid – Alhamdulillah",
+    "arabic": "الْحَمْدُ لِلَّهِ",
+    "transliteration": "Alḥamdulillāh.",
+    "translation": "Falënderimi i takon Allahut.",
+    "count": 33,
+    "source": "Sahih Muslim 597"
+  },
+  {
+    "id": "dhikr_prayer_3",
+    "category": "prayer",
+    "title": "Tekbir – Allahu Akbar",
+    "arabic": "اللَّهُ أَكْبَرُ",
+    "transliteration": "Allāhu akbar.",
+    "translation": "Allahu është më i Madhi.",
+    "count": 33,
+    "source": "Sahih Muslim 597"
   },
   {
     "id": "dhikr_sleep_1",

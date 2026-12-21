@@ -89,41 +89,117 @@
     },
     {
       "id": "m_2",
-      "title": "Tre Kuleth (Ixhlas, Felek, Nas)",
-      "arabic": "",
-      "transliteration": "",
-      "translation": "Lexohen tri suret: El-Ihlas, El-Felek dhe En-Nas. Secila sure përsëritet nga tri herë.",
-      "meaning": "Tri suret e shkurtra që lexohen si dhikër mbrojtës në mëngjes.",
+      "title": "Sureja El-Ihlas",
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      "transliteration": "Qul huwa Allāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa-lam yūlad. Wa-lam yakul-lahū kufuwan aḥad.",
+      "translation": "Thuaj: “Ai, Allahu, është Një! Allahu është Ai të Cilit i drejtohet çdo krijesë për nevojat e veta. Ai as nuk lind, as nuk është i lindur, dhe askush nuk është i barabartë apo i krahasueshëm me Të.”",
+      "meaning": "Teksti i plotë i sures El-Ihlas, sipas tekstit të Kur'anit në modulin e lexuesit.",
       "benefits": [
-        "Të mjaftojnë për çdo gjë gjatë ditës"
+        "Lexohet tri herë në dhikrin e mëngjesit."
       ],
       "repetitions": 3,
       "hadith": [
         {
-          "source": "Sunan et-Tirmidhi",
+          "source": "Sunan at-Tirmidhi",
           "authenticity": "Hasan Sahih",
           "reference": "3575"
         }
       ],
       "quran": [
         {
-          "surah": "Al-Ikhlas, Al-Falaq, An-Nas",
-          "verse": "112-114"
+          "surah": "El-Ihlas",
+          "verse": "112:1–4"
         }
       ],
       "references": [
+        "Kur'ani",
         "Hisnul Muslim"
       ],
       "tags": [
-        "surat",
+        "sure",
+        "dhikër",
         "mbrojtje"
       ],
       "difficulty": "E lehtë",
       "audio": "",
-      "notes": "Përsëriten nga 3 herë secila."
+      "notes": "Përsëritet tri herë. Teksti arab dhe përkthimi janë marrë nga të dhënat ekzistuese të modulit Kur'an."
     },
     {
       "id": "m_3",
+      "title": "Sureja El-Felek",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "transliteration": "Qul aʿūdhu bi-rabbi l-falaq. Min sharri mā khalaq. Wa-min sharri ghāsiqin idhā waqab. Wa-min sharrin-naffāthāti fi l-ʿuqad. Wa-min sharri ḥāsidin idhā ḥasad.",
+      "translation": "Thuaj: “Kërkoj mbrojtje te Zoti i agimit të hershëm, prej ligësisë së gjithçkaje që Ai ka krijuar, prej ligësisë së natës kur pllakos errësira, prej ligësisë së atyre që fryjnë në nyja (magjistarëve), dhe prej ligësisë së ziliqarit kur ka zili.”",
+      "meaning": "Teksti i plotë i sures El-Felek, sipas tekstit të Kur'anit në modulin e lexuesit.",
+      "benefits": [
+        "Lexohet tri herë në dhikrin e mëngjesit."
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sunan at-Tirmidhi",
+          "authenticity": "Hasan Sahih",
+          "reference": "3575"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "El-Felek",
+          "verse": "113:1–5"
+        }
+      ],
+      "references": [
+        "Kur'ani",
+        "Hisnul Muslim"
+      ],
+      "tags": [
+        "sure",
+        "dhikër",
+        "mbrojtje"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Përsëritet tri herë. Teksti arab dhe përkthimi janë marrë nga të dhënat ekzistuese të modulit Kur'an."
+    },
+    {
+      "id": "m_4",
+      "title": "Sureja En-Nas",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+      "transliteration": "Qul aʿūdhu bi-rabbi n-nās. Maliki n-nās. Ilāhi n-nās. Min sharri l-waswāsi l-khannās. Alladhī yuwaswisu fī ṣudūri n-nās. Mina l-jinnati wa-n-nās.",
+      "translation": "Thuaj: “Kërkoj mbrojtje te Zoti i njerëzve, Sunduesi i njerëzve, Zoti i njerëzve, prej ligësisë së cytësit (shejtanit) që fshihet pas cytjes, i cili cyt në gjokset e njerëzve, qoftë ai cytës prej xhindëve apo prej njerëzve.”",
+      "meaning": "Teksti i plotë i sures En-Nas, sipas tekstit të Kur'anit në modulin e lexuesit.",
+      "benefits": [
+        "Lexohet tri herë në dhikrin e mëngjesit."
+      ],
+      "repetitions": 3,
+      "hadith": [
+        {
+          "source": "Sunan at-Tirmidhi",
+          "authenticity": "Hasan Sahih",
+          "reference": "3575"
+        }
+      ],
+      "quran": [
+        {
+          "surah": "En-Nas",
+          "verse": "114:1–6"
+        }
+      ],
+      "references": [
+        "Kur'ani",
+        "Hisnul Muslim"
+      ],
+      "tags": [
+        "sure",
+        "dhikër",
+        "mbrojtje"
+      ],
+      "difficulty": "E lehtë",
+      "audio": "",
+      "notes": "Përsëritet tri herë. Teksti arab dhe përkthimi janë marrë nga të dhënat ekzistuese të modulit Kur'an."
+    },
+    {
+      "id": "m_5",
       "title": "Sayyidul Istighfar (Zotëria i kërkimfaljeve)",
       "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
       "transliteration": "Allahumma anta Rabbi la ilaha illa ant, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata't, a'udhu bika min sharri ma sana't, abu'u laka bi-ni'matika 'alayya wa abu'u bi-dhanbi faghfir li fa-innahu la yaghfirudh-dhunuba illa ant.",
@@ -153,7 +229,7 @@
       "notes": ""
     },
     {
-      "id": "m_4",
+      "id": "m_6",
       "title": "Mbrojtja me emrin e Allahut",
       "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
       "transliteration": "Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim.",
@@ -183,7 +259,7 @@
       "notes": "Lexohet 3 herë."
     },
     {
-      "id": "m_5",
+      "id": "m_7",
       "title": "Kënaqësia me Allahun, Islamin dhe Muhamedin ﷺ",
       "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
       "transliteration": "Raditu billahi Rabban, wa bil-Islami dinan, wa bi-Muhammadin sallallahu 'alayhi wa sallama nabiyya.",
@@ -213,7 +289,7 @@
       "notes": "Lexohet 3 herë."
     },
     {
-      "id": "m_6",
+      "id": "m_8",
       "title": "Lavdërimi i Allahut (SubhanAllahi wa bihamdihi)",
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
       "transliteration": "SubhanAllahi wa bihamdihi.",
