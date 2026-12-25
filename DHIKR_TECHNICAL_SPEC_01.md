@@ -151,3 +151,34 @@ This document is a specification only. It does not authorize source-code changes
 **Publication:** NOT AUTHORIZED  
 
 **Project principle:** Religious accuracy, content integrity, and non-regression take precedence over feature quantity.
+
+
+## 9. Explicit field and counter contract addendum
+
+This addendum makes the required fields and counter semantics normative for future technical design:
+
+| Field | Required semantics |
+|---|---|
+| `authenticity_grade` | Store the assessment and its grading authority/evidence. For Quranic entries, use NOT_APPLICABLE; never fabricate a hadith grade. |
+| `counter_target` | Nullable. A positive integer only when a fixed repetition count is supported and individually approved. |
+| `counter_mode` | `FIXED_TARGET` when a verified target exists; otherwise `OPEN_ENDED`. |
+| `religious_review_status` | Per-entry lifecycle; no collection-level inheritance of approval. |
+| `content_version` | Independent content version, changed whenever approved content or its metadata is revised. |
+
+Additional counter invariants:
+
+1. A fixed target of 100 begins at 0/100.
+2. An open-ended counter has no target, percentage, or artificial completion state.
+3. Increment/decrement are manual; no automatic recitation or completion.
+4. Progress is stored locally and restored after app restart.
+5. Reset requires an explicit user action and confirmation.
+6. Counter state is stored separately from Arabic text and all source/content fields.
+7. No reward, virtue, or promised outcome is shown unless the exact claim is supported by the individually reviewed source.
+8. New counter state must be isolated from all existing Dhikr state.
+
+Protected regression contract:
+- Existing post-prayer Dhikr and its current 33-count counters remain unchanged.
+- Existing Al-Ikhlas, Al-Falaq, and An-Nas counters retain 3/3 targets and the current automatic transition behavior.
+- No shared-state refactor, reset, migration, or data rewrite may affect those counters.
+
+This addendum is a requirements record only. It does not authorize implementation or schema changes.
