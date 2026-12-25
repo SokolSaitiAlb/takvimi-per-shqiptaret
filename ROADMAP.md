@@ -81,6 +81,7 @@ Branches 02–09 are proposed names only. Do not create them until their predece
 - `docs/quran-dhikr/review/RELIGIOUS_REVIEW_CHECKLIST.md`
 - `docs/quran-dhikr/review/RELIGIOUS_REVIEW_FORMS_01.md`
 - `docs/quran-dhikr/review/RELIGIOUS_REVIEW_FORMS_02.md`
+- `docs/quran-dhikr/review/RELIGIOUS_REVIEW_FORMS_03.md`
 - `DHIKR_TECHNICAL_SPEC_01.md`
 
 ## Mandatory approval gates
