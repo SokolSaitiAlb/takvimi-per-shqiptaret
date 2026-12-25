@@ -116,3 +116,35 @@ Stop the phase and report findings if:
 - Any unexpected source/configuration change appears.
 
 **Completion rule:** A checkbox is not evidence. Link or identify the evidence supporting every completed item.
+
+
+## A2. Required content and review files
+
+- [ ] Add `docs/quran-dhikr/authenticity/AUTHENTICITY_01_DHIKR_CONTENT_SPEC.md`.
+- [ ] Add `docs/quran-dhikr/authenticity/DHIKR_AUTHENTICITY_02_CONTENT_SPEC.md`.
+- [ ] Add `docs/quran-dhikr/authenticity/DHIKR_AUTHENTICITY_03_FAMILY_RIZQ_DAILY_DUAS.md`.
+- [ ] Add `docs/quran-dhikr/review/RELIGIOUS_REVIEW_CHECKLIST.md`.
+- [ ] Add individual forms for DHK-01–06.
+- [ ] Add individual forms for SAL-01–08.
+- [ ] Add individual forms for MOR-01–06.
+- [ ] Add individual forms for DUA-01–06.
+- [ ] Add individual forms for FAM-01–02, RIZ-01–02, HOM-01, FOD-01–02, and DIF-01.
+- [ ] Verify the complete inventory contains 34 unique content IDs and 34 individual review records.
+- [ ] Ensure DUA-05 and FAM-02 are classified as Quranic text, not hadith.
+- [ ] Ensure unresolved grading, wording, and source questions remain explicitly pending.
+
+## A3. Dhikr technical-specification requirements
+
+- [ ] Define `authenticity_grade` with grading authority/source; use not-applicable for Quranic entries.
+- [ ] Define `counter_target` as a verified positive integer or null.
+- [ ] Define `counter_mode` as `FIXED_TARGET` or `OPEN_ENDED`.
+- [ ] Define `religious_review_status` per content ID.
+- [ ] Define `content_version` independently from app version.
+- [ ] A verified 100-count item starts at 0/100.
+- [ ] Unspecified-count items have no artificial target or completion percentage.
+- [ ] Counting is manual; progress persists locally.
+- [ ] Counter actions never mutate canonical Arabic text.
+- [ ] Reward/virtue claims are displayed only when supported by the individually reviewed source.
+- [ ] New counters remain isolated from existing post-prayer counters and the three-surah 3/3 auto-transition sequence.
+
+Gate 01 cannot be marked complete until the required documents and per-ID forms exist. Gate 04 cannot be passed until the technical specification is reviewed and explicitly accepted. Implementation remains blocked until separate owner authorization.
