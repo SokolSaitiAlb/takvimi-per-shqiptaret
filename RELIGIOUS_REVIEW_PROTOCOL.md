@@ -163,3 +163,30 @@ PR #35 remains DRAFT / OPEN / NOT MERGED unless explicitly changed by the projec
 **Merge / release:** NOT AUTHORIZED
 
 The governing principle is: **Religious accuracy before content quantity.**
+
+
+## 13. Required collection-specific review coverage
+
+The review package must contain individual decisions for all 34 IDs:
+
+- AUTHENTICITY.01: DHK-01–06.
+- AUTHENTICITY.02: SAL-01–08, MOR-01–06, DUA-01–06.
+- AUTHENTICITY.03: FAM-01–02, RIZ-01–02, HOM-01, FOD-01–02, DIF-01.
+
+SAL, MOR, DUA, and AUTHENTICITY.03 entries must not be approved by association with another entry. DUA-05 (Quran 20:25–28) and FAM-02 (Quran 25:74) are Quranic supplications and must be reviewed against the Quran text, not assigned hadith grading.
+
+## 14. Technical metadata and counter contract
+
+The technical record must support:
+
+- `authenticity_grade`: grading/assessment with its authority and evidence; not applicable for Quranic text.
+- `counter_target`: verified positive integer or null.
+- `counter_mode`: `FIXED_TARGET` or `OPEN_ENDED`.
+- `religious_review_status`: an individual status for each content ID.
+- `content_version`: independently versioned content record.
+
+A verified target of 100 displays 0/100 initially. An item with no prescribed count must not receive an artificial target, percentage, or completion state. Counting is manual and locally persisted. Counter interaction must not alter canonical Arabic text. No reward or virtue claim may appear unless supported by the relevant reviewed source.
+
+New counters must not alter existing post-prayer Dhikr behavior, the existing 33-count counters, or the Al-Ikhlas, Al-Falaq, and An-Nas counters and their 3/3 automatic sequence. These are protected regression boundaries.
+
+This technical contract is separate from religious review. Neither gate authorizes implementation or publication.
