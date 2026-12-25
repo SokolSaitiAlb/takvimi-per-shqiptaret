@@ -126,10 +126,12 @@ Stop the phase and report findings if:
 - [ ] Add `docs/quran-dhikr/review/RELIGIOUS_REVIEW_CHECKLIST.md`.
 - [ ] Add individual forms for DHK-01–06.
 - [ ] Add individual forms for SAL-01–08.
+- [ ] Add individual forms for AUTHENTICITY.03 entries (FAM/RIZ/HOM/FOD/DIF).
 - [ ] Add individual forms for MOR-01–06.
 - [ ] Add individual forms for DUA-01–06.
 - [ ] Add individual forms for FAM-01–02, RIZ-01–02, HOM-01, FOD-01–02, and DIF-01.
 - [ ] Verify the complete inventory contains 34 unique content IDs and 34 individual review records.
+- [ ] Verify all three individual review-form documents cover their assigned IDs.
 - [ ] Ensure DUA-05 and FAM-02 are classified as Quranic text, not hadith.
 - [ ] Ensure unresolved grading, wording, and source questions remain explicitly pending.
 
