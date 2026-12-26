@@ -29,7 +29,7 @@ fun BackupRestoreScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Kopja Rezervë & Eksporti ☁️", fontWeight = FontWeight.Bold) },
+                title = { Text("Kopja Rezervë & Eksporti", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack, modifier = Modifier.testTag("back_button")) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Mbrapa")
@@ -54,7 +54,7 @@ fun BackupRestoreScreen(
                         Text("Ruajtja e Sigurt e të Dhënave", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            "Eksportoni të gjitha shënimet, namazet e regjistruara, dhikret, progresin e Kur'anit dhe arritjet në formatet JSON, Markdown, apo CSV.",
+                            "Eksporti JSON përfshin: bookmarks, të preferuarat, shënimet e Kur'anit, sesionet aktive të dhikrit, evidencën e namazeve dhe agjërimet. Markdown eksporton bookmarks dhe shënimet; CSV eksporton evidencën e namazeve.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -136,11 +136,17 @@ fun BackupRestoreScreen(
             }
 
             item {
-                Text("Rikthimi i të Dhënave (Restore)", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                Text("Importimi i Kopjes Rezervë (Restore)", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
             }
 
             item {
                 Column {
+                    Text(
+                        "Importi i bashkon regjistrimet me të dhënat ekzistuese. Kur një regjistrim ka të njëjtin ID ose datë, ai zëvendësohet; regjistrimet e tjera lokale ruhen.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = inputJsonToRestore,
                         onValueChange = { inputJsonToRestore = it },
@@ -160,7 +166,7 @@ fun BackupRestoreScreen(
                     ) {
                         Icon(Icons.Default.Restore, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Rikthe të Dhënat")
+                        Text("Importo / Rikthe të Dhënat")
                     }
                 }
             }
