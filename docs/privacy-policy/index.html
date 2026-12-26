@@ -16,47 +16,73 @@
   <main class="page-main">
     <div class="eyebrow">Legal information</div>
     <h1>Privacy Policy</h1>
-    <p class="page-intro">This policy describes the information that Takvimi për Shqiptarët may process, how it is used, and the choices available to users.</p>
-    <p class="meta">Last updated: August 2026 · Application: Takvimi për Shqiptarët</p>
+    <p class="page-intro">This policy explains how Takvimi për Shqiptarët processes information when you use the Android application, including its local-first storage model and optional device-level services.</p>
+    <p class="meta">Last updated: December 13, 2026 · Application: Takvimi për Shqiptarët</p>
     <article class="prose">
       <h2>1. Introduction</h2>
-      <p>Takvimi për Shqiptarët (“the App”) respects your privacy and is committed to protecting your personal information. This Privacy Policy explains what information the App may collect, how it is used, and your rights regarding your data.</p>
+      <p>Takvimi për Shqiptarët (“the App”) is designed to work primarily on your device. The Android application does not require you to create an account and does not provide an in-app Firebase account, cloud synchronization, or application-managed cloud backup service.</p>
 
-      <h2>2. Information the App May Process</h2>
-      <p>Depending on the features you use and the permissions you grant, the App may process:</p>
-      <ul><li>Approximate or precise location</li><li>Prayer tracking statistics</li><li>Quran reading progress</li><li>Dhikr progress</li><li>Favorites and bookmarks</li><li>Nearby mosque and halal-place preferences</li><li>Optional user profile settings</li></ul>
+      <h2>2. Information Stored by the App</h2>
+      <p>Depending on the features you use and the information you enter, the App may create or store the following data locally on your device:</p>
+      <ul>
+        <li>Prayer preferences, locally recorded prayer activity and related statistics</li>
+        <li>Quran bookmarks, reading progress and locally saved preferences</li>
+        <li>Dhikr progress and locally stored activity</li>
+        <li>Favorites, saved places and app preferences</li>
+        <li>Cached content and other data needed for offline features</li>
+      </ul>
+      <p>The App does not send this locally stored activity to an App-operated user account or analytics backend.</p>
 
       <h2>3. Location Data</h2>
-      <p>With your permission, location may be used to calculate prayer times, determine the Qibla direction, and find nearby mosques, halal restaurants, and services. The project’s published policy states that location is not sold to third parties.</p>
+      <p>If you grant location permission, the App can use your device location to calculate prayer times, determine the Qibla direction and find nearby mosques or halal places. You can deny or revoke location permission in Android settings; some location-dependent features will then be unavailable or may require manual location selection.</p>
+      <p>When you use nearby-place search, the location or search area needed for that request may be sent to the relevant map or place-data service to return nearby results. Those requests are subject to the respective service provider's privacy practices. The App developer does not sell your location data.</p>
 
-      <h2>4. Local Storage and Offline Data</h2>
-      <p>Most application data is stored locally on your device using Room Database. Examples include prayer history, Quran bookmarks, reading progress, favorites, and downloaded offline data.</p>
+      <h2>4. Local Storage and Android Device Backup</h2>
+      <p>Application data is stored on your device, including through Android's Room database and other app storage mechanisms. The App does not offer its own account-based cloud synchronization or a separate in-app cloud backup feature.</p>
+      <p>Android's system backup is a separate operating-system feature. The current Android manifest permits Android backup, and the app's backup-rule files do not define custom exclusions. Depending on your Android version, device manufacturer, Google account and system backup settings, some app data may therefore be included in Android-managed backup or device transfer. You can review the backup controls available in your device settings. This system feature is not Firebase synchronization operated by the App.</p>
 
-      <h2>5. Optional Cloud Synchronization</h2>
-      <p>If you choose to enable cloud backup, the App may synchronize favorites, prayer statistics, reading progress, search history, and collections using your authenticated account. Cloud synchronization is optional.</p>
+      <h2>5. Third-Party Services</h2>
+      <p>The App uses or may connect to the following third-party technologies and data services for map display and nearby-place functionality:</p>
+      <ul>
+        <li>MapLibre for map rendering</li>
+        <li>OpenStreetMap data and contributors</li>
+        <li>Overpass API for geographic place queries</li>
+        <li>Nominatim for geocoding and place lookup</li>
+      </ul>
+      <p>When you use features that contact these services, they may receive technical request information such as your IP address and the location or search query needed to fulfil the request. Review the providers' own privacy notices and usage policies for details about their processing and retention practices.</p>
+      <p>The current Android application does not integrate Firebase Authentication, Firebase Cloud Firestore, Firebase Cloud Messaging, Firebase Analytics or Google Play Billing.</p>
 
-      <h2>6. Third-Party Services</h2>
-      <p>Depending on the features enabled in the App, services may include Firebase Authentication, Firebase Cloud Firestore, Firebase Cloud Messaging, Firebase Analytics, OpenStreetMap, Overpass API, Nominatim, and MapLibre. These services have their own privacy policies and terms.</p>
+      <h2>6. Analytics and Advertising</h2>
+      <p>The current Android application does not include an integrated analytics or advertising SDK and does not intentionally transmit your in-app reading, prayer or Dhikr activity to an analytics service. This statement concerns the Android app code; it does not describe independent analytics or logs that a third-party service may generate when you access that service.</p>
 
-      <h2>7. Analytics</h2>
-      <p>The project’s published policy indicates that anonymous usage statistics may be collected to improve performance, stability, and feature development. It also states that personally identifiable information is not shared for advertising purposes.</p>
+      <h2>7. Permissions</h2>
+      <p>Depending on the features you use and your Android version, the App may request:</p>
+      <ul>
+        <li>Location access for prayer-time location, Qibla-related features and nearby-place search</li>
+        <li>Notification permission for prayer and app notifications</li>
+        <li>Internet access for map/place requests and online content or services you choose to use</li>
+      </ul>
+      <p>You can manage or revoke permissions through Android settings. Revoking a permission may limit the related feature.</p>
 
-      <h2>8. Permissions</h2>
-      <p>The App may request location, notifications, and internet access. Permissions are requested when needed for the corresponding functionality. You can manage or revoke permissions through your device settings.</p>
+      <h2>8. Children's Privacy</h2>
+      <p>The App is designed as a general-purpose Islamic utility and does not require an account. The developer does not knowingly collect children's personal information through an App-operated account or analytics service. Parents or guardians should supervise device permissions and Android backup settings.</p>
 
-      <h2>9. Children's Privacy</h2>
-      <p>The project’s published policy states that the App is suitable for all ages and does not knowingly collect personal information from children.</p>
+      <h2>9. Data Security and Retention</h2>
+      <p>Locally stored app data remains on the device unless it is removed by you, the operating system, or another process with access to the device. Protect your device with an appropriate screen lock and keep Android updated. No storage or transmission method can be guaranteed to be completely secure.</p>
 
-      <h2>10. Data Security</h2>
-      <p>Reasonable technical and organizational measures are used to protect information. However, no method of internet transmission or electronic storage can be guaranteed to be completely secure.</p>
+      <h2>10. Your Choices</h2>
+      <ul>
+        <li>Manage or revoke location and notification permissions in Android settings.</li>
+        <li>Remove locally stored app data using Android app settings or uninstall the App.</li>
+        <li>Review and manage Android system backup separately in your device settings.</li>
+        <li>Choose whether to use features that contact external map, place or online-content services.</li>
+      </ul>
+      <p>Because the current App does not provide an App-operated account or cloud-sync service, there is no in-app cloud account or synchronized profile for the developer to delete.</p>
 
-      <h2>11. Your Choices and Rights</h2>
-      <p>Depending on the data and features involved, you may delete local data, disable cloud synchronization, revoke permissions, or request deletion of synchronized data.</p>
+      <h2>11. Changes to This Policy</h2>
+      <p>This policy may be updated when the App's functionality, data processing or third-party integrations change. The latest published version will be available on this website and in the project repository.</p>
 
-      <h2>12. Changes to This Policy</h2>
-      <p>This policy may be updated periodically. The latest published version will be available on this website and in the project repository.</p>
-
-      <h2>13. Contact</h2>
+      <h2>12. Contact</h2>
       <p>For privacy questions or data-related requests, contact the developer through the <a href="../support/">Support page</a> or the <a href="https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret/issues">project issue tracker</a>.</p>
       <p><strong>Developer:</strong> Sokol Saiti (Alb Kestrel)<br><strong>Project:</strong> <a href="https://github.com/SokolSaitiAlb/takvimi-per-shqiptaret">github.com/SokolSaitiAlb/takvimi-per-shqiptaret</a></p>
     </article>
