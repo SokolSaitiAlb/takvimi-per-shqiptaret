@@ -3,13 +3,12 @@ package com.example.data.repository
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import com.example.data.datastore.uiPreferencesDataStore
 import kotlinx.coroutines.flow.map
 
 class ThemePreferencesRepository(private val context: Context) {
@@ -24,14 +23,14 @@ class ThemePreferencesRepository(private val context: Context) {
         val DEFAULT_ACCENT_COLOR = Color(0xFFE2C068)
     }
 
-    val primaryColorFlow: Flow<Color> = context.userPreferencesDataStore.data
+    val primaryColorFlow: Flow<Color> = context.uiPreferencesDataStore.data
         .catch { emit(emptyPreferences()) }
         .map { prefs ->
             val hex = prefs[PRIMARY_COLOR] ?: DEFAULT_PRIMARY_HEX
             parseColor(hex, DEFAULT_PRIMARY_COLOR)
         }
 
-    val accentColorFlow: Flow<Color> = context.userPreferencesDataStore.data
+    val accentColorFlow: Flow<Color> = context.uiPreferencesDataStore.data
         .catch { emit(emptyPreferences()) }
         .map { prefs ->
             val hex = prefs[SECONDARY_COLOR] ?: DEFAULT_ACCENT_HEX
@@ -39,13 +38,13 @@ class ThemePreferencesRepository(private val context: Context) {
         }
 
     suspend fun updatePrimaryColor(colorHex: String) {
-        context.userPreferencesDataStore.edit { prefs ->
+        context.uiPreferencesDataStore.edit { prefs ->
             prefs[PRIMARY_COLOR] = colorHex
         }
     }
 
     suspend fun updateAccentColor(colorHex: String) {
-        context.userPreferencesDataStore.edit { prefs ->
+        context.uiPreferencesDataStore.edit { prefs ->
             prefs[SECONDARY_COLOR] = colorHex
         }
     }

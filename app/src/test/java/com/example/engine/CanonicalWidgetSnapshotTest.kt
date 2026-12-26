@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LocationPreferencesManager
 import com.example.data.preferences.PrayerPreferencesManager
 import com.example.data.preferences.dataStore
+import com.example.data.preferences.locationCoordinatesDataStore
 import com.example.data.preferences.prayerDataStore
 import com.example.data.repository.DatasetResolver
 import com.example.data.repository.LocationRepository
@@ -49,6 +50,7 @@ class CanonicalWidgetSnapshotTest {
     fun setUp() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         context.dataStore.edit { it.clear() }
+        context.locationCoordinatesDataStore.edit { it.clear() }
         context.prayerDataStore.edit { it.clear() }
 
         prayerRepository = PrayerRepository(context)

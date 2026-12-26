@@ -1,19 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GIT.43-A interim fail-closed policy.
+    Cloud and device-transfer allowlists remain intentionally empty until the storage split
+    and privacy tests are complete. Do not replace the sentinel with broad root/file includes.
 -->
 <data-extraction-rules>
-    <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="__git43a_backup_allowlist_not_enabled__" />
+        <exclude domain="file" path="datastore/private_profile.preferences_pb" />
+        <exclude domain="file" path="datastore/user_app_preferences.preferences_pb" />
+        <exclude domain="file" path="datastore/onboarding_prefs.preferences_pb" />
+        <exclude domain="file" path="datastore/location_settings.preferences_pb" />
+        <exclude domain="file" path="datastore/location_coordinates.preferences_pb" />
+        <exclude domain="sharedpref" path="location_prefs.xml" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <include domain="file" path="__git43a_backup_allowlist_not_enabled__" />
+        <exclude domain="file" path="datastore/private_profile.preferences_pb" />
+        <exclude domain="file" path="datastore/user_app_preferences.preferences_pb" />
+        <exclude domain="file" path="datastore/onboarding_prefs.preferences_pb" />
+        <exclude domain="file" path="datastore/location_settings.preferences_pb" />
+        <exclude domain="file" path="datastore/location_coordinates.preferences_pb" />
+        <exclude domain="sharedpref" path="location_prefs.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>
