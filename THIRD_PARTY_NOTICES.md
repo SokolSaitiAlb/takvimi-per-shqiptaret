@@ -122,3 +122,29 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 ## 5. Audit Compliance Statement
 
 All open-source dependencies have been verified for license compatibility with mobile application distribution. No copyleft GPL/AGPL dependencies are linked into the application binary.
+
+---
+
+## 6. Quranic Universal Library (QUL) Resources
+
+**Source:** Quranic Universal Library (QUL) — https://qul.tarteel.ai
+**Owner decision:** OWNER.DECISION.RELIGIOUS.QUL.01 (2026-12-26)
+**Status:** Owner-confirmed permitted for use and redistribution, subject to attribution.
+
+The application incorporates Quranic content resources sourced from QUL, including:
+
+- Uthmani Arabic Quran text (word-by-word)
+- Quran metadata (surah names, ayah, juz, hizb, rub, sajda)
+- Word morphology and root data
+- Quranic audio recitation segments
+- Albanian translations (Hasan Efendi Nahi, Sherif Ahmeti, and other sources)
+
+**Provenance note (PROVENANCE_UNRESOLVED):** The asset-loading path references `Quran/al-hasan-efendi-inline-footnotes Kurani.json` (Hasan Efendi Nahi), while historical documentation references "Sherif Ahmeti / Feti Mehdiu." This discrepancy remains unresolved. The asset filename alone does not establish definitive authorship, licensing, or redistribution rights. The source must not be presented as independently verified until provenance evidence is obtained.
+
+**Attribution requirement:** QUL resources must be attributed at the relevant point of use in the application and in this document. Specific attribution text for each resource must be established from the actual resource inventory and license evidence.
+
+**Important:** The owner's confirmation of QUL use permission is an owner-provided declaration, not an independent legal audit. Resource-specific license verification has not been performed. The owner's declaration covers intended use, not individual resource verification.
+
+**Saheeh International (English translation):** Rights holder is Noor International. Attribution strings are known but redistribution permission has not yet been obtained. Status remains HOLD_PENDING_EVIDENCE for this specific resource.
+
+**QUL licensing status:** Owner-confirmed as permitted with attribution required. Historical audit (QUL.LIC.01, 2026-12-13) recorded UNCONFIRMED — NOT CLEARED FOR REDISTRIBUTION. The owner decision (2026-12-26) supersedes this for release-gating purposes. Attribution implementation is pending.

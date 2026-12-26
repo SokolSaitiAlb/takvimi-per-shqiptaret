@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.models.HadithItem
 import com.example.ui.components.ParchmentBackground
+import com.example.ui.components.VerificationStatusBadge
 import com.example.ui.viewmodels.HadithViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,6 +48,7 @@ fun HadithDetailScreen(
     val item by viewModel.currentHadith.collectAsState()
     val isFavorite by viewModel.isFavorite.collectAsState()
     val userNote by viewModel.userNote.collectAsState()
+    val verificationStatus by viewModel.verificationStatus.collectAsState()
 
     var noteText by remember(userNote) { mutableStateOf(userNote) }
     var isEditingNote by remember { mutableStateOf(false) }
@@ -121,6 +123,8 @@ fun HadithDetailScreen(
                                 fontWeight = FontWeight.Bold
                             )
                         }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        VerificationStatusBadge(status = verificationStatus)
 
                         if (hadith.hadithNumber.isNotBlank()) {
                             Text(

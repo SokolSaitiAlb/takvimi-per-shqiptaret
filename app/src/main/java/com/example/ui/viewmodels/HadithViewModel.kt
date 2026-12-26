@@ -40,7 +40,13 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
     private val prefsManager = HadithPreferencesManager(application)
     private val repository = HadithRepository(application, prefsManager)
     private val readingProgressRepo = ReadingProgressRepository(application)
-    private val appDao = AppDatabase.getDatabase(application).appDao()
+    private val appDatabase = AppDatabase.getDatabase(application)
+    private val appDao = appDatabase.appDao()
+    private val verificationRepository: com.example.data.repository.VerificationRepository = com.example.data.repository.VerificationRepositoryImpl(
+        appDatabase.verificationHistoryDao(),
+        appDatabase.verificationStateDao(),
+        appDatabase
+    )
 
     private val _uiState = MutableStateFlow(HadithUiState())
     val uiState: StateFlow<HadithUiState> = _uiState.asStateFlow()
@@ -56,6 +62,9 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _userNote = MutableStateFlow("")
     val userNote: StateFlow<String> = _userNote.asStateFlow()
+
+    private val _verificationStatus = MutableStateFlow("NOT_VERIFIED")
+    val verificationStatus: StateFlow<String> = _verificationStatus.asStateFlow()
 
     init {
         loadOverview()
@@ -124,6 +133,17 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
 
             val note = prefsManager.getNote(item.id)
             _userNote.value = note
+
+            // Observe persisted verification status from Room (authoritative source)
+            viewModelScope.launch {
+                try {
+                    verificationRepository.getVerificationStatusFlow(item.id, "hadith").collect { status ->
+                        _verificationStatus.value = status
+                    }
+                } catch (e: Exception) {
+                    _verificationStatus.value = "NOT_VERIFIED"
+                }
+            }
 
             // Mark as read in preferences & reading progress
             prefsManager.markAsRead(item.id)

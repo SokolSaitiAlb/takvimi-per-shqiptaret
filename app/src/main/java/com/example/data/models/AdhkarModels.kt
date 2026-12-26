@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 data class AdhkarHadithRef(
     val source: String = "",
     val authenticity: String = "",
+    val authenticityTechnicalOrigin: String? = null,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null,
     val reference: String = ""
 )
 
@@ -31,7 +34,9 @@ data class AdhkarSection(
     val tags: List<String> = emptyList(),
     val difficulty: String = "E lehtë",
     val audio: String = "",
-    val notes: String = ""
+    val notes: String = "",
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @Serializable
@@ -55,7 +60,9 @@ data class AdhkarArticleContent(
     val difficulty: String = "E lehtë",
     val audio: String = "",
     val notes: String = "",
-    val favorite: Boolean = false
+    val favorite: Boolean = false,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @Serializable

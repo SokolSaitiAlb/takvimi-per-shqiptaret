@@ -127,7 +127,7 @@ class RoomMigration19To20Test {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
 
-        assertEquals(20, db.openHelper.readableDatabase.version)
+        assertEquals(23, db.openHelper.readableDatabase.version)
 
         val tables = mutableSetOf<String>()
         db.openHelper.readableDatabase.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->

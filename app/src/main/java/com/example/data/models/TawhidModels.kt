@@ -13,8 +13,10 @@ data class TawhidQuranVerse(
     val arabic: String = "",
     val translation: String = "",
     val surah: String = "",
-    val ayah: Int = 0,
-    val explanation: String = ""
+    val ayah: QuranAyahReference = QuranAyahReference(),
+    val explanation: String = "",
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @Serializable

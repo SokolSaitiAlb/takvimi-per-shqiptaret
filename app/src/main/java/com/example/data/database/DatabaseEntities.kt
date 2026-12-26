@@ -24,6 +24,14 @@ data class FavoriteEntity(
     val timestamp: Long = System.currentTimeMillis()
 )
 
+data class DhikrIncrementResult(
+    val dhikrId: String,
+    val previousCount: Int,
+    val newCount: Int,
+    val target: Int,
+    val newlyCompleted: Boolean
+)
+
 @Entity(tableName = "dhikr_sessions")
 data class DhikrSessionEntity(
     @PrimaryKey val dhikrId: String, // e.g. "subhanallah"

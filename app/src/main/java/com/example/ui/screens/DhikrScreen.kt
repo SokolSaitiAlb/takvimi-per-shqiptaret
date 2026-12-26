@@ -95,7 +95,7 @@ fun DhikrScreen(
             "default" -> listOf(
                 Dhikr("default_subhanallah", "default", "SubhanAllah", "سُبْحَانَ اللَّهِ", "SubḥanAllāh", "Lavdi i qoftë Allahut", 33, "Cikli Sunet pas Namazit"),
                 Dhikr("default_alhamdulillah", "default", "Alhamdulillah", "الْحَمْدُ لِلَّهِ", "Alḥamdulillāh", "Falënderimi i takon Allahut", 33, "Cikli Sunet pas Namazit"),
-                Dhikr("default_allahuakbar", "default", "Allahu Akbar", "اللَّهُ أَكْبَرُ", "Allāhu Akbar", "Allahu është më i Madhi", 34, "Cikli Sunet pas Namazit")
+                Dhikr("default_allahuakbar", "default", "Allahu Akbar", "اللَّهُ أَكْبَرُ", "Allāhu Akbar", "Allahu është më i Madhi", 33, "Cikli Sunet pas Namazit")
             )
             else -> viewModel.dhikrRepository.getDhikrsByCategory(selectedTab)
         }
@@ -116,7 +116,10 @@ fun DhikrScreen(
     )
 
     val activeSession = dhikrSessions.find { it.dhikrId == activeDhikr.id }
-    val activeCount = activeSession?.count ?: 0
+    val roomCount = activeSession?.count ?: 0
+    var displayCount by remember(activeDhikr.id) { mutableStateOf(roomCount) }
+    LaunchedEffect(roomCount) { displayCount = roomCount }
+    var isTransitioning by remember { mutableStateOf(false) }
     val savedTarget = activeSession?.target ?: activeDhikr.count
 
     var selectedTarget by remember(activeDhikr.id, savedTarget) { mutableStateOf(savedTarget) }
@@ -161,7 +164,7 @@ fun DhikrScreen(
                         .padding(top = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(onClick = { viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, activeCount); onBack() }) {
+                    IconButton(onClick = { viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, displayCount); onBack() }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Prapa",
@@ -227,7 +230,7 @@ fun DhikrScreen(
                         colors = CardDefaults.cardColors(containerColor = if (isCurrentCounted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface),
                         border = BorderStroke(1.dp, if (isCurrentCounted) MaterialTheme.colorScheme.primary.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                         modifier = Modifier.fillMaxWidth().clickable {
-                            viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, activeCount)
+                            viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, displayCount)
                             loadedDhikr = item
                             dhikrPrefs.lastActiveDhikrId = item.id
                             selectedTarget = item.count
@@ -282,14 +285,14 @@ fun DhikrScreen(
                         }
                     }
 
-                    val rawPercentage = if (selectedTarget > 0) (activeCount.toFloat() / selectedTarget).coerceIn(0f, 1f) else 0f
+                    val rawPercentage = if (selectedTarget > 0) (displayCount.toFloat() / selectedTarget).coerceIn(0f, 1f) else 0f
                     val percentage by animateFloatAsState(targetValue = rawPercentage, animationSpec = tween(300))
 
                     var isPressed by remember { mutableStateOf(false) }
                     val scale by animateFloatAsState(if (isPressed) 0.92f else 1f, spring(stiffness = Spring.StiffnessMedium))
 
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { if (activeCount > 0) { viewModel.decrementDhikr(activeDhikr.id, selectedTarget); triggerClickFeedback() } }) {
+                        IconButton(onClick = { if (displayCount > 0) { viewModel.decrementDhikr(activeDhikr.id, selectedTarget); triggerClickFeedback() } }) {
                             Icon(Icons.Default.Remove, "Remove")
                         }
                         Spacer(modifier = Modifier.width(20.dp))
@@ -302,21 +305,57 @@ fun DhikrScreen(
                                 .background(Brush.radialGradient(colors = listOf(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), MaterialTheme.colorScheme.surface)))
                                 .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape)
                                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                                    if (isTransitioning) return@clickable
                                     scope.launch {
+                                        isTransitioning = true
                                         isPressed = true
-                                        if (selectedTab == "default" && activeCount + 1 >= selectedTarget) {
+                                        val surahSequenceIds = listOf("dhikr_morning_2", "dhikr_morning_3", "dhikr_morning_4")
+                                        val isSurahSequence = activeDhikr.id in surahSequenceIds
+                                        if (isSurahSequence && displayCount < 3) {
+                                            val newCount = displayCount + 1
+                                            if (newCount >= 3) {
+                                                displayCount = 3
+                                                triggerClickFeedback(isMilestone = true)
+                                                viewModel.incrementDhikr(activeDhikr.id, 3)
+                                                delay(100)
+                                                viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, 3)
+                                                viewModel.resetDhikr(activeDhikr.id, 3)
+                                                val currentIndex = surahSequenceIds.indexOf(activeDhikr.id)
+                                                val nextIndex = currentIndex + 1
+                                                if (nextIndex < surahSequenceIds.size) {
+                                                    val nextId = surahSequenceIds[nextIndex]
+                                                    val nextDhikr = dbDhikrs.find { it.id == nextId }
+                                                    if (nextDhikr != null) {
+                                                        loadedDhikr = nextDhikr
+                                                        selectedTarget = nextDhikr.count
+                                                        dhikrPrefs.lastActiveDhikrId = nextDhikr.id
+                                                        Toast.makeText(context, "Kalimi në suren tjetër", Toast.LENGTH_SHORT).show()
+                                                    } else {
+                                                        Toast.makeText(context, "Gabim: Sureja tjetër nuk u gjet", Toast.LENGTH_SHORT).show()
+                                                    }
+                                                } else {
+                                                    Toast.makeText(context, "Sekuenca u përfundua", Toast.LENGTH_SHORT).show()
+                                                }
+                                            } else {
+                                                displayCount = newCount
+                                                triggerClickFeedback()
+                                                viewModel.incrementDhikr(activeDhikr.id, 3)
+                                            }
+                                        } else if (selectedTab == "default" && displayCount + 1 >= selectedTarget) {
+                                            displayCount = (displayCount + 1).coerceAtMost(selectedTarget)
                                             triggerClickFeedback(isMilestone = true)
                                             viewModel.incrementDhikr(activeDhikr.id, selectedTarget)
                                             delay(100)
-                                            viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, activeCount+1)
+                                            viewModel.endDhikrSession(activeDhikr.id, activeDhikr.title, displayCount)
                                             viewModel.resetDhikr(activeDhikr.id, selectedTarget)
                                             defaultCycleIndex = (defaultCycleIndex + 1) % 3
                                             loadedDhikr = dbDhikrs[defaultCycleIndex]
                                             selectedTarget = loadedDhikr?.count ?: 33
                                             dhikrPrefs.lastActiveDhikrId = loadedDhikr?.id
                                             Toast.makeText(context, "Sapo kaluat në dhikrin tjetër!", Toast.LENGTH_SHORT).show()
-                                        } else {
-                                            if (activeCount + 1 == selectedTarget) {
+                                        } else if (displayCount < selectedTarget) {
+                                            displayCount = (displayCount + 1).coerceAtMost(selectedTarget)
+                                            if (displayCount == selectedTarget) {
                                                 triggerClickFeedback(isMilestone = true)
                                                 Toast.makeText(context, "Synimi u arrit: ${activeDhikr.title}", Toast.LENGTH_SHORT).show()
                                             } else {
@@ -326,13 +365,14 @@ fun DhikrScreen(
                                         }
                                         delay(100)
                                         isPressed = false
+                                        isTransitioning = false
                                     }
                                 },
                             contentAlignment = Alignment.Center
                         ) {
                             CircularProgressIndicator(progress = { percentage }, modifier = Modifier.size(134.dp), color = MaterialTheme.colorScheme.primary, strokeWidth = 6.dp, trackColor = Color.Transparent)
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                AnimatedContent(targetState = activeCount, transitionSpec = { slideInVertically { height -> height } + fadeIn() togetherWith slideOutVertically { height -> -height } + fadeOut() }) { count ->
+                                AnimatedContent(targetState = displayCount, transitionSpec = { slideInVertically { height -> height } + fadeIn() togetherWith slideOutVertically { height -> -height } + fadeOut() }) { count ->
                                     Text(count.toString(), fontSize = 48.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
                                 }
                                 Text("/$selectedTarget", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -340,8 +380,8 @@ fun DhikrScreen(
                         }
 
                         Spacer(modifier = Modifier.width(20.dp))
-                        Box(modifier = Modifier.size(48.dp).clip(CircleShape).background(if (activeCount >= selectedTarget && activeCount != 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.Check, "Goal met", tint = if (activeCount >= selectedTarget && activeCount != 0) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f))
+                        Box(modifier = Modifier.size(48.dp).clip(CircleShape).background(if (displayCount >= selectedTarget && displayCount != 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.Check, "Goal met", tint = if (displayCount >= selectedTarget && displayCount != 0) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f))
                         }
                     }
                 }
