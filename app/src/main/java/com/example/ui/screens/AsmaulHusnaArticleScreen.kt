@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.viewmodels.AsmaulHusnaViewModel
+import com.example.ui.components.VerificationStatusBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -339,6 +340,8 @@ fun AsmaulHusnaArticleScreen(
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                         )
                                     }
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    VerificationStatusBadge(status = h.verificationStatus)
                                 }
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(

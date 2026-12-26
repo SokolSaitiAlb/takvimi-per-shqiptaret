@@ -41,6 +41,29 @@ interface AppDao {
     @Query("SELECT * FROM dhikr_sessions WHERE dhikrId = :dhikrId")
     suspend fun getDhikrSessionById(dhikrId: String): DhikrSessionEntity?
 
+    @Transaction
+    suspend fun atomicIncrementDhikrSession(dhikrId: String, amount: Int, target: Int): DhikrIncrementResult {
+        val existing = getDhikrSessionById(dhikrId)
+        val previousCount = existing?.count ?: 0
+        val effectiveTarget = existing?.target ?: target
+        if (amount <= 0 || effectiveTarget <= 0 || previousCount >= effectiveTarget) {
+            return DhikrIncrementResult(dhikrId, previousCount, previousCount, effectiveTarget, false)
+        }
+        val newCount = (previousCount + amount).coerceAtMost(effectiveTarget)
+        insertDhikrSession(
+            DhikrSessionEntity(
+                dhikrId = dhikrId,
+                count = newCount,
+                target = effectiveTarget,
+                isCustom = existing?.isCustom ?: false,
+                orderIndex = existing?.orderIndex ?: 0,
+                timestamp = System.currentTimeMillis()
+            )
+        )
+        val completed = previousCount < effectiveTarget && newCount == effectiveTarget
+        return DhikrIncrementResult(dhikrId, previousCount, newCount, effectiveTarget, completed)
+    }
+
     @Query("SELECT * FROM custom_dhikrs ORDER BY timestamp DESC")
     fun getAllCustomDhikrs(): Flow<List<CustomDhikrEntity>>
 

@@ -193,3 +193,20 @@ No resource may be implemented until explicit licensing evidence is obtained.
 - `app/google-services.json`: not present (unchanged from current baseline).
 - FREE.03B: preserved.
 - No commits, pushes, stashes, resets or branch switches performed.
+
+---
+
+## 15. Owner Decision Update (2026-12-26)
+
+**Decision ID:** OWNER.DECISION.RELIGIOUS.QUL.01
+**Decision date:** 2026-12-26
+
+The project owner has issued a decision that supersedes the historical UNCONFIRMED status for release-gating purposes:
+
+- QUL use and redistribution are **owner-confirmed as permitted**, subject to attribution.
+- This is an **owner-provided confirmation**, not an independent legal audit.
+- Attribution is **mandatory** at the relevant point of use and in third-party/legal notices.
+- Resource-specific license verification has **not** been performed. The owner's declaration covers intended use, not individual resource verification.
+- Historical audit findings in Sections 1-14 remain preserved as records of the state at the time of the original audit (2026-12-13).
+
+**Status update:** Historical UNCONFIRMED -- NOT CLEARED FOR REDISTRIBUTION -> Owner-confirmed PERMITTED_WITH_ATTRIBUTION (for release-gating purposes). Attribution implementation remains pending.

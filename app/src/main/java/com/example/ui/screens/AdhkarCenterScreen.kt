@@ -48,6 +48,7 @@ import com.example.data.models.AdhkarCategoryInfo
 import com.example.data.models.AdhkarSection
 import com.example.ui.components.MosqueHeader
 import com.example.ui.viewmodels.AdhkarViewModel
+import com.example.ui.components.VerificationStatusBadge
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -548,6 +549,7 @@ fun AdhkarCenterScreen(
                                         label = { Text("${h.source} (${h.authenticity})") },
                                         icon = { Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(12.dp)) }
                                     )
+                                    VerificationStatusBadge(status = h.verificationStatus)
                                 }
                                 section.quran.forEach { q ->
                                     SuggestionChip(

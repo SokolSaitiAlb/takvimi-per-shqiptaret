@@ -11,7 +11,9 @@ data class Dhikr(
     val transliteration: String,
     val translation: String,
     val count: Int,
-    val source: String
+    val source: String,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -22,7 +24,9 @@ data class Dua(
     val arabic: String,
     val transliteration: String,
     val translation: String,
-    val source: String
+    val source: String,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -33,7 +37,9 @@ data class Hadith(
     val translation: String,
     val narrator: String,
     val source: String,
-    val reference: String
+    val reference: String,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @JsonClass(generateAdapter = true)

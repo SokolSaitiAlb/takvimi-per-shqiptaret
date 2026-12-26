@@ -173,6 +173,26 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val dhikrRepository: com.example.data.repository.DhikrRepository = com.example.data.repository.DhikrRepositoryImpl(dao, assetRepository)
     val duaRepository: com.example.data.repository.DuaRepository = com.example.data.repository.DuaRepositoryImpl(assetRepository)
 
+    // Verification infrastructure (technical workflow only — NOT religious certification)
+    val verificationRepository: com.example.data.repository.VerificationRepository = com.example.data.repository.VerificationRepositoryImpl(
+        appDatabase.verificationHistoryDao(),
+        appDatabase.verificationStateDao(),
+        appDatabase
+    )
+    val verificationTransitionService: com.example.data.verification.VerificationTransitionService = com.example.data.verification.VerificationTransitionService(
+        appDatabase.verificationHistoryDao(),
+        appDatabase.verificationStateDao(),
+        appDatabase
+    )
+
+    // Verification status query (technical workflow status, NOT religious certification)
+    fun getVerificationStatusFlow(contentId: String, contentType: String): kotlinx.coroutines.flow.Flow<String> {
+        val contentKey = "$contentType:$contentId"
+        return appDatabase.verificationStateDao().getStateFlow(contentKey).map { entity ->
+            entity?.verificationStatus ?: "NOT_VERIFIED"
+        }.flowOn(Dispatchers.IO)
+    }
+
     // Room Persistence Flows
     val allBookmarks: Flow<List<BookmarkEntity>> = dao.getAllBookmarks().flowOn(Dispatchers.IO)
     val allFavorites: Flow<List<FavoriteEntity>> = dao.getAllFavorites().flowOn(Dispatchers.IO)
@@ -730,6 +750,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             dhikrRepository.incrementDhikrCount(dhikrId, 1, currentTarget)
         }
+    }
+
+    suspend fun incrementDhikrSync(dhikrId: String, currentTarget: Int): com.example.data.database.DhikrIncrementResult {
+        return dhikrRepository.incrementDhikrCount(dhikrId, 1, currentTarget)
     }
 
     fun resetDhikr(dhikrId: String, currentTarget: Int) {

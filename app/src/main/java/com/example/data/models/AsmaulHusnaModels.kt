@@ -18,7 +18,10 @@ data class AsmaulHusnaHadithItem(
     val number: String = "",
     val text: String = "",
     val explanation: String = "",
-    val authenticity: String = "Sahih"
+    val authenticity: String = "",
+    val authenticityTechnicalOrigin: String? = "model_default",
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @Serializable

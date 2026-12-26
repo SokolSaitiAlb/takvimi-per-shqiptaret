@@ -46,3 +46,34 @@
    - Configured or selected `PrayerCalculationProfile` (e.g., Muslim World League, Regional Reference, Shafi/Hanafi Asr)
 3. **Legacy Datasets:**
    Packaged `prayers_2026.json` files are classified as `SYNTHETIC_TEST_DATA`. They are isolated from the production calculation flow and must never be quietly substituted for mathematical calculations.
+
+---
+
+## 3. Quran Content Provenance (QUL)
+
+The application incorporates Quranic content from the Quranic Universal Library (QUL) and other sources.
+
+| Resource | Source | Provenance Classification | License Status | Attribution |
+|---|---|---|---|---|
+| Uthmani Arabic Quran text (word-by-word) | QUL | LICENSED_THIRD_PARTY_DATA | Owner-confirmed permitted (OWNER.DECISION.RELIGIOUS.QUL.01) | Required — pending implementation |
+| Quran metadata (surah, ayah, juz, hizb, rub, sajda) | QUL | LICENSED_THIRD_PARTY_DATA | Owner-confirmed permitted | Required — pending implementation |
+| Word morphology and root data | QUL | LICENSED_THIRD_PARTY_DATA | Owner-confirmed permitted | Required — pending implementation |
+| Quranic audio recitation segments | QUL | LICENSED_THIRD_PARTY_DATA | Owner-confirmed permitted | Required — pending implementation |
+| Albanian translations (Hasan Efendi Nahi, Sherif Ahmeti) | Various | LICENSED_THIRD_PARTY_DATA / ORIGINAL_PROJECT_DATA | Owner-confirmed permitted (QUL) | Required — pending implementation |
+| Tafsir (As-Saadi Albanian) | Tafsir Center | LICENSED_THIRD_PARTY_DATA | UNCONFIRMED (separate from QUL) | TBD |
+| Word-by-word Quran (existing) | Tanzil.net (Uthmani script) | LICENSED_THIRD_PARTY_DATA | Permission granted for religious study | Keep with source attribution |
+| Quran Reader Arabic text (details.json) | Existing assets | ORIGINAL_PROJECT_DATA / LICENSED_THIRD_PARTY_DATA | Pre-existing | Keep with source attribution |
+
+### Policy
+
+1. **QUL resources:** Owner-confirmed as permitted for use and redistribution, subject to attribution (OWNER.DECISION.RELIGIOUS.QUL.01, 2026-12-26). This is an owner-provided confirmation, not an independent legal audit. Resource-specific license verification has not been performed.
+
+2. **Attribution:** Mandatory at the relevant point of use in the application and in third-party notices. Specific attribution text must be established from the actual resource inventory and license evidence.
+
+3. **Unreviewed religious content:** Content without completed qualified review must retain NOT_VERIFIED status. The application must not claim scholarly certification or religious approval for unreviewed content.
+
+4. **Tafsir content:** The As-Saadi Albanian Tafsir is from a separate source (Tafsir Center) and is NOT covered by the QUL owner decision. Its licensing status remains UNCONFIRMED.
+
+5. **Historical audit:** QUL.LIC.01 (2026-12-13) recorded UNCONFIRMED - NOT CLEARED FOR REDISTRIBUTION. The owner decision (2026-12-26) supersedes this for release-gating purposes. Historical findings remain accurate as records of the state at the time of audit.
+
+6. **Translation provenance (PROVENANCE_UNRESOLVED):** The current asset-loading path references `Quran/al-hasan-efendi-inline-footnotes Kurani.json` (Hasan Efendi Nahi), while historical documentation references "Sherif Ahmeti / Feti Mehdiu." This discrepancy remains unresolved. The asset filename alone does not establish definitive authorship, licensing, or redistribution rights. The source must not be presented as independently verified until provenance evidence is obtained.

@@ -2,6 +2,7 @@ package com.example.data.repository
 
 import com.example.data.database.AppDao
 import com.example.data.database.DhikrSessionEntity
+import com.example.data.database.DhikrIncrementResult
 import com.example.data.models.Dhikr
 import com.example.data.models.Dua
 import com.example.data.models.Hadith
@@ -16,7 +17,7 @@ interface DhikrRepository {
     
     // Statistics & Tasbih Sessions
     fun getDhikrSessions(): Flow<List<DhikrSessionEntity>>
-    suspend fun incrementDhikrCount(dhikrId: String, amount: Int, target: Int, syncStats: Boolean = true)
+    suspend fun incrementDhikrCount(dhikrId: String, amount: Int, target: Int, syncStats: Boolean = true): DhikrIncrementResult
     suspend fun resetDhikrSession(dhikrId: String)
     suspend fun decrementDhikrCount(dhikrId: String)
     fun getDhikrHistory(): Flow<List<com.example.data.database.DhikrHistoryEntity>>
@@ -84,38 +85,28 @@ class DhikrRepositoryImpl(
         }
     }
 
-    override suspend fun incrementDhikrCount(dhikrId: String, amount: Int, target: Int, syncStats: Boolean) {
-        val currentSession = dao.getDhikrSessionById(dhikrId)
-        val currentCount = currentSession?.count ?: 0
-        dao.insertDhikrSession(
-            DhikrSessionEntity(
-                dhikrId = dhikrId,
-                count = currentCount + amount,
-                target = target,
-                isCustom = currentSession?.isCustom ?: false,
-                orderIndex = currentSession?.orderIndex ?: 0,
-                timestamp = System.currentTimeMillis()
-            )
-        )
-        
-        if (syncStats) {
+    override suspend fun incrementDhikrCount(dhikrId: String, amount: Int, target: Int, syncStats: Boolean): DhikrIncrementResult {
+        val result = dao.atomicIncrementDhikrSession(dhikrId, amount, target)
+        val actualAmount = result.newCount - result.previousCount
+        if (syncStats && actualAmount > 0) {
             val dateLabel = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
             val existingStats = dao.getDhikrStatistics(dateLabel)
             val newStats = if (existingStats != null) {
                 existingStats.copy(
-                    totalCount = existingStats.totalCount + amount,
-                    activeTimeMs = existingStats.activeTimeMs + 500L // arbitrary +500ms per click
+                    totalCount = existingStats.totalCount + actualAmount,
+                    activeTimeMs = existingStats.activeTimeMs + 500L
                 )
             } else {
                 com.example.data.database.DhikrStatisticsEntity(
                     dateLabel = dateLabel,
-                    totalCount = amount,
+                    totalCount = actualAmount,
                     sessionCount = 1,
                     activeTimeMs = 500L
                 )
             }
             dao.insertDhikrStatistics(newStats)
         }
+        return result
     }
 
     override suspend fun resetDhikrSession(dhikrId: String) {

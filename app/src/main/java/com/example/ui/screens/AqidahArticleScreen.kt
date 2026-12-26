@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import android.content.Intent
+import com.example.data.models.toDisplayString
+import com.example.ui.components.VerificationStatusBadge
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -297,11 +299,13 @@ fun AqidahArticleScreen(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "— Surah ${verse.surah}, Ajeti ${verse.ayah}",
+                                    text = "- Surah ${verse.surah}, ${verse.ayah.toDisplayString()}",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.secondary,
                                     fontWeight = FontWeight.Bold
                                 )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                VerificationStatusBadge(status = verse.verificationStatus)
                                 if (verse.explanation.isNotEmpty()) {
                                     Spacer(modifier = Modifier.height(6.dp))
                                     Text(

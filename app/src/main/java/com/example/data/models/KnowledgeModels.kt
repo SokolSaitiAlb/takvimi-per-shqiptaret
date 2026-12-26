@@ -31,7 +31,10 @@ data class KnowledgeHadith(
     val translation: String,
     val narrator: String? = null,
     val reference: String? = null,
-    val authenticity: String? = null
+    val authenticity: String? = null,
+    val authenticityTechnicalOrigin: String? = null,
+    val verificationStatus: String = "NOT_VERIFIED",
+    val verificationScope: String? = null
 )
 
 @Serializable
