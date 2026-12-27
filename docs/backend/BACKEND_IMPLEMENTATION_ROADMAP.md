@@ -69,7 +69,7 @@ The Supabase publishable key may be embedded in mobile clients. Supabase secret/
 | Phase | Work | Required output / exit gate |
 |---|---|---|
 | **BACKEND-01** | Architecture & requirements audit | Existing app/data-flow audit, owner decisions, system boundaries, risks, and unresolved questions documented. Read-only source audit complete; cloud project access mismatch remains open. |
-| **BACKEND-02** | Security & API keys audit | Verify exact Supabase project, access model, Auth providers, key types and locations, current Gradle Secrets Plugin usage, secret-scanning policy, data exposure, backup plan/retention, and operational ownership. No secrets copied into documentation. |
+| **BACKEND-02** | Security & API keys audit | PARTIAL / BLOCKED — Android configuration inspected; exact Supabase project access mismatch prevents verification of keys, Auth, RLS, Storage, Edge Functions, plan and backups. See `BACKEND-02_SECURITY_API_KEYS_AUDIT.md`. |
 | **BACKEND-03** | Database schema design | Data inventory and ownership matrix; stable cross-device IDs; user/profile schema; sync metadata; deletion tombstones; indexes, constraints, retention, migration and rollback plan. No schema deployed until reviewed. |
 | **BACKEND-04** | Authentication design | Guest-to-account migration, Google/Apple/Email flows, provider linking, session refresh/revocation, account deletion, recovery and duplicate-account handling. |
 | **BACKEND-05** | Cloud Backup & Restore design | Versioned archive contract, AES-256-GCM envelope, key hierarchy and cross-device recovery, integrity validation, upload/download lifecycle, IMPORT + ABORT semantics, export portability and failure recovery. |
@@ -169,9 +169,9 @@ Keep ignoring local `.env` files and signing credentials. This is a necessary sa
 | Owner decisions captured | COMPLETE |
 | BACKEND-01 source audit | COMPLETE WITH OPEN ITEMS |
 | Supabase project identity/access | BLOCKED — verify exact project |
-| BACKEND-02 | NOT STARTED |
+| BACKEND-02 | PARTIAL / BLOCKED — target Supabase project access unresolved |
 | Database schema changes | NOT AUTHORIZED |
 | Supabase migrations/deployments | NOT AUTHORIZED |
 | Android/iOS implementation | NOT STARTED |
 
-**Next phase:** BACKEND-02 — Security & API keys audit. It must resolve the Supabase project identity/access mismatch and the Android Secrets Gradle Plugin / environment-file dependency before any backend implementation begins.
+**Current phase:** BACKEND-02 — PARTIAL / BLOCKED. The Android Secrets Gradle Plugin / environment-file dependency has an interim safe decision; the target Supabase project identity/access mismatch remains unresolved. See `BACKEND-02_SECURITY_API_KEYS_AUDIT.md`. BACKEND-03 must not begin until BACKEND-02 is completed and accepted.
