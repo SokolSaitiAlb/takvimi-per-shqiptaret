@@ -24,6 +24,7 @@ import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -150,6 +151,13 @@ fun PrivacyPage(
                         "Securely preserve your settings and progress by opting into cloud backup. Seamlessly restore your data across all your devices with a private login. Your information is never shared."
                     },
                     testTag = "privacy_card_3"
+                )
+
+                // Declaration on the source of prayer times
+                PrivacyFeatureCard(
+                    title = stringResource(R.string.prayer_time_source_declaration_title),
+                    description = stringResource(R.string.prayer_time_source_declaration_body),
+                    testTag = "prayer_time_source_declaration_card"
                 )
             }
         }

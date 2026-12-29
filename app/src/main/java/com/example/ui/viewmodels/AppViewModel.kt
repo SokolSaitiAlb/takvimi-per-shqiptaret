@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 
+@kotlinx.coroutines.ExperimentalCoroutinesApi
 class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val app: Application = application
     val prayerPreferencesManager = com.example.data.preferences.PrayerPreferencesManager(application)
@@ -40,6 +41,20 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         com.example.data.preferences.RegionalProfileConfirmationManager(application)
     // P3.6E: the application-level repository owns the only settings collector.
     val locationRepository = com.example.di.AppDependencies.locationRepository(application)
+
+    // KMSH official prayer-time source (separate layer; does not touch the Prayer Engine).
+    val kmshPreferencesManager = com.example.data.preferences.KmshPreferencesManager(application)
+    val kmshPrayerRepository = com.example.data.kmsh.KmshPrayerRepository(
+        application, kmshPreferencesManager, com.example.data.kmsh.KmshApiClient()
+    )
+    val kmshGpsCityResolver = com.example.data.kmsh.KmshGpsCityResolver(kmshPrayerRepository)
+    val prayerTimeSource: kotlinx.coroutines.flow.StateFlow<com.example.data.kmsh.PrayerTimeSource> =
+        kmshPreferencesManager.sourceFlow.stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Eagerly, com.example.data.kmsh.PrayerTimeSource.REGIONAL_CALCULATION)
+
+    // KMSH today times (source-aware countdown support). Updated when KMSH is selected and city changes.
+    private val _kmshTodayTimes = kotlinx.coroutines.flow.MutableStateFlow<com.example.data.kmsh.KmshPrayerTimes?>(null)
+    val kmshTodayTimes: kotlinx.coroutines.flow.StateFlow<com.example.data.kmsh.KmshPrayerTimes?> =
+        _kmshTodayTimes.asStateFlow()
     // Phase 3.21: coordinator must be initialized after locationRepository.
     private val regionalProfileCoordinator =
         com.example.data.repository.RegionalProfileConfirmationCoordinator(
@@ -314,16 +329,129 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     // Engine Locator Integration
     val prayerEngine = com.example.engine.EngineLocator.getPrayerEngine(application)
+
+    // KMSH: sync today times when KMSH is selected and city changes (for source-aware countdown).
+    init {
+        viewModelScope.launch {
+            kotlinx.coroutines.flow.combine(
+                prayerTimeSource,
+                kmshPrayerRepository.citySelectionFlow
+            ) { src, city -> src to city }
+                .collect { (src, city) ->
+                    if (src != com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL || city == null) {
+                        _kmshTodayTimes.value = null
+                        return@collect
+                    }
+                    val res = kmshPrayerRepository.syncToday(city.countryCode, city.cityKey, city.cityName, city.timezone)
+                    _kmshTodayTimes.value = res.getOrNull()
+                }
+        }
+    }
+
+    // KMSH: when GPS is active and KMSH is selected, resolve the nearest supported city
+    // automatically. Only persist when the resolved city actually changes.
+    init {
+        viewModelScope.launch {
+            locationRepository.locationSettings.collect { loc ->
+                if (!loc.isLiveLocation) return@collect
+                if (prayerTimeSource.value != com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) return@collect
+                val current = kmshPrayerRepository.citySelectionFlow.firstOrNull()
+                val resolved = kmshGpsCityResolver.resolve(loc.latitude, loc.longitude)
+                if (resolved == null) return@collect
+                if (current != null && current.cityKey == resolved.key) return@collect
+                kmshPrayerRepository.saveCitySelection(
+                    com.example.data.kmsh.KmshCitySelection(
+                        countryCode = resolved.resolvedCountryCode(),
+                        cityKey = resolved.key,
+                        cityName = resolved.name,
+                        latitude = resolved.lat,
+                        longitude = resolved.lng,
+                        timezone = resolved.resolvedTimezone(),
+                        resolvedAutomatically = true,
+                        lastSyncedAt = System.currentTimeMillis()
+                    )
+                )
+                refreshAllData()
+            }
+        }
+    }
     
     val prayerState = prayerEngine.prayerState
 
     // Keep backwards compatible flows for other screens that might still use them
-    val nextPrayerName: StateFlow<String> = prayerState.map { it.nextPrayer }.stateIn(viewModelScope, SharingStarted.Lazily, "Imsaku")
-    val nextPrayerTime: StateFlow<String> = prayerState.map { it.nextPrayerTime }.stateIn(viewModelScope, SharingStarted.Lazily, "")
-    val nextPrayerCountdown: StateFlow<String> = prayerState.map { 
-        String.format(Locale.getDefault(), "%02d:%02d:%02d", it.remainingHours, it.remainingMinutes, it.remainingSeconds) 
-    }.stateIn(viewModelScope, SharingStarted.Lazily, "00:00:00")
-    val todayPrayerList: StateFlow<List<Pair<String, String?>>> = prayerState.map { it.todayPrayers }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+    // Source-aware next-prayer / countdown. When KMSH is selected, derived from KMSH times + ticker.
+    private fun kmshNextPrayerFlow(): kotlinx.coroutines.flow.Flow<Triple<String, String, String>> = kotlinx.coroutines.flow.flow {
+        while (true) {
+            val times = _kmshTodayTimes.value
+            if (times != null) {
+                val result = com.example.data.kmsh.KmshCountdownCalculator.computeNext(times)
+                if (result != null) {
+                    val (name, time, remaining) = result
+                    emit(Triple(name, time, com.example.data.kmsh.KmshCountdownCalculator.formatCountdown(remaining)))
+                } else {
+                    // Safe invalid-data state: empty strings, not "00:00:00".
+                    emit(Triple("", "", ""))
+                }
+            } else {
+                // Unavailable (no cached KMSH schedule): empty strings, never "00:00:00".
+                // "00:00:00" is ambiguous with a real zero countdown and caused a
+                // misleading hybrid UI (Regional next prayer + "0 sek").
+                emit(Triple("", "", ""))
+            }
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+
+    val nextPrayerName: StateFlow<String> = prayerTimeSource.flatMapLatest { source ->
+        if (source == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+            kmshNextPrayerFlow().map { it.first }
+        } else {
+            prayerState.map { it.nextPrayer }
+        }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, "Imsaku")
+
+    val nextPrayerTime: StateFlow<String> = prayerTimeSource.flatMapLatest { source ->
+        if (source == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+            kmshNextPrayerFlow().map { it.second }
+        } else {
+            prayerState.map { it.nextPrayerTime }
+        }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, "")
+
+    val nextPrayerCountdown: StateFlow<String> = prayerTimeSource.flatMapLatest { source ->
+        if (source == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+            kmshNextPrayerFlow().map { it.third }
+        } else {
+            prayerState.map {
+                String.format(Locale.getDefault(), "%02d:%02d:%02d", it.remainingHours, it.remainingMinutes, it.remainingSeconds)
+            }
+        }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, "")
+    val todayPrayerList: StateFlow<List<Pair<String, String?>>> = prayerTimeSource.flatMapLatest { source ->
+        if (source == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+            kmshPrayerRepository.citySelectionFlow.flatMapLatest { city ->
+                if (city == null) kotlinx.coroutines.flow.flowOf(emptyList())
+                else kotlinx.coroutines.flow.flow {
+                    val res = kmshPrayerRepository.syncToday(city.countryCode, city.cityKey, city.cityName, city.timezone)
+                    val t = res.getOrNull()
+                    if (t != null) {
+                        emit(listOf(
+                            "Fajri" to t.fajr,
+                            "Lindja" to t.sunrise,
+                            "Dreka" to t.dhuhr,
+                            "Ikindia" to t.asr,
+                            "Akshami" to t.maghrib,
+                            "Jacia" to t.isha
+                        ))
+                    } else {
+                        emit(emptyList())
+                    }
+                }
+            }
+        } else {
+            prayerState.map { it.todayPrayers }
+        }
+    }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     // Quran Media Player Engine
     private var mediaPlayer: MediaPlayer? = null
@@ -595,16 +723,42 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 return@launch
             }
 
-            // Authoritative calculation from PrayerEngine / canonical repository.
-            // PrayerEngine also refuses to calculate while location is not Ready, so a
-            // race during recovery can never reach getCanonicalContext().
-            val calculatedPrayers = try {
-                prayerEngine.getPrayerTimesForMonth(yearMonth.year, yearMonth.monthValue)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                android.util.Log.e("AppViewModel", "Unable to load month prayer data", e)
-                emptyList()
+            // Authoritative calculation. KMSH source uses the official API (no regional
+            // calculation). REGIONAL keeps the existing Prayer Engine behaviour untouched.
+            val calculatedPrayers = if (prayerTimeSource.value == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+                try {
+                    val city = kmshPrayerRepository.citySelectionFlow.firstOrNull()
+                    if (city == null) emptyList()
+                    else {
+                        val res = kmshPrayerRepository.syncMonth(city.countryCode, city.cityKey, yearMonth.year, yearMonth.monthValue)
+                        res.getOrElse { emptyList() }.map { kt ->
+                            com.example.data.models.DayPrayerTimes(
+                                date = kt.date,
+                                imsak = null,
+                                fajr = kt.fajr,
+                                sunrise = kt.sunrise,
+                                dhuhr = kt.dhuhr,
+                                asr = kt.asr,
+                                maghrib = kt.maghrib,
+                                isha = kt.isha
+                            )
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    android.util.Log.e("AppViewModel", "Unable to load KMSH month prayer data", e)
+                    emptyList()
+                }
+            } else {
+                try {
+                    prayerEngine.getPrayerTimesForMonth(yearMonth.year, yearMonth.monthValue)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    android.util.Log.e("AppViewModel", "Unable to load month prayer data", e)
+                    emptyList()
+                }
             }
 
             if (calculatedPrayers.isEmpty()) {

@@ -101,4 +101,8 @@
     <string name="methodology_source_timezone">Timezone from the coordinate resolver (offline) or the city dataset.</string>
     <string name="methodology_profile_astronomical">Astronomical (Adhan)</string>
 
+
+    <!-- Prayer time source declaration -->
+    <string name="prayer_time_source_declaration_title">Declaration on the source of prayer times</string>
+    <string name="prayer_time_source_declaration_body">Takvimi për Shqiptarët offers the choice between independent regional calculation and the official KMSH schedule.\n\nKMSH schedule: Times are taken from the official service of the Muslim Community of Albania, sourced from Diyanet, for supported cities in Albania, Kosovo and North Macedonia.\n\nRegional calculation: Times are determined by the application’s independent system, according to coordinates, method and selected regional configuration.\n\nThe user chooses the source they wish to use and can change this choice at any time from Settings.\n\nThese two sources may give differences in times. For this reason, the application presents them separately and does not combine them automatically.\n\nTakvimi për Shqiptarët aims for transparency in data sources and accuracy in their presentation. Content and times are not presented as religiously verified without a separate verification process.</string>
 </resources>

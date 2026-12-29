@@ -189,6 +189,12 @@ fun HomeScreen(
 
     // Prayer State
     val prayerState by viewModel.prayerState.collectAsStateWithLifecycle()
+    // Source-aware KMSH flows (regional when REGIONAL selected)
+    val kmshTodayPrayers by viewModel.todayPrayerList.collectAsStateWithLifecycle()
+    val kmshNextName by viewModel.nextPrayerName.collectAsStateWithLifecycle()
+    val kmshNextTime by viewModel.nextPrayerTime.collectAsStateWithLifecycle()
+    val kmshCountdown by viewModel.nextPrayerCountdown.collectAsStateWithLifecycle()
+    val prayerTimeSource by viewModel.prayerTimeSource.collectAsStateWithLifecycle()
     val monthTakvimiDays by viewModel.monthTakvimiDays.collectAsStateWithLifecycle()
     val dailyAyahPair by viewModel.dailyAyah.collectAsStateWithLifecycle()
 
@@ -225,7 +231,12 @@ fun HomeScreen(
         personalTrackerViewModel.selectDate(effectiveDate.toString())
     }
 
-    val todayPrayers = prayerState.todayPrayers
+    // Source-aware prayer list: use KMSH times when KMSH selected, else regional.
+    val todayPrayers = if (prayerTimeSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL && kmshTodayPrayers.isNotEmpty()) {
+        kmshTodayPrayers
+    } else {
+        prayerState.todayPrayers
+    }
     val displayedPrayers = remember(dayOffset, todayPrayers, offsetDayPrayers) {
         if (dayOffset == 0) {
             if (todayPrayers.isNotEmpty()) todayPrayers.map { (name, time) ->
@@ -265,9 +276,17 @@ fun HomeScreen(
         }
     }
 
-    // Obligatory Next Prayer
-    val nextName = prayerState.nextPrayer
-    val nextTime = prayerState.nextPrayerTime
+    // Obligatory Next Prayer (source-aware)
+    val nextName = if (prayerTimeSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL && kmshNextName.isNotBlank()) {
+        kmshNextName
+    } else {
+        prayerState.nextPrayer
+    }
+    val nextTime = if (prayerTimeSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL && kmshNextTime.isNotBlank()) {
+        kmshNextTime
+    } else {
+        prayerState.nextPrayerTime
+    }
     val nextObligatoryName = when (nextName) {
         "Imsaku" -> "Sabahu"
         "Lindja e Diellit" -> "Dreka"
@@ -279,10 +298,16 @@ fun HomeScreen(
         ?.takeIf { it.isNotBlank() }
         ?: displayPrayerTime(nextTime)
 
-    // Countdown formatting
-    val remH = prayerState.remainingHours
-    val remM = prayerState.remainingMinutes
-    val remS = prayerState.remainingSeconds
+    // Countdown formatting (source-aware)
+    // Use KMSH countdown only when the KMSH next-prayer state is genuinely available
+    // (next name non-blank). Otherwise fall back to the Regional countdown so we never
+    // interpret an unavailable sentinel ("") as a valid zero countdown.
+    val (remH, remM, remS) = if (prayerTimeSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL && kmshNextName.isNotBlank() && kmshCountdown.isNotBlank()) {
+        val parts = kmshCountdown.split(":")
+        Triple(parts.getOrNull(0)?.toIntOrNull() ?: 0, parts.getOrNull(1)?.toIntOrNull() ?: 0, parts.getOrNull(2)?.toIntOrNull() ?: 0)
+    } else {
+        Triple(prayerState.remainingHours, prayerState.remainingMinutes, prayerState.remainingSeconds)
+    }
     val hasResolvedNextPrayer =
         nextObligatoryName.isNotBlank() && nextObligatoryTime != MISSING_PRAYER_TIME
 
@@ -297,11 +322,11 @@ fun HomeScreen(
             if (!hasResolvedNextPrayer) {
                 MISSING_PRAYER_TIME
             } else if (remH > 0) {
-                "-$remH orë, $remM min, $remS sek"
+                "$remH orë, $remM min, $remS sek"
             } else if (remM > 0) {
-                "-$remM min, $remS sek"
+                "$remM min, $remS sek"
             } else {
-                "-$remS sek"
+                "$remS sek"
             }
         } else {
             if (dayOffset > 0) "+$dayOffset ditë" else "$dayOffset ditë"

@@ -11,6 +11,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertBookmark(bookmark: BookmarkEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertBookmarkForRestore(bookmark: BookmarkEntity)
+
     @Query("DELETE FROM bookmarks WHERE id = :id")
     suspend fun deleteBookmarkById(id: Int)
 
@@ -26,6 +29,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFavorite(favorite: FavoriteEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertFavoriteForRestore(favorite: FavoriteEntity)
+
     @Query("DELETE FROM favorites WHERE id = :id")
     suspend fun deleteFavoriteById(id: String)
 
@@ -37,6 +43,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDhikrSession(session: DhikrSessionEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertDhikrSessionForRestore(session: DhikrSessionEntity)
 
     @Query("SELECT * FROM dhikr_sessions WHERE dhikrId = :dhikrId")
     suspend fun getDhikrSessionById(dhikrId: String): DhikrSessionEntity?
@@ -69,6 +78,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCustomDhikr(customDhikr: CustomDhikrEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertCustomDhikrForRestore(customDhikr: CustomDhikrEntity)
 
     @Query("DELETE FROM custom_dhikrs WHERE id = :id")
     suspend fun deleteCustomDhikrById(id: String)
@@ -155,6 +167,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertQuranNote(note: QuranNoteEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertQuranNoteForRestore(note: QuranNoteEntity)
+
     @Query("DELETE FROM quran_notes WHERE id = :id")
     suspend fun deleteQuranNoteById(id: String)
 
@@ -174,6 +189,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertQuranHighlight(highlight: QuranHighlightEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertQuranHighlightForRestore(highlight: QuranHighlightEntity)
+
     @Query("DELETE FROM quran_highlights WHERE surahNumber = :surahNumber AND verseNumber = :verseNumber")
     suspend fun deleteQuranHighlightForAyah(surahNumber: Int, verseNumber: Int)
 
@@ -186,6 +204,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertQuranStudyProgress(progress: QuranStudyProgressEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertQuranStudyProgressForRestore(progress: QuranStudyProgressEntity)
 
     // Word Progress Queries
     @Query("SELECT * FROM word_progress")
@@ -256,6 +277,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertHifdhVerse(hifdhVerse: HifdhVerseEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertHifdhVerseForRestore(hifdhVerse: HifdhVerseEntity)
+
     @Query("DELETE FROM hifdh_verses WHERE id = :id")
     suspend fun deleteHifdhVerseById(id: String)
 
@@ -269,6 +293,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertReflection(reflection: QuranReflectionEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertReflectionForRestore(reflection: QuranReflectionEntity)
+
     @Query("DELETE FROM quran_reflections WHERE id = :id")
     suspend fun deleteReflectionById(id: String)
 
@@ -278,6 +305,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCollection(collection: QuranCollectionEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertCollectionForRestore(collection: QuranCollectionEntity)
 
     @Query("DELETE FROM quran_collections WHERE id = :id")
     suspend fun deleteCollectionById(id: String)
@@ -291,6 +321,9 @@ interface AppDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCollectionItem(item: CollectionItemEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertCollectionItemForRestore(item: CollectionItemEntity)
+
     @Query("DELETE FROM quran_collection_items WHERE collectionId = :collectionId AND surahNumber = :surahNumber AND verseNumber = :verseNumber")
     suspend fun deleteCollectionItem(collectionId: String, surahNumber: Int, verseNumber: Int)
 
@@ -303,6 +336,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertStudyPlan(plan: QuranStudyPlanEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertStudyPlanForRestore(plan: QuranStudyPlanEntity)
 
     @Query("UPDATE quran_study_plans SET isActive = 0 WHERE id != :activeId")
     suspend fun deactivateOtherStudyPlans(activeId: String)
@@ -326,6 +362,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPrayerProgress(progress: PrayerProgressEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertPrayerProgressForRestore(progress: PrayerProgressEntity)
 
     @Query("SELECT * FROM app_statistics WHERE id = :id LIMIT 1")
     suspend fun getAppStatistics(id: String = "global_stats"): AppStatisticsEntity?
@@ -361,6 +400,9 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFastingLog(log: FastingLogEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertFastingLogForRestore(log: FastingLogEntity)
 
     @Query("DELETE FROM fasting_logs WHERE date = :date")
     suspend fun deleteFastingLog(date: String)

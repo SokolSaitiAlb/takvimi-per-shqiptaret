@@ -123,4 +123,9 @@
     <string name="community_channel_coming_soon">Së shpejti</string>
     <string name="community_hub_footer">Lidhjet do të aktivizohen kur kanalet zyrtare të krijohen dhe të verifikohen.</string>
     <string name="community_discuss_button">Diskuto me komunitetin</string>
-    <string name="community_channel_active">Aktiv</string>`n</resources>
+    <string name="community_channel_active">Aktiv</string>
+
+    <!-- Prayer time source declaration -->
+    <string name="prayer_time_source_declaration_title">Deklaratë për burimin e kohëve të namazit</string>
+    <string name="prayer_time_source_declaration_body">Takvimi për Shqiptarët ofron mundësinë e zgjedhjes ndërmjet llogaritjes së pavarur rajonale dhe orarit zyrtar të KMSH-së.\n\nOrari KMSH: Kohët merren nga shërbimi zyrtar i Komunitetit Mysliman të Shqipërisë, me burim Diyanet, për qytetet e mbështetura në Shqipëri, Kosovë dhe Maqedoni të Veriut.\n\nLlogaritja rajonale: Kohët përcaktohen nga sistemi i pavarur i aplikacionit, sipas koordinatave, metodës dhe konfigurimit rajonal të zgjedhur.\n\nPërdoruesi zgjedh vetë burimin që dëshiron të përdorë dhe mund ta ndryshojë këtë zgjedhje në çdo kohë nga Cilësimet.\n\nKëto dy burime mund të japin dallime në orare. Për këtë arsye, aplikacioni i paraqet veçmas dhe nuk i kombinon automatikisht.\n\nTakvimi për Shqiptarët synon transparencë në burimin e të dhënave dhe saktësi në paraqitjen e tyre. Përmbajtja dhe oraret nuk paraqiten si të verifikuara fetarisht pa një proces të veçantë verifikimi.</string>
+</resources>

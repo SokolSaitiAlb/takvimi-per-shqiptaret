@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.kmsh.KmshCity
 import com.example.data.repository.CityLocation
 import com.example.ui.components.cosmetics.TakvimiAvatar
 import com.example.ui.components.cosmetics.TakvimiProfileBackground
@@ -567,6 +568,145 @@ fun SettingsScreen(
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                             ) {
                                 Text("Cilësimet e GPS", textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // KMSH official prayer-time source selection (separate from location).
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    val kmshCity by viewModel.kmshPrayerRepository.citySelectionFlow.collectAsState(initial = null)
+                    val kmshSource by viewModel.prayerTimeSource.collectAsState()
+                    val lastSynced = kmshCity?.lastSyncedAt?.let { java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault()).format(java.util.Date(it)) }
+
+                    // Manual KMSH city picker state
+                    var kmshCities by remember { mutableStateOf<List<KmshCity>>(emptyList()) }
+                    var kmshCitiesLoading by remember { mutableStateOf(false) }
+                    var kmshCitiesError by remember { mutableStateOf<String?>(null) }
+                    var cityDropdownExpanded by remember { mutableStateOf(false) }
+
+                    // Load KMSH city catalogue when KMSH is selected
+                    LaunchedEffect(kmshSource) {
+                        if (kmshSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+                            kmshCitiesLoading = true
+                            kmshCitiesError = null
+                            val res = viewModel.kmshPrayerRepository.fetchCities(null)
+                            kmshCitiesLoading = false
+                            if (res.isSuccess) {
+                                kmshCities = res.getOrThrow()
+                            } else {
+                                kmshCitiesError = "Nuk u ngarkuan qytetet KMSH."
+                            }
+                        }
+                    }
+
+                    com.example.ui.components.PrayerTimeSourceSection(
+                        selectedSource = kmshSource,
+                        kmshCityName = kmshCity?.cityName,
+                        kmshTimezone = kmshCity?.timezone,
+                        kmshLastSynced = lastSynced,
+                        onSourceSelected = { newSource ->
+                            scope.launch {
+                                viewModel.kmshPrayerRepository.setSource(newSource)
+                                if (newSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL && kmshCity == null) {
+                                    // Try GPS auto-resolution if GPS is active.
+                                    if (locationSettings.isLiveLocation) {
+                                        val resolved = viewModel.kmshGpsCityResolver.resolve(
+                                            locationSettings.latitude, locationSettings.longitude
+                                        )
+                                        if (resolved != null) {
+                                            viewModel.kmshPrayerRepository.saveCitySelection(
+                                                com.example.data.kmsh.KmshCitySelection(
+                                                    countryCode = resolved.resolvedCountryCode(),
+                                                    cityKey = resolved.key,
+                                                    cityName = resolved.name,
+                                                    latitude = resolved.lat,
+                                                    longitude = resolved.lng,
+                                                    timezone = resolved.resolvedTimezone(),
+                                                    resolvedAutomatically = true,
+                                                    lastSyncedAt = System.currentTimeMillis()
+                                                )
+                                            )
+                                        }
+                                    }
+                                }
+                                viewModel.refreshAllData()
+                            }
+                        }
+                    )
+
+                    // Manual KMSH city picker (shown when KMSH selected)
+                    if (kmshSource == com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) {
+                        Spacer(Modifier.height(12.dp))
+                        if (kmshCitiesLoading) {
+                            CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                        } else if (kmshCitiesError != null) {
+                            Text(kmshCitiesError!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                            Spacer(Modifier.height(4.dp))
+                            TextButton(onClick = {
+                                scope.launch {
+                                    kmshCitiesLoading = true
+                                    kmshCitiesError = null
+                                    val res = viewModel.kmshPrayerRepository.fetchCities(null)
+                                    kmshCitiesLoading = false
+                                    if (res.isSuccess) {
+                                        kmshCities = res.getOrThrow()
+                                    } else {
+                                        kmshCitiesError = "Nuk u ngarkuan qytetet KMSH."
+                                    }
+                                }
+                            }) { Text("Provo përsëri") }
+                        } else if (kmshCities.isEmpty()) {
+                            Text("Nuk u gjet asnjë qytet KMSH.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        } else {
+                            // City dropdown
+                            ExposedDropdownMenuBox(
+                                expanded = cityDropdownExpanded,
+                                onExpandedChange = { cityDropdownExpanded = it }
+                            ) {
+                                OutlinedTextField(
+                                    value = kmshCity?.cityName ?: "Zgjidhni qytetin",
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    label = { Text("Qyteti KMSH") },
+                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = cityDropdownExpanded) },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .menuAnchor()
+                                )
+                                ExposedDropdownMenu(
+                                    expanded = cityDropdownExpanded,
+                                    onDismissRequest = { cityDropdownExpanded = false }
+                                ) {
+                                    kmshCities.forEach { city ->
+                                        DropdownMenuItem(
+                                            text = { Text("${city.name} (${city.resolvedCountryCode().uppercase()})") },
+                                            onClick = {
+                                                cityDropdownExpanded = false
+                                                scope.launch {
+                                                    viewModel.kmshPrayerRepository.saveCitySelection(
+                                                        com.example.data.kmsh.KmshCitySelection(
+                                                            countryCode = city.resolvedCountryCode(),
+                                                            cityKey = city.key,
+                                                            cityName = city.name,
+                                                            latitude = city.lat,
+                                                            longitude = city.lng,
+                                                            timezone = city.resolvedTimezone(),
+                                                            resolvedAutomatically = false,
+                                                            lastSyncedAt = System.currentTimeMillis()
+                                                        )
+                                                    )
+                                                    viewModel.refreshAllData()
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
