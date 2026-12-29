@@ -65,8 +65,18 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
 
             // 1. Reuse the shared balanced-power LocationProvider API: cached fix first,
             // then a single fresh balanced fix. No high-accuracy request or geocoding wait.
-            val loc = locationProvider.getLastKnownLocation()
-                ?: locationProvider.getCurrentBalancedLocation()
+            val lastKnownLocation = locationProvider.getLastKnownLocation()
+            val nowMillis = System.currentTimeMillis()
+            val cachedFixIsFresh = lastKnownLocation != null &&
+                lastKnownLocation.time > 0L &&
+                nowMillis >= lastKnownLocation.time &&
+                nowMillis - lastKnownLocation.time <= 30 * 60 * 1000L &&
+                (!lastKnownLocation.hasAccuracy() || lastKnownLocation.accuracy <= 200f)
+            val loc = if (cachedFixIsFresh) {
+                lastKnownLocation
+            } else {
+                locationProvider.getCurrentBalancedLocation() ?: lastKnownLocation
+            }
 
             val (userLat, userLng, defaultCountry) = if (loc != null) {
                 val country = detectCountryFromCoords(loc.latitude, loc.longitude)
