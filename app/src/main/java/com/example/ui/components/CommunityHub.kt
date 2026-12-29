@@ -234,23 +234,14 @@ fun CommunityChannelRow(channel: CommunityChannel, onClick: () -> Unit) {
         )
     }
 }fun openCommunityUrl(context: android.content.Context, url: String) {
-    val parsedUri = Uri.parse(url)
-    val whatsappIntent = Intent(Intent.ACTION_VIEW, parsedUri).apply {
-        setPackage("com.whatsapp")
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+        addCategory(Intent.CATEGORY_BROWSABLE)
     }
     try {
-        context.startActivity(whatsappIntent)
-    } catch (e: ActivityNotFoundException) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
-        } catch (ignored: Exception) {
-            // No compatible handler; ignore safely.
-        }
-    } catch (e: Exception) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
-        } catch (ignored: Exception) {
-            // No compatible handler; ignore safely.
-        }
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        // No browser or app can handle this verified URL.
+    } catch (_: Exception) {
+        // External navigation must never crash the app.
     }
 }
