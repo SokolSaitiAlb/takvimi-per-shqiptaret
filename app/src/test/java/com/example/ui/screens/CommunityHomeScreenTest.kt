@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performScrollToNode
@@ -109,10 +110,12 @@ class CommunityHomeScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("community_channel_facebook_group").assertExists()
-        composeRule.onNodeWithTag("community_channel_instagram").assertExists()
-        composeRule.onNodeWithTag("community_channel_tiktok").assertExists()
-        composeRule.onNodeWithTag("community_channel_youtube").assertExists()
+        listOf("facebook_group", "instagram", "tiktok", "youtube").forEach { id ->
+            composeRule.onNodeWithTag("community_channel_$id")
+                .assertExists()
+                .assertIsNotEnabled()
+                .performClick()
+        }
         composeRule.runOnIdle { assertEquals(0, openCount) }
     }
 
