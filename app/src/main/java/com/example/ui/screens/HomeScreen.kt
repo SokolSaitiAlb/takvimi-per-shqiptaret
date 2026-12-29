@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import android.content.res.Configuration
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -43,6 +45,7 @@ import com.example.data.models.DayPrayerTimes
 import com.example.data.models.PrayerStatus
 import com.example.data.models.PrayerType
 import com.example.engine.MoonPhaseEngine
+import com.example.ui.components.AkshamiQuickSheet
 import com.example.ui.components.PersonalTrackerCard
 import com.example.ui.components.PrayerStatusDialog
 import com.example.ui.components.places.SmartPrayerIntegrationCard
@@ -52,6 +55,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.example.ui.viewmodels.AkshamiQuickViewModel
 import com.example.ui.viewmodels.AppViewModel
 import com.example.ui.viewmodels.MosqueViewModel
 import com.example.ui.viewmodels.PrayerTrackerViewModel
@@ -157,6 +161,13 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     val activeZoneId = viewModel.prayerEngine.getEffectiveZoneId()
+    val akshamiQuickViewModel: AkshamiQuickViewModel = viewModel()
+    val akshamiQuickUiState by akshamiQuickViewModel.uiState.collectAsStateWithLifecycle()
+    var showAkshamiQuickSheet by remember { mutableStateOf(false) }
+
+    LaunchedEffect(viewModel.locationProvider) {
+        akshamiQuickViewModel.attachLocationProvider(viewModel.locationProvider)
+    }
 
     // Canonical City Selection
     val selectedCityId by viewModel.citySelectionRepository.selectedCityIdFlow.collectAsStateWithLifecycle(initialValue = "prishtina")
@@ -434,6 +445,10 @@ fun HomeScreen(
         onEventClick = { category, routeId -> onNavigateToArticle(category, routeId) },
         onRamadanKnowledgeClick = onNavigateToRamadanKnowledge,
         onMasjidsClick = onNavigateToMasjids,
+        onAkshamiQuickSheetClick = {
+            showAkshamiQuickSheet = true
+            akshamiQuickViewModel.refreshNearestMosque()
+        },
         onLibraryClick = { onNavigateToTab("library") },
         onQuranClick = { onNavigateToTab("quran") },
         onTrackerNodeClick = { prayerType -> personalTrackerViewModel.onPrayerNodeClicked(prayerType) },
@@ -455,6 +470,42 @@ fun HomeScreen(
         date = effectiveDate,
         modifier = modifier
     )
+
+    if (showAkshamiQuickSheet) {
+        val context = LocalContext.current
+        AkshamiQuickSheet(
+            uiState = akshamiQuickUiState,
+            countdownText = uiState.countdownText,
+            personalTrackerState = personalTrackerUiState.dailyPrayerState,
+            onPrayerNodeClick = { prayerType ->
+                personalTrackerViewModel.onPrayerNodeClicked(prayerType)
+            },
+            onViewTrackerClick = {
+                showAkshamiQuickSheet = false
+                onNavigateToTab("tracking")
+            },
+            onRefreshLocation = { akshamiQuickViewModel.refreshNearestMosque() },
+            onNavigate = { mosque ->
+                val walkingUri = Uri.parse(
+                    "google.navigation:q=${mosque.mosqueLatitude},${mosque.mosqueLongitude}&mode=w"
+                )
+                val mapsIntent = Intent(Intent.ACTION_VIEW, walkingUri)
+                    .setPackage("com.google.android.apps.maps")
+                if (mapsIntent.resolveActivity(context.packageManager) != null) {
+                    context.startActivity(mapsIntent)
+                } else {
+                    val webWalkingUri = Uri.parse(
+                        "https://www.google.com/maps/dir/?api=1&destination=${mosque.mosqueLatitude},${mosque.mosqueLongitude}&travelmode=walking"
+                    )
+                    val fallbackIntent = Intent(Intent.ACTION_VIEW, webWalkingUri)
+                    if (fallbackIntent.resolveActivity(context.packageManager) != null) {
+                        context.startActivity(fallbackIntent)
+                    }
+                }
+            },
+            onDismiss = { showAkshamiQuickSheet = false }
+        )
+    }
 }
 
 /**
@@ -477,6 +528,7 @@ fun HomeScreenContent(
     onEventClick: (String, String) -> Unit = { _, _ -> },
     onRamadanKnowledgeClick: () -> Unit = {},
     onMasjidsClick: () -> Unit = {},
+    onAkshamiQuickSheetClick: () -> Unit = onMasjidsClick,
     onLibraryClick: () -> Unit = {},
     onQuranClick: () -> Unit = {},
     onTrackerNodeClick: (PrayerType) -> Unit = {},
@@ -663,7 +715,8 @@ fun HomeScreenContent(
                     distanceMeters = uiState.nearestMosqueDistanceMeters,
                     walkingTimeMinutes = uiState.nearestMosqueWalkingMinutes,
                     isLoading = uiState.isMosqueLoading,
-                    onNavigate = onMasjidsClick
+                    onNavigate = onMasjidsClick,
+                    onOpenQuickSheet = onAkshamiQuickSheetClick
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
