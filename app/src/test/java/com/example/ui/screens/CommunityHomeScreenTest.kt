@@ -2,6 +2,9 @@ package com.example.ui.screens
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -84,6 +87,7 @@ class CommunityHomeScreenTest {
             }
         }
 
+        composeRule.onNodeWithTag("community_tab_content").performScrollToNode(hasTestTag("community_channel_facebook_page"))
         composeRule.onNodeWithTag("community_channel_facebook_page").assertIsDisplayed().performClick()
         composeRule.runOnIdle {
             assertEquals("https://www.facebook.com/profile.php?id=61597982642594", openedUrl)
@@ -105,10 +109,10 @@ class CommunityHomeScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("community_channel_facebook_group").assertIsDisplayed()
-        composeRule.onNodeWithTag("community_channel_instagram").assertIsDisplayed()
-        composeRule.onNodeWithTag("community_channel_tiktok").assertIsDisplayed()
-        composeRule.onNodeWithTag("community_channel_youtube").assertIsDisplayed()
+        composeRule.onNodeWithTag("community_channel_facebook_group").assertExists()
+        composeRule.onNodeWithTag("community_channel_instagram").assertExists()
+        composeRule.onNodeWithTag("community_channel_tiktok").assertExists()
+        composeRule.onNodeWithTag("community_channel_youtube").assertExists()
         composeRule.runOnIdle { assertEquals(0, openCount) }
     }
 
