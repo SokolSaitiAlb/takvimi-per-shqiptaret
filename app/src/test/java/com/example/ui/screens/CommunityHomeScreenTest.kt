@@ -69,4 +69,47 @@ class CommunityHomeScreenTest {
             assertEquals(1, challengeCalls)
         }
     }
+    @Test
+    fun facebookFanpageIsDisplayedAndOpensTheVerifiedUrl() {
+        var openedUrl: String? = null
+        composeRule.setContent {
+            MaterialTheme {
+                CommunityHomeScreen(
+                    onBack = {},
+                    onNavigateToQuran = {},
+                    onNavigateToHadith = {},
+                    onNavigateToChallenges = {},
+                    onOpenCommunityUrl = { openedUrl = it }
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("community_channel_facebook_page").assertIsDisplayed().performClick()
+        composeRule.runOnIdle {
+            assertEquals("https://www.facebook.com/profile.php?id=61597982642594", openedUrl)
+        }
+    }
+
+    @Test
+    fun disabledSocialChannelsDoNotOpenExternalUrls() {
+        var openCount = 0
+        composeRule.setContent {
+            MaterialTheme {
+                CommunityHomeScreen(
+                    onBack = {},
+                    onNavigateToQuran = {},
+                    onNavigateToHadith = {},
+                    onNavigateToChallenges = {},
+                    onOpenCommunityUrl = { openCount++ }
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("community_channel_facebook_group").assertIsDisplayed()
+        composeRule.onNodeWithTag("community_channel_instagram").assertIsDisplayed()
+        composeRule.onNodeWithTag("community_channel_tiktok").assertIsDisplayed()
+        composeRule.onNodeWithTag("community_channel_youtube").assertIsDisplayed()
+        composeRule.runOnIdle { assertEquals(0, openCount) }
+    }
+
 }
