@@ -41,13 +41,22 @@ class CommunityHubTest {
     }
 
     @Test
-    fun otherFiveChannelsDisabledWithNullUrls() {
-        val others = channels.filter { it.id != "whatsapp" }
-        assertEquals(5, others.size)
-        others.forEach { ch ->
-            assertFalse(ch.enabled)
-            assertNull(ch.url)
-            assertEquals("Së shpejti", ch.status)
+    fun facebookFanpageIsActiveWithExactUserProvidedUrl() {
+        val facebookPage = channels.first { it.id == "facebook_page" }
+        assertTrue(facebookPage.enabled)
+        assertEquals("https://www.facebook.com/profile.php?id=61597982642594", facebookPage.url)
+        assertEquals("Aktiv", facebookPage.status)
+    }
+
+    @Test
+    fun remainingFourChannelsStayDisabledWithNullUrls() {
+        val inactiveIds = setOf("facebook_group", "instagram", "tiktok", "youtube")
+        val inactive = channels.filter { it.id in inactiveIds }
+        assertEquals(4, inactive.size)
+        inactive.forEach { channel ->
+            assertFalse(channel.enabled)
+            assertNull(channel.url)
+            assertEquals("Së shpejti", channel.status)
         }
     }
 
@@ -60,6 +69,7 @@ class CommunityHubTest {
     fun openCommunityUrlDoesNotCrash() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         openCommunityUrl(context, "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy")
-        // No exception expected.
+        openCommunityUrl(context, "https://www.facebook.com/profile.php?id=61597982642594")
+        // No exception expected for either verified external destination.
     }
 }
