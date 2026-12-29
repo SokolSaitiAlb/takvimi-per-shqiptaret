@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -89,9 +90,9 @@ fun defaultCommunityChannels(
         title = facebookPageTitle,
         description = facebookPageDescription,
         icon = Icons.Default.Tag,
-        url = null,
-        enabled = false,
-        status = comingSoon
+        url = "https://www.facebook.com/profile.php?id=61597982642594",
+        enabled = true,
+        status = active
     ),
     CommunityChannel(
         id = "instagram",
@@ -197,13 +198,14 @@ fun CommunityHub(
 }
 
 @Composable
-private fun CommunityChannelRow(channel: CommunityChannel, onClick: () -> Unit) {
+fun CommunityChannelRow(channel: CommunityChannel, onClick: () -> Unit) {
     val rowDescription = "${channel.title}: ${channel.description}. ${channel.status}"
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (channel.enabled) Modifier.clickable { onClick() } else Modifier)
-            .semantics { contentDescription = rowDescription },
+            .clickable(enabled = channel.enabled, onClick = onClick)
+            .semantics { contentDescription = rowDescription }
+            .testTag("community_channel_${channel.id}"),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
