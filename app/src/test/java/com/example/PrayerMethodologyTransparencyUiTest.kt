@@ -123,6 +123,15 @@ class PrayerMethodologyTransparencyUiTest {
     }
 
     @Test
+    fun showsKmsHSourceAndHonestPendingSyncState() {
+        render()
+        composeTestRule.onNodeWithTag("methodology_kmsh_card").assertExists()
+        composeTestRule.onNodeWithText("Official KMSH timetable").assertExists()
+        composeTestRule.onNodeWithTag("methodology_kmsh_status").assertTextEquals("Technical integration in preparation")
+        composeTestRule.onNodeWithText("No active synchronization").assertExists()
+    }
+
+    @Test
     fun profileFactoryMatchesMethod() {
         val p = PrayerCalculationProfile.fromSettingsName("Regional Reference (Kosova)")
         assertTrue(p.fajrAngle == 18.0 && p.ishaAngle == 16.5)

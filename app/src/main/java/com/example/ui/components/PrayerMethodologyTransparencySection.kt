@@ -53,6 +53,15 @@ fun PrayerMethodologyTransparencySection(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.methodology_sources_and_methodology_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.testTag("methodology_overall_title")
+        )
+        SectionHeading(stringResource(R.string.methodology_astronomical_section_title))
+
 
         // 1. Active configuration
         Card(
@@ -187,7 +196,72 @@ fun PrayerMethodologyTransparencySection(
                 Text(stringResource(R.string.methodology_source_timezone), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("methodology_source_timezone"))
             }
         }
+
+        // KMSH is an approved source, but its live API integration is not yet present in this build.
+        SectionHeading(stringResource(R.string.methodology_kmsh_section_title))
+        Card(
+            modifier = Modifier.fillMaxWidth().testTag("methodology_kmsh_card"),
+            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            Column(Modifier.padding(14.dp)) {
+                Text(
+                    stringResource(R.string.methodology_kmsh_status_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.methodology_kmsh_status_pending),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.testTag("methodology_kmsh_status")
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.methodology_kmsh_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                ParamRow(
+                    stringResource(R.string.methodology_kmsh_city_label),
+                    locationSettings.locality ?: locationSettings.city,
+                    explain = stringResource(R.string.methodology_kmsh_city_explain)
+                )
+                ParamRow(
+                    stringResource(R.string.methodology_kmsh_sync_label),
+                    stringResource(R.string.methodology_kmsh_sync_unavailable),
+                    explain = stringResource(R.string.methodology_kmsh_sync_explain)
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.methodology_kmsh_architecture_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    stringResource(R.string.methodology_kmsh_architecture_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
+}
+
+@Composable
+private fun SectionHeading(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+    )
 }
 
 @Composable

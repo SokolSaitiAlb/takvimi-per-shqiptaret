@@ -123,4 +123,17 @@
     <string name="community_channel_coming_soon">Së shpejti</string>
     <string name="community_hub_footer">Lidhjet do të aktivizohen kur kanalet zyrtare të krijohen dhe të verifikohen.</string>
     <string name="community_discuss_button">Diskuto me komunitetin</string>
-    <string name="community_channel_active">Aktiv</string>`n</resources>
+    <string name="community_channel_active">Aktiv</string>`n    <string name="methodology_sources_and_methodology_title">Burimet dhe metodologjia e orareve të namazit</string>
+    <string name="methodology_astronomical_section_title">Llogaritja astronomike</string>
+    <string name="methodology_kmsh_section_title">Orari zyrtar KMSH</string>
+    <string name="methodology_kmsh_status_title">Gjendja e integrimit</string>
+    <string name="methodology_kmsh_status_pending">Integrimi teknik në përgatitje</string>
+    <string name="methodology_kmsh_description">KMSH ka miratuar përdorimin e API-së së orareve të namazit për qytetet që mbështet në Shqipëri, Kosovë dhe Maqedoninë e Veriut. Aplikacioni do ta identifikojë qartë KMSH-në si burim të këtyre të dhënave. Lidhja me API-në nuk është aktivizuar ende në këtë version.</string>
+    <string name="methodology_kmsh_city_label">Qyteti i zgjedhur</string>
+    <string name="methodology_kmsh_city_explain">Disponueshmëria e orarit zyrtar varet nga lista e qyteteve që ofron API-ja e KMSH-së.</string>
+    <string name="methodology_kmsh_sync_label">Sinkronizimi i fundit</string>
+    <string name="methodology_kmsh_sync_unavailable">Nuk ka sinkronizim aktiv</string>
+    <string name="methodology_kmsh_sync_explain">Nuk shfaqet datë sinkronizimi derisa serveri të marrë dhe të ruajë me sukses të dhënat nga API-ja.</string>
+    <string name="methodology_kmsh_architecture_title">Si do të funksionojë sinkronizimi automatik</string>
+    <string name="methodology_kmsh_architecture_description">Serveri do të marrë oraret nga API-ja e KMSH-së, do të kontrollojë dhe ruajë të dhënat e vlefshme, ndërsa aplikacioni do t’i marrë nga serveri dhe do t’i ruajë në memorien lokale për përdorim pa internet. Kredencialet e API-së nuk do të vendosen në aplikacion. Ky proces është planifikuar, por ende nuk është aktiv.</string>
+</resources>

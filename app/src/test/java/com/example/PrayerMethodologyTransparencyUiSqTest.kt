@@ -40,5 +40,10 @@ class PrayerMethodologyTransparencyUiSqTest {
         composeTestRule.onNodeWithText("Metoda aktuale").assertExists()
         composeTestRule.onNodeWithText("APROKSIMIM (JO ZYRTARE)").assertExists()
         composeTestRule.onNodeWithText("Burimet dhe provenienca").assertExists()
+        composeTestRule.onNodeWithText("Burimet dhe metodologjia e orareve të namazit").assertExists()
+        composeTestRule.onNodeWithText("Llogaritja astronomike").assertExists()
+        composeTestRule.onNodeWithText("Orari zyrtar KMSH").assertExists()
+        composeTestRule.onNodeWithText("Integrimi teknik në përgatitje").assertExists()
+        composeTestRule.onNodeWithText("Nuk ka sinkronizim aktiv").assertExists()
     }
 }

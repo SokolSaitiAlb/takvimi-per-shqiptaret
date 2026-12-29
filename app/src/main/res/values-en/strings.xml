@@ -101,4 +101,17 @@
     <string name="methodology_source_timezone">Timezone from the coordinate resolver (offline) or the city dataset.</string>
     <string name="methodology_profile_astronomical">Astronomical (Adhan)</string>
 
+    <string name="methodology_sources_and_methodology_title">Prayer time sources and methodology</string>
+    <string name="methodology_astronomical_section_title">Astronomical calculation</string>
+    <string name="methodology_kmsh_section_title">Official KMSH timetable</string>
+    <string name="methodology_kmsh_status_title">Integration status</string>
+    <string name="methodology_kmsh_status_pending">Technical integration in preparation</string>
+    <string name="methodology_kmsh_description">KMSH has approved use of its prayer-time API for the cities it supports in Albania, Kosovo, and North Macedonia. The app will clearly identify KMSH as the source of this data. The API connection is not enabled in this version yet.</string>
+    <string name="methodology_kmsh_city_label">Selected city</string>
+    <string name="methodology_kmsh_city_explain">Official timetable availability depends on the city list provided by the KMSH API.</string>
+    <string name="methodology_kmsh_sync_label">Last synchronization</string>
+    <string name="methodology_kmsh_sync_unavailable">No active synchronization</string>
+    <string name="methodology_kmsh_sync_explain">A synchronization timestamp will only be shown after the server successfully retrieves and stores data from the API.</string>
+    <string name="methodology_kmsh_architecture_title">How automatic synchronization will work</string>
+    <string name="methodology_kmsh_architecture_description">The server will retrieve prayer times from the KMSH API, validate and store valid data, and the app will fetch the data from the server and cache it locally for offline use. API credentials will never be embedded in the app. This process is planned but is not active yet.</string>
 </resources>
