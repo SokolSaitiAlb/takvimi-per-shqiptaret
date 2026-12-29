@@ -61,6 +61,9 @@ interface PlaceDao {
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_places WHERE id = :id)")
     suspend fun isPlaceFavorite(id: String): Boolean
 
+    @Query("SELECT id FROM favorite_places")
+    suspend fun getFavoritePlaceIds(): List<String>
+
     @Query("UPDATE favorite_places SET customName = :newName WHERE id = :id")
     suspend fun renameFavoritePlace(id: String, newName: String)
 
