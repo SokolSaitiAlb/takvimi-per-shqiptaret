@@ -52,6 +52,11 @@ class MosqueRepository(private val context: Context) {
     private val dao: PlaceDao = AppDatabase.getDatabase(context).placeDao()
     private val TAG = "MosqueRepository"
 
+    private companion object {
+        // Five canonical assets (1,902) plus 38 supplemental Skopje records.
+        const val EXPECTED_OFFLINE_PLACE_COUNT = 1_940
+    }
+
     // Overpass Multi-Server Endpoints with Automatic Fallback
     private val overpassEndpoints = listOf(
         "https://overpass-api.de/api/interpreter",
@@ -64,8 +69,9 @@ class MosqueRepository(private val context: Context) {
         try {
             val count = dao.getMosqueCount()
             val skopjeSample = dao.getMosqueById("mk_way_44026574")
-            // Re-populate if count is lower than combined canonical dataset size or Skopje verified mosques missing
-            if (count < 1950 || skopjeSample == null) {
+            // Avoid reparsing all bundled JSON assets on every repository initialization.
+            // Rebuild only when the known bundled dataset is incomplete or the Skopje sentinel is absent.
+            if (count < EXPECTED_OFFLINE_PLACE_COUNT || skopjeSample == null) {
                 val mosquesList = mutableListOf<MosqueEntity>()
 
                 // 1. Load canonical Kosovo Mosques JSON (597 verified mosques)
@@ -382,6 +388,7 @@ class MosqueRepository(private val context: Context) {
             dao.getAllMosques()
         }
 
+        val favoriteIds = dao.getFavoritePlaceIds().toHashSet()
         val result = entities
             .filter { entity ->
                 if (categoryFilter == "ALL") true
@@ -392,7 +399,7 @@ class MosqueRepository(private val context: Context) {
             }
             .map { entity ->
                 val dist = calculateDistanceMeters(userLat, userLng, entity.latitude, entity.longitude)
-                val isFav = dao.isPlaceFavorite(entity.id)
+                val isFav = favoriteIds.contains(entity.id)
 
                 OsmPlace(
                     id = entity.id,
@@ -639,12 +646,6 @@ class MosqueRepository(private val context: Context) {
         return dao.getAllFavoritePlaces()
     }
 
-    private fun calculateDistanceMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Int {
-        val R = 6371000.0 // Earth radius in meters
-        val dLat = Math.toRadians(lat2 - lat1)
-        val dLon = Math.toRadians(lon2 - lon1)
-        val a = sin(dLat / 2).pow(2) + cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLon / 2).pow(2)
-        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
-        return (R * c).toInt()
-    }
+    private fun calculateDistanceMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Int =
+        com.example.util.GeoDistance.distanceMeters(lat1, lon1, lat2, lon2) ?: Int.MAX_VALUE
 }
