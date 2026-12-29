@@ -1,9 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -32,17 +29,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-
-private const val WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy"
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.example.R
+import com.example.ui.components.CommunityChannelRow
+import com.example.ui.components.defaultCommunityChannels
+import com.example.ui.components.openCommunityUrl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,9 +48,28 @@ fun CommunityHomeScreen(
     onNavigateToQuran: () -> Unit,
     onNavigateToHadith: () -> Unit,
     onNavigateToChallenges: () -> Unit,
+    onOpenCommunityUrl: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val openUrl: (String) -> Unit = onOpenCommunityUrl ?: { url -> openCommunityUrl(context, url) }
+    val channels = defaultCommunityChannels(
+        whatsappTitle = stringResource(R.string.community_channel_whatsapp_title),
+        whatsappDescription = stringResource(R.string.community_channel_whatsapp_description),
+        facebookGroupTitle = stringResource(R.string.community_channel_facebook_group_title),
+        facebookGroupDescription = stringResource(R.string.community_channel_facebook_group_description),
+        facebookPageTitle = stringResource(R.string.community_channel_facebook_page_title),
+        facebookPageDescription = stringResource(R.string.community_channel_facebook_page_description),
+        instagramTitle = stringResource(R.string.community_channel_instagram_title),
+        instagramDescription = stringResource(R.string.community_channel_instagram_description),
+        tiktokTitle = stringResource(R.string.community_channel_tiktok_title),
+        tiktokDescription = stringResource(R.string.community_channel_tiktok_description),
+        youtubeTitle = stringResource(R.string.community_channel_youtube_title),
+        youtubeDescription = stringResource(R.string.community_channel_youtube_description),
+        comingSoon = stringResource(R.string.community_channel_coming_soon),
+        active = stringResource(R.string.community_channel_active)
+    )
+    val whatsappUrl = channels.first { it.id == "whatsapp" }.url.orEmpty()
     val tabs = remember { listOf("Për ty", "Kurani", "Hadithet", "Sfida") }
     var selectedTab by remember { mutableIntStateOf(0) }
 
@@ -102,7 +118,7 @@ fun CommunityHomeScreen(
                             modifier = Modifier.padding(18.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.Groups, contentDescription = null)
                                 Spacer(Modifier.width(8.dp))
                                 Text("Takvimi për Shqiptarët", fontWeight = FontWeight.Bold)
@@ -111,28 +127,9 @@ fun CommunityHomeScreen(
                                 0 -> {
                                     Text("Mirë se erdhe në komunitet. Zgjidh një seksion për të lexuar, mësuar dhe marrë pjesë në aktivitete.")
                                     Button(
-                                        onClick = {
-                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)).apply {
-                                                setPackage("com.whatsapp")
-                                            }
-                                            try {
-                                                context.startActivity(intent)
-                                            } catch (e: ActivityNotFoundException) {
-                                                try {
-                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)))
-                                                } catch (ignored: Exception) {
-                                                }
-                                            } catch (e: Exception) {
-                                                try {
-                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_COMMUNITY_URL)))
-                                                } catch (ignored: Exception) {
-                                                }
-                                            }
-                                        },
+                                        onClick = { openUrl(whatsappUrl) },
                                         modifier = Modifier.fillMaxWidth().testTag("community_whatsapp_join")
                                     ) {
-                                        Icon(Icons.Default.Chat, contentDescription = null)
-                                        Spacer(Modifier.width(8.dp))
                                         Text("Bashkohu në WhatsApp")
                                     }
                                 }
@@ -160,18 +157,23 @@ fun CommunityHomeScreen(
                 }
                 if (selectedTab == 0) {
                     item {
-                        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(
+                            Modifier.padding(horizontal = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             Text("Kanalet tona", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Text("WhatsApp është kanali i vetëm aktiv. Facebook Group, Facebook Fanpage, Instagram, TikTok dhe YouTube do të aktivizohen vetëm pasi të verifikohen lidhjet zyrtare.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            listOf("Facebook Group", "Facebook Fanpage", "Instagram", "TikTok", "YouTube").forEach { channel ->
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(channel)
-                                    Text("Së shpejti", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
+                            Text(
+                                "WhatsApp dhe Facebook Fanpage janë kanalet aktive. Facebook Group, Instagram, TikTok dhe YouTube do të aktivizohen pasi të verifikohen lidhjet zyrtare.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            channels.forEach { channel ->
+                                CommunityChannelRow(
+                                    channel = channel,
+                                    onClick = {
+                                        if (channel.enabled) channel.url?.let(openUrl)
+                                    }
+                                )
                             }
                         }
                     }
