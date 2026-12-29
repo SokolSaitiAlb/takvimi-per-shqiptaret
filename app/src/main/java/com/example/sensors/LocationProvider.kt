@@ -2,6 +2,7 @@ package com.example.sensors
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.location.Location
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
@@ -22,6 +23,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 enum class LocationLoadingState {
     IDLE,
@@ -63,6 +66,48 @@ class LocationProvider(
 
     private val _locationSuccess = MutableStateFlow(false)
     val locationSuccess: StateFlow<Boolean> = _locationSuccess.asStateFlow()
+
+    /**
+     * Returns the most recent cached Android location without reverse geocoding or
+     * changing the user's prayer-location settings. Intended for latency-sensitive,
+     * local proximity features.
+     */
+    @SuppressLint("MissingPermission")
+    suspend fun getLastKnownLocation(): Location? {
+        if (!checkLocationPermission()) return null
+        return suspendCancellableCoroutine { continuation ->
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { location ->
+                    if (continuation.isActive) continuation.resume(location)
+                }
+                .addOnFailureListener {
+                    if (continuation.isActive) continuation.resume(null)
+                }
+        }
+    }
+
+    /**
+     * Requests one balanced-power location fix. This returns raw coordinates only;
+     * callers decide whether/how to persist or reverse geocode them.
+     */
+    @SuppressLint("MissingPermission")
+    suspend fun getCurrentBalancedLocation(): Location? {
+        if (!checkLocationPermission()) return null
+        return suspendCancellableCoroutine { continuation ->
+            val cancellationTokenSource = CancellationTokenSource()
+            continuation.invokeOnCancellation { cancellationTokenSource.cancel() }
+            fusedLocationClient.getCurrentLocation(
+                Priority.PRIORITY_BALANCED_POWER_ACCURACY,
+                cancellationTokenSource.token
+            ).addOnSuccessListener { location ->
+                if (continuation.isActive) continuation.resume(location)
+            }.addOnFailureListener {
+                if (continuation.isActive) continuation.resume(null)
+            }.addOnCanceledListener {
+                if (continuation.isActive) continuation.resume(null)
+            }
+        }
+    }
 
     fun checkLocationPermission(): Boolean {
         val coarse = ContextCompat.checkSelfPermission(
