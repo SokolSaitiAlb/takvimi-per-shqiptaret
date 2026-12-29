@@ -1,7 +1,6 @@
 package com.example.ui.viewmodels
 
 import android.app.Application
-import android.location.Location
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.cache.NearestMosqueCache
