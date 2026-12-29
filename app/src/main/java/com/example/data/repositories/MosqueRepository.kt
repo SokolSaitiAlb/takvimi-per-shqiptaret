@@ -606,10 +606,9 @@ class MosqueRepository(private val context: Context) {
         val mosques = getNearbyMosques(userLat, userLng, radiusMeters = 50000, categoryFilter = "MOSQUE")
         val nearest = mosques.minByOrNull { it.distanceMeters } ?: return@withContext null
 
-        val walkSpeedMpm = 83.33 // 5 km/h in meters per min
-        val driveSpeedMpm = 666.66 // 40 km/h in meters per min
-
-        val walkMins = max(1, (nearest.distanceMeters / walkSpeedMpm).toInt())
+        // This is only a straight-line estimate; real walking ETA requires route data.
+        val walkMins = com.example.util.GeoDistance.estimatedWalkingMinutes(nearest.distanceMeters)
+        val driveSpeedMpm = 666.66 // Approximation only; do not present as routed ETA.
         val driveMins = max(1, (nearest.distanceMeters / driveSpeedMpm).toInt())
 
         NearestMosqueEtaInfo(
