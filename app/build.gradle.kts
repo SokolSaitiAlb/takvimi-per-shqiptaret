@@ -21,6 +21,20 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
+  // Keep the development install identity stable while giving Google Play its
+  // existing production package. The namespace remains com.example.
+  flavorDimensions += "distribution"
+  productFlavors {
+    create("dev") {
+      dimension = "distribution"
+      applicationId = "com.aistudio.takvimi.kwtp"
+    }
+    create("play") {
+      dimension = "distribution"
+      applicationId = "com.albkestrel.takvimi_per_shqiptaret"
+    }
+  }
+
   signingConfigs {
     create("release") {
       // Signing credentials are optional for local/CI unsigned release builds.
