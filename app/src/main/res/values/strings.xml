@@ -157,6 +157,6 @@
     <string name="community_channel_youtube_title">YouTube</string>
     <string name="community_channel_youtube_description">Video, udhëzime dhe përmbajtje edukative</string>
     <string name="community_channel_coming_soon">Së shpejti</string>
-    <string name="community_hub_footer">Lidhjet do të aktivizohen kur kanalet zyrtare të krijohen dhe të verifikohen.</string>
+    <string name="community_hub_footer">Kanalet e tjera do të aktivizohen pasi të krijohen dhe të verifikohen lidhjet zyrtare.</string>
     <string name="community_discuss_button">Diskuto me komunitetin</string>
     <string name="community_channel_active">Aktiv</string>`n</resources>
