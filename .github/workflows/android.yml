@@ -35,7 +35,7 @@ jobs:
       run: chmod +x gradlew
 
     - name: Check Lint
-      run: ./gradlew lintDebug
+      run: ./gradlew lintDevDebug lintPlayRelease
 
     - name: Cache Maven local repository (Robolectric runtime deps)
       uses: actions/cache@v4
@@ -65,7 +65,7 @@ jobs:
         done
 
     - name: Run Unit Tests
-      run: ./gradlew testDebugUnitTest
+      run: ./gradlew testDevDebugUnitTest testPlayReleaseUnitTest
 
     - name: Report Unit Test Failures
       if: always()
@@ -76,9 +76,9 @@ jobs:
         import os
         import xml.etree.ElementTree as ET
 
-        reports = sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml"))
+        reports = sorted(glob.glob("app/build/test-results/test*UnitTest/*.xml"))
         if not reports:
-            print("No Gradle JUnit XML reports found at app/build/test-results/testDebugUnitTest/*.xml")
+            print("No Gradle JUnit XML reports found at app/build/test-results/test*UnitTest/*.xml")
             raise SystemExit(0)
 
         total = failures = errors = skipped = 0
@@ -124,18 +124,12 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: unit-test-junit-xml
-        path: app/build/test-results/testDebugUnitTest/*.xml
+        path: app/build/test-results/test*UnitTest/*.xml
         if-no-files-found: ignore
         retention-days: 14
 
-    - name: Generate ephemeral debug keystore
-      if: always()
-      run: |
-        if [ ! -f debug.keystore ]; then
-          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-        fi
-    - name: Build Debug APK
-      run: ./gradlew assembleDebug
+    - name: Build Development Debug APK
+      run: ./gradlew assembleDevDebug
 
-    - name: Build Release Bundle
-      run: ./gradlew bundleRelease
+    - name: Build Google Play Release Bundle (unsigned in CI)
+      run: ./gradlew bundlePlayRelease
