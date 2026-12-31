@@ -6,7 +6,7 @@ import com.example.data.database.MosqueEntity
 import com.example.data.database.PlaceDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.*
+import com.example.util.GeoDistance
 
 class MosqueRepositoryImpl(
     private val context: Context,
@@ -39,6 +39,7 @@ class MosqueRepositoryImpl(
             dao.getAllMosques()
         }
 
+        val favoriteIds = dao.getFavoritePlaceIds().toHashSet()
         val mapped = entities
             .filter { entity ->
                 val cityMatches = if (selectedCity == "ALL") true 
@@ -59,8 +60,12 @@ class MosqueRepositoryImpl(
 
                 cityMatches && categoryMatches
             }
+            .filter { entity ->
+                GeoDistance.isValidCoordinate(entity.latitude, entity.longitude) &&
+                    GeoDistance.isValidCoordinate(userLat, userLng)
+            }
             .map { entity ->
-                val dist = calculateHaversineDistance(userLat, userLng, entity.latitude, entity.longitude)
+                val dist = GeoDistance.distanceMeters(userLat, userLng, entity.latitude, entity.longitude) ?: return@map null
                 OsmPlace(
                     id = entity.id,
                     name = entity.name,
@@ -81,10 +86,11 @@ class MosqueRepositoryImpl(
                     femalePrayerRoom = entity.female_prayer_room,
                     notes = entity.notes,
                     distanceMeters = dist,
-                    isFavorite = dao.isPlaceFavorite(entity.id),
+                    isFavorite = favoriteIds.contains(entity.id),
                     isOffline = true
                 )
             }
+            .filterNotNull()
 
         mapped
             .filter { it.distanceMeters <= radiusMeters || query.isNotBlank() || selectedCity != "ALL" }
@@ -95,12 +101,4 @@ class MosqueRepositoryImpl(
         return overpassRepository.fetchTiranaLiveUpdates()
     }
 
-    private fun calculateHaversineDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Int {
-        val R = 6371000.0 // Earth radius in meters
-        val dLat = Math.toRadians(lat2 - lat1)
-        val dLon = Math.toRadians(lon2 - lon1)
-        val a = sin(dLat / 2).pow(2) + cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLon / 2).pow(2)
-        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
-        return (R * c).toInt()
-    }
 }

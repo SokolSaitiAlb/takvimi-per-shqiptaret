@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.repositories.MosqueRepository
 import com.example.data.repositories.MosqueRepositoryImpl
 import com.example.data.repositories.OsmPlace
-import com.example.data.repository.LocationService
+import com.example.sensors.LocationProvider
 import com.takvimi.shqiptaret.data.CitySelectionRepository
 import com.takvimi.shqiptaret.data.CitySelectionRepositoryImpl
 import com.takvimi.shqiptaret.data.PrayerRepository
@@ -43,7 +43,10 @@ data class MosqueUiState(
 class MosqueViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = MosqueRepository(application)
     private val repositoryImpl = MosqueRepositoryImpl(application)
-    private val locationService = LocationService(application)
+    private val locationProvider = LocationProvider(
+        application,
+        com.example.di.AppDependencies.locationRepository(application)
+    )
     private val prayerRepository = PrayerRepository(application)
     private val citySelectionRepository: CitySelectionRepository = CitySelectionRepositoryImpl(application, prayerRepository)
 
@@ -60,11 +63,23 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
 
-            // 1. Get user GPS location if available
-            val loc = locationService.getCurrentLocation()
+            // 1. Reuse the shared balanced-power LocationProvider API: cached fix first,
+            // then a single fresh balanced fix. No high-accuracy request or geocoding wait.
+            val lastKnownLocation = locationProvider.getLastKnownLocation()
+            val nowMillis = System.currentTimeMillis()
+            val cachedFixIsFresh = lastKnownLocation != null &&
+                lastKnownLocation.time > 0L &&
+                nowMillis >= lastKnownLocation.time &&
+                nowMillis - lastKnownLocation.time <= 30 * 60 * 1000L &&
+                (!lastKnownLocation.hasAccuracy() || lastKnownLocation.accuracy <= 200f)
+            val loc = if (cachedFixIsFresh) {
+                lastKnownLocation
+            } else {
+                locationProvider.getCurrentBalancedLocation() ?: lastKnownLocation
+            }
 
             val (userLat, userLng, defaultCountry) = if (loc != null) {
-                val country = detectCountryFromCoords(loc.latitude, loc.longitude, loc.countryCode)
+                val country = detectCountryFromCoords(loc.latitude, loc.longitude)
                 Triple(loc.latitude, loc.longitude, country)
             } else {
                 // Fallback to Canonical Selected City
@@ -207,6 +222,11 @@ class MosqueViewModel(application: Application) : AndroidViewModel(application) 
             repository.toggleFavorite(place)
             loadPlacesInternal()
         }
+    }
+
+    override fun onCleared() {
+        locationProvider.close()
+        super.onCleared()
     }
 
     private fun applyFiltersAndSort() {

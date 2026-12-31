@@ -24,11 +24,14 @@ fun SmartPrayerIntegrationCard(
     walkingTimeMinutes: Int,
     isLoading: Boolean = false,
     onNavigate: () -> Unit,
+    onOpenQuickSheet: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+    val openQuickSheet = onOpenQuickSheet ?: onNavigate
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .clickable(onClick = openQuickSheet)
             .testTag("smart_prayer_integration_card"),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -77,7 +80,7 @@ fun SmartPrayerIntegrationCard(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onNavigate),
+                    .clickable(onClick = openQuickSheet),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -149,7 +152,7 @@ fun SmartPrayerIntegrationCard(
                         }
                         
                         Button(
-                            onClick = onNavigate,
+                            onClick = openQuickSheet,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                             modifier = Modifier.testTag("navigate_to_masjids_button")
                         ) {
@@ -176,7 +179,7 @@ fun SmartPrayerIntegrationCard(
                         }
                         
                         Button(
-                            onClick = onNavigate,
+                            onClick = openQuickSheet,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                             modifier = Modifier.testTag("navigate_to_masjids_button")
                         ) {
