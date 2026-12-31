@@ -110,17 +110,26 @@ class QulContentRepository(private val context: Context) {
         return if (o.has("text")) o.optString("text") else null
     }
 
-    fun getRecitationUrl(reciterId: String, surahNumber: Int, ayahNumber: Int): String? {
+    private val recitationJsonCache = mutableMapOf<String, JSONObject?>()
+
+    @Synchronized
+    private fun getRecitationJson(reciterId: String): JSONObject? {
+        if (recitationJsonCache.containsKey(reciterId)) return recitationJsonCache[reciterId]
         val rel = recitationPath(reciterId) ?: return null
-        val obj = loadJson(rel) ?: return null
+        val json = loadJson(rel)
+        recitationJsonCache[reciterId] = json
+        return json
+    }
+
+    fun getRecitationUrl(reciterId: String, surahNumber: Int, ayahNumber: Int): String? {
+        val obj = getRecitationJson(reciterId) ?: return null
         val key = "$surahNumber:$ayahNumber"
         val o = obj.optJSONObject(key) ?: return null
         return if (o.has("audio_url")) o.optString("audio_url") else null
     }
 
     fun getRecitationSegments(reciterId: String, surahNumber: Int, ayahNumber: Int): List<List<Int>> {
-        val rel = recitationPath(reciterId) ?: return emptyList()
-        val obj = loadJson(rel) ?: return emptyList()
+        val obj = getRecitationJson(reciterId) ?: return emptyList()
         val key = "$surahNumber:$ayahNumber"
         val o = obj.optJSONObject(key) ?: return emptyList()
         val arr = o.optJSONArray("segments") ?: return emptyList()
