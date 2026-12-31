@@ -131,13 +131,30 @@ fun QuranStudyPlansScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "Lexuar: ${plan.completedVersesCount} ajete",
+                                    text = "Progresi i planit: ${plan.completedVersesCount} ajete",
                                     style = MaterialTheme.typography.labelSmall
                                 )
                                 Text(
                                     text = "Mbetur: ${plan.totalVersesCount - plan.completedVersesCount} ajete",
                                     style = MaterialTheme.typography.labelSmall
                                 )
+                            }
+
+                            Text(
+                                text = "Pozicioni i fundit: Sureja ${plan.currentSurah}, ajeti ${plan.currentVerse}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+
+                            Button(
+                                onClick = { onNavigateToVerse(plan.currentSurah, plan.currentVerse) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("continue_study_plan_button")
+                            ) {
+                                Icon(Icons.Default.MenuBook, contentDescription = null)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Vazhdo leximin")
                             }
                         }
                     }

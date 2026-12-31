@@ -3,6 +3,7 @@ package com.example.data.repository
 import com.example.data.database.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -332,9 +333,29 @@ class QuranStudyPlansRepository(private val appDao: AppDao) {
         appDao.insertStudyPlan(plan)
     }
 
-    suspend fun updatePlanProgress(planId: String, additionalVerses: Int) = withContext(Dispatchers.IO) {
-        val plans = appDao.getAllStudyPlansFlow()
-        // Simple update implementation logic
+    /**
+     * Persists the reader's latest position for the active Khatm plan.
+     * Progress is the furthest global ayah position reached, so scrolling
+     * backwards never decreases the completed count.
+     */
+    suspend fun updatePlanProgress(
+        surahNumber: Int,
+        verseNumber: Int,
+        globalVerseNumber: Int
+    ) = withContext(Dispatchers.IO) {
+        require(surahNumber in 1..114)
+        require(verseNumber >= 1)
+        require(globalVerseNumber in 1..6236)
+
+        val activePlan = appDao.getActiveStudyPlanFlow().first() ?: return@withContext
+        appDao.insertStudyPlan(
+            activePlan.copy(
+                currentSurah = surahNumber,
+                currentVerse = verseNumber,
+                completedVersesCount = maxOf(activePlan.completedVersesCount, globalVerseNumber)
+                    .coerceAtMost(activePlan.totalVersesCount)
+            )
+        )
     }
 }
 
