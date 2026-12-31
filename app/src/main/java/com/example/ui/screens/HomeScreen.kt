@@ -486,6 +486,7 @@ fun HomeScreen(
             },
             onRefreshLocation = { akshamiQuickViewModel.refreshNearestMosque() },
             onNavigate = { mosque ->
+                showAkshamiQuickSheet = false
                 val walkingUri = Uri.parse(
                     "google.navigation:q=${mosque.mosqueLatitude},${mosque.mosqueLongitude}&mode=w"
                 )
@@ -500,6 +501,12 @@ fun HomeScreen(
                     val fallbackIntent = Intent(Intent.ACTION_VIEW, webWalkingUri)
                     if (fallbackIntent.resolveActivity(context.packageManager) != null) {
                         context.startActivity(fallbackIntent)
+                    } else {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Nuk u gjet aplikacion për navigim.",
+                            android.widget.Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
             },

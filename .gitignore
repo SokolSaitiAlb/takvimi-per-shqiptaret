@@ -42,3 +42,6 @@ __pycache__/
 # Native build
 .externalNativeBuild/
 .cxx/
+
+# Supabase CLI temporary files (may contain project refs and connection metadata)
+supabase/.temp/

@@ -103,6 +103,9 @@ class NearestMosqueCache(private val context: Context) {
         val locationTime = preferences[Keys.locationTimestampMillis] ?: return null
         val calculatedAt = preferences[Keys.calculatedAtMillis] ?: return null
 
+        val storedAccuracy = preferences[Keys.locationAccuracyMeters]
+        if (storedAccuracy != null && (!storedAccuracy.isFinite() || storedAccuracy < 0f)) return null
+
         if (id.isBlank() || name.isBlank() ||
             !com.example.util.GeoDistance.isValidCoordinate(mosqueLat, mosqueLng) ||
             !com.example.util.GeoDistance.isValidCoordinate(userLat, userLng) ||
@@ -117,7 +120,7 @@ class NearestMosqueCache(private val context: Context) {
             userLatitude = userLat,
             userLongitude = userLng,
             distanceMeters = distance.toInt(),
-            locationAccuracyMeters = preferences[Keys.locationAccuracyMeters],
+            locationAccuracyMeters = storedAccuracy,
             locationTimestampMillis = locationTime,
             calculatedAtMillis = calculatedAt
         )

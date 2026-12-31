@@ -52,7 +52,9 @@ class AkshamiQuickViewModel(application: Application) : AndroidViewModel(applica
      * collected independently; location and Room work run asynchronously.
      */
     fun refreshNearestMosque() {
-        if (refreshJob?.isActive == true) return
+        // Cancel any in-flight refresh instead of silently dropping the request,
+        // so a hung previous refresh cannot block retries.
+        refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isRefreshingLocation = true,
@@ -80,7 +82,11 @@ class AkshamiQuickViewModel(application: Application) : AndroidViewModel(applica
                 val selectedLocation = if (lastIsUsable) {
                     lastKnown
                 } else {
-                    provider.getCurrentBalancedLocation() ?: lastKnown
+                    // Bound the balanced fix so a hung GPS request cannot block
+                    // the refresh job indefinitely.
+                    kotlinx.coroutines.withTimeoutOrNull(BALANCED_LOCATION_TIMEOUT_MS) {
+                        provider.getCurrentBalancedLocation()
+                    } ?: lastKnown
                 }
 
                 if (selectedLocation == null ||
@@ -148,5 +154,6 @@ class AkshamiQuickViewModel(application: Application) : AndroidViewModel(applica
     companion object {
         private const val MAX_CACHED_LOCATION_AGE_MS = 30 * 60 * 1000L
         private const val MAX_ACCEPTABLE_ACCURACY_METERS = 200f
+        private const val BALANCED_LOCATION_TIMEOUT_MS = 10_000L
     }
 }

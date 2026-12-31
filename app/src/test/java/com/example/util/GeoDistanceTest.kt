@@ -35,4 +35,39 @@ class GeoDistanceTest {
         assertEquals(2, GeoDistance.estimatedWalkingMinutes(81))
         assertEquals(3, GeoDistance.estimatedWalkingMinutes(161))
     }
+
+    @Test
+    fun nanAndInfiniteCoordinatesAreRejected() {
+        assertFalse(GeoDistance.isValidCoordinate(Double.NaN, 21.0))
+        assertFalse(GeoDistance.isValidCoordinate(42.0, Double.NaN))
+        assertFalse(GeoDistance.isValidCoordinate(Double.POSITIVE_INFINITY, 21.0))
+        assertFalse(GeoDistance.isValidCoordinate(42.0, Double.NEGATIVE_INFINITY))
+        assertNull(GeoDistance.distanceMeters(Double.NaN, 21.0, 42.0, 21.0))
+    }
+
+    @Test
+    fun negativeDistanceInputThrows() {
+        try {
+            GeoDistance.estimatedWalkingMinutes(-1)
+            org.junit.Assert.fail("expected IllegalArgumentException")
+        } catch (e: IllegalArgumentException) {
+            // expected
+        }
+    }
+
+    @Test
+    fun invalidSpeedThrows() {
+        try {
+            GeoDistance.estimatedWalkingMinutes(100, 0.0)
+            org.junit.Assert.fail("expected IllegalArgumentException")
+        } catch (e: IllegalArgumentException) {
+            // expected
+        }
+    }
+
+    @Test
+    fun antipodalCoordinatesProduceHalfCircumference() {
+        val d = GeoDistance.distanceMeters(0.0, 0.0, 0.0, 180.0)
+        assertTrue(d != null && d in 20_000_000..20_030_000)
+    }
 }
