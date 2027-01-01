@@ -20,6 +20,12 @@ interface AppDao {
     @Query("DELETE FROM bookmarks WHERE type = :type AND referenceId = :refId")
     suspend fun deleteBookmarkByRef(type: String, refId: String)
 
+    @Transaction
+    suspend fun replaceLastReadBookmark(bookmark: BookmarkEntity) {
+        deleteBookmarkByRef(bookmark.type, bookmark.referenceId)
+        insertBookmark(bookmark)
+    }
+
     @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE type = :type AND referenceId = :refId)")
     suspend fun isBookmarkExists(type: String, refId: String): Boolean
 
@@ -71,6 +77,58 @@ interface AppDao {
         )
         val completed = previousCount < effectiveTarget && newCount == effectiveTarget
         return DhikrIncrementResult(dhikrId, previousCount, newCount, effectiveTarget, completed)
+    }
+
+    @Transaction
+    suspend fun atomicIncrementDhikrSessionWithStats(
+        dhikrId: String,
+        amount: Int,
+        target: Int,
+        dateLabel: String,
+        syncStats: Boolean
+    ): DhikrIncrementResult {
+        val result = atomicIncrementDhikrSession(dhikrId, amount, target)
+        val actualAmount = result.newCount - result.previousCount
+        if (syncStats && actualAmount > 0) {
+            val existingStats = getDhikrStatistics(dateLabel)
+            val newStats = existingStats?.copy(
+                totalCount = existingStats.totalCount + actualAmount,
+                activeTimeMs = existingStats.activeTimeMs + 500L
+            ) ?: DhikrStatisticsEntity(
+                dateLabel = dateLabel,
+                totalCount = actualAmount,
+                sessionCount = 1,
+                activeTimeMs = 500L
+            )
+            insertDhikrStatistics(newStats)
+        }
+        return result
+    }
+
+    @Transaction
+    suspend fun atomicDecrementDhikrSession(dhikrId: String) {
+        val currentSession = getDhikrSessionById(dhikrId) ?: return
+        insertDhikrSession(
+            currentSession.copy(
+                count = (currentSession.count - 1).coerceAtLeast(0),
+                timestamp = System.currentTimeMillis()
+            )
+        )
+    }
+
+    @Transaction
+    suspend fun atomicResetDhikrSession(dhikrId: String) {
+        val currentSession = getDhikrSessionById(dhikrId)
+        insertDhikrSession(
+            DhikrSessionEntity(
+                dhikrId = dhikrId,
+                count = 0,
+                target = currentSession?.target ?: 33,
+                isCustom = currentSession?.isCustom ?: false,
+                orderIndex = currentSession?.orderIndex ?: 0,
+                timestamp = System.currentTimeMillis()
+            )
+        )
     }
 
     @Query("SELECT * FROM custom_dhikrs ORDER BY timestamp DESC")
@@ -374,6 +432,58 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAppStatistics(stats: AppStatisticsEntity)
+
+    @Transaction
+    suspend fun togglePrayerAndUpdateStatistics(
+        date: String,
+        prayerName: String,
+        isCompleted: Boolean
+    ) {
+        val current = getPrayerProgress(date) ?: PrayerProgressEntity(date = date)
+        val prayerKey = prayerName.lowercase()
+        val wasCompleted = when (prayerKey) {
+            "fajr", "sabahu" -> current.fajr
+            "dhuhr", "dreka" -> current.dhuhr
+            "asr", "ikindia" -> current.asr
+            "maghrib", "akshami" -> current.maghrib
+            "isha", "jacia" -> current.isha
+            else -> isCompleted
+        }
+        val updated = when (prayerKey) {
+            "fajr", "sabahu" -> current.copy(fajr = isCompleted)
+            "dhuhr", "dreka" -> current.copy(dhuhr = isCompleted)
+            "asr", "ikindia" -> current.copy(asr = isCompleted)
+            "maghrib", "akshami" -> current.copy(maghrib = isCompleted)
+            "isha", "jacia" -> current.copy(isha = isCompleted)
+            else -> current
+        }
+        insertPrayerProgress(updated)
+
+        val stats = getAppStatistics() ?: AppStatisticsEntity()
+        val change = when {
+            wasCompleted == isCompleted -> 0
+            isCompleted -> 1
+            else -> -1
+        }
+        val newTotal = maxOf(0, stats.totalPrayers + change)
+        var newPerfect = stats.perfectDays
+
+        val wasPerfect = current.fajr && current.dhuhr && current.asr && current.maghrib && current.isha
+        val isPerfect = updated.fajr && updated.dhuhr && updated.asr && updated.maghrib && updated.isha
+
+        if (!wasPerfect && isPerfect) {
+            newPerfect += 1
+        } else if (wasPerfect && !isPerfect) {
+            newPerfect = maxOf(0, newPerfect - 1)
+        }
+
+        val updatedStats = stats.copy(
+            totalPrayers = newTotal,
+            perfectDays = newPerfect,
+            currentStreak = newPerfect
+        )
+        insertAppStatistics(updatedStats)
+    }
 
     // --- Islamic Events ---
     @Query("SELECT * FROM islamic_events ORDER BY hijriMonth ASC, hijriDay ASC")

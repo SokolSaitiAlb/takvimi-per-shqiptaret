@@ -1,0 +1,871 @@
+{
+  "schemaVersion": 1,
+  "policy": "FAIL_CLOSED",
+  "generatedAt": "2027-01-01",
+  "description": "Resource-level licensing and packaging clearance registry for Quran/QUL assets. Unknown, missing, malformed, or non-cleared records fail closed. All listed resources currently remain NOT_CLEARED and are excluded from APK/AAB packaging.",
+  "ownerDeclaration": {
+    "ref": "docs/decisions/OWNER_DECISION_RELIGIOUS_QUL_01.md",
+    "decisionId": "OWNER.DECISION.RELIGIOUS.QUL.01",
+    "isClearanceEvidence": false,
+    "note": "Owner declaration records intended-use policy only. It is not independent resource-specific license evidence and does not clear any resource."
+  },
+  "sourceAudits": [
+    "validation/audits/QUL_LICENSE_STATUS.md",
+    "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+    "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md",
+    "validation/audits/QUL_TRANSPARENCY_01_ATTRIBUTION_REGISTER.md",
+    "validation/audits/QUL_LIC_09_NOOR_INTERNATIONAL_FOLLOWUP.md",
+    "docs/licensing/communications/10-noor-international-saheeh-2026-12-11.md",
+    "docs/licensing/communications/README.md"
+  ],
+  "resources": [
+    {
+      "resourceId": "QUL-LAYOUT-01/qpc-v4-tajweed-15-lines.db",
+      "groupId": "QUL-LAYOUT-01",
+      "category": "mushaf_layout",
+      "assetPath": "qul/mushaf-layout/kfgqpc-v4-layout-1441h-print/qpc-v4-tajweed-15-lines.db",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/mushaf-layout/kfgqpc-v4-layout-1441h-print/qpc-v4-tajweed-15-lines.db",
+      "sha256": "4B3FB1CBE8DFF749AB0173C4B86CB40FE3C48DD072F41D3C7E715654A9F843CD",
+      "sizeBytes": 241664,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "KFGQPC procedural guidance only; KFGQPC ownership and license unconfirmed. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-ayah.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/ayah/quran-metadata-ayah.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/ayah/quran-metadata-ayah.json",
+      "sha256": "BF1E0D24ABF378ACC7EBD35C4ECBCBF941057594FEFA50322CC5C801565DE0F4",
+      "sizeBytes": 1987097,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-hizb.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/hizb/quran-metadata-hizb.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/hizb/quran-metadata-hizb.json",
+      "sha256": "6A99E08337FC3629B3C0AE04897CBDD33C818FEA94FF01D1BE8AA33A80E2CB64",
+      "sizeBytes": 8567,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-juz.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/juz/quran-metadata-juz.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/juz/quran-metadata-juz.json",
+      "sha256": "0E34F5ABBD786C828D388B1F3C732DB8B42B1BF36A4F619603E4C632F9E86628",
+      "sizeBytes": 4933,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-rub.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/rub/quran-metadata-rub.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/rub/quran-metadata-rub.json",
+      "sha256": "9A8B17D69A3C173BFF92AAE5D53F6F83829CC8F513514B82266C4E4A3F81FD38",
+      "sizeBytes": 30480,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-sajda.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/sajda/quran-metadata-sajda.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/sajda/quran-metadata-sajda.json",
+      "sha256": "5B7A7859B57B03387B9B58FD46DFDCB3792B61CAD5E982F0295AC29603958988",
+      "sizeBytes": 1049,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-META-01/quran-metadata-surah-name.json",
+      "groupId": "QUL-META-01",
+      "category": "quran_metadata",
+      "assetPath": "qul/quran-metadata/surah-names/quran-metadata-surah-name.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-metadata/surah-names/quran-metadata-surah-name.json",
+      "sha256": "ADA09F674EFD35D0C054C9B81C98D14550F6C66B77767A9173674799F675D7DE",
+      "sizeBytes": 20253,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-SCRIPT-02/qpc-v2.db",
+      "groupId": "QUL-SCRIPT-02",
+      "category": "quran_script",
+      "assetPath": "qul/quran-script/qpc-v2-glyph-word-by-word/qpc-v2.db",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-script/qpc-v2-glyph-word-by-word/qpc-v2.db",
+      "sha256": "4BF9549DFCFD367D4D4B151BD58B51AF63B677D1C980CF5E52541C2F981D7E6D",
+      "sizeBytes": 2437120,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "KFGQPC procedural guidance only; KFGQPC ownership and license unconfirmed. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-SCRIPT-02/qpc-v2.json",
+      "groupId": "QUL-SCRIPT-02",
+      "category": "quran_script",
+      "assetPath": "qul/quran-script/qpc-v2-glyph-word-by-word/qpc-v2.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-script/qpc-v2-glyph-word-by-word/qpc-v2.json",
+      "sha256": "40964A1B7932E9A69E0DFC0D58DCE3B73E30A803FEBDA119FD6828BCB75FAC98",
+      "sizeBytes": 7824904,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "KFGQPC procedural guidance only; KFGQPC ownership and license unconfirmed. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-SCRIPT-01/uthmani.db",
+      "groupId": "QUL-SCRIPT-01",
+      "category": "quran_script",
+      "assetPath": "qul/quran-script/uthmani-word-by-word/uthmani.db",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-script/uthmani-word-by-word/uthmani.db",
+      "sha256": "444BE004CC21C1D694477D35DF125F0AD8059ED3DD5111F9BF427193C35689B2",
+      "sizeBytes": 3497984,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-SCRIPT-01/uthmani.json",
+      "groupId": "QUL-SCRIPT-01",
+      "category": "quran_script",
+      "assetPath": "qul/quran-script/uthmani-word-by-word/uthmani.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/quran-script/uthmani-word-by-word/uthmani.json",
+      "sha256": "380C2080CB5C4639257AC4BBEDB395C24FB85F04B8190532705714C830382239",
+      "sizeBytes": 8872057,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Quranic Universal Library (QUL) / Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "License unconfirmed; upstream source unknown. Blocked from APK/AAB packaging until written resource-specific evidence and owner approval are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-AUDIO-01/ayah-recitation-abdur-rahman-as-sudais-recitation.json",
+      "groupId": "QUL-AUDIO-01",
+      "category": "recitation_audio",
+      "assetPath": "qul/recitation/abdur-rahman-as-sudais-recitation/ayah-recitation-abdur-rahman-as-sudais-recitation.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/recitation/abdur-rahman-as-sudais-recitation/ayah-recitation-abdur-rahman-as-sudais-recitation.json",
+      "sha256": "F8257C7FB11E352060197E7B24561F6EE1657A6FC12BFBD42F7B85BD6F63F7C5",
+      "sizeBytes": 2461046,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed per recording; Quran Foundation is not the rights holder for audio. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-AUDIO-02/ayah-recitation-mahmoud-khalil-al-husary-murattal-hafs-957.json",
+      "groupId": "QUL-AUDIO-02",
+      "category": "recitation_audio",
+      "assetPath": "qul/recitation/mahmoud-khalil-al-husary-murattal/ayah-recitation-mahmoud-khalil-al-husary-murattal-hafs-957.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/recitation/mahmoud-khalil-al-husary-murattal/ayah-recitation-mahmoud-khalil-al-husary-murattal-hafs-957.json",
+      "sha256": "49A56F5A4EE22C3B334659862BF6F09CC1F0E7DD964D592B98B29F51E24E0253",
+      "sizeBytes": 2061696,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed per recording. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-AUDIO-03/ayah-recitation-mishari-rashid-al-afasy-murattal-hafs-953.json",
+      "groupId": "QUL-AUDIO-03",
+      "category": "recitation_audio",
+      "assetPath": "qul/recitation/mishari-rashid-al-afasy-ayah-by-ayah/ayah-recitation-mishari-rashid-al-afasy-murattal-hafs-953.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/recitation/mishari-rashid-al-afasy-ayah-by-ayah/ayah-recitation-mishari-rashid-al-afasy-murattal-hafs-953.json",
+      "sha256": "739846839478DCB8045AE65BAD998005B922B3B92439D07610EB062D7D0D9966",
+      "sizeBytes": 2045191,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed per recording. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TAFSIR-01/sq-saadi.json",
+      "groupId": "QUL-TAFSIR-01",
+      "category": "tafsir",
+      "assetPath": "qul/tafsir/tafsir-as-saadi-albanian/sq-saadi.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/tafsir/tafsir-as-saadi-albanian/sq-saadi.json",
+      "sha256": "C841FB843B62070EE4EDF765341CB51918EA64305DD689DB2AC096FD98F024D0",
+      "sizeBytes": 8528846,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/Tarteel",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Albanian translator and rights holder unconfirmed; follow-up sent with no response. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-02/quran-al-ahmeti-simple.json",
+      "groupId": "QUL-TRANS-02",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/albanian-translation/quran-al-ahmeti-simple.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/albanian-translation/quran-al-ahmeti-simple.json",
+      "sha256": "D81C3BDD599E6A3D047B66E0ED0C8B71D823A0B16FA17A80A8F575A3CC79881C",
+      "sizeBytes": 1048073,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder and license unconfirmed. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-03/sq-unknown-simple.json",
+      "groupId": "QUL-TRANS-03",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/albanian/sq-unknown-simple.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/albanian/sq-unknown-simple.json",
+      "sha256": "BC2E3FEECFAE0D6D2DB9D6A0F73EFAEF944D1D9EC0CD544EFE0B4533D59AD461",
+      "sizeBytes": 1048234,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Translator and rights holder unknown; no license evidence. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-01/al-hasan-efendi-chunks.json",
+      "groupId": "QUL-TRANS-01",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/hasan-efendi-nahi/al-hasan-efendi-chunks.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/hasan-efendi-nahi/al-hasan-efendi-chunks.json",
+      "sha256": "05C7F9C9CD3A7351DD176A58C237780C0FDD527A60F1E12CC4E3D76F553D56B2",
+      "sizeBytes": 1172052,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed (AIITC possible, no response); no license terms. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-01/al-hasan-efendi-inline-footnotes.json",
+      "groupId": "QUL-TRANS-01",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/hasan-efendi-nahi/al-hasan-efendi-inline-footnotes.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/hasan-efendi-nahi/al-hasan-efendi-inline-footnotes.json",
+      "sha256": "69A2F051D508428B78D362B785FEBA62329FAAD73E3A31B7A4931BF77CCC1677",
+      "sizeBytes": 1110485,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed (AIITC possible, no response); no license terms. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-01/al-hasan-efendi-simple.json",
+      "groupId": "QUL-TRANS-01",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/hasan-efendi-nahi/al-hasan-efendi-simple.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/hasan-efendi-nahi/al-hasan-efendi-simple.json",
+      "sha256": "7DED4AE66A53D3B15D3CE677D024494FC447860AE26D436B78CFEA6A74D82F39",
+      "sizeBytes": 1028056,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed (AIITC possible, no response); no license terms. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-01/al-hasan-efendi-with-footnote-tags.json",
+      "groupId": "QUL-TRANS-01",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/hasan-efendi-nahi/al-hasan-efendi-with-footnote-tags.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/hasan-efendi-nahi/al-hasan-efendi-with-footnote-tags.json",
+      "sha256": "5756AAEB1F0D34F12BD3FC0040D56792D54D07A8EB3D0A90FE71EDFB6E890527",
+      "sizeBytes": 1171895,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed (AIITC possible, no response); no license terms. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-04/translation-pioneers-center-simple.json",
+      "groupId": "QUL-TRANS-04",
+      "category": "translation_albanian",
+      "assetPath": "qul/translation/ruwwad-center-albanian/translation-pioneers-center-simple.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/ruwwad-center-albanian/translation-pioneers-center-simple.json",
+      "sha256": "2C4A9B185B3A6339888EF24D4610DF5AC085304B6D627C79B1A165306221A390",
+      "sizeBytes": 811235,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "QUL/QuranEnc",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Rights holder unconfirmed (Rowwad Center / Islamic Content Service Association); follow-ups sent with no response. Blocked from APK/AAB packaging until written permission is documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-TRANS-05/en-sahih-international-simple.json",
+      "groupId": "QUL-TRANS-05",
+      "category": "translation_english",
+      "assetPath": "qul/translation/saheeh-international/en-sahih-international-simple.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/qul/translation/saheeh-international/en-sahih-international-simple.json",
+      "sha256": "57DF29716A55F6AA1F17C70F101872303F8B814AB7BA72F76993D9D5E3000750",
+      "sizeBytes": 984196,
+      "provenanceStatus": "RIGHTS_HOLDER_VERIFIED_COPY_NOT_AUTHORIZED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "Noor International",
+      "rightsHolderVerification": "VERIFIED_NOOR_REPLY_2026-12-13",
+      "sourceProvider": "QUL/QuranEnc (existing third-party copy; NOT AUTHORIZED)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md",
+        "validation/audits/QUL_TRANSPARENCY_01_ATTRIBUTION_REGISTER.md",
+        "validation/audits/QUL_LIC_09_NOOR_INTERNATIONAL_FOLLOWUP.md",
+        "docs/licensing/communications/10-noor-international-saheeh-2026-12-11.md",
+        "docs/licensing/communications/README.md"
+      ],
+      "conditions": [
+        "Existing QUL/QuranEnc copy is NOT authorized. Translation must be obtained directly from Noor International after Developer Services portal approval; attribution alone is not a license. Blocked from APK/AAB packaging until written authorization and official copy are documented."
+      ],
+      "attribution": {
+        "required": "YES",
+        "verified": true,
+        "texts": [
+          "Translation of the meanings of the Holy Quran: Noor International.",
+          "Copyright c Noor Al-Kitab & Partner for Educational and Pedagogical Consulting (Noor International). All rights reserved."
+        ],
+        "evidenceRef": "validation/audits/QUL_TRANSPARENCY_01_ATTRIBUTION_REGISTER.md"
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/al-hasan-efendi-inline-footnotes Kurani.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/al-hasan-efendi-inline-footnotes Kurani.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/al-hasan-efendi-inline-footnotes Kurani.json",
+      "sha256": "69A2F051D508428B78D362B785FEBA62329FAAD73E3A31B7A4931BF77CCC1677",
+      "sizeBytes": 1110485,
+      "provenanceStatus": "UNRESOLVED_DUPLICATE_HASH_PROVENANCE_MISMATCH",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and a documented filename/provenance mismatch; bytes duplicate the QUL Hasan Efendi inline-footnotes file. No license evidence. Blocked from APK/AAB packaging."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/001_001.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/asbab/001/001_001.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/asbab/001/001_001.json",
+      "sha256": "72A55D0DAFEFC3A0520A9B117730A2118A73A5DD206FF6016ABEE9D7C39676CB",
+      "sizeBytes": 371,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and no license evidence. Blocked from APK/AAB packaging until written permission and provenance are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/details.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/details.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/details.json",
+      "sha256": "3B4754CAE6118FF7DF57FA12015DC9499EA190F4ED4BEC89D2EFB9DF05C4A87C",
+      "sizeBytes": 4830,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and no license evidence. Blocked from APK/AAB packaging until written permission and provenance are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/surahs.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/surahs.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/surahs.json",
+      "sha256": "36928486174F9B18731367045BA9C03032E8409AD9DA47D5487CC0DAE71AF993",
+      "sizeBytes": 14635,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and no license evidence. Blocked from APK/AAB packaging until written permission and provenance are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/001_001.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/tafsir/001/001_001.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/tafsir/001/001_001.json",
+      "sha256": "D61AB64FFD13C229110A8039504578C87F7BD91064579AAC756C78B707C3057C",
+      "sizeBytes": 4073,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and no license evidence. Blocked from APK/AAB packaging until written permission and provenance are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    },
+    {
+      "resourceId": "QUL-LEGACY-01/001_001.json",
+      "groupId": "QUL-LEGACY-01",
+      "category": "legacy_quran_assets",
+      "assetPath": "Quran/word_by_word/001/001_001.json",
+      "quarantinePath": "docs/licensing/quarantine/quran-assets/Quran/word_by_word/001/001_001.json",
+      "sha256": "C1D21376E0EA009E5C3400D381A28F8EE387A8CDC8CEC08293349F36E53D7741",
+      "sizeBytes": 3427,
+      "provenanceStatus": "UNRESOLVED",
+      "clearanceStatus": "NOT_CLEARED",
+      "distributionDecision": "EXCLUDED_FROM_PACKAGE",
+      "rightsHolder": "UNKNOWN",
+      "rightsHolderVerification": "UNCONFIRMED",
+      "sourceProvider": "Local legacy asset (upstream unknown)",
+      "evidenceRefs": [
+        "validation/audits/QUL_LICENSE_STATUS.md",
+        "validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md",
+        "validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md"
+      ],
+      "conditions": [
+        "Legacy local Quran asset with unresolved provenance and no license evidence. Blocked from APK/AAB packaging until written permission and provenance are documented."
+      ],
+      "attribution": {
+        "required": "UNKNOWN",
+        "verified": false,
+        "texts": [],
+        "evidenceRef": null
+      }
+    }
+  ]
+}

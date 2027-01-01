@@ -15,8 +15,10 @@ class ReadingProgressRepository(context: Context) {
         set(value) = prefs.edit().putInt("last_scroll_position", value).apply()
 
     fun saveProgress(section: String, scrollPos: Int) {
-        lastReadSection = section
-        lastScrollPosition = scrollPos
+        prefs.edit()
+            .putString("last_read_section", section)
+            .putInt("last_scroll_position", scrollPos)
+            .apply()
     }
 
     fun markArticleAsRead(category: String, title: String) {

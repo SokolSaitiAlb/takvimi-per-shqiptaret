@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.datastore.OnboardingDataStore
+import com.example.data.repository.UserPreferencesRepository
 import com.example.ui.screens.setup.theme.NavigationStyle
 import com.example.ui.screens.setup.theme.OnboardingUiState
 import com.example.ui.screens.setup.theme.ThemeState
@@ -18,6 +19,7 @@ import kotlinx.coroutines.launch
 class OnboardingViewModel(application: Application) : AndroidViewModel(application) {
 
     private val dataStore = OnboardingDataStore(application.applicationContext)
+    private val preferencesRepository = UserPreferencesRepository(application.applicationContext)
 
     private val _selectedLanguage = MutableStateFlow("Shqip (Primary)")
     val selectedLanguage: StateFlow<String> = _selectedLanguage.asStateFlow()
@@ -40,43 +42,47 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
         viewModelScope.launch {
-            dataStore.primaryColorFlow.collectLatest { color ->
+            preferencesRepository.primaryColorFlow.collectLatest { color ->
                 _uiState.update { it.copy(themeState = it.themeState.copy(primaryColorHex = color)) }
             }
         }
         viewModelScope.launch {
-            dataStore.secondaryColorFlow.collectLatest { color ->
+            preferencesRepository.secondaryColorFlow.collectLatest { color ->
                 _uiState.update { it.copy(themeState = it.themeState.copy(secondaryColorHex = color)) }
             }
         }
         viewModelScope.launch {
-            dataStore.primaryFontFlow.collectLatest { font ->
+            preferencesRepository.primaryFontFlow.collectLatest { font ->
                 _uiState.update { it.copy(themeState = it.themeState.copy(selectedFont = font)) }
             }
         }
         viewModelScope.launch {
-            dataStore.is24HourFormatFlow.collectLatest { is24 ->
+            preferencesRepository.is24HourFormatFlow.collectLatest { is24 ->
                 _uiState.update { it.copy(themeState = it.themeState.copy(is24HourFormat = is24)) }
             }
         }
         viewModelScope.launch {
-            dataStore.navigationStyleIdFlow.collectLatest { styleId ->
-                val style = NavigationStyle.fromId(styleId)
+            preferencesRepository.navigationStyleFlow.collectLatest { style ->
                 _uiState.update { it.copy(themeState = it.themeState.copy(navigationStyle = style)) }
             }
         }
         viewModelScope.launch {
-            dataStore.userNameFlow.collectLatest { name ->
+            preferencesRepository.selectedWallpaperFlow.collectLatest { wallpaper ->
+                _uiState.update { it.copy(themeState = it.themeState.copy(selectedWallpaper = wallpaper)) }
+            }
+        }
+        viewModelScope.launch {
+            preferencesRepository.userNameFlow.collectLatest { name ->
                 _uiState.update { it.copy(userProfileState = it.userProfileState.copy(name = name)) }
             }
         }
         viewModelScope.launch {
-            dataStore.userGenderFlow.collectLatest { gender ->
+            preferencesRepository.userGenderFlow.collectLatest { gender ->
                 _uiState.update { it.copy(userProfileState = it.userProfileState.copy(gender = gender)) }
             }
         }
         viewModelScope.launch {
-            dataStore.userAgeRangeFlow.collectLatest { ageRange ->
+            preferencesRepository.userAgeRangeFlow.collectLatest { ageRange ->
                 _uiState.update { it.copy(userProfileState = it.userProfileState.copy(ageRange = ageRange)) }
             }
         }
@@ -134,7 +140,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
 
     suspend fun persistThemeSettings() {
         val ts = _uiState.value.themeState
-        dataStore.saveThemeSettings(
+        preferencesRepository.saveThemeSettings(
             primaryColorHex = ts.primaryColorHex,
             secondaryColorHex = ts.secondaryColorHex,
             primaryFont = ts.selectedFont,
@@ -146,7 +152,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
 
     suspend fun persistUserProfile() {
         val ups = _uiState.value.userProfileState
-        dataStore.saveUserProfile(
+        preferencesRepository.saveUserProfile(
             name = ups.name,
             gender = ups.gender,
             ageRange = ups.ageRange

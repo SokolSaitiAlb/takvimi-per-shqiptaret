@@ -1,6 +1,7 @@
 package com.example.data.repository
 
 import android.content.Context
+import com.example.data.licensing.QuranAssetClearanceRegistry
 import com.example.data.models.*
 import kotlinx.coroutines.flow.first
 import org.json.JSONArray
@@ -9,6 +10,8 @@ import java.io.InputStream
 import java.nio.charset.Charset
 
 class AssetRepository(private val context: android.content.Context, private val locationRepository: com.example.data.repository.LocationRepository) {
+
+    private val clearanceRegistry = QuranAssetClearanceRegistry.load(context)
 
     private fun loadJSONFromAsset(fileName: String): String? {
         return try {
@@ -19,8 +22,16 @@ class AssetRepository(private val context: android.content.Context, private val 
         }
     }
 
+    private fun loadQuranAsset(fileName: String): String? {
+        if (!clearanceRegistry.isDistributable(fileName)) return null
+        return clearanceRegistry.readAllowedText(context, fileName)
+    }
+
+    fun isQuranContentAvailable(): Boolean =
+        clearanceRegistry.isDistributable("Quran/surahs.json")
+
     fun getSurahs(): List<Surah> {
-        val jsonString = loadJSONFromAsset("Quran/surahs.json") ?: return emptyList()
+        val jsonString = loadQuranAsset("Quran/surahs.json") ?: return emptyList()
         val list = mutableListOf<Surah>()
         try {
             val jsonArray = JSONArray(jsonString)
@@ -49,7 +60,7 @@ class AssetRepository(private val context: android.content.Context, private val 
     @Synchronized
     private fun getQuranJSON(): JSONObject? {
         if (quranJsonObject == null) {
-            val jsonString = loadJSONFromAsset("Quran/al-hasan-efendi-inline-footnotes Kurani.json")
+            val jsonString = loadQuranAsset("Quran/al-hasan-efendi-inline-footnotes Kurani.json")
             if (jsonString != null) {
                 try {
                     quranJsonObject = JSONObject(jsonString)
@@ -64,7 +75,7 @@ class AssetRepository(private val context: android.content.Context, private val 
     @Synchronized
     private fun getDetailsJSON(): JSONObject? {
         if (detailsJsonObject == null) {
-            val jsonString = loadJSONFromAsset("Quran/details.json")
+            val jsonString = loadQuranAsset("Quran/details.json")
             if (jsonString != null) {
                 try {
                     detailsJsonObject = JSONObject(jsonString)
@@ -106,67 +117,49 @@ class AssetRepository(private val context: android.content.Context, private val 
     }
 
     fun getSurahVerses(surahNumber: Int): List<Verse> {
-        val list = mutableListOf<Verse>()
-        
-        val fallbackWords = listOf(
-            Pair("اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ", "Allahu është Një, s'ka zot tjetër përveç Tij, i Gjalli, Vetëmbajtësi!"),
-            Pair("إِنَّ مَعَ الْعُسْرِ يُسْرًا", "Vërtet, pas vështirësisë vjen lehtësimi!"),
-            Pair("وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ", "Dhe mbështetu tek i Gjalli që nuk vdes kurrë!"),
-            Pair("فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", "Më kujtoni Mua, Unë ju kujtoj juve. Më falënderoni dhe mos Më mohoni!"),
-            Pair("وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ", "E kur robërit e Mi të pyesin për Mua, Unë jam vërtet afër!"),
-            Pair("رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً", "Zoti ynë, na jep të mira në këtë botë dhe të mira në botën tjetër!")
-        )
+        if (!isQuranContentAvailable()) return emptyList()
+        val surah = getSurahs().find { it.number == surahNumber } ?: return emptyList()
 
-        val surahList = getSurahs()
-        val surah = surahList.find { it.number == surahNumber }
-        val versesCount = surah?.verses ?: 10
+        val quranJsonText = loadQuranAsset("Quran/al-hasan-efendi-inline-footnotes Kurani.json")
+            ?: return emptyList()
+        val detailsJsonText = loadQuranAsset("Quran/details.json") ?: return emptyList()
 
-        val quranJson = getQuranJSON()
-        val detailsJson = getDetailsJSON()
+        val quranJson = try {
+            JSONObject(quranJsonText)
+        } catch (_: Exception) {
+            return emptyList()
+        }
+        val detailsJson = try {
+            JSONObject(detailsJsonText)
+        } catch (_: Exception) {
+            return emptyList()
+        }
 
-        val detailsSurahList = mutableListOf<JSONObject>()
-        if (detailsJson != null && detailsJson.has(surahNumber.toString())) {
+        val detailsByVerse = mutableMapOf<Int, JSONObject>()
+        if (detailsJson.has(surahNumber.toString())) {
             try {
                 val array = detailsJson.getJSONArray(surahNumber.toString())
                 for (i in 0 until array.length()) {
-                    detailsSurahList.add(array.getJSONObject(i))
+                    val obj = array.optJSONObject(i) ?: continue
+                    val verseNumber = obj.optInt("verse", -1)
+                    if (verseNumber > 0) detailsByVerse[verseNumber] = obj
                 }
-            } catch (ex: Exception) {
-                ex.printStackTrace()
+            } catch (_: Exception) {
+                return emptyList()
             }
         }
 
-        for (v in 1..versesCount) {
+        val list = mutableListOf<Verse>()
+        for (v in 1..surah.verses) {
             val key = "$surahNumber:$v"
-            var albanianRaw = ""
-            if (quranJson != null && quranJson.has(key)) {
-                try {
-                    val vObj = quranJson.getJSONObject(key)
-                    albanianRaw = vObj.optString("t", "")
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-            }
-
-            var arabicText = ""
-            val detailsObj = detailsSurahList.find { it.optInt("verse", -1) == v }
-            if (detailsObj != null) {
-                arabicText = detailsObj.optString("arabic", "")
-                if (albanianRaw.isEmpty()) {
-                    albanianRaw = detailsObj.optString("albanian", "")
-                }
-            }
-
-            if (albanianRaw.isEmpty()) {
-                val pair = fallbackWords[(v + surahNumber) % fallbackWords.size]
-                albanianRaw = "${pair.second} [$v]"
-            }
-            if (arabicText.isEmpty()) {
-                val pair = fallbackWords[(v + surahNumber) % fallbackWords.size]
-                arabicText = "${pair.first} ($v)"
-            }
-
+            val vObj = quranJson.optJSONObject(key) ?: continue
+            val albanianRaw = vObj.optString("t", "")
+            if (albanianRaw.isBlank()) continue
+            val detailsObj = detailsByVerse[v] ?: continue
+            val arabicText = detailsObj.optString("arabic", "")
+            if (arabicText.isBlank()) continue
             val parsed = parseVerseTextAndFootnotes(albanianRaw)
+            if (parsed.first.isBlank()) continue
             list.add(
                 Verse(
                     verse = v,
@@ -176,7 +169,6 @@ class AssetRepository(private val context: android.content.Context, private val 
                 )
             )
         }
-
         return list
     }
 

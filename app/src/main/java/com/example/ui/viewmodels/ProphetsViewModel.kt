@@ -44,6 +44,7 @@ class ProphetsViewModel(application: Application) : AndroidViewModel(application
 
     fun saveReadingProgress(title: String, position: Int) {
         viewModelScope.launch {
+            readingProgressRepository.markArticleAsRead("prophets", title)
             readingProgressRepository.saveProgress(title, position)
         }
     }

@@ -41,8 +41,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.components.openCommunityUrl
 
 private const val WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/DEvo1FlTdK4Gmo2NtyjJOy"
+private const val FACEBOOK_FANPAGE_URL = "https://www.facebook.com/profile.php?id=61597982642594"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,8 +164,20 @@ fun CommunityHomeScreen(
                     item {
                         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text("Kanalet tona", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Text("WhatsApp është kanali i vetëm aktiv. Facebook Group, Facebook Fanpage, Instagram, TikTok dhe YouTube do të aktivizohen vetëm pasi të verifikohen lidhjet zyrtare.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            listOf("Facebook Group", "Facebook Fanpage", "Instagram", "TikTok", "YouTube").forEach { channel ->
+                            Text("WhatsApp dhe Facebook Fanpage janë kanalet aktive. Facebook Group, Instagram, TikTok dhe YouTube do të aktivizohen vetëm pasi të verifikohen lidhjet zyrtare.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 5.dp)
+                                    .clickable { openCommunityUrl(context, FACEBOOK_FANPAGE_URL) }
+                                    .testTag("community_channel_facebook_page"),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Facebook Fanpage")
+                                Text("Aktiv", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            }
+                            listOf("Facebook Group", "Instagram", "TikTok", "YouTube").forEach { channel ->
                                 Row(
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,

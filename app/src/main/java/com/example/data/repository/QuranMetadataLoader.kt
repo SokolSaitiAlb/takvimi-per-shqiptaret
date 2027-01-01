@@ -1,12 +1,14 @@
 package com.example.data.repository
 
 import android.content.Context
+import com.example.data.licensing.QuranAssetClearanceRegistry
 import com.example.data.models.SurahMeta
 import org.json.JSONArray
 import org.json.JSONObject
 
 class QuranMetadataLoader(private val context: Context) {
 
+    private val clearanceRegistry = QuranAssetClearanceRegistry.load(context)
     private var cachedSurahs: List<SurahMeta>? = null
 
     // Extended English & Meaning metadata mapping for all 114 Surahs
@@ -130,9 +132,19 @@ class QuranMetadataLoader(private val context: Context) {
     fun loadAllSurahs(): List<SurahMeta> {
         cachedSurahs?.let { return it }
 
+        val assetPath = "Quran/surahs.json"
+        if (!clearanceRegistry.isDistributable(assetPath)) {
+            cachedSurahs = emptyList()
+            return emptyList()
+        }
+        val jsonString = clearanceRegistry.readAllowedText(context, assetPath)
+        if (jsonString == null) {
+            cachedSurahs = emptyList()
+            return emptyList()
+        }
+
         val list = mutableListOf<SurahMeta>()
         try {
-            val jsonString = context.assets.open("Quran/surahs.json").bufferedReader().use { it.readText() }
             val jsonArray = JSONArray(jsonString)
 
             for (i in 0 until jsonArray.length()) {
@@ -168,7 +180,8 @@ class QuranMetadataLoader(private val context: Context) {
                 list.add(meta)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            cachedSurahs = emptyList()
+            return emptyList()
         }
 
         cachedSurahs = list

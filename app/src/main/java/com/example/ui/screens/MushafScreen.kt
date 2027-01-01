@@ -21,6 +21,19 @@ fun MushafScreen(
     onBack: () -> Unit,
     onAyahSelected: (Int, Int) -> Unit = { _, _ -> }
 ) {
+    val available = remember { repository.isAvailable() }
+    if (!available) {
+        Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+            TextButton(onClick = onBack) { Text("Mbyll") }
+            Spacer(Modifier.height(24.dp))
+            Text(
+                text = "Mushaf nuk është i disponueshëm: licenca e burimeve të Mushafit nuk është konfirmuar (NOT CLEARED).",
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        return
+    }
     var page by remember { mutableStateOf(initialPage) }
     val (totalPages, _) = remember { repository.getPageInfo() }
     var content by remember { mutableStateOf<List<List<String>>>(emptyList()) }

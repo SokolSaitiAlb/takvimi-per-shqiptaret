@@ -8,11 +8,14 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.example.data.datastore.OnboardingDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 class ThemePreferencesRepository(private val context: Context) {
+    private val onboardingDataStore = OnboardingDataStore(context)
 
     companion object {
         val PRIMARY_COLOR = stringPreferencesKey("primary_color")
@@ -24,30 +27,36 @@ class ThemePreferencesRepository(private val context: Context) {
         val DEFAULT_ACCENT_COLOR = Color(0xFFE2C068)
     }
 
-    val primaryColorFlow: Flow<Color> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs ->
-            val hex = prefs[PRIMARY_COLOR] ?: DEFAULT_PRIMARY_HEX
-            parseColor(hex, DEFAULT_PRIMARY_COLOR)
-        }
+    val primaryColorFlow: Flow<Color> = combine(
+        context.userPreferencesDataStore.data
+            .catch { emit(emptyPreferences()) }
+            .map { prefs -> prefs[PRIMARY_COLOR] },
+        onboardingDataStore.primaryColorFlow
+    ) { userHex, onboardingHex ->
+        parseColor(userHex ?: onboardingHex, DEFAULT_PRIMARY_COLOR)
+    }
 
-    val accentColorFlow: Flow<Color> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs ->
-            val hex = prefs[SECONDARY_COLOR] ?: DEFAULT_ACCENT_HEX
-            parseColor(hex, DEFAULT_ACCENT_COLOR)
-        }
+    val accentColorFlow: Flow<Color> = combine(
+        context.userPreferencesDataStore.data
+            .catch { emit(emptyPreferences()) }
+            .map { prefs -> prefs[SECONDARY_COLOR] },
+        onboardingDataStore.secondaryColorFlow
+    ) { userHex, onboardingHex ->
+        parseColor(userHex ?: onboardingHex, DEFAULT_ACCENT_COLOR)
+    }
 
     suspend fun updatePrimaryColor(colorHex: String) {
         context.userPreferencesDataStore.edit { prefs ->
             prefs[PRIMARY_COLOR] = colorHex
         }
+        onboardingDataStore.updatePrimaryColor(colorHex)
     }
 
     suspend fun updateAccentColor(colorHex: String) {
         context.userPreferencesDataStore.edit { prefs ->
             prefs[SECONDARY_COLOR] = colorHex
         }
+        onboardingDataStore.updateSecondaryColor(colorHex)
     }
 
     private fun parseColor(hex: String, defaultColor: Color): Color {

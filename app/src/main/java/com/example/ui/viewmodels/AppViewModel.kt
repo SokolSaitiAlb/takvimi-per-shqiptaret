@@ -94,7 +94,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val readingProgressRepository = ReadingProgressRepository(application)
     val eventsRepository = com.example.data.repository.EventsRepository(application)
     private val assetRepository = com.example.data.repository.AssetRepository(application, locationRepository)
-    private val qulRepository = com.example.data.repository.QulContentRepository(application)
 
     private val mediaSessionToken = androidx.media3.session.SessionToken(
         application,
@@ -348,6 +347,15 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun refreshKmshTodayForCivilDate() {
+        viewModelScope.launch {
+            if (prayerTimeSource.value != com.example.data.kmsh.PrayerTimeSource.KMSH_OFFICIAL) return@launch
+            val city = kmshPrayerRepository.citySelectionFlow.firstOrNull() ?: return@launch
+            val res = kmshPrayerRepository.syncToday(city.countryCode, city.cityKey, city.cityName, city.timezone)
+            res.getOrNull()?.let { _kmshTodayTimes.value = it }
+        }
+    }
+
     // KMSH: when GPS is active and KMSH is selected, resolve the nearest supported city
     // automatically. Only persist when the resolved city actually changes.
     init {
@@ -476,13 +484,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         Reciter("ar.maheralmuaiqly", "Maher Al-Muaiqly", "Ish-imam i Mekës"),
         Reciter("ar.saadghamidi", "Saad Al-Ghamdi", "Ritmik dhe rrjedhshëm"),
         Reciter("ar.shahtri", "Abu Bakr Al-Shatri", "Zë i ngrohtë dhe emocionues"),
-        Reciter("ar.hudhaify", "Ali Al-Huthaify", "Përpikëri në Texhvid"),
-        Reciter("qul_mishari", "Mishari Rashid al-Afasy (QUL)", "Recitim QUL"),
-        Reciter("qul_husary", "Mahmoud Khalil Al-Husary (QUL)", "Recitim QUL"),
-        Reciter("qul_sudais", "Abdur-Rahman as-Sudais (QUL)", "Recitim QUL")
+        Reciter("ar.hudhaify", "Ali Al-Huthaify", "Përpikëri në Texhvid")
     )
 
-    private val _selectedReciter = MutableStateFlow(recitersList.firstOrNull { it.id == "qul_mishari" } ?: recitersList[0])
+    // QUL reciters are excluded while their packaged assets are NOT_CLEARED.
+    // Default only to a non-QUL reciter.
+    private val _selectedReciter = MutableStateFlow(recitersList.first())
     val selectedReciter: StateFlow<Reciter> = _selectedReciter.asStateFlow()
 
     fun selectReciter(reciter: Reciter) {
@@ -525,17 +532,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val reciterId = _selectedReciter.value.id
         val surahObj = assetRepository.getSurahs().find { it.number == surah } ?: return
         val items = (verse..surahObj.verses).mapNotNull { v ->
-            val url = if (reciterId.startsWith("qul_")) {
-                val u = qulRepository.getRecitationUrl(reciterId.removePrefix("qul_"), surah, v)
-                android.util.Log.d("QuranAudio", "QUL url for $reciterId $surah:$v = $u")
-                u
-            } else {
-                val globalVerseNum = getGlobalVerseNumber(surah, v)
-                val u = "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
-                android.util.Log.d("QuranAudio", "Legacy url for $reciterId $surah:$v = $u")
-                u
-            }
-            if (url.isNullOrBlank()) null else androidx.media3.common.MediaItem.Builder()
+            // QUL packaged recitation URLs are blocked (NOT_CLEARED); only non-QUL streaming is used.
+            if (reciterId.startsWith("qul_")) return@mapNotNull null
+            val globalVerseNum = getGlobalVerseNumber(surah, v)
+            val url = "https://cdn.alquran.cloud/media/audio/ayah/$reciterId/$globalVerseNum"
+            android.util.Log.d("QuranAudio", "Legacy url for $reciterId $surah:$v = $url")
+            if (url.isBlank()) null else androidx.media3.common.MediaItem.Builder()
                 .setUri(url)
                 .setMediaMetadata(
                     androidx.media3.common.MediaMetadata.Builder()

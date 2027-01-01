@@ -14,14 +14,9 @@ class DailyAyahEngine(
 ) {
     private val prefs = context.getSharedPreferences("daily_ayah_prefs", Context.MODE_PRIVATE)
 
-    fun getDailyAyah(): Pair<Surah, Verse> {
+    fun getDailyAyah(): Pair<Surah, Verse>? {
         val surahList = assetRepository.getSurahs()
-        if (surahList.isEmpty()) {
-            return Pair(
-                Surah(1, "Fatiha", "Hapja", "الفاتحة", 7, "Meccan"),
-                Verse(1, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "Me emrin e Allahut, Mëshiruesit, Mëshirëbërësit!", emptyList())
-            )
-        }
+        if (surahList.isEmpty()) return null
 
         val history = getHistory()
         var selectedSurah: Surah? = null
@@ -41,20 +36,26 @@ class DailyAyahEngine(
             if (selectedSurah != null) break
         }
 
-        // Fallback if all verses have been read/shown: reset history catalog and pick deterministically
+        // If all verses have been read/shown, reset history and pick from real available content only.
         if (selectedSurah == null || selectedVerse == null) {
             clearHistory()
             val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
-            selectedSurah = surahList[dayOfYear % surahList.size]
-            val verses = assetRepository.getSurahVerses(selectedSurah.number)
-            selectedVerse = if (verses.isNotEmpty()) verses[dayOfYear % verses.size] else Verse(1, "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ", "Allahu është Një, s'ka zot tjetër përveç Tij", emptyList())
+            val startIndex = dayOfYear % surahList.size
+            for (offset in surahList.indices) {
+                val candidateSurah = surahList[(startIndex + offset) % surahList.size]
+                val verses = assetRepository.getSurahVerses(candidateSurah.number)
+                if (verses.isNotEmpty()) {
+                    selectedSurah = candidateSurah
+                    selectedVerse = verses[dayOfYear % verses.size]
+                    break
+                }
+            }
         }
 
-        // Record to history
-        val key = "${selectedSurah.number}:${selectedVerse.verse}"
-        addToHistory(key)
-
-        return Pair(selectedSurah, selectedVerse)
+        val surah = selectedSurah ?: return null
+        val verse = selectedVerse ?: return null
+        addToHistory("${surah.number}:${verse.verse}")
+        return Pair(surah, verse)
     }
 
     private fun getHistory(): Set<String> {

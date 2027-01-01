@@ -49,21 +49,27 @@ class UserPreferencesRepository(private val context: Context) {
         .catch { emit(emptyPreferences()) }
         .map { prefs -> prefs[SHOW_BADGES_IN_LEADERBOARD] ?: true }
 
-    val primaryColorFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[PRIMARY_COLOR] ?: "#E2C068" }
+    private fun <T> preferenceWithOnboardingFallback(
+        key: Preferences.Key<T>,
+        onboardingFlow: Flow<T>
+    ): Flow<T> = combine(
+        context.userPreferencesDataStore.data
+            .catch { emit(emptyPreferences()) }
+            .map { prefs -> prefs[key] },
+        onboardingFlow
+    ) { userValue, onboardingValue -> userValue ?: onboardingValue }
 
-    val secondaryColorFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[SECONDARY_COLOR] ?: "#072E34" }
+    val primaryColorFlow: Flow<String> =
+        preferenceWithOnboardingFallback(PRIMARY_COLOR, onboardingDataStore.primaryColorFlow)
 
-    val primaryFontFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[PRIMARY_FONT] ?: "Montserrat" }
+    val secondaryColorFlow: Flow<String> =
+        preferenceWithOnboardingFallback(SECONDARY_COLOR, onboardingDataStore.secondaryColorFlow)
 
-    val is24HourFormatFlow: Flow<Boolean> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[IS_24_HOUR_FORMAT] ?: true }
+    val primaryFontFlow: Flow<String> =
+        preferenceWithOnboardingFallback(PRIMARY_FONT, onboardingDataStore.primaryFontFlow)
+
+    val is24HourFormatFlow: Flow<Boolean> =
+        preferenceWithOnboardingFallback(IS_24_HOUR_FORMAT, onboardingDataStore.is24HourFormatFlow)
 
     val navigationStyleFlow: Flow<NavigationStyle> = combine(
         context.userPreferencesDataStore.data
@@ -75,34 +81,23 @@ class UserPreferencesRepository(private val context: Context) {
         NavigationStyle.fromId(styleId)
     }
 
-    val selectedWallpaperFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[SELECTED_WALLPAPER] ?: "Default Teal" }
+    val selectedWallpaperFlow: Flow<String> =
+        preferenceWithOnboardingFallback(SELECTED_WALLPAPER, onboardingDataStore.selectedWallpaperFlow)
 
-    val userNameFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_NAME] ?: "Sokol" }
+    val userNameFlow: Flow<String> =
+        preferenceWithOnboardingFallback(USER_NAME, onboardingDataStore.userNameFlow)
 
-    val userGenderFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_GENDER] ?: "Male" }
+    val userGenderFlow: Flow<String> =
+        preferenceWithOnboardingFallback(USER_GENDER, onboardingDataStore.userGenderFlow)
 
-    val userAgeRangeFlow: Flow<String> = context.userPreferencesDataStore.data
-        .catch { emit(emptyPreferences()) }
-        .map { prefs -> prefs[USER_AGE_RANGE] ?: "25–34" }
+    val userAgeRangeFlow: Flow<String> =
+        preferenceWithOnboardingFallback(USER_AGE_RANGE, onboardingDataStore.userAgeRangeFlow)
 
     suspend fun saveNavigationStyle(navigationStyleId: String) {
         context.userPreferencesDataStore.edit { prefs ->
             prefs[NAVIGATION_STYLE_ID] = navigationStyleId
         }
-        onboardingDataStore.saveThemeSettings(
-            primaryColorHex = "#E2C068",
-            secondaryColorHex = "#072E34",
-            primaryFont = "Montserrat",
-            is24HourFormat = true,
-            navigationStyleId = navigationStyleId,
-            selectedWallpaper = "Default Teal"
-        )
+        onboardingDataStore.saveNavigationStyle(navigationStyleId)
     }
 
     suspend fun saveThemeSettings(

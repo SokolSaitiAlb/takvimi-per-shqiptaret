@@ -284,18 +284,26 @@ fun QuranReaderScreen(
                             }
                         }
 
-                        // Translation selector (QUL)
+                        // Translation selector (QUL) — only cleared resources are listed
                         Text("Përkthimi:", style = MaterialTheme.typography.labelSmall, color = onSurfaceColor)
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            uiState.availableTranslations.forEach { (id, name) ->
-                                FilterChip(
-                                    selected = uiState.selectedTranslationId == id,
-                                    onClick = { readerViewModel.setTranslation(id) },
-                                    label = { Text(name, fontSize = 10.sp) }
-                                )
+                        if (uiState.availableTranslations.isEmpty()) {
+                            Text(
+                                "Përkthimet nuk janë të disponueshme: licenca e burimeve QUL nuk është konfirmuar (NOT CLEARED).",
+                                fontSize = 10.sp,
+                                color = onSurfaceColor
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                uiState.availableTranslations.forEach { (id, name) ->
+                                    FilterChip(
+                                        selected = uiState.selectedTranslationId == id,
+                                        onClick = { readerViewModel.setTranslation(id) },
+                                        label = { Text(name, fontSize = 10.sp) }
+                                    )
+                                }
                             }
                         }
 
@@ -304,10 +312,16 @@ fun QuranReaderScreen(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("Fjalë-për-fjalë (QUL)", style = MaterialTheme.typography.labelSmall, color = onSurfaceColor, modifier = Modifier.weight(1f))
+                            Text(
+                                if (uiState.isWordByWordAvailable) "Fjalë-për-fjalë (QUL)" else "Fjalë-për-fjalë (QUL — e bllokuar)",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = onSurfaceColor,
+                                modifier = Modifier.weight(1f)
+                            )
                             Switch(
-                                checked = uiState.wordByWordEnabled,
-                                onCheckedChange = { readerViewModel.toggleWordByWord() }
+                                checked = uiState.wordByWordEnabled && uiState.isWordByWordAvailable,
+                                onCheckedChange = { readerViewModel.toggleWordByWord() },
+                                enabled = uiState.isWordByWordAvailable
                             )
                         }
 
@@ -411,6 +425,22 @@ fun QuranReaderScreen(
                         Text("Mushaf", fontSize = 10.sp)
                     }
                 }
+                if (!uiState.isContentAvailable || uiState.ayahs.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(24.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = uiState.unavailableMessage
+                                ?: com.example.data.licensing.QuranContentPolicy.UNAVAILABLE_MESSAGE,
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                } else {
                 LazyColumn(
                     state = scrollState,
                     contentPadding = PaddingValues(bottom = 32.dp),
@@ -614,6 +644,7 @@ fun QuranReaderScreen(
                             }
                         }
                     }
+                }
                 }
             }
         }

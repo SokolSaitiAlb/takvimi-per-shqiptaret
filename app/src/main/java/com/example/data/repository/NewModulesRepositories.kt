@@ -86,53 +86,16 @@ class DhikrRepositoryImpl(
     }
 
     override suspend fun incrementDhikrCount(dhikrId: String, amount: Int, target: Int, syncStats: Boolean): DhikrIncrementResult {
-        val result = dao.atomicIncrementDhikrSession(dhikrId, amount, target)
-        val actualAmount = result.newCount - result.previousCount
-        if (syncStats && actualAmount > 0) {
-            val dateLabel = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
-            val existingStats = dao.getDhikrStatistics(dateLabel)
-            val newStats = if (existingStats != null) {
-                existingStats.copy(
-                    totalCount = existingStats.totalCount + actualAmount,
-                    activeTimeMs = existingStats.activeTimeMs + 500L
-                )
-            } else {
-                com.example.data.database.DhikrStatisticsEntity(
-                    dateLabel = dateLabel,
-                    totalCount = actualAmount,
-                    sessionCount = 1,
-                    activeTimeMs = 500L
-                )
-            }
-            dao.insertDhikrStatistics(newStats)
-        }
-        return result
+        val dateLabel = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
+        return dao.atomicIncrementDhikrSessionWithStats(dhikrId, amount, target, dateLabel, syncStats)
     }
 
     override suspend fun resetDhikrSession(dhikrId: String) {
-        val currentSession = dao.getDhikrSessionById(dhikrId)
-        val target = currentSession?.target ?: 33
-        dao.insertDhikrSession(
-            DhikrSessionEntity(
-                dhikrId = dhikrId,
-                count = 0,
-                target = target,
-                isCustom = currentSession?.isCustom ?: false,
-                orderIndex = currentSession?.orderIndex ?: 0,
-                timestamp = System.currentTimeMillis()
-            )
-        )
+        dao.atomicResetDhikrSession(dhikrId)
     }
 
     override suspend fun decrementDhikrCount(dhikrId: String) {
-        val currentSession = dao.getDhikrSessionById(dhikrId) ?: return
-        val newCount = (currentSession.count - 1).coerceAtLeast(0)
-        dao.insertDhikrSession(
-            currentSession.copy(
-                count = newCount,
-                timestamp = System.currentTimeMillis()
-            )
-        )
+        dao.atomicDecrementDhikrSession(dhikrId)
     }
 }
 
