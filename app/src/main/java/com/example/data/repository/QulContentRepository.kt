@@ -1,6 +1,7 @@
 package com.example.data.repository
 
 import android.content.Context
+import com.example.data.licensing.QuranAssetClearanceRegistry
 import com.example.data.models.QulRecitationVerse
 import com.example.data.models.QulTafsirEntry
 import com.example.data.models.QulWord
@@ -9,26 +10,49 @@ import org.json.JSONObject
 
 class QulContentRepository(private val context: Context) {
 
+    val clearanceRegistry: QuranAssetClearanceRegistry = QuranAssetClearanceRegistry.load(context)
+
+    private fun isAllowed(relPath: String): Boolean =
+        clearanceRegistry.isDistributable("qul/${relPath.replace('\\', '/')}")
+
     private fun loadJson(relPath: String): JSONObject? {
+        val normalized = relPath.replace('\\', '/')
+        val assetPath = "qul/$normalized"
+        if (!clearanceRegistry.isDistributable(assetPath)) return null
         return try {
-            val normalized = relPath.replace('\\', '/')
-            context.assets.open("qul/$normalized").bufferedReader(Charsets.UTF_8).use { reader ->
-                JSONObject(reader.readText())
-            }
+            val text = clearanceRegistry.readAllowedText(context, assetPath) ?: return null
+            JSONObject(text)
         } catch (e: Exception) {
             null
         }
     }
 
     private fun loadArray(relPath: String): JSONArray? {
+        val normalized = relPath.replace('\\', '/')
+        val assetPath = "qul/$normalized"
+        if (!clearanceRegistry.isDistributable(assetPath)) return null
         return try {
-            val normalized = relPath.replace('\\', '/')
-            context.assets.open("qul/$normalized").bufferedReader(Charsets.UTF_8).use { reader ->
-                JSONArray(reader.readText())
-            }
+            val text = clearanceRegistry.readAllowedText(context, assetPath) ?: return null
+            JSONArray(text)
         } catch (e: Exception) {
             null
         }
+    }
+
+    fun isUthmaniWordByWordAvailable(): Boolean =
+        isAllowed("quran-script/uthmani-word-by-word/uthmani.json")
+
+    fun isTafsirAvailable(): Boolean =
+        isAllowed("tafsir/tafsir-as-saadi-albanian/sq-saadi.json")
+
+    fun isTranslationAvailable(translationId: String): Boolean {
+        val rel = translationPath(translationId) ?: return false
+        return isAllowed(rel)
+    }
+
+    fun isRecitationAvailable(reciterId: String): Boolean {
+        val rel = recitationPath(reciterId) ?: return false
+        return isAllowed(rel)
     }
 
     fun getUthmaniAyahText(surahNumber: Int): Map<Int, String> {
@@ -85,13 +109,7 @@ class QulContentRepository(private val context: Context) {
     }
 
     fun getAvailableTranslations(): List<Pair<String, String>> {
-        return listOf(
-            "hasan_efendi" to "Hasan Efendi Nahi",
-            "ahmeti" to "Sherif Ahmeti",
-            "albanian" to "Përkthim Shqip (QUL)",
-            "ruwwad" to "Ruwwad Center (Shqip)",
-            "saheeh" to "Saheeh International (EN)"
-        )
+        return ALL_TRANSLATIONS.filter { (id, _) -> isTranslationAvailable(id) }
     }
 
     private fun translationPath(id: String): String? = when (id) {
@@ -142,7 +160,19 @@ class QulContentRepository(private val context: Context) {
     }
 
     fun getAvailableReciters(): List<Pair<String, String>> {
-        return listOf(
+        return ALL_RECITERS.filter { (id, _) -> isRecitationAvailable(id) }
+    }
+
+    companion object {
+        private val ALL_TRANSLATIONS = listOf(
+            "hasan_efendi" to "Hasan Efendi Nahi",
+            "ahmeti" to "Sherif Ahmeti",
+            "albanian" to "Përkthim Shqip (QUL)",
+            "ruwwad" to "Ruwwad Center (Shqip)",
+            "saheeh" to "Saheeh International (EN)"
+        )
+
+        private val ALL_RECITERS = listOf(
             "mishari" to "Mishari Rashid al-Afasy",
             "husary" to "Mahmoud Khalil Al-Husary",
             "sudais" to "Abdur-Rahman as-Sudais"

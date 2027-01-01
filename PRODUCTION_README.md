@@ -1,8 +1,8 @@
 # Takvimi për Shqiptarët - Production Readiness Report
 
-Last updated: 2026-12-15
-Audited main SHA: 9986e973ab7193c0bfc92664101af291d3360d4b
-Source: actual checked-out `main` branch (read-only audit, GIT.40).
+Last updated: 2027-01-01
+Audited branch/SHA: integration/git-local-integration-04 @ 109fb6958f6827f2a1cebf4eddd593b68cb372e4 (read-only Phase 01 audit; Phase 02 reconciliation commits may be newer)
+Source: actual checked-out `integration/git-local-integration-04` branch.
 
 ## 1. Application Identity (verified)
 
@@ -13,11 +13,11 @@ Source: actual checked-out `main` branch (read-only audit, GIT.40).
 - minSdk: `26`
 - targetSdk: `36`
 - compileSdk: `36` (release 36, minorApiLevel 1)
-- Room database version: `20` (AppDatabase.kt)
+- Room database version: `23` (AppDatabase.kt); exported schemas 18-23 in `app/schemas/`; explicit migrations 18→19→20→21→22→23; pre-v18 databases fail closed (`UnsupportedDatabaseVersionException`)
 - Manifest: single `app/src/main/AndroidManifest.xml`, no package attribute (namespace set in Gradle)
 - Launcher activity: `.MainActivity` (com.example.MainActivity), MAIN/LAUNCHER
 - allowBackup: `true` (manifest line 23)
-- Backup rules: `app/src/main/res/xml/backup_rules.xml` and `data_extraction_rules.xml` are template files with concrete exclusions commented out
+- Backup rules: `app/src/main/res/xml/backup_rules.xml` and `data_extraction_rules.xml` use include-only rules covering the Room database `takvimi_app_database` (DataStore preferences are not included in backup).
 
 Note: The intended Play package ID is reportedly `com.albkestrel.takvimi_per_shqiptaret`, but Gradle currently uses `com.aistudio.takvimi.kwtp`. This discrepancy is documented but NOT changed (requires owner verification of actual Play Console application identity).
 
@@ -37,7 +37,7 @@ Note: The intended Play package ID is reportedly `com.albkestrel.takvimi_per_shq
 
 ## 4. Security & Backend
 
-- Room schema version 20, schema export enabled, destructive migrations disabled.
+- Room schema version 23, schema export enabled, destructive migrations disabled (destructive fallback retained only on downgrade).
 - Firestore/Storage rules present but Android client does not use Firebase (dependencies removed per PR #30).
 - No billing, subscription, purchase-token, or premium-entitlement system.
 - App is free to use; no in-app purchases, subscriptions, or paid feature gates.
@@ -59,7 +59,7 @@ Note: The intended Play package ID is reportedly `com.albkestrel.takvimi_per_shq
 ## 7. Privacy & Backup
 
 - `android:allowBackup="true"` in manifest.
-- Backup rules (`backup_rules.xml`, `data_extraction_rules.xml`) are template files with concrete exclusions commented out.
+- Backup rules (`backup_rules.xml`, `data_extraction_rules.xml`) use include-only rules covering the Room database `takvimi_app_database`; DataStore preferences are excluded from Android backup.
 - JSON backup/restore implemented (PR #20) for Quran bookmarks, favorites, notes, dhikr sessions, prayer progress, fasting logs.
 - Privacy policy: local-first; no third-party trackers; no sensitive personal data logging.
 - Note: Android Auto-backup and data-extraction rules need concrete exclusions for production (privacy consolidation pending — PR #19/#37).

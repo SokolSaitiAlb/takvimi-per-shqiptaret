@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.database.AppDatabase
 import com.example.data.database.ReadingStatsEntity
+import com.example.data.licensing.QuranContentPolicy
 import com.example.data.models.AyahItem
 import com.example.data.models.QuranReadingProgress
 import com.example.data.models.QuranSearchTarget
@@ -33,7 +34,9 @@ data class QuranHomeUiState(
     val dailyAyah: Pair<SurahMeta, AyahItem>? = null,
     val randomAyah: Pair<SurahMeta, AyahItem>? = null,
     val readingStats: ReadingStatsEntity = ReadingStatsEntity(),
-    val selectedSortMode: String = "NUMBER" // "NUMBER", "NAME", "VERSES", "REVELATION"
+    val selectedSortMode: String = "NUMBER", // "NUMBER", "NAME", "VERSES", "REVELATION"
+    val isContentAvailable: Boolean = false,
+    val unavailableMessage: String? = null
 )
 
 class QuranHomeViewModel(application: Application) : AndroidViewModel(application) {
@@ -61,13 +64,13 @@ class QuranHomeViewModel(application: Application) : AndroidViewModel(applicatio
             val surahList = quranRepository.getSurahMetaList()
             val randAyah = quranRepository.getRandomAyah()
 
-            // Daily Ayah computation
-            val dayAyahPair = try {
+            // Daily Ayah computation from available/cleared content only
+            val dayAyahPair = if (surahList.isEmpty()) {
+                null
+            } else {
                 val daySurah = surahList.firstOrNull { it.number == 1 } ?: surahList.first()
                 val dayAyahs = quranRepository.getAyahItems(daySurah.number)
-                Pair(daySurah, dayAyahs.firstOrNull() ?: AyahItem(1, 1, daySurah.arabic, "Me emrin e Allahut!"))
-            } catch (e: Exception) {
-                null
+                dayAyahs.firstOrNull()?.let { Pair(daySurah, it) }
             }
 
             _uiState.value = _uiState.value.copy(
@@ -75,7 +78,9 @@ class QuranHomeViewModel(application: Application) : AndroidViewModel(applicatio
                 surahs = surahList,
                 filteredSurahs = surahList,
                 randomAyah = randAyah,
-                dailyAyah = dayAyahPair
+                dailyAyah = dayAyahPair,
+                isContentAvailable = surahList.isNotEmpty() && dayAyahPair != null,
+                unavailableMessage = if (surahList.isEmpty()) QuranContentPolicy.UNAVAILABLE_MESSAGE else null
             )
         }
     }

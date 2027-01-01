@@ -201,7 +201,7 @@ MapLibre
 
 ## License
 
-This project is released under the MIT License.
+This project is released under the MIT License. See the `MIT License` file in the repository root for details.
 
 ---
 
@@ -216,7 +216,3 @@ This project is released under the MIT License.
 ---
 
 Made with ❤️ for Albanian Muslims.
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

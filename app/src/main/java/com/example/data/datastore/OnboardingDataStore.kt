@@ -42,11 +42,11 @@ class OnboardingDataStore(private val context: Context) {
     }
 
     val primaryColorFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[PRIMARY_COLOR] ?: "#E2C068"
+        prefs[PRIMARY_COLOR] ?: "#062C33"
     }
 
     val secondaryColorFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
-        prefs[SECONDARY_COLOR] ?: "#072E34"
+        prefs[SECONDARY_COLOR] ?: "#E2C068"
     }
 
     val primaryFontFlow: Flow<String> = context.onboardingDataStore.data.map { prefs ->
@@ -105,6 +105,24 @@ class OnboardingDataStore(private val context: Context) {
             prefs[IS_24_HOUR_FORMAT] = is24HourFormat
             prefs[NAVIGATION_STYLE_ID] = navigationStyleId
             prefs[SELECTED_WALLPAPER] = selectedWallpaper
+        }
+    }
+
+    suspend fun updatePrimaryColor(primaryColorHex: String) {
+        context.onboardingDataStore.edit { prefs ->
+            prefs[PRIMARY_COLOR] = primaryColorHex
+        }
+    }
+
+    suspend fun updateSecondaryColor(secondaryColorHex: String) {
+        context.onboardingDataStore.edit { prefs ->
+            prefs[SECONDARY_COLOR] = secondaryColorHex
+        }
+    }
+
+    suspend fun saveNavigationStyle(navigationStyleId: String) {
+        context.onboardingDataStore.edit { prefs ->
+            prefs[NAVIGATION_STYLE_ID] = navigationStyleId
         }
     }
 

@@ -41,9 +41,17 @@ class CommunityHubTest {
     }
 
     @Test
-    fun otherFiveChannelsDisabledWithNullUrls() {
-        val others = channels.filter { it.id != "whatsapp" }
-        assertEquals(5, others.size)
+    fun facebookPageIsActiveWithExactUrl() {
+        val facebookPage = channels.first { it.id == "facebook_page" }
+        assertTrue(facebookPage.enabled)
+        assertEquals("https://www.facebook.com/profile.php?id=61597982642594", facebookPage.url)
+        assertEquals("Aktiv", facebookPage.status)
+    }
+
+    @Test
+    fun otherFourChannelsDisabledWithNullUrls() {
+        val others = channels.filter { it.id != "whatsapp" && it.id != "facebook_page" }
+        assertEquals(4, others.size)
         others.forEach { ch ->
             assertFalse(ch.enabled)
             assertNull(ch.url)

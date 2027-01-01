@@ -2,8 +2,6 @@ package com.example.data.repository
 
 import com.example.data.database.AppDao
 import com.example.data.database.ReadingStatsEntity
-import com.example.data.models.AyahItem
-import com.example.data.models.SurahMeta
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -14,20 +12,22 @@ import kotlin.random.Random
 
 // Data classes representing Widget state payloads for App Widgets (Daily Ayah, Continue Reading, Today's Goal, Random Ayah)
 data class DailyAyahWidgetData(
-    val surahNumber: Int = 1,
-    val surahNameAlbanian: String = "Fatiha",
-    val verseNumber: Int = 1,
-    val textArabic: String = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    val textAlbanian: String = "Me emrin e Allahut, Mëshiruesit, Mëshirëbërësit!",
-    val dateLabel: String = ""
+    val surahNumber: Int = 0,
+    val surahNameAlbanian: String = "",
+    val verseNumber: Int = 0,
+    val textArabic: String = "",
+    val textAlbanian: String = "",
+    val dateLabel: String = "",
+    val isContentAvailable: Boolean = false
 )
 
 data class ContinueReadingWidgetData(
-    val surahNumber: Int = 1,
-    val surahNameAlbanian: String = "Fatiha",
-    val verseNumber: Int = 1,
+    val surahNumber: Int = 0,
+    val surahNameAlbanian: String = "",
+    val verseNumber: Int = 0,
     val progressPercentage: Float = 0f,
-    val lastReadTimeFormatted: String = "Sot"
+    val lastReadTimeFormatted: String = "Sot",
+    val isContentAvailable: Boolean = false
 )
 
 data class TodaysGoalWidgetData(
@@ -39,16 +39,18 @@ data class TodaysGoalWidgetData(
 )
 
 data class RandomAyahWidgetData(
-    val surahNumber: Int = 1,
-    val surahNameAlbanian: String = "Fatiha",
-    val verseNumber: Int = 1,
+    val surahNumber: Int = 0,
+    val surahNameAlbanian: String = "",
+    val verseNumber: Int = 0,
     val textArabic: String = "",
-    val textAlbanian: String = ""
+    val textAlbanian: String = "",
+    val isContentAvailable: Boolean = false
 )
 
 /**
  * Repository architecture provider for App Widgets.
  * Prepares data payloads for Android Home Screen Glance/AppWidgets cleanly without UI binding.
+ * Quran text is emitted only from available/cleared content; no hardcoded Quran text fallback.
  */
 class QuranWidgetProviderRepository(
     private val appDao: AppDao,
@@ -62,42 +64,51 @@ class QuranWidgetProviderRepository(
         val random = Random(daySeed)
         val surahNum = random.nextInt(1, 115)
         val surahMeta = quranRepository.getSurahMeta(surahNum)
-        val maxVerses = surahMeta?.verses ?: 7
-        val verseNum = random.nextInt(1, maxVerses + 1)
-
-        val ayahs = quranRepository.getAyahItems(surahNum)
-        val targetAyah = ayahs.find { it.verseNumber == verseNum } ?: ayahs.firstOrNull()
-
-        emit(
-            DailyAyahWidgetData(
-                surahNumber = surahNum,
-                surahNameAlbanian = surahMeta?.albanianName ?: "Sureja $surahNum",
-                verseNumber = verseNum,
-                textArabic = targetAyah?.arabic ?: "",
-                textAlbanian = targetAyah?.translationSq ?: "",
-                dateLabel = dateStr
+        val ayahs = if (surahMeta != null) quranRepository.getAyahItems(surahNum) else emptyList()
+        val targetAyah = ayahs.firstOrNull()
+        if (surahMeta != null && targetAyah != null) {
+            emit(
+                DailyAyahWidgetData(
+                    surahNumber = surahNum,
+                    surahNameAlbanian = surahMeta.albanianName,
+                    verseNumber = targetAyah.verseNumber,
+                    textArabic = targetAyah.arabic,
+                    textAlbanian = targetAyah.translationSq,
+                    dateLabel = dateStr,
+                    isContentAvailable = true
+                )
             )
-        )
+        } else {
+            emit(DailyAyahWidgetData(dateLabel = dateStr, isContentAvailable = false))
+        }
     }.flowOn(Dispatchers.IO)
 
     fun getContinueReadingWidgetData(): Flow<ContinueReadingWidgetData> = flow {
         val stats = appDao.getReadingStats() ?: ReadingStatsEntity()
         val surahMeta = quranRepository.getSurahMeta(1)
-        val totalVerses = surahMeta?.verses ?: 1
-        val pct = (1f / totalVerses.toFloat()).coerceIn(0f, 1f) * 100f
-
         val dateFormat = SimpleDateFormat("HH:mm, d MMM", Locale.getDefault())
         val formattedTime = if (stats.lastReadTimestamp > 0) dateFormat.format(Date(stats.lastReadTimestamp)) else "Sot"
-
-        emit(
-            ContinueReadingWidgetData(
-                surahNumber = 1,
-                surahNameAlbanian = surahMeta?.albanianName ?: "Sureja 1",
-                verseNumber = 1,
-                progressPercentage = pct,
-                lastReadTimeFormatted = formattedTime
+        if (surahMeta != null) {
+            val totalVerses = surahMeta.verses.coerceAtLeast(1)
+            val pct = (1f / totalVerses.toFloat()).coerceIn(0f, 1f) * 100f
+            emit(
+                ContinueReadingWidgetData(
+                    surahNumber = 1,
+                    surahNameAlbanian = surahMeta.albanianName,
+                    verseNumber = 1,
+                    progressPercentage = pct,
+                    lastReadTimeFormatted = formattedTime,
+                    isContentAvailable = true
+                )
             )
-        )
+        } else {
+            emit(
+                ContinueReadingWidgetData(
+                    lastReadTimeFormatted = formattedTime,
+                    isContentAvailable = false
+                )
+            )
+        }
     }.flowOn(Dispatchers.IO)
 
     fun getTodaysGoalWidgetData(): Flow<TodaysGoalWidgetData> = flow {
@@ -118,22 +129,27 @@ class QuranWidgetProviderRepository(
     }.flowOn(Dispatchers.IO)
 
     fun getRandomAyahWidgetData(): Flow<RandomAyahWidgetData> = flow {
-        val surahNum = Random.nextInt(1, 115)
-        val surahMeta = quranRepository.getSurahMeta(surahNum)
-        val maxVerses = surahMeta?.verses ?: 7
-        val verseNum = Random.nextInt(1, maxVerses + 1)
-
+        val surahMeta = quranRepository.getSurahMetaList().firstOrNull()
+        if (surahMeta == null) {
+            emit(RandomAyahWidgetData(isContentAvailable = false))
+            return@flow
+        }
+        val surahNum = surahMeta.number
         val ayahs = quranRepository.getAyahItems(surahNum)
-        val targetAyah = ayahs.find { it.verseNumber == verseNum } ?: ayahs.firstOrNull()
-
-        emit(
-            RandomAyahWidgetData(
-                surahNumber = surahNum,
-                surahNameAlbanian = surahMeta?.albanianName ?: "Sureja $surahNum",
-                verseNumber = verseNum,
-                textArabic = targetAyah?.arabic ?: "",
-                textAlbanian = targetAyah?.translationSq ?: ""
+        val targetAyah = ayahs.firstOrNull()
+        if (targetAyah != null) {
+            emit(
+                RandomAyahWidgetData(
+                    surahNumber = surahNum,
+                    surahNameAlbanian = surahMeta.albanianName,
+                    verseNumber = targetAyah.verseNumber,
+                    textArabic = targetAyah.arabic,
+                    textAlbanian = targetAyah.translationSq,
+                    isContentAvailable = true
+                )
             )
-        )
+        } else {
+            emit(RandomAyahWidgetData(isContentAvailable = false))
+        }
     }.flowOn(Dispatchers.IO)
 }

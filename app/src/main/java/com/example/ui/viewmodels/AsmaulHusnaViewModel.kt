@@ -14,6 +14,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class AsmaulHusnaViewModel(application: Application) : AndroidViewModel(application) {
+    private companion object {
+        const val PREFS_NAME = "allah_names_notes"
+        const val LEGACY_PREFS_NAME = "allah_notes"
+    }
+
     private val repository = AsmaulHusnaRepository(application)
     private val readingProgressRepository = ReadingProgressRepository(application)
     private val appDao = AppDatabase.getDatabase(application).appDao()
@@ -41,8 +46,11 @@ class AsmaulHusnaViewModel(application: Application) : AndroidViewModel(applicat
             val favId = "allah_names_$articleId"
             _isFavoriteState.value = appDao.isFavoriteExists(favId)
 
-            val prefs = getApplication<Application>().getSharedPreferences("allah_names_notes", android.content.Context.MODE_PRIVATE)
-            _currentNote.value = prefs.getString(articleId, "") ?: ""
+            val prefs = getApplication<Application>().getSharedPreferences(PREFS_NAME, android.content.Context.MODE_PRIVATE)
+            val legacyPrefs = getApplication<Application>().getSharedPreferences(LEGACY_PREFS_NAME, android.content.Context.MODE_PRIVATE)
+            _currentNote.value = prefs.getString(articleId, null)
+                ?: legacyPrefs.getString(articleId, "")
+                ?: ""
         }
     }
 
@@ -79,7 +87,7 @@ class AsmaulHusnaViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun saveNote(articleId: String, note: String) {
-        val prefs = getApplication<Application>().getSharedPreferences("allah_notes", android.content.Context.MODE_PRIVATE)
+        val prefs = getApplication<Application>().getSharedPreferences(PREFS_NAME, android.content.Context.MODE_PRIVATE)
         prefs.edit().putString(articleId, note).apply()
         _currentNote.value = note
     }

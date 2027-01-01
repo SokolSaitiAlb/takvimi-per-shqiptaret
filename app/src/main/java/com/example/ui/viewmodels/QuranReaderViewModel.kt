@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.database.AppDatabase
+import com.example.data.licensing.QuranContentPolicy
 import com.example.data.models.AyahItem
 import com.example.data.models.QuranNote
 import com.example.data.models.SurahMeta
@@ -37,12 +38,16 @@ data class QuranReaderUiState(
     val activeFootnoteText: Pair<Int, String>? = null,
     val totalSurahsCount: Int = 114,
     val availableTranslations: List<Pair<String, String>> = emptyList(),
-    val selectedTranslationId: String = "hasan_efendi",
+    val selectedTranslationId: String = "",
     val wordByWordEnabled: Boolean = false,
     val wordByWord: Map<Int, List<com.example.data.models.QulWord>> = emptyMap(),
     val selectedWord: com.example.data.models.QulWord? = null,
     val tafsirAyah: Int? = null,
-    val tafsirText: String? = null
+    val tafsirText: String? = null,
+    val isContentAvailable: Boolean = false,
+    val unavailableMessage: String? = null,
+    val isWordByWordAvailable: Boolean = false,
+    val isTafsirAvailable: Boolean = false
 )
 
 class QuranReaderViewModel(application: Application) : AndroidViewModel(application) {
@@ -57,9 +62,7 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     val qulRepository = com.example.data.repository.QulContentRepository(application)
     private val readerPrefs = application.getSharedPreferences("qul_reader_prefs", android.content.Context.MODE_PRIVATE)
 
-    private val _uiState = MutableStateFlow(
-        QuranReaderUiState(selectedTranslationId = readerPrefs.getString("selected_translation", "hasan_efendi") ?: "hasan_efendi")
-    )
+    private val _uiState = MutableStateFlow(QuranReaderUiState())
     val uiState: StateFlow<QuranReaderUiState> = _uiState.asStateFlow()
 
     private var sessionStartTime: Long = System.currentTimeMillis()
@@ -71,17 +74,33 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
 
             val meta = quranRepository.getSurahMeta(surahNumber)
             val baseAyahs = quranRepository.getAyahItems(surahNumber)
-            val selected = _uiState.value.selectedTranslationId
+            val availableTranslations = qulRepository.getAvailableTranslations()
+            val requested = _uiState.value.selectedTranslationId.ifBlank {
+                readerPrefs.getString("selected_translation", "") ?: ""
+            }
+            val selected = availableTranslations.firstOrNull { it.first == requested }?.first ?: ""
             val ayahs = applyTranslation(baseAyahs, surahNumber, selected)
             val isFavSurah = readerRepository.isFavoriteSurah(surahNumber)
+            val wordByWordAvailable = qulRepository.isUthmaniWordByWordAvailable()
+            val tafsirAvailable = qulRepository.isTafsirAvailable()
 
             _uiState.value = _uiState.value.copy(
                 isLoading = false,
                 surahMeta = meta,
                 ayahs = ayahs,
                 isFavoriteSurah = isFavSurah,
-                availableTranslations = qulRepository.getAvailableTranslations(),
-                wordByWord = if (_uiState.value.wordByWordEnabled) loadWordByWordMap(surahNumber, baseAyahs) else emptyMap()
+                availableTranslations = availableTranslations,
+                selectedTranslationId = selected,
+                wordByWordEnabled = wordByWordAvailable && _uiState.value.wordByWordEnabled,
+                wordByWord = if (wordByWordAvailable && _uiState.value.wordByWordEnabled) {
+                    loadWordByWordMap(surahNumber, baseAyahs)
+                } else {
+                    emptyMap()
+                },
+                isContentAvailable = baseAyahs.isNotEmpty(),
+                unavailableMessage = if (baseAyahs.isEmpty()) QuranContentPolicy.UNAVAILABLE_MESSAGE else null,
+                isWordByWordAvailable = wordByWordAvailable,
+                isTafsirAvailable = tafsirAvailable
             )
 
             loadAyahUserStates(surahNumber, ayahs)
@@ -274,10 +293,11 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun applyTranslation(baseAyahs: List<AyahItem>, surahNumber: Int, translationId: String): List<AyahItem> {
-        if (translationId == "hasan_efendi") return baseAyahs
+        if (translationId.isBlank()) return baseAyahs
+        if (!qulRepository.isTranslationAvailable(translationId)) return baseAyahs
         return baseAyahs.map { a ->
             val text = qulRepository.getTranslationText(translationId, surahNumber, a.verseNumber)
-            if (text.isNullOrBlank()) a else a.copy(translationSq = text)
+            a.copy(translationSq = text ?: "")
         }
     }
 
@@ -290,6 +310,8 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun setTranslation(translationId: String) {
+        val available = _uiState.value.availableTranslations
+        if (translationId.isNotBlank() && available.none { it.first == translationId }) return
         val surah = _uiState.value.surahNumber
         readerPrefs.edit().putString("selected_translation", translationId).apply()
         _uiState.value = _uiState.value.copy(selectedTranslationId = translationId)
@@ -302,6 +324,14 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     fun toggleWordByWord() {
+        if (!qulRepository.isUthmaniWordByWordAvailable()) {
+            _uiState.value = _uiState.value.copy(
+                wordByWordEnabled = false,
+                wordByWord = emptyMap(),
+                selectedWord = null
+            )
+            return
+        }
         val enabled = !_uiState.value.wordByWordEnabled
         val surah = _uiState.value.surahNumber
         viewModelScope.launch(Dispatchers.IO) {
@@ -325,8 +355,16 @@ class QuranReaderViewModel(application: Application) : AndroidViewModel(applicat
         val surah = _uiState.value.surahNumber
         viewModelScope.launch(Dispatchers.IO) {
             val raw = qulRepository.getTafsirText(surah, ayahNumber)
-            val text = if (raw.isNullOrBlank()) "Tafsir As-Saadi nuk është i disponueshëm për këtë ajet." else raw.replace(Regex("<[^>]*>"), "")
-            _uiState.value = _uiState.value.copy(tafsirAyah = ayahNumber, tafsirText = text)
+            val text = if (raw.isNullOrBlank()) {
+                QuranContentPolicy.TAFSIR_UNAVAILABLE_MESSAGE
+            } else {
+                raw.replace(Regex("<[^>]*>"), "")
+            }
+            _uiState.value = _uiState.value.copy(
+                tafsirAyah = ayahNumber,
+                tafsirText = text,
+                isTafsirAvailable = qulRepository.isTafsirAvailable()
+            )
         }
     }
 

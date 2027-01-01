@@ -110,14 +110,13 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## 4. Google Play Services & Firebase
+## 4. Google Play Services and Server-Side Integrations
 
-* **Google Play Services Location**: `com.google.android.gms:play-services-location:21.3.0`
-* **Google Play Services Auth**: `com.google.android.gms:play-services-auth:21.2.0`
-* **Firebase SDKs**: Firebase BOM 34.17.0 (`firebase-auth`, `firebase-firestore`, `firebase-messaging`)
-* **Terms & Licenses**: Google Play Services Terms of Service / Apache 2.0 Android client libraries.
-
----
+* **Google Play Services Location**: `com.google.android.gms:play-services-location:21.3.0` — included in the Android application module for location-related functionality.
+* **Firebase Admin SDK**: `firebase-admin ^12.0.0` — used only by the separate Node.js server-side Functions source under `functions/`; it is not an Android application dependency.
+* **Firebase Cloud Functions SDK**: `firebase-functions ^5.0.0` — used only by the separate Node.js server-side Functions source under `functions/`; it is not an Android application dependency.
+* **Google APIs client**: `googleapis ^140.0.0` — used by the server-side Functions source for Google Play Developer API integration.
+* **Deployment note**: the presence of server-side source and dependencies in this repository does not establish that a Firebase project is configured or that those functions are deployed. The current Android app module does not include Firebase Android SDK dependencies.
 
 ## 5. Audit Compliance Statement
 
@@ -125,26 +124,34 @@ All open-source dependencies have been verified for license compatibility with m
 
 ---
 
-## 6. Quranic Universal Library (QUL) Resources
+## 6. Quranic Universal Library (QUL) & Legacy Quran Resources
 
-**Source:** Quranic Universal Library (QUL) — https://qul.tarteel.ai
-**Owner decision:** OWNER.DECISION.RELIGIOUS.QUL.01 (2026-12-26)
-**Status:** Owner-confirmed permitted for use and redistribution, subject to attribution.
+**Source:** Quranic Universal Library (QUL) — https://qul.tarteel.ai — plus legacy local Quran assets formerly under `app/src/main/assets/Quran/`.
+**Status:** **NOT CLEARED FOR REDISTRIBUTION — excluded from APK/AAB packaging.**
+**Packaging decision:** All 29 Quran/QUL asset files (23 QUL files and 6 legacy Quran files) are excluded from the Android application package. Recoverable byte-identical source copies are preserved outside packaged assets at `docs/licensing/quarantine/quran-assets/`, with SHA-256, size, provenance, evidence references, conditions, and attribution metadata recorded in `app/src/main/assets/licensing/quran_resource_clearance_registry.json`. Runtime loaders fail closed for every unregistered or non-cleared resource.
 
-The application incorporates Quranic content resources sourced from QUL, including:
+**Resource groups excluded from the package:**
+- QUL metadata (ayah, hizb, juz, rub, sajda, surah names)
+- Uthmani word-by-word and QPC V2 glyph word-by-word script data
+- KFGQPC V4 Mushaf layout database
+- Hasan Efendi Nahi, Sherif Ahmeti, generic Albanian, Ruwwad Center Albanian, and Saheeh International translations
+- Tafsir As-Saadi (Albanian)
+- As-Sudais, Al-Husary, and Al-Afasy recitation metadata/segments
+- Legacy local Quran assets (surah metadata, details, inline-footnotes translation, tafsir, asbab, word-by-word sample)
 
-- Uthmani Arabic Quran text (word-by-word)
-- Quran metadata (surah names, ayah, juz, hizb, rub, sajda)
-- Word morphology and root data
-- Quranic audio recitation segments
-- Albanian translations (Hasan Efendi Nahi, Sherif Ahmeti, and other sources)
+**License evidence status:** The 2026-12-13 audits record every QUL resource group as `UNCONFIRMED - NOT CLEARED FOR REDISTRIBUTION` / `HOLD_PENDING_EVIDENCE`; 0 resources are approved. No written permission or resource-specific license covering mobile application inclusion, Google Play distribution, offline bundling, modification, or commercial use is documented in the repository. The QUL repository MIT license covers QUL Rails CMS source code only, not datasets. Evidence: `validation/audits/QUL_LICENSE_STATUS.md`, `validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md`, `validation/audits/QUL_LIC_10_DISTRIBUTION_BLOCKERS.md`.
 
-**Provenance note (PROVENANCE_UNRESOLVED):** The asset-loading path references `Quran/al-hasan-efendi-inline-footnotes Kurani.json` (Hasan Efendi Nahi), while historical documentation references "Sherif Ahmeti / Feti Mehdiu." This discrepancy remains unresolved. The asset filename alone does not establish definitive authorship, licensing, or redistribution rights. The source must not be presented as independently verified until provenance evidence is obtained.
+**Owner declaration:** `OWNER.DECISION.RELIGIOUS.QUL.01` (2026-12-26, `docs/decisions/OWNER_DECISION_RELIGIOUS_QUL_01.md`) is an owner-provided policy declaration only. It is not independent resource-specific license evidence and does not clear any resource. Technical distribution gating remains fail closed until written permission or a verified replacement is documented and the registry record is explicitly marked `CLEARED` / `ALLOWED_IN_PACKAGE`.
 
-**Attribution requirement:** QUL resources must be attributed at the relevant point of use in the application and in this document. Specific attribution text for each resource must be established from the actual resource inventory and license evidence.
+**Attribution (evidence-backed, not a license):** Only Saheeh International has verified rights-holder and attribution requirements:
+- **Rights holder:** Noor International / Noor Al-Kitab & Partner.
+- **Required attribution:** `"Translation of the meanings of the Holy Quran: Noor International."`
+- **Required copyright notice:** `"Copyright c Noor Al-Kitab & Partner for Educational and Pedagogical Consulting (Noor International). All rights reserved."`
+- **Authorization status:** NOT AUTHORIZED. The existing QUL/QuranEnc copy is not authorized; use requires approval through the Noor International Developer Services portal and direct acquisition from Noor International. Attribution is not a license and does not clear redistribution.
+- **Evidence:** `validation/audits/QUL_TRANSPARENCY_01_ATTRIBUTION_REGISTER.md`, `validation/audits/QUL_LIC_09_NOOR_INTERNATIONAL_FOLLOWUP.md`, `docs/licensing/communications/10-noor-international-saheeh-2026-12-11.md`, `validation/audits/QUL_LIC_10_LICENSING_DECISION_MATRIX.md`.
 
-**Important:** The owner's confirmation of QUL use permission is an owner-provided declaration, not an independent legal audit. Resource-specific license verification has not been performed. The owner's declaration covers intended use, not individual resource verification.
+**Other resources:** Attribution requirements for all other QUL/legacy Quran resources are unknown or unverified; no attribution text is fabricated. KFGQPC correspondence for layout/script/fonts is procedural guidance only and is not authorization. Quran Foundation is not the rights holder for audio recordings.
 
-**Saheeh International (English translation):** Rights holder is Noor International. Attribution strings are known but redistribution permission has not yet been obtained. Status remains HOLD_PENDING_EVIDENCE for this specific resource.
+**Provenance note (PROVENANCE_UNRESOLVED):** Legacy `Quran/al-hasan-efendi-inline-footnotes Kurani.json` (SHA-256 `69A2F051D508428B78D362B785FEBA62329FAAD73E3A31B7A4931BF77CCC1677`) is byte-identical to QUL `qul/translation/hasan-efendi-nahi/al-hasan-efendi-inline-footnotes.json` (same hash). The filename/provenance discrepancy with historical references to "Sherif Ahmeti / Feti Mehdiu" remains unresolved; the filename alone does not establish authorship, licensing, or redistribution rights. No authorship or rights claim is made.
 
-**QUL licensing status:** Owner-confirmed as permitted with attribution required. Historical audit (QUL.LIC.01, 2026-12-13) recorded UNCONFIRMED — NOT CLEARED FOR REDISTRIBUTION. The owner decision (2026-12-26) supersedes this for release-gating purposes. Attribution implementation is pending.
+**Historical context:** This section previously stated that QUL resources were "owner-confirmed permitted for use and redistribution" and that the 2026-12-26 owner decision "supersedes" the historical `UNCONFIRMED` audit for release-gating. That claim was not backed by independent resource-specific license evidence and is corrected here. Historical audit findings remain preserved as records in `validation/audits/QUL_LICENSE_STATUS.md` and `validation/audits/QUL_LIC_10_*.md`; they remain `NOT CLEARED` for distribution.

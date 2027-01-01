@@ -1,6 +1,7 @@
 package com.example.data.repository
 
 import android.content.Context
+import com.example.data.licensing.QuranAssetClearanceRegistry
 import com.example.data.models.AsbabAlNuzul
 import com.squareup.moshi.Moshi
 import kotlinx.coroutines.Dispatchers
@@ -16,34 +17,28 @@ interface AsbabRepository {
 
 class AsbabRepositoryImpl(
     private val context: Context,
-    private val tafsirRepository: TafsirRepository
+    @Suppress("UNUSED_PARAMETER") private val tafsirRepository: TafsirRepository
 ) : AsbabRepository {
 
     private val moshi = Moshi.Builder().build()
     private val adapter = moshi.adapter(AsbabAlNuzul::class.java)
+    private val clearanceRegistry = QuranAssetClearanceRegistry.load(context)
 
     override fun getAsbabAlNuzul(surah: Int, ayah: Int): Flow<AsbabAlNuzul> = flow {
         emit(getAsbabSync(surah, ayah))
     }.flowOn(Dispatchers.IO)
 
     override suspend fun getAsbabSync(surah: Int, ayah: Int): AsbabAlNuzul = withContext(Dispatchers.IO) {
-        val pathFormatted = String.format("quran/asbab/%03d/%03d_%03d.json", surah, surah, ayah)
-        val pathSimple = "quran/asbab/${surah}_${ayah}.json"
-
-        try {
-            val jsonStr = context.assets.open(pathFormatted).bufferedReader().use { it.readText() }
-            val item = adapter.fromJson(jsonStr)
-            if (item != null) return@withContext item
-        } catch (_: Exception) {
-            try {
-                val jsonStr = context.assets.open(pathSimple).bufferedReader().use { it.readText() }
-                val item = adapter.fromJson(jsonStr)
-                if (item != null) return@withContext item
-            } catch (_: Exception) { }
+        val assetPath = String.format("Quran/asbab/%03d/%03d_%03d.json", surah, surah, ayah)
+        if (!clearanceRegistry.isDistributable(assetPath)) {
+            return@withContext AsbabAlNuzul()
         }
-
-        // Fallback to TafsirRepository's asbab
-        val tafsir = tafsirRepository.getTafsirSync(surah, ayah)
-        tafsir.asbabAlNuzul
+        try {
+            val jsonStr = clearanceRegistry.readAllowedText(context, assetPath)
+                ?: return@withContext AsbabAlNuzul()
+            adapter.fromJson(jsonStr) ?: AsbabAlNuzul()
+        } catch (_: Exception) {
+            AsbabAlNuzul()
+        }
     }
 }

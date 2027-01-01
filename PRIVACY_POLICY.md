@@ -34,12 +34,13 @@ Android's system backup is a separate operating-system feature. The current Andr
 
 ## Third-Party Services
 
-The App uses or may connect to the following third-party technologies and data services for map display and nearby-place functionality:
+The App uses or may connect to the following third-party technologies and data services for map display, nearby-place functionality, prayer-time data and Quran audio playback:
 
 - MapLibre for map rendering
 - OpenStreetMap data and contributors
 - Overpass API for geographic place queries
-- Nominatim for geocoding and place lookup
+- A Supabase-hosted prayer-times backend that the App queries to fetch official prayer-time data for supported cities and dates. The request contains the requested date and city, not your precise device location.
+- The alquran.cloud CDN, which serves Quran audio recitation files when you choose to play recitation.
 
 When you use features that contact these services, they may receive technical request information such as your IP address and the location or search query needed to fulfil the request. Review the providers' own privacy notices and usage policies for details about their processing and retention practices.
 

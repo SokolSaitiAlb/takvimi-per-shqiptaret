@@ -33,7 +33,7 @@ interface QuranRepository {
     fun getSurahMetaList(): List<SurahMeta>
     fun getSurahMeta(number: Int): SurahMeta?
     fun getAyahItems(surahNumber: Int): List<AyahItem>
-    fun getRandomAyah(): Pair<SurahMeta, AyahItem>
+    fun getRandomAyah(): Pair<SurahMeta, AyahItem>?
     fun searchQuranFull(query: String, target: QuranSearchTarget = QuranSearchTarget.ALL): List<SearchResult>
 }
 
@@ -78,13 +78,21 @@ class QuranRepositoryImpl(
 
     override fun getAyahItems(surahNumber: Int): List<AyahItem> {
         val verses = getSurahVerses(surahNumber)
+        if (verses.isEmpty()) return emptyList()
         val meta = getSurahMeta(surahNumber)
-        val qulTexts = qulRepository?.getUthmaniAyahText(surahNumber) ?: emptyMap()
-        return verses.map { v ->
+        val qulTexts = qulRepository?.getUthmaniAyahText(surahNumber).orEmpty()
+        val useQulArabic = qulTexts.isNotEmpty()
+        return verses.mapNotNull { v ->
+            val arabic = if (useQulArabic) {
+                qulTexts[v.verse] ?: return@mapNotNull null
+            } else {
+                v.arabic
+            }
+            if (arabic.isBlank() || v.albanian.isBlank()) return@mapNotNull null
             AyahItem(
                 surahNumber = surahNumber,
                 verseNumber = v.verse,
-                arabic = qulTexts[v.verse] ?: v.arabic,
+                arabic = arabic,
                 translationSq = v.albanian,
                 page = 1,
                 juz = meta?.juzStart ?: 1,
@@ -95,17 +103,14 @@ class QuranRepositoryImpl(
         }
     }
 
-    override fun getRandomAyah(): Pair<SurahMeta, AyahItem> {
-        val surahs = getSurahMetaList()
-        val randomSurah = surahs[Random.nextInt(surahs.size)]
-        val ayahs = getAyahItems(randomSurah.number)
-        val randomAyah = if (ayahs.isNotEmpty()) ayahs[Random.nextInt(ayahs.size)] else AyahItem(
-            surahNumber = randomSurah.number,
-            verseNumber = 1,
-            arabic = randomSurah.arabic,
-            translationSq = "Me emrin e Allahut, të Gjithëmëshirshmit, Mëshirëplotit!"
-        )
-        return Pair(randomSurah, randomAyah)
+    override fun getRandomAyah(): Pair<SurahMeta, AyahItem>? {
+        val candidates = getSurahMetaList().mapNotNull { meta ->
+            val ayahs = getAyahItems(meta.number)
+            if (ayahs.isEmpty()) null else Pair(meta, ayahs)
+        }
+        if (candidates.isEmpty()) return null
+        val (surah, ayahs) = candidates[Random.nextInt(candidates.size)]
+        return Pair(surah, ayahs[Random.nextInt(ayahs.size)])
     }
 
     override fun searchQuranFull(query: String, target: QuranSearchTarget): List<SearchResult> {
@@ -176,15 +181,16 @@ class QuranRepositoryImpl(
         val surahList = getSurahs()
         if (surahList.isNotEmpty()) {
             val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
-            // Deterministically select a Daily Ayah based on the day of year
-            val surahIndex = dayOfYear % surahList.size
-            val selectedSurah = surahList[surahIndex]
-            val verses = getSurahVerses(selectedSurah.number)
-            if (verses.isNotEmpty()) {
-                val verseIndex = dayOfYear % verses.size
-                emit(Pair(selectedSurah, verses[verseIndex]))
-            } else {
-                emit(Pair(surahList.first(), Verse(1, "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ", "Allahu është Një, s'ka zot tjetër përveç Tij", emptyList())))
+            // Deterministically select a Daily Ayah from cleared, available content only.
+            val startIndex = dayOfYear % surahList.size
+            for (offset in surahList.indices) {
+                val selectedSurah = surahList[(startIndex + offset) % surahList.size]
+                val verses = getSurahVerses(selectedSurah.number)
+                if (verses.isNotEmpty()) {
+                    val verseIndex = dayOfYear % verses.size
+                    emit(Pair(selectedSurah, verses[verseIndex]))
+                    return@flow
+                }
             }
         }
     }.flowOn(Dispatchers.IO)

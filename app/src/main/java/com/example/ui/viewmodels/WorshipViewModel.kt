@@ -58,7 +58,6 @@ class WorshipViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun saveReadingProgress(title: String, scrollPosition: Int) {
-        readingProgressRepository.lastReadSection = title
-        readingProgressRepository.lastScrollPosition = scrollPosition
+        readingProgressRepository.saveProgress(title, scrollPosition)
     }
 }

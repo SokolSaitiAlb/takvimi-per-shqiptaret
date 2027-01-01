@@ -122,6 +122,10 @@ class NotificationPublisherReceiver : BroadcastReceiver() {
             TYPE_DAILY_AYAH -> {
                 val engine = DailyAyahEngine(context, assetRepo)
                 val pair = engine.getDailyAyah()
+                if (pair == null) {
+                    Log.w(TAG, "Daily ayah unavailable (Quran content not licensed/cleared); skipping notification")
+                    return
+                }
                 val surah = pair.first
                 val verse = pair.second
 

@@ -62,8 +62,13 @@ import com.example.ui.viewmodels.PrayerTrackerViewModel
 import com.example.ui.viewmodels.TrackingViewModel
 import com.example.util.MISSING_PRAYER_TIME
 import com.example.util.displayPrayerTime
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.temporal.ChronoField
 import java.util.*
 
@@ -185,8 +190,38 @@ fun HomeScreen(
 
     // Day Offset Navigation (← and →)
     var dayOffset by remember { mutableIntStateOf(0) }
-    val effectiveDate = remember(dayOffset, activeZoneId) {
-        LocalDate.now(activeZoneId).plusDays(dayOffset.toLong())
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var currentDate by remember(activeZoneId) { mutableStateOf(LocalDate.now(activeZoneId)) }
+    LaunchedEffect(activeZoneId) {
+        while (true) {
+            val now = LocalDate.now(activeZoneId)
+            if (now != currentDate) currentDate = now
+            val nextMidnightMillis = LocalDate.now(activeZoneId).plusDays(1)
+                .atStartOfDay(activeZoneId)
+                .toInstant()
+                .toEpochMilli()
+            val delayMillis = (nextMidnightMillis - System.currentTimeMillis()).coerceAtLeast(1_000L)
+            delay(delayMillis)
+            currentDate = LocalDate.now(activeZoneId)
+        }
+    }
+    DisposableEffect(lifecycleOwner, activeZoneId) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                currentDate = LocalDate.now(activeZoneId)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val effectiveDate = remember(dayOffset, currentDate) {
+        currentDate.plusDays(dayOffset.toLong())
+    }
+
+    LaunchedEffect(currentDate, dayOffset) {
+        if (dayOffset == 0) {
+            viewModel.refreshKmshTodayForCivilDate()
+        }
     }
 
     val (dateLine1, dateLine2) = remember(effectiveDate) {

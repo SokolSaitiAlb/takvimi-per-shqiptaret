@@ -89,9 +89,9 @@ fun defaultCommunityChannels(
         title = facebookPageTitle,
         description = facebookPageDescription,
         icon = Icons.Default.Tag,
-        url = null,
-        enabled = false,
-        status = comingSoon
+        url = "https://www.facebook.com/profile.php?id=61597982642594",
+        enabled = true,
+        status = active
     ),
     CommunityChannel(
         id = "instagram",
@@ -233,18 +233,27 @@ private fun CommunityChannelRow(channel: CommunityChannel, onClick: () -> Unit) 
     }
 }fun openCommunityUrl(context: android.content.Context, url: String) {
     val parsedUri = Uri.parse(url)
-    val whatsappIntent = Intent(Intent.ACTION_VIEW, parsedUri).apply {
-        setPackage("com.whatsapp")
-    }
-    try {
-        context.startActivity(whatsappIntent)
-    } catch (e: ActivityNotFoundException) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
-        } catch (ignored: Exception) {
-            // No compatible handler; ignore safely.
+    val isWhatsApp = url.contains("whatsapp", ignoreCase = true)
+    if (isWhatsApp) {
+        val whatsappIntent = Intent(Intent.ACTION_VIEW, parsedUri).apply {
+            setPackage("com.whatsapp")
         }
-    } catch (e: Exception) {
+        try {
+            context.startActivity(whatsappIntent)
+        } catch (e: ActivityNotFoundException) {
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
+            } catch (ignored: Exception) {
+                // No compatible handler; ignore safely.
+            }
+        } catch (e: Exception) {
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
+            } catch (ignored: Exception) {
+                // No compatible handler; ignore safely.
+            }
+        }
+    } else {
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, parsedUri))
         } catch (ignored: Exception) {

@@ -13,8 +13,8 @@ enum class GenderEnum(val displayName: String) {
 }
 
 data class ThemeState(
-    val primaryColorHex: String = "#E2C068",
-    val secondaryColorHex: String = "#072E34",
+    val primaryColorHex: String = "#062C33",
+    val secondaryColorHex: String = "#E2C068",
     val selectedFont: String = "Montserrat",
     val is24HourFormat: Boolean = true,
     val navigationStyle: NavigationStyle = NavigationStyle.MINI_CIRCULAR_FLOATED,

@@ -43,8 +43,10 @@ class EventsViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun saveReadingProgress(title: String, scrollPosition: Int) {
-        readingProgressRepository.lastReadSection = title
-        readingProgressRepository.lastScrollPosition = scrollPosition
+        viewModelScope.launch {
+            readingProgressRepository.markArticleAsRead("events", title)
+            readingProgressRepository.saveProgress(title, scrollPosition)
+        }
     }
 
     fun isFavorite(articleId: String): Boolean {

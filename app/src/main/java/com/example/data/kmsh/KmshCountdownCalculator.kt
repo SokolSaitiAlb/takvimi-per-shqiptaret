@@ -34,17 +34,18 @@ object KmshCountdownCalculator {
                 "Akshami" to times.maghrib,
                 "Jacia" to times.isha
             )
+            val calculationDate = effectiveNow.toLocalDate()
             // Parse each time; if any is malformed, abort (safe invalid state).
             val parsed = prayers.map { (name, t) ->
                 if (t.isNullOrBlank()) throw IllegalArgumentException("missing time")
                 val lt = LocalTime.parse(t.trim())
-                name to ZonedDateTime.of(LocalDate.now(zone), lt, zone)
+                name to ZonedDateTime.of(calculationDate, lt, zone)
             }
             val next = parsed.firstOrNull { it.second.isAfter(effectiveNow) }
             if (next != null) {
                 Triple(next.first, next.second.toLocalTime().toString().take(5), Duration.between(effectiveNow, next.second).seconds)
             } else {
-                val tomorrowFajr = ZonedDateTime.of(LocalDate.now(zone).plusDays(1), LocalTime.parse(times.fajr.trim()), zone)
+                val tomorrowFajr = ZonedDateTime.of(calculationDate.plusDays(1), LocalTime.parse(times.fajr.trim()), zone)
                 Triple("Fajri", times.fajr.trim(), Duration.between(effectiveNow, tomorrowFajr).seconds)
             }
         } catch (e: Exception) {

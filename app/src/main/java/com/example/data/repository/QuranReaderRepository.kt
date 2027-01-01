@@ -13,6 +13,8 @@ import com.example.data.models.QuranReadingProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 interface QuranReaderRepository {
@@ -40,15 +42,25 @@ class QuranReaderRepositoryImpl(
 ) : QuranReaderRepository {
 
     private val prefs: SharedPreferences = context.getSharedPreferences("quran_reader_prefs", Context.MODE_PRIVATE)
+    private val saveProgressMutex = Mutex()
 
     override fun getReadingProgressFlow(): Flow<QuranReadingProgress> {
         return appDao.getAllBookmarks().map { bookmarks ->
             val lastRead = bookmarks.firstOrNull { it.type == "last_read" }
             if (lastRead != null) {
+                val prefSurah = prefs.getInt("last_surah", 0)
+                val prefVerse = prefs.getInt("last_verse", 0)
+                val scroll = if (
+                    prefSurah == lastRead.surahNumber && prefVerse == lastRead.verseNumber
+                ) {
+                    prefs.getInt("last_scroll", 0)
+                } else {
+                    0
+                }
                 QuranReadingProgress(
                     lastSurahNumber = lastRead.surahNumber.coerceAtLeast(1),
                     lastVerseNumber = lastRead.verseNumber.coerceAtLeast(1),
-                    scrollPosition = 0,
+                    scrollPosition = scroll,
                     completionPercentage = ((lastRead.surahNumber.toFloat() / 114f) * 100f).coerceIn(0f, 100f),
                     lastReadTimestamp = lastRead.timestamp
                 )
@@ -69,27 +81,29 @@ class QuranReaderRepositoryImpl(
     }
 
     override suspend fun saveReadingProgress(surahNumber: Int, verseNumber: Int, scrollPos: Int) {
-        withContext(Dispatchers.IO) {
-            prefs.edit()
-                .putInt("last_surah", surahNumber)
-                .putInt("last_verse", verseNumber)
-                .putInt("last_scroll", scrollPos)
-                .putLong("last_ts", System.currentTimeMillis())
-                .apply()
+        saveProgressMutex.withLock {
+            withContext(Dispatchers.IO) {
+                val timestamp = System.currentTimeMillis()
+                prefs.edit()
+                    .putInt("last_surah", surahNumber)
+                    .putInt("last_verse", verseNumber)
+                    .putInt("last_scroll", scrollPos)
+                    .putLong("last_ts", timestamp)
+                    .apply()
 
-            // Update database bookmark representation for last_read
-            appDao.deleteBookmarkByRef("last_read", "quran_last_read")
-            appDao.insertBookmark(
-                BookmarkEntity(
-                    type = "last_read",
-                    referenceId = "quran_last_read",
-                    surahNumber = surahNumber,
-                    verseNumber = verseNumber,
-                    title = "Sure $surahNumber, Ajeti $verseNumber",
-                    subtitle = "Lexuar së fundmi",
-                    timestamp = System.currentTimeMillis()
+                // Atomically replace the database bookmark representation for last_read.
+                appDao.replaceLastReadBookmark(
+                    BookmarkEntity(
+                        type = "last_read",
+                        referenceId = "quran_last_read",
+                        surahNumber = surahNumber,
+                        verseNumber = verseNumber,
+                        title = "Sure $surahNumber, Ajeti $verseNumber",
+                        subtitle = "Lexuar së fundmi",
+                        timestamp = timestamp
+                    )
                 )
-            )
+            }
         }
     }
 

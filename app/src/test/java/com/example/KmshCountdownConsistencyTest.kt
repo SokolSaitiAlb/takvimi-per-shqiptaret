@@ -90,4 +90,44 @@ class KmshCountdownConsistencyTest {
         assertEquals("05:19", time)
         assertTrue(remaining > 0)
     }
+
+    @Test
+    fun injectedDateIsUsedEvenWhenDifferentFromMachineDate() {
+        val result = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(10, 0))
+        assertNotNull(result)
+        val (name, time, remaining) = result!!
+        assertEquals("Dreka", name)
+        assertEquals("11:42", time)
+        assertEquals(6120L, remaining)
+    }
+
+    @Test
+    fun tomorrowFajrUsesDateRelativeToInjectedNow() {
+        val result = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(18, 0))
+        assertNotNull(result)
+        val (name, time, remaining) = result!!
+        assertEquals("Fajri", name)
+        assertEquals("05:19", time)
+        assertEquals(40740L, remaining)
+    }
+
+    @Test
+    fun midnightBoundaryUsesInjectedDate() {
+        val result = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(0, 0))
+        assertNotNull(result)
+        val (name, time, remaining) = result!!
+        assertEquals("Fajri", name)
+        assertEquals("05:19", time)
+        assertEquals(19140L, remaining)
+    }
+
+    @Test
+    fun calculationIsDeterministicAcrossRepeatedRuns() {
+        val first = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(10, 30))
+        val second = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(10, 30))
+        val third = KmshCountdownCalculator.computeNext(suppliedSchedule(), at(10, 30))
+        assertNotNull(first)
+        assertEquals(first, second)
+        assertEquals(first, third)
+    }
 }

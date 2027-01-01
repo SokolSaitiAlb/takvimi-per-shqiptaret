@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "integration/git-local-integration-04" ]
   pull_request:
     branches: [ "main" ]
 
@@ -139,3 +139,12 @@ jobs:
 
     - name: Build Release Bundle
       run: ./gradlew bundleRelease
+
+    - name: Upload Unsigned Release AAB
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: unsigned-release-aab
+        path: app/build/outputs/bundle/release/*.aab
+        if-no-files-found: error
+        retention-days: 14

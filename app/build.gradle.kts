@@ -102,6 +102,9 @@ android {
     buildConfig = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
+  // Expose exported Room schema JSONs to debug builds so MigrationTestHelper can load them in
+  // local unit tests (Robolectric reads the debug variant's merged assets). Release is unaffected.
+  sourceSets["debug"].assets.srcDir("schemas")
 }
 
 // Configure the Secrets Gradle Plugin to use .env and .env.example files
@@ -143,7 +146,6 @@ dependencies {
   implementation(libs.androidx.navigation.compose)
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
-  implementation(libs.androidx.work.runtime.ktx)
   implementation(libs.coil.compose)
   implementation(libs.converter.moshi)
   implementation(libs.kotlinx.serialization.json)

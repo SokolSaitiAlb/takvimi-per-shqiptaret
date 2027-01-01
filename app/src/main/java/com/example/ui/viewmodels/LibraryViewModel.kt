@@ -74,7 +74,6 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun saveReadingProgress(sectionTitle: String, scrollPosition: Int) {
-        readingProgressRepository.lastReadSection = sectionTitle
-        readingProgressRepository.lastScrollPosition = scrollPosition
+        readingProgressRepository.saveProgress(sectionTitle, scrollPosition)
     }
 }
